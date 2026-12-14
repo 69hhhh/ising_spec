@@ -1,0 +1,484 @@
+\noindent{\small\color{jade}\bfseries 接边续稿 \quad / \quad 低能迹的二次项，依赖前稿输入，待复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}双粒子能区的接边计数}\par
+\vspace{4pt}{\large 两份同时激发的迹、端点项的消去及平面局部列的充满性}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathcal B}
+\newcommand{\J}{\mathcal J}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\X}{\mathcal X}
+\section{要证明的迹等式}
+用第一质量为一的单位，圆周 $L$ 也按此重标度，仍取主稿的二倍序列。
+$B=2\cos(\pi/5)$，本篇在 $0<E<1+B$ 工作。
+正质量小于二的单粒子为 $1,B,C=2\cos(\pi/30)$ 各一份。
+记 $Z_L=\tr\E_{H_L}$，$H_L$ 为扣去真空的完整圆柱能量，
+$Y_L=\log_*Z_L$，卷积按能量，真空项是 $\delta_0$。
+对质量 $m$ 写
+\[
+    I_m(f)=\int_\R f(e_m(p))\frac{\dd p}{2\pi},\quad
+    e_m(p)=\sqrt{m^2+p^2},\quad
+    J(f)=\int_\R f(2 e_1(p))\frac{\dd p}{2\pi}=\tfrac12 I_2(f).
+\]
+\begin{thm}\label{main}
+在下列研究输入下，对 $f\in C_c^\infty((0,1+B))$ 有
+\begin{equation}\label{eq}
+ \frac1L Y_L(f)=\sum_m I_m(f)-\frac14 I_2(f)
+     +\int_\R\frac{\phi(t)}{4\pi} I_{2\cosh(t/2)}(f)\dd t
+            +O_f(L^{-\infty}) .
+\end{equation}
+$m$ 遍历全部平面物理原子，计入内部重数，
+$\phi=S'/(\ii S)$ 为 $AA$ 的相位导数。
+\end{thm}
+这把 \texttt{virial.tex} 在仅有 $AA$ 连续谱的能区给出的下界提高到等式。
+第 8 节还给出有限圆周的局部列误差，供五倍阈值以下的计数使用。
+
+\newpage
+\subsection{输入和组织}
+使用 \texttt{seam.tex}（接边稿）及其格点输入，
+\texttt{trace3.tex}（插入稿）、\texttt{detector.tex}（计数稿）、
+\texttt{triple.tex}（三粒子稿）的谱测试和位置分组。
+平面谱采用 \texttt{below3, multiframe, virial\_count}。
+局部合成、迹的离散化及相位迹差采用 \texttt{virial.tex}（次阶稿）。
+上述各稿都按其所列分析假设使用。
+以下不要求先有新能区的圆柱谱分类，亦不对圆柱逐个本征向量配对。
+
+固定 $b<1+B$，稍大于所有测试支撑的上端。
+所有正能量间隔均有一致谱隙，圆柱下界为 $1-o(1)$。
+在 $E<b$ 上，两个正能量相加时每一个至多为 $b-1+o(1)<B$，
+三次相加没有贡献。取全部内平台时保留严格余量。
+记
+\[
+   \mathcal Y(f)=\lim_{L\to\infty}Y_L(f)/L .
+\]
+由计数稿第 3 节 $Y_{2L}-2Y_L=O_f(L^{-\infty})$，
+此极限存在，代换误差任意幂小。因此证明极限等式就已足够。
+待计算的广延项含交换项 $J/2$ 和局部项 $d$，即要证明
+\[
+                   \mathcal Y=d+J/2 .
+\]
+局部项 $d$ 是双列的真空 Gram 配对扣去源上的两种自由配对，
+再补上重建恒等式中的光滑项，在第 4 节定义。
+\par 在交换一段接边的迹中，两份同时激发本身就有一个与整个圆周成正比的项。
+先除以未交换的参照迹，再作卷积对数。计算中必须保留
+接边端点对单粒子项的影响，直至两个位置的非连通乘积全部消去。
+只在一次项的最后一步可以丢掉有界的端点误差。
+
+\newpage
+\section{横向传播给出的差分}
+沿用接边稿的两副本矩阵 $S_R$、交换算子 $P$、能量和 $H_2$，
+交换段为 $[0,R]$。$C_{L,R}$ 表示 $S_R$ 的真空值，有统一正上下界。
+设
+\[
+ \mu_{L,R}(g)=\tr\{g(H_2) P S_R\},\qquad
+ \Lambda_{L,R}=\log_*(\mu_{L,R}/C_{L,R})-Y_L^{[2]} .
+\]
+上标 $[2]$ 表示能量加倍的推前。所有这样的插入先在格上定义，
+沿接边稿同一子列取格距极限。记 $b_{L,R}$ 为一份真空时的单侧迹，
+只取正能量，$c_{L,R}$ 为两份均正能量的迹。即
+\[
+        \mu_{L,R}= C_{L,R}\delta_0+2b_{L,R}+c_{L,R}.
+\]
+由接边稿第 4--5 节的两式卷积比较，在任意固定能量盒中
+\begin{align}
+       \Lambda_{2L,R}&=\Lambda_{L,R}+O(L^{-\infty}),\qquad L\ge8R,
+                                                        \label{hor1}\\
+       \Lambda_{16R,2R}-\Lambda_{16R,R}
+                       &=2Y_R-Y_R^{[2]}+O(R^{-\infty}).\label{hor2}
+\end{align}
+取卷积对数时先比较零能系数，归一化改变任意幂小。
+剩下均是有限幂，乘到误差的测度在固定盒内总变差至多多项式增长。
+故可用同一证明，估计在第一式的范围内对 $R$ 一致。
+\par 记 $\Lambda_R=\lim_L\Lambda_{L,R}$，沿倍增求和后式
+\eqref{hor2} 可直接改用 $\Lambda_{2R}-\Lambda_R$。
+由 $b/2<B$ 和主稿的逐动量公式，
+\begin{equation}\label{dif}
+         \Lambda_{2R}(f)-\Lambda_R(f)
+                 =R(2\mathcal Y(f)-J(f))+O_f(R^{-\infty}).
+\end{equation}
+
+\newpage
+\subsection{竖向展开的三项}
+令 $q_R$ 为固定 $R$ 下 $b_{L,R}/C_{L,R}$ 在
+$0<E<b-1+\epsilon$ 的极限，$\epsilon>0$ 很小使该上限低于 $B$。
+如需卷积，先用光滑平台延至稍宽带，结果与平台无关。
+由接边稿第 6--7 节，在固定紧窗中 $B_R^T$ 迹类，
+单侧极限在全部 $0<E<b$ 上存在，记为 $\widehat b_R$。
+这里 $B_R^T$ 是该稿对单侧算子加两端长时间阻尼后的记号，
+$\widehat b_R$ 已除以 $C_R=\lim_L C_{L,R}$。
+低带取极限可以和卷积交换，因固定 $R$ 时，接边稿的迹范数界
+控制各紧能窗的总变差。在目标能区有
+\begin{equation}\label{vertical}
+ \Lambda_R(f)=2\widehat b_R(f)+
+       \lim_L\left(\frac{c_{L,R}(f)}{C_{L,R}}
+                      -(Z_L-\delta_0)^{[2]}(f)\right)
+                           -2(q_R*q_R)(f).
+\end{equation}
+式中括号的极限也由其余项确定。
+下面分别计算前两项。具体地将证明
+\begin{align}
+  2\widehat b_R(f)&=(q_R*q_R)(f)+ R J(f)+2R d(f)+O_f(1),\label{one}\\
+  \lim_L\left(\frac{c_{L,R}(f)}{C_{L,R}}
+                      -(Z_L-\delta_0)^{[2]}(f)\right)
+        &=(q_R*q_R)(f)-R J(f)+O_f(1).\label{both}
+\end{align}
+两式的 $J$ 符号相反。
+前者来自同一份中两个同种粒子的交换配对。
+后者来自两份各一个粒子时，交换段内部失去的原来跨副本配对。
+
+\section{位置分组的统一估计}
+格长 $\ell$ 足够小，$L/\ell,R/\ell$ 均为整数。
+以下以 $x,y$ 直接记 $\ell\Z$ 中的位置或其圆周剩余类。
+以 $\Delta(x,y)$ 记两点距离，$d_x$ 为到较近端点的距离。
+圆周上均用短距离。
+
+\newpage
+\begin{lem}\label{cluster}
+考虑接边稿的固定阻尼 $u$，将两侧各 $e^{-uH_2}$ 后的 $S_R$
+除以 $C_{L,R}$。在截面两边放局部列，按三粒子稿第 2 节，
+允许有限次插入、格位移快速叠加、各间隔的光滑紧支谱乘子。
+在平面单侧极限也作同一约定。
+\begin{enumerate}
+ \item 若各位置均在 $x$ 附近半径 $d_x/64$ 内，配对等于
+普通两份在接边段内交换、段外不交换的配对，误差 $O_N((1+d_x)^{-N})$。
+ \item 若插入按两个位置 $x,y$ 分组，令 $D=\min(d_x,\Delta(x,y))$。
+可将 $x$ 组单独改为上述普通配对，另一组仍用归一化的接边配对。
+误差 $O_N((1+D)^{-N})$。各组保留原有次序，
+间隔能量在独立张量积中相加。
+\end{enumerate}
+上述误差对 $N$ 任意，常数可用固定阶测试半范数表示。
+第二项只对 $x$ 组要求离开端点。
+\end{lem}
+\begin{proof}
+先取固定个有界欧氏盘及真实热时间，所有位移和新增热时间
+均不超过 $D$ 的充分小倍（第一项用 $d_x$）。
+在 $x$ 附近取半边长为该尺度固定小倍的方框，
+必要时在横线一侧对两份重标号。
+方框内是两张普通格图，位于 $y$ 的盘都在方框外。
+给定外部自旋，内框观测的条件期望与普通期望之差
+由接边稿第 7 节的缓冲比较及一臂估计一致控制。
+也可给框外任意非负有界权重后先归一化，再应用同一比较，
+最后对简单函数作线性分解。这给所述分组，误差为 $C e^{-cD}$。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+
+\newpage
+\noindent\textbf{引理 \ref{cluster} 的证明续。}
+为说明上述条件比较，在框内取同心边界层。即使额外条件依赖接边，
+其在边界层上的两份密度相对于普通两平面之积仍一致有界。
+这是逐框用缓冲比较，给定外层自旋即可。再用给定边界后的相同条件律，
+按接边稿第 7 节估计协方差。框外有界盘可分解为正负实虚四部分；
+条件比较的绝对误差乘各部分积分，故不损失小概率事件的因子。
+\par 为转回光滑谱测试，把盘的固定热缓冲和接边的 $u$ 都保留。
+每一侧间隔的能量 $E$ 用 $e^{-E}$ 代替，
+需要补偿缓冲的正指数先乘入紧支测试。
+独立配对后某一间隔在闲置副本中重复，仍使用原间隔的总能量。
+保留的热时间可在每一张独立图上使用，闲置处只多一个收缩。
+用接边稿第 8 节的迭代 Bernstein 多项式，逐变量逼近，
+次数至多 $\lfloor\sqrt D\rfloor$，任意固定 $C^j$ 误差
+$O_{j,N}(D^{-N})$，系数代价 $O_{j,N}(e^{C\sqrt D})$。
+若用两份独立的能量参数，则在两份上分别作逼近。
+空间移位也只保留到 $\sqrt D$。代价可吸入实时间的指数误差。
+\par 这里保留 $C^j$ 范数有用。对任意有限个缓冲盘和有界接边的配对，
+将 $[0,1]^k$ 上的测试有界延拓到稍大环面并展开 Fourier 级数。
+每一项是有界算子和酉乘子的配对，$j>k+1$ 即可控制绝对和。
+此论证对独立张量积也成立。因此去掉尾项时无需多谱测度的总变差界。
+固定盘与乘子在接边两端给的向量取极限时，
+可用相同多项式及向量差的平方范数逼近，先取格距极限，
+再按接边稿第 7 节取固定位置的平面极限。所有界保持。
+证毕。\hfill$\square$
+
+\newpage
+\section{双列及局部余项}
+采用次阶稿第 3 节，以
+$\dd\mu(p)=\ell\dd p/(2\pi)$ 为圆测度。
+$C_x$ 只用第一壳的产生列，单次能动量转移在正壳附近，
+升能大于 $1-\epsilon$，平面真空列为
+\[
+          V_x=C_x\Omega=\psi(p)e^{\ii xp}
+\]
+（只在第一壳）。$\psi$ 实且光滑，在 $e_1\le b-1+\epsilon$ 为一，
+支撑在 $e_1<B$，各端点保留余量。取实平台 $\chi$ 紧支在 $(0,b)$，
+在 $\supp f$ 附近为一。写
+\[
+       U_{xy}=\chi(H)C_x C_y\Omega,\qquad
+       h(p,q)=e_1(p)+e_1(q).
+\]
+双列源可以用全部有序位置。由重建稿第 2 节定理，
+在奇源上的连续部分和原子行皆光滑，故在次阶稿第 3 节可直接添入奇源。
+亦可把奇源对 $VV^*$ 的贡献并入光滑扰动后重新取逆。
+$\chi$ 外的辅助平台取足够接近其支撑，所有主项仍落在 $\psi=1$ 内。
+因此得次阶稿式 (用该稿的 $V,G$)
+\[
+ W=\chi(H)V,\qquad M=1+N,\qquad
+ N=V^*G^{-1}(1-G)G^{-1}V,\qquad WMW^*=\chi(H)^2 .
+\]
+$W$ 在双列位置基的值为 $U_{xy}/\sqrt2$，
+其余为有限种以单位置标记的列。$N$ 在各相对动量为光滑核，
+含总动量的联合光滑性。此处把双列附加源平台取为恒一，
+只保留各 $C_x$ 的单端平台。理由是输出受 $a(H)$ 截断，
+主项只在 $h\in\supp a$ 出现，源端其它部分为光滑核。
+若单端平台截到 $B$ 以下，上述论证仍只在 $h<1+B$ 使用。
+
+\newpage
+把 $WNW^*$ 和 $WW^*$ 中的附加单位置项放到一起，得
+\begin{equation}\label{frame}
+      \chi(H)^2=\tfrac12\sum_{x,y}|U_{xy}\ra\la U_{xy}|+
+                                  \sum_x L_x .
+\end{equation}
+$L_x$ 是 $L_0$ 的平移，$L_0$ 为局部列之间秩一算子的绝对和。
+具体地，对 $N$ 在各原始动量变量（共用一个总动量）作 Fourier 展开，
+固定一边第一位置为零，余下全部相对位置的系数联合快速下降。
+实自伴表示可把每一项与其伴随各取一半。各端仍含 $\chi(H)$。
+两边算子和用有界合成及强极限解释，固定相对位置的平移和
+由真空 Gram 衰减给有界合成，界至多为相对位移的多项式，
+因距离超过内部直径的固定倍后两列按引理 \ref{cluster} 的普通版本分离。
+\par 令 $k_t$ 为能量分布，$\ p_0=k_0$，置
+\[
+ k_t(g)=\int e^{\ii tp}\psi(p)^2g(e_1(p))\dd\mu(p),
+ \qquad r_t=k_t*k_{-t},\qquad
+ a_t(f)=\la U_{0t},f(H)U_{0t}\ra-(p_0*p_0+r_t)(f).
+\]
+按普通真空分组，$a_t(f),r_t(f)$ 对 $t$ 快速下降。
+后者由 Fourier 级数给 $\sum_t r_t(f)=\ell J(f)$。
+这里及下文总能量在 $\supp f$ 时两单端平台自动为一。
+定义
+\begin{equation}\label{density}
+     d(f)=\ell^{-1}\tr(f(H)L_0)
+                  +(2\ell)^{-1}\sum_t a_t(f).
+\end{equation}
+
+\newpage
+\subsection{与相位迹差的辨认}
+令 $A_f=W^* f(H)W$，$D_f=f(h)E$，其中 $E$ 为交换对称投影，
+$D_f$ 在附加列上为零。则
+\begin{align}
+ d(f)&=\int\tr_{\rm rel}\big(M A_f-D_f\big)\frac{\dd p}{2\pi}\notag\\
+ &=\sum_m I_m(f)-\tfrac12 I_2(f)+
+              \int_\R \frac{\phi(t)}{4\pi}I_{2\cosh(t/2)}(f)\dd t .\label{d}
+\end{align}
+第一行在总动量 $p$ 纤维上先作差取迹。$A_f-D_f$ 是光滑核，
+它在双位置的对角元即 $a_{y-x}(f)/2$。对总动量用 $\mu$ 平均，
+相对动量用位置 Fourier 基取迹，就是固定 $x=0$ 后对 $y$ 求和。
+可以取第二个动量为相对坐标以免半格平移。$N A_f$ 的相对迹同理，
+对应 $WNW^*$ 的全部局部项，前一行的 $1/\ell$ 来自总动量测度。
+第二行由次阶稿第 5--7 节，因 $A_1 M A_f=A_f$，
+奇源的光滑块在两侧迹差中循环相消。
+\section{单侧真空的迹}
+沿接边稿第 7 节，在紧能量截断中写
+$\B_R=e^{uH}K_R e^{uH}/C_R$。任意紧压缩迹类且算子范数对 $R$ 一致有界。
+对两端均有紧能量支撑的秩一项写
+\[
+        [|U\ra\la V|]_R(f)=\la V,f(H)\B_R U\ra,\qquad
+        q_{R,x}(g)=\la V_x,g(H)\B_R V_x\ra .
+\]
+线性延拓至 \eqref{frame} 右侧。由迹类和有界合成，位置对角元可绝对求和；
+例如 $W^* f(H)\B_R W$ 在源上迹类。
+
+\newpage
+由迹循环性和第一壳 Parseval 等式，
+$\sum_x q_{R,x}=q_R$ 在卷积所需带内成立。
+写 $i_x={\bf1}_{[0,R)}(x)$。引理 \ref{cluster} 的第一项给
+\begin{align}
+       q_{R,x}(g)&=i_x p_0(g)+O_{N,g}((1+d_x)^{-N}),\notag\\
+       [L_x]_R(f)&=i_x\tr(f(H)L_0)+O_{N,f}((1+d_x)^{-N}).
+                                                     \label{local}
+\end{align}
+因在段内配对就是普通真空内积，段外两列独立且无真空分量。
+$L_x$ 的相对位移先截到 $d_x/128$，余项由快速下降控制。
+以下只略去括号内的参数 $R$，例如 $q_x=q_{R,x}$。
+\subsection{离开端点的一个位置}
+定义
+\begin{equation}\label{ex}
+   E_y(f)=\int\psi(p)^2
+     \la V_y,f(e_1(p)+H)\B_R\big(\chi(e_1(p)+H)-1\big)V_y\ra
+                                                      \dd\mu(p).
+\end{equation}
+它满足
+\begin{equation}\label{cancel}
+         |E_y(f)|\le C_{N,f}(1+d_y)^{-N},\qquad
+                       \sum_y E_y(f)=0 .
+\end{equation}
+前者用引理 \ref{cluster}，段内 $f(\chi-1)=0$，段外没有真空。
+后者在固定 $p$ 下把 $\sum_y|V_y\ra\la V_y|$ 写成第一壳上的
+$\psi^2$，与 $H$ 对易。把右侧括号循环到左侧再消去即可。
+积分与求和交换可用固定 $R$ 的迹范数界。
+\par 此项来自右侧能量平台。接边算子连接两侧不同能量，
+故一般不能在单个矩阵元中用左侧测试去掉它。
+
+\newpage
+\subsection{两个位置的求和}
+写 $n=\max(d_x,d_y)$，$t=y-x$。有
+\begin{align}
+ [|U_{xy}\ra\la U_{xy}|]_R(f)
+      &=(q_x*q_y)(f)+i_x E_y(f)+i_y E_x(f)\notag\\
+      &\quad+i_x(a_t+r_t)(f)+O_{N,f}((1+n)^{-N}).\label{two}
+\end{align}
+若 $|t|\le n/128$，两个位置在同一侧且都离端点远（有界 $n$ 用常数）。
+故由引理 \ref{cluster} 第一项，在段内左侧等于
+$\la U_{0t}, f(H) U_{0t}\ra$ 加快速误差，段外为快速误差。
+右侧用 \eqref{local}、\eqref{cancel}，正得同样结果。
+\par 若 $|t|> n/128$，先设 $d_x=n$。
+则 $a_t,r_t,E_x$ 都可并入误差。
+由引理 \ref{cluster} 第二项使 $x$ 独立。每个 $C$ 的转移测试
+只含本次变化的能动量差，故在独立组中两侧的单端都给 $V$。
+总能量截断取在相加之后。在段外，$x$ 的普通配对为零。
+在段内，对普通 $x$ 的动量积分后得到
+\[
+     \int\psi(p)^2
+       \la V_y,f(e_1(p)+H)\B_R\chi(e_1(p)+H)V_y\ra\dd\mu(p) .
+\]
+左侧因 $f\chi=f$ 已消去平台。上式即 $(p_0*q_y+ E_y)(f)$，
+再用 \eqref{local}。当 $d_y=n$ 时交换两位置的角色，
+保留各组原来的插入次序，给出相同公式。
+\par 各快速误差乘另一位置的分布时，使用引理 \ref{cluster}
+给出的有限阶半范数界，故所估常数对另一位置一致。
+
+\newpage
+对 $x,y$ 求和，$n\le j$ 的点对数至多 $C(1+j)^2$，
+所以全部误差为 $O_f(1)$。两项含 $E$ 的和均为零。
+因 $\sum_x i_x=R/\ell$，由 \eqref{frame} 得
+\begin{align*}
+ 2\widehat b_R(f)
+ &=2\sum_x [L_x]_R(f)+\sum_{x,y}[|U_{xy}\ra\la U_{xy}|]_R(f)\\
+ &=(q_R*q_R)(f)+\frac{R}{\ell}
+     \left(2\tr(f(H)L_0)+\sum_t(a_t+r_t)(f)\right)+O_f(1).
+\end{align*}
+由式 \eqref{density} 即得 \eqref{one}。
+\section{两份均激发时的低带替换}
+回到圆柱，$V_{L,x}=C_{L,x}\Omega_L$ 采用相同产生列，
+位置按周期求和。这里 $C_{L,x}$ 的下标 $x$ 为位置，
+有别于接边真空值 $C_{L,R}$。记
+\[
+                 Q_L=\sum_x|V_{L,x}\ra\la V_{L,x}| .
+\]
+若 $g$ 紧支在正低带 $E<b-1+\epsilon$，则
+\begin{equation}\label{q}
+          \|(1-Q_L)g(H_L)\|_1=O_g(L^{-\infty}).
+\end{equation}
+这里在每个固定 $L$ 先取格距极限，上界也适用于格距极限上确界。
+\par 事实上，先求平方 Hilbert--Schmidt 范数得到
+\[
+            Z_L(|g|^2)-2\tr(|g|^2(H_L)Q_L)+
+                              \tr(|g|^2(H_L)Q_L^2).
+\]
+第一项由主稿逐动量计数，等于第一壳网格和模任意幂小误差。
+后两迹只需单端真空配对。
+
+\newpage
+由次阶稿第 4 节，配对矩阵 $V_L^* F(H_L)V_L$ 在网格上为
+$\psi^2 F(e_1)$ 模任意幂小，取 $F=1,|g|^2$ 即可。
+所以两迹均等于同一个网格和模任意幂小。平方和消去，
+再由紧窗维数至多多项式，用 Cauchy 不等式即得 \eqref{q}。
+这些估计也适用于带参数族，因为可在较大紧带先固定一个平台。
+\par 记 $\B_{L,R}=B_{L,R}/C_{L,R}$，仍只取紧能窗压缩。
+令
+\[
+ q_{L,R,x}(g)=\la V_{L,x},g(H_L)\B_{L,R}V_{L,x}\ra,\quad
+                    \widetilde q_{L,R}=\sum_x q_{L,R,x}.
+\]
+单列在真空上升能至少 $1-\epsilon'$，可取 $\epsilon'\ll\epsilon$。
+在卷积所需正带内由 \eqref{q} 和接边算子界，
+$\widetilde q_{L,R}$ 与 $b_{L,R}/C_{L,R}$ 差任意幂小。
+对固定 $R$，后者有一致局部总变差界，故
+\begin{equation}\label{limq}
+          (\widetilde q_{L,R}*\widetilde q_{L,R})(f)\longrightarrow
+                              (q_R*q_R)(f).
+\end{equation}
+在此可于 $b-1+\epsilon$ 下另加平台，因为两侧均有正能量下界。
+相同地在两份均激发的迹中，两个正能量投影可以各换成 $Q_L$。
+具体说，取光滑 $g$ 紧支于该带，在所需正能量上为一，零点为零。
+在 $f(H_2)$ 旁先插 $g\otimes g$，再以 \eqref{q} 换成
+$Q_Lg\otimes Q_Lg$，另一侧的秩至多多项式。
+循环迹并展开列以后，因每一列已有正能量下界，两个 $g$ 可去掉。
+
+\newpage
+\section{跨副本配对及极限}
+记 $V_{xy}=V_{L,x}\otimes V_{L,y}$。按上一节，所需的差为
+\begin{align}
+ \frac{c_{L,R}(f)}{C_{L,R}}-(Z_L-\delta_0)^{[2]}(f)
+             &=\sum_{x,y} T_{xy}+O_f(L^{-\infty}),\notag\\
+ T_{xy}&=\la V_{xy},f(H_2)P(S_R/C_{L,R}-1)V_{xy}\ra .
+\end{align}
+参照项用 $\tr(f(H_2)P)$ 在两份同时激发的限制，
+相同本征基上只有同一个指标相遇，故能量加倍。
+\par 令 $t$ 为 $y-x$ 的最短代表，等长时任取其一。
+仍令 $n=\max(d_x,d_y)$，用圆周距离。则
+\begin{equation}\label{cross}
+  T_{xy}=(q_{L,R,x}*q_{L,R,y})(f)
+                    -i_x r_t(f)+O_{N,f}((1+n)^{-N}).
+\end{equation}
+当 $|t|\le n/128$ 时，引理 \ref{cluster} 在段内给出
+$P S_R/C_{L,R}$ 的普通配对为直配、段外为交换配对。
+参照项均是交换配对 $r_t(f)$。段内直配为 $(p_0*p_0)(f)$，
+也就是两单侧之积的主项。段外两单侧皆快速小。
+所用普通圆柱配对可换成平面配对，
+因两点在共同短区间内，或直接用单端核的周期和。
+\par 当 $|t|>n/128$ 时，参照项和 $r_t$ 都任意幂小。
+取 $d_x=n$，将 $x$ 独立，段外 $x$ 给零，
+段内 $x$ 给普通单端 $p_0$。另一组在接边两侧分别属于不同副本，
+给 $q_{L,R,y}$，两种方向由 $P S_R=S_RP$ 一致。
+将 $i_x p_0$ 换回 $q_{L,R,x}$ 即可。另一位置较远时同理。
+
+\newpage
+圆周上的点对仍满足同一计数界。对每个段内 $x$，
+$\sum_y r_t(f)=\ell J(f)+O_f(L^{-\infty})$。
+故式 \eqref{cross} 求和，再以 \eqref{limq} 取极限得到 \eqref{both}。
+合并式 \eqref{vertical}、\eqref{one}、\eqref{both}，有
+\[
+                      \Lambda_R(f)=2R d(f)+O_f(1).
+\]
+代回 \eqref{dif}，除以 $R$ 并取极限，
+$\mathcal Y(f)=d(f)+J(f)/2$。
+因 $J=I_2/2$，由式 \eqref{d} 得定理 \ref{main}。\hfill$\square$
+
+\section{圆柱上全部低态的逼近}
+把式 \eqref{frame} 中的列用同一盘和谱乘子移至圆柱，
+各位置、位移及局部系数按周期求和，所得自伴算子记为 $\mathcal F_L$。
+等价地，$\mathcal F_L=W_L M_L W_L^*$，$N$ 的核在网格求值。
+\begin{prop}\label{full}
+若 $\chi$ 在紧支光滑 $f$ 的支撑邻域为一，$0<E<b$，则
+\[
+          \tr f(H_L)(1-\mathcal F_L)^2=O_f(L^{-\infty}).
+\]
+特别地，对这一带内任意闭子窗，只要平台在稍宽邻域为一，
+$(1-\mathcal F_L)$ 右乘该窗谱投影后的迹范数也任意幂小。
+\end{prop}
+\begin{proof}
+次阶稿第 4--5 节网格论证连同式 \eqref{d} 给
+\[
+ \tr f(H_L)(2\mathcal F_L-\mathcal F_L^2)
+     =\tfrac12(Z'_L*Z'_L)(f)+L(J(f)/2+d(f))+O_f(L^{-\infty}),
+\]
+其中 $Z'_L=Z_L-\delta_0$。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{命题 \ref{full} 的证明续。}
+为明确误差阶，在每个网格总动量块把
+$A_{g,L}=W_L^*g(H_L)W_L$（$g=1,f$）
+写为 $D_g+K_g$ 的离散化加任意幂小误差，
+$D_g=\chi(h)^2g(h)E$，$K_g$ 光滑。
+于是 $2M_L A_{f,L}-M_L A_{1,L}M_L A_{f,L}$ 的主项为
+$D_f$，其它各项均含光滑核。后者取迹是紧支光滑积分的网格逼近，
+允许反演及半格平移，误差任意幂小；平面上
+$A_1 M A_f=A_f$，故给 $L d(f)$。
+主项的直配和交换分别由逐动量计数和光滑求和给
+$\tfrac12(Z'_L*Z'_L)(f)$ 及 $L J(f)/2$，同样有任意幂精度。
+\par 另一方面 $Z_L(f)=Y_L(f)+\tfrac12(Z'_L*Z'_L)(f)$。
+由定理 \ref{main} 作差得结论。最后取非负平台控制平方范数，
+以紧窗维数的多项式界得到迹范数估计。证毕。\hfill$\square$
+
+\subsection{可更换的局部项}
+若在式 \eqref{frame} 两侧再乘同一个光滑紧支能量平台，
+则上述证明适用于两个平台乘积等于一的内窗。
+更一般地，若两个局部余项的平面平移和相等，
+且两者均由正能量局部列的秩一项按快速下降系数给出，
+则其圆柱差的 Hilbert--Schmidt 范数任意幂小。
+确实，对差的平方取迹只需两个局部列的真空 Gram 乘积。
+在共同位置外求和后，结果为 $L/\ell$ 乘平面每格迹模任意幂小，
+因两列之间的真空分块都被正能量支撑排除。
+平面每格迹为零，在总动量分解下即为零算子的平方迹平均。
+这一点允许在低带改用净升能有下界的局部列。
+\end{document}

@@ -1,0 +1,7 @@
+Total budget [0.9990042791 +/- 1.86e-11]
+Polynomial charts ready 0.16
+Cells 8192 maximum relative error at most [0.0379115312 +/- 3.78e-11]
+Poisson log mean >= [9.034022740 +/- 1.94e-10]
+Upper if both higher poles are absent [0.05911950587 +/- 4.04e-12]
+Upper if the B pole is absent [0.07465894963 +/- 3.40e-12]
+Upper without C [0.14018323342 +/- 3.16e-12]

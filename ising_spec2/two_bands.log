@@ -1,0 +1,5 @@
+center 0.0121 coefficient 700000 bound 113.46728915138797 < 113.47 mass < 10.653 deviation < 0.00661
+center -0.0010805 coefficient 100000000 bound 165.9455147828701 < 165.95 mass < 12.883 deviation < 0.000912
+center -0.0010805 coefficient 1000000000 bound 166.48970733631836 < 166.5 mass < 12.904 deviation < 0.00029
+center -0.0010805 coefficient 10000000000 bound 168.82298881113113 < 168.84 mass < 12.994 deviation < 9.3e-05
+All four integer witnesses passed.

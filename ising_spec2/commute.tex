@@ -1,0 +1,361 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={七个手征荷与联合原子的权重}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}七个手征荷与联合原子的权重}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\V}{\mathscr V}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 计算机辅助论证，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}七个手征荷与联合原子的权重}\par
+\vspace{4pt}{\large 交换子的整数检验、双荷窗口及局部插入的构造}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{可见的联合原子}
+沿用主稿 \texttt{spectrum.tex}、单通道稿 \texttt{channel.tex} 及其输入。取 $w=2\pi$，
+$h=9/w$，$A=m_1,\ B=m_2$。使用前稿的界
+\[
+  5.32729<A<5.33617,\quad B>8.6197,\quad 13.94<A+B .
+\]
+取 $\Sc=\{7,11,13,17,19,23,29\}$。令 $G$ 为主稿第 40 级的有理 Gram 矩阵，置
+\[
+ \tau_7=.72478146,\quad \tau_s=G_{\varnothing,(s)}/.944\quad(s\ne7),\qquad
+ \Z_s=\frac{Q_s}{\tau_s(\PH-\PP)^s}.
+\]
+在固定质量原子上，只考虑从磁化场经这些荷生成的内部空间。联合原子指质量和这七个算子的
+一个共同特征值组 $(m,z)$。其权重是磁化场的归一化投影平方，按主稿的概率
+$\omega(\dd m)=(675\cdot81/8)m^{-3}\nu(\dd m)$ 计。在同一质量上对 $z$ 求和即为
+$\omega(\{m\})$。下文证明这里可以同时对角化。
+\begin{thm}\label{main}
+按上述输入，存在一个磁化可见的联合原子，满足 $9.11<m<13$ 及
+\begin{equation}\label{ell}
+ m^2+10^{10}\big((z_7-r)^2+(z_{11}-r')^2\big)<168.91,
+ \quad r=-.0010805,\qquad r'=-.00004324 .
+\end{equation}
+只计 $9.11<m<13.94,\ |z_7-r|<.00010,\ |z_{11}-r'|<.000040$ 的联合原子，
+磁化权重之和严格大于 $10^{-4}$。这些窗口中的点均在 $AA$ 两荷曲线及其阈下代数延拓之外。
+\end{thm}
+\noindent\textbf{\color{rust}结论的限度。}
+第三极点稿与 \texttt{ward\_pairs.tex} 在 $C=2A\cos(\pi/30)$ 给出一个 $z_7>0$ 的
+磁化可见共同方向，式 \eqref{ell} 给出另一个 $z_7<0$ 的方向。连同 $A,B$ 至少有四个不同的联合原子。
+两方向的质量仍允许相等，也未推出负荷方向的质量等于 $2B\cos(7\pi/30)$。
+
+\newpage
+\section{临界真空模上的交换子}
+取前稿 \texttt{ising\_currents.tex} 的七个临界真空向量 $J_{s+1}$。令
+\[
+ D=L_{-1},\qquad \D_s W=\Res_{z=0}Y(J_{s+1},z)W,\qquad \VV_s=-2^{-s}\D_s .
+\]
+\begin{lem}\label{comm}
+在所有有限级真空后裔上，$\D_a\D_s=\D_s\D_a$，$a,s\in\Sc$。
+\end{lem}
+\begin{proof}
+两层留数按两种次序相减，把外圈移过内圈，差为包住内插入的小圈积分。
+等价地，取态场 Jacobi 式的两个零次模，得
+\[
+ [\D_a,\D_s]W=\Res_{z=0} Y(\D_a J_{s+1},z)W.
+\]
+若 $\D_a J_{s+1}\in D\mathcal H_{n-1}^{\rm NS}$，$n=a+s+1$，右边为全导数的留数，恒零。
+此处 $\mathcal H_n^{\rm NS}$ 取 Majorana 真空模的偶部分。以下在有限维实正交基上检验包含式。
+
+在第 $n$ 级取
+\[
+  \Pi_n=\sum_{k=0}^{n-1} c_k D^k L_1^k,\qquad
+  c_0=1,\qquad c_k=-\frac{c_{k-1}}{k(2n-k-1)} .
+\]
+因 $L_1D^k u=D^kL_1u+k(2n-k-1)D^{k-1}u$ 对第 $n-k$ 级的 $u$ 成立，
+且第一级为空，有 $L_1\Pi_n=0$。又 $1-\Pi_n$ 的像在 $D$ 的像内。
+故 $\Pi_n$ 是到 $\ker L_1$ 的正交投影。检验结果如下，每一格表示 $n$，对应投影均严格为零。
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$a\backslash s$&11&13&17&19&23&29\\\midrule
+7&19&21&25&27&31&37\\
+11&&25&29&31&35&41\\
+13&&&31&33&37&43\\
+17&&&&37&41&47\\
+19&&&&&43&49\\
+23&&&&&&53\\\bottomrule
+\end{tabular}
+\end{center}
+\texttt{commute.py} 将 $D,L_1$ 都乘四作整数运算，每次递推系数的分母随之多乘 $16$。
+输入列非零也逐一检查。最大一级有 $3590$ 个坐标。下一页列出留数的有限计算。
+\end{proof}
+
+\newpage
+\subsection{费米子行列式}
+在真空 NS 模中，以严格递增正奇数列 $S$ 表示
+$e_S=\psi_{-s_1/2}\cdots\psi_{-s_l/2}\Omega$，$l$ 为偶数，
+$\{\psi_i,\psi_j\}=\delta_{i+j,0}$。费米子场在 $z$ 处的模式 $\psi_{-c/2}$
+带幂 $z^{(c-1)/2}$，其中 $c$ 可正可负。自由场的态场对应给出
+\[
+ Y(e_S,z)={:}\prod_{s\in S}
+ \frac{\partial_z^{(s-1)/2}\psi(z)}{((s-1)/2)!}{:}.
+\]
+可由逐次在左侧应用单个负模得到，负模对应取相应导数场与其余场的正规积。
+单个场的产生部分放在整个乘积之前，湮灭部分放在其后并带交换符号，
+归纳即得上式的全正规排序。定义
+\[
+       B(s,c)=\binom{(c-1)/2}{(s-1)/2}
+\]
+并以下降阶乘定义负上标。在输出中固定递增的产生指标列 $C_0$ 与湮灭指标列 $D_0$。
+相应模式积依次为 $\psi_{-c/2}$、$\psi_{d/2}$，各组按正指标递增排列。
+对 $Y(e_S,z)$，这个模式积的系数为
+\[
+ \det B_{S,(C_0,-D_0)}\ 
+      z^{(\sum C_0-\sum D_0-\sum S)/2}.
+\]
+因为交换两个场分配到的模式改变符号，行列式正好合并全部排列。
+这里 $-D_0$ 保留原次序。若 $\sum S=2(a+1)$，留数要求 $\sum C_0-\sum D_0=2a$。
+$D_0$ 不能为空，否则 $\sum C_0<\sum S$ 使每个排列至少有一个正上标过小。
+$C_0$ 也不能为空。
+
+对输入 $e_U$ 枚举 $D_0\subset U$，湮灭从最右端开始。余列为 $U\setminus D_0$，
+产生后再按递增次序排列，有重复就置零。两次符号均为实际费米置换的奇偶性。
+\texttt{wick.py} 沿 $C_0$ 所在列作 Laplace 展开，把 $J$ 的坐标合并到两个小行列式之间。
+输入 $J$ 取自前稿的整数证书，坐标乘 $4^{a+1}$，最后按 $\VV_a$ 附加负号与分母 $2^a$。
+对三个小例子另用 \texttt{fusion\_gram.py} 的 Virasoro 正规积核对整数向量。
+这一节的计算在临界模上完成，物理荷的定义域另行处理。
+
+
+\newpage
+\section{从手征场到有限重原子}
+主稿第 3 节以 $T=L_{-2}\Omega$ 为起点，
+将 $D^{n-2-|a|}\VV_{a_1}\cdots\VV_{a_k} T$ 的质量向量记为 $e_a$。
+剥去公共的快度与质量因子，升导数所得向量保持不变。
+这里允许任意有限词，取足够大的偶数 $n$ 即可。同心挖孔与弱导数使用前稿
+\texttt{fusion.tex} 第 2 节对每个固定后裔的构造。设 $e=e_\varnothing$。
+其质量谱为 $\omega$，由应力张量方程，在每个正质量纤维上与磁化场相差非零标量。
+
+固定 $m<A+B$ 的原子，以 $e_a(m)$ 表示该点分量。按单通道稿，在这个质量上
+由任意多个词张成的空间 $V_m$ 都有限维。定义
+\[
+           \Z_s e_a(m)=\tau_s^{-1} e_{(s,a)}(m).
+\]
+具体地，可在同一质量双曲线上先限制到紧快度段，用 $\partial$ 的乘子
+$-(E-p)/2$ 与 $\VV_s$ 的归一化得到此式。按主稿引理 3 的配对等式
+（亦可直接用紧谱段上的闭图对易与对称性），有
+\[
+    \la e_{(s,a)}(m),e_b(m)\ra=\la e_a(m), e_{(s,b)}(m)\ra .
+\]
+因而任一线性关系加上词头后仍与所有词正交，故仍为零。
+各 $\Z_s$ 在 $V_m$ 上有定义且厄米。引理 \ref{comm} 及临界后裔对应的线性性
+使这些厄米矩阵两两交换。只在有限维空间作这一步。
+
+\begin{prop}\label{cyclic}
+$V_m$ 中每个非零共同特征空间均一维，每个都与 $e(m)$ 不正交。
+\end{prop}
+\begin{proof}
+设 $P_z$ 为共同特征投影。$P_z e_a(m)=\prod_{s\in a}(\tau_s z_s)\,P_z e(m)$。
+左端张成其像，因此右端不能全零，且投影秩为一。
+\end{proof}
+在 $C$ 壳，\texttt{ward\_pairs.tex} 第 4 节给出的共同向量可能最初在更大的局部重数空间中。
+将其投影到 $V_C$，对所有词用同一荷的对称配对，投影后仍为共同本征向量。
+与磁化场配对非零保证投影非零。该方向的
+$z_7=z_{7,A}\,2\cos(7\pi/30)/(2\cos(\pi/30))^7>0$。
+
+\newpage
+\section{联合二次型}
+沿用主稿第 12 节的第 49 维列空间及 \texttt{data/bands.json} 中的第四列 $v_0$，
+即按文件顺序第四个数组。用 $v=v_0/(v_0^\mathsf{t}Gv_0)^{1/2}$ 表示相应单位向量及其系数。
+令 $d=.00001519,\ d'=.000002844$。有理数运算给出
+\begin{equation}\label{trial}
+ \la v,\M^2v\ra<166.517,\quad
+ \|(\Z_7-r)v\|<d,\qquad \|(\Z_{11}-r')v\|<d'.
+\end{equation}
+原子以外，$\Z_s v$ 只表示加词头后的质量向量。
+第一项使用主稿 $b_*H$ 的上界，第二项使用同稿的第 48 级 Gram 矩阵。
+为计算第三项，于第 40 级取对应后裔 $U$。在第 51 级同时计算
+\[
+                 D^{49}T,\qquad D^{11}U,\qquad \VV_{11}U .
+\]
+用 $\sum_{k=0}^{51}\la L_1^k U_i,L_1^k U_j\ra/(k!)^2$ 作内积，除以第一列平方范数。
+奇数级也可用同一式：先升一级至偶数级，$D$ 是从第 $n$ 级到第 $n+1$ 级的相似映射，
+公共模平方倍数见下段。第二列的归一化平方范数精确等于 $v_0^\mathsf{t}Gv_0$
+（这里 $U$ 未归一化）。从第三列除以 $\tau_{11}$ 后减去第二列乘 $r'$，
+再除以第二列的长度，所得范数约为 $2.8439495\cdot10^{-6}$。
+
+\subsection{升导数的公共倍数}
+设 $u_j=L_1^j u/j!$，$u$ 在第 $n$ 级。对 $k\ge1$ 有
+$L_1^k Du/k!=D u_k+(2n-k+1)u_{k-1}$。
+由 $\|D u_k\|^2=(k+1)^2\|u_{k+1}\|^2+2(n-k)\|u_k\|^2$，
+$\la D u_k,u_{k-1}\ra=k\|u_k\|^2$，平方求和后 $\|u_j\|^2$ 的系数为
+\[
+ j^2+2(n-j)+(2n-j)^2+2j(2n-j+1)=2n(2n+1).
+\]
+从而只有同一公共倍数，极化亦成立。
+
+\newpage
+\subsection{取出共同本征值}
+式 \eqref{trial} 给出
+\[
+ \la v,\M^2 v\ra+10^{10}
+ \big(\|(\Z_7-r)v\|^2+\|(\Z_{11}-r')v\|^2\big)<168.91<13^2 .
+\]
+对 $m\ge13$，第一项已充分大。对 $m<13$ 的非原子部分，
+主稿及单通道稿给出 $m\ge2A$ 且
+\[
+ \Z_7=z_{7,A}P_7(A^2/m^2),\quad z_{7,A}>.9999,\quad
+ P_7(x)=1-7x+14x^2-7x^3 .
+\]
+当 $x\in[0,1/4]$ 时 $P_7(x)\ge1/64$，第二项足以排除该部分。
+对 $A,B$，分别用 $z_{7,A}>.9999$ 与 $z_{7,B}<-.021$。
+在余下的原子上按第 3 节正交分解，
+至少有一个共同本征值组满足式 \eqref{ell}，否则按范数平方加权求和即矛盾。
+由命题 \ref{cyclic} 可知它有磁化权重。因 $m>9.11$，两阶偏差都小于 $.000093$。
+
+\subsection{整条代数曲线的排除}
+把 $AA$ 两腿的动量份额写为 $y,1-y$，$x=y(1-y)=A^2/m^2$。
+则 $P_s(x)=y^s+(1-y)^s$，从两根的递推得到
+\[
+ P_{11}(x)=1-11x+44x^2-77x^3+55x^4-11x^5 .
+\]
+即使 $y$ 非实，两多项式仍有意义。以下统一排除
+\[
+              z_7=z_{7,A}P_7(x),\qquad z_{11}=z_{11,A}P_{11}(x)
+\]
+落入 $m>9.11,\ |z_7-r|\le.00030,\ |z_{11}-r'|\le.00012$ 的可能。
+有 $0<x<.344$，又 $P_7'= -7(1-x)(1-3x)$。
+在 $.263$ 处 $P_7>0$，在 $.265,.344$ 两处均小于 $-.002$。
+故只能有 $.263<x<.265$。以 $.264$ 展开，对各非恒定项取绝对值上界，得到
+$P_{11}<-.00099$。前稿 \texttt{fusion.tex} 的单字坐标界给出 $z_{11,A}>.9989$，
+与第二个窗口矛盾。阈下无需假设有实际两粒子态。
+
+
+\newpage
+\section{把试探向量的权重转给磁化场}
+令 $P$ 为 $9.11<m<L,\ |z_7-r|<c,\ |z_{11}-r'|<c'$ 的共同原子投影。
+只对本节表中四行取值。记 $\ell=\|Pv\|$。由质量平方期望上界，利用 $A,B$ 之外
+$m>9.11$，有
+\begin{equation}\label{lv}
+ \ell^2\ \ge\ \frac{L^2-166.517-(9.11^2-5.32729^2)(d/.019)^2}{L^2-9.11^2}
+                   -(d/c)^2-(d'/c')^2 .
+\end{equation}
+确实，$A,B$ 上 $|z_7-r|>.019$，所占平方范数至多 $(d/.019)^2$。
+在其余部分质量低于 $L$ 的总投影（包括前两壳）下界因此是右边的分数项。
+再剔除第七阶失配的部分，包括前两壳及全部连续谱，用掉至多 $(d/c)^2$，
+最后对所余原子剔除第十一阶失配者。这里未对整个连续谱同时对角化。
+
+\subsection{一个带余项的多项式逼近}
+取次数满足 $7i+11j\le38$ 的十四个单项式。用 \texttt{joint\_atom.py} 构造
+实多项式 $p$ 和第 40 级向量 $w_0$ 使
+\begin{equation}\label{approx}
+ v=p(\Z_7,\Z_{11})e+(\Z_7-r)w_0+u_0,\qquad
+                 \|u_0\|<.12345,\qquad \|w_0\|<246 .
+\end{equation}
+记 $U$ 为表中矩形上 $|p|$ 的上界。把式 \eqref{approx} 与 $Pv$ 配对。
+第二项移到 $Pv$ 一端后，配对绝对值至多 $246d$，因为 $P$ 与第七阶作用在原子上对易。
+于是
+\[
+     \ell^2\le\ell U\|Pe\|+246d+.12345\ell,\qquad
+     \|Pe\|\ge\frac{\ell-.12345-246d/\ell}{U}.
+\]
+用下表的 $\ell$ 下界和 $U$ 上界，最后一列为 $\|Pe\|^2$ 的严格下界。
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$L$&$c$&$c'$&$\ell>$&$U\le$&磁化权重下界\\\midrule
+13.94&.00010&.000040&.4707&33.87&$.000100$\\
+13.40&.00010&.000040&.3270&33.87&$.000032$\\
+13.05&.00024&.000100&.1963&45.57&$.0000013$\\
+13.00&.00030&.000120&.1604&49.78&$.000000070$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\subsection{有理数复算的细节}
+列 $e_a$ 不除以 $\tau_a$。以 $R=\Z_7-r$ 定义
+\[
+ F_{ab}=\la e_a,R e_b\ra,\qquad K_{ab}=\la R e_a,R e_b\ra .
+\]
+二者由主稿第 48 级块给出。设 $V$ 将上述十四个按非降序排列的词嵌入 49 列，
+$\lambda=.0003$，取
+\[
+ J=(K+\lambda^2 G)^{-1}F,\quad N=G-FJ,\quad
+ b=(V^\mathsf{t}NV)^{-1}V^\mathsf{t}Nv,\qquad w_0=J(v-Vb).
+\]
+此选择使 $\|v-Vb-Rw_0\|^2+\lambda^2\|w_0\|^2$ 最小。
+实际核对只需代入，记 $u=v-Vb$，计算
+\[
+ \|u_0\|^2=u^\mathsf{t}Gu-2u^\mathsf{t}Fw_0+w_0^\mathsf{t}Kw_0,\qquad
+ \|w_0\|^2=w_0^\mathsf{t}Gw_0 .
+\]
+对应的 $p(x,y)=\sum b_{ij}(\tau_7 x)^i(\tau_{11}y)^j$。
+将 $p(r+t,r'+t')$ 按幂次合并，再对每项取绝对值并代入 $c,c'$ 得 $U$。
+计算时将所有列同时乘 $(v_0^\mathsf{t}G v_0)^{1/2}$，从而线性方程完全有理。
+脚本以区间或平方后有理比较验证表内各界。至此证完定理 \ref{main}。
+
+\subsection{归一化及解释}
+每个窗口实际检出的量是
+\[
+ \sum_{(m,z)\ \mathrm{in\ window}}
+          \|P_z e(m)\|^2 .
+\]
+同一 $m$ 的各 $z$ 分得该点的磁化概率。若只问 $\nu$，第一行蕴含
+\[
+ \sum_{9.11<m<13.94}\nu(\{m\})>
+      \frac{8\cdot9.11^3}{675\cdot81}\,10^{-4}
+\]
+且只取满足第一行荷条件的质量即可。这个求和没有计入连续部分。
+对每行只证明权重之和，无法直接读出某个指定点的权重。
+同一试探向量能在若干窗口中给出下界，各个窗口不必由同一个联合原子承担。
+
+\newpage
+\section{在紧窗中选出一个共同方向}
+以下说明怎样把定理中的联合原子用于新的外腿。设 $m_0<A+B$ 是其中一个，
+$z^0$ 是所选的七元组，$2A<b<A+B$ 且 $m_0<b$。
+令 $\mathcal A_b$ 为单通道稿的有限原子集。设
+\[
+ B_0(t)=\prod_{m\in\mathcal A_b,\ m\ne m_0}(t-m^2).
+\]
+在 $V_{m_0}$ 上取七元多项式 $p_0$，使它在 $z^0$ 处为一，在其余元组上为零。
+对每个其余元组选一个不同的坐标，取对应的一次插值因子相乘即可。
+
+若 $m_0\ge2A$，再取
+\[
+  F(t,z)= t^3 z_7-z_{7,A}(t^3-7A^2t^2+14A^4t-7A^6).
+\]
+若 $m_0<2A$ 且此式在 $(m_0^2,z^0)$ 处为零，可将 $b$ 改取在
+$m_0$ 和 $2A$ 之间，重取 $\mathcal A_b,B_0$，并令 $F=1$。
+若不需改窗，$F$ 在连续谱上为零，在所选点非零。特别地，对 $m_0\ge2A$，
+这里用到 $z_7^0<0$ 和 $P_7(x)>0$。
+\begin{prop}
+存在局部标量插入，其真空向量在 $0<\M\le b$ 内仅有所选方向，且在该方向非零。
+\end{prop}
+\begin{proof}
+展开 $B_0(t)p_0(z)F(t,z)$。每项 $t^j\prod_{s\in a}z_s$ 取手征后裔
+\[
+  \Delta^j(-2\bar\partial)^n\,
+  \frac{D^{n-2-|a|}}{\prod_{s\in a}\tau_s}
+                \VV_{a_1}\cdots\VV_{a_k}T ,
+\]
+其中 $n$ 是足够大的同一偶数。先将纯手征部分按前稿构造为物理插入，再作中心微分。
+因 $\Delta$ 的乘子为 $m^2$，所得标量共同带有因子
+$(E+p)^n (-(E-p)/2)^{n-2}$ 乘原 $T$ 插入，任何正质量紧快度段上都不为零。
+以同一非负非零径向测试平滑只增添正的壳上因子。
+在连续部分，手征词可由引理 \ref{comm} 重排，故第七阶关系可用在每个余词上。
+在原子部分由有限维共同对角化及命题 \ref{cyclic} 得结论。
+\end{proof}
+\noindent 这是关于单盘真空向量的结论。两个局部插入碰撞时的延拓、相应三点留数的非消失
+以及负荷方向的精确质量均未由此给出。
+\end{document}

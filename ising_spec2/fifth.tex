@@ -1,0 +1,404 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第五质量的两变量延拓}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第五质量的两变量延拓}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用两通道谱分解，非消失待证 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第五质量的两变量延拓}\par
+\vspace{4pt}{\large 两个闭对称荷给出的局部解析坐标及分离圆环的替代公式}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{要构造的向量}
+采用本目录的交换稿、圆环稿、两通道稿及第四极点稿
+（\texttt{commute, annulus, two\_channels, visible4}）的输入及结论。
+特别地，两通道稿的局部有限性及荷作用是以下论证的前提。
+以 $A=1$，取
+\[
+ \gamma=\pi/30,\quad B=2\cos(6\gamma),\quad D=2B\cos(7\gamma),
+ \qquad F=2B\cos(4\gamma).
+\]
+用 $X_1,X_4$ 表示第 3 节的两个局部代表。下文仅使用分离构形，
+不需定义两个代表相撞时的乘积。荷 $Q_s$ 的归一化以第一静止荷 $q_{s,A}$ 为准。
+\begin{thm}\label{main}
+在质量 $F$ 附近的充分小闭区间 $I$ 和小总动量带 $|\PP|\le p_0$ 中，
+第 7 节的式 \eqref{def} 定义一个物理向量 $v$。它满足
+\[
+        \M v=Fv,\qquad
+ Q_s v=q_{s,A}\,4\cos(6s\gamma)\cos(4s\gamma)
+               \left(\frac{H-\PP}{F}\right)^s v
+ \quad(s=7,11,13,17,19,23,29).
+\]
+若 $\la X_\psi,v\ra\ne0$ 对某个单盘磁化测试成立，则 $\nu(\{F\})>0$。
+\end{thm}
+\noindent\textbf{\color{rust}未证明的部分。} 此处的配对仍可能为零，向量本身也允许为零。
+新论证处理的是在原绝对收敛区外构造该向量的问题。
+在终点两条相对动量分支给出相同荷值，证明中不除以这两个荷值之差。
+
+\newpage
+\section{对称算子的局部延拓引理}
+\begin{lem}\label{chart}
+设 $L_1,L_2$ 是 Hilbert 空间中的闭对称算子，$D_1,D_2$ 是复平面的开圆盘。
+在乘积内某个非空连通开集上有全纯向量 $W$，满足
+\[
+                (L_i-z_i)W=G_i,\qquad i=1,2,
+\]
+其中 $G_i$ 在整个 $D_1\times D_2$ 全纯。
+则 $W$ 可唯一全纯延拓到整个乘积，两式仍成立。
+不要求两个算子自伴或强交换。
+\end{lem}
+\begin{proof}
+先在初始开集内取小乘积 $U_1\times U_2$，两坐标都不实。
+对任一非实 $w$，$\|(L_i-w)u\|\ge|\im w|\,\|u\|$。
+所以值域闭，存在有界左逆 $R_w$，可取值域上的逆复合正交投影。
+在 $|z-w|\,\|R_w\|<1$ 内
+\[
+                     (1-(z-w)R_w)^{-1}R_w
+\]
+是 $L_i-z$ 的全纯左逆。将其用于 $G_i$ 得候选延拓。
+候选在原开集确实满足两式。为在更大连通开集上传递等式，只需把
+$(W,G_j+z_j W)$ 投影到 $\operatorname{Graph}(L_j)^\perp$，
+再用恒等定理。该论证也会自动验证值域条件。
+
+先固定 $z_1$ 在 $U_1$ 中，第一式给出 $U_1\times D_2$ 上的延拓。
+对任意 $z_2\in D_2\setminus\R$ 用第二式得到整个第一盘上的延拓。
+再对任意非实 $z_1$ 用第一式得到整个第二盘上的延拓。
+相交处由非实坐标上的唯一性相符。因此只剩 $z_1,z_2$ 同时为实的点。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{chart} 的证明续。}
+将一个这样的实点移到零。选 $\rho>0$ 使两个半径 $5\rho$ 的圆盘都在相应局部域内。
+取 $|z_1|<\rho/8,\ |\re z_2|<\rho/8,\ -\rho/8<\im z_2<2\rho$。
+在 $|\zeta|=1$ 上考虑
+\[
+  W(z_1+\rho\zeta,z_2+\ii\rho\zeta^2).
+\]
+第一坐标若实，则 $|\im\zeta|<1/8$，
+$\re\zeta^2>1-2/64$，第二坐标必非实。
+故将上式以 $\dd\zeta/(2\pi\ii\zeta)$ 沿单位圆积分，得到参数的全纯函数。
+当 $\im z_2>\rho$ 时整张解析盘已在原有区域中，积分即为 $W(z)$。
+余下与原区域相交的部分连通，依恒等定理就是延拓。
+再用闭图传递方程，完成证明。\hfill$\square$
+
+\subsection{带谱参数的变换}
+下文 $m=\M$ 在一个小紧区间中，$p=\PP$ 在小动量带，
+均与两个算子按图对易。若 $z=\Phi(\xi;m)$ 在两个复变量 $\xi$ 上为局部全纯坐标，
+可在固定中心 $m=F$ 附近取一致的小邻域。对全纯向量的带参代入约定如下。
+以 $\xi_0$ 为中心将向量展开为幂级数，将 $\xi$ 换成逆映射
+$\Psi(z;m)$ 后，每项系数向量乘 $\prod_j(\Psi_j(z;\M)-\xi_{0,j})^{n_j}$。
+在一致较小圆盘中由 Cauchy 界范数绝对收敛。
+正逆代入互逆，可先对有限多项式验证，再由较小圆盘上一致收敛取极限。
+也可先将谱参数做简单函数逼近，逐个投影使用普通解析代入。
+这说明代入不依赖中心、保持恒等式，在闭图中同样成立。
+沿一条紧路径用有限张相交的坐标邻域，逐张应用引理 \ref{chart}。
+局部逆的存在只需在中心参数路径上验证非零雅可比。
+取谱窗充分小可保留全部有限个严格余量。
+
+\newpage
+\section{两种外腿及足够快的余项}
+取
+\[
+     b=1.9999,\qquad c=2.618<1+B,\qquad d=2.706.
+\]
+两通道稿的上端点严格大于 $d$。对同一方向的各手征后裔使用相同的径向盘平滑。
+按交换稿第 6 节的办法选标量 $X_1,X_4$，满足以下要求。
+\begin{enumerate}
+\item 两端各自在所有正质量原子 $m\le d$ 上只留下所选方向，分别为 $1,D$
+的磁化可见方向，且非零。其七阶至二十九阶的归一化静止荷分别为
+$\rho_{s,1}=1$ 和 $\rho_{s,4}=4\cos(6s\gamma)\cos(7s\gamma)$。
+\item $X_4$ 还消去 $AA$ 整个通道的非原子部分至 $d$，
+因为 $D$ 的第七阶归一化荷为负，$AA$ 的相应乘子为正。
+\end{enumerate}
+所需质量因子只有有限个，由两通道稿定理 1 可知。
+在 $1,D$ 上按交换稿的有限维插值选定内部方向。
+所有插入在真空上中心化，可另乘一次 $\Delta$。
+
+令 $M_1=1,\ M_4=D$。记 $C_{s,i}$ 为把第 $i$ 个插入替换为其
+第 $s$ 阶荷像再除以 $q_{s,A}$ 的操作。可重复使用，
+在分离后裔上由圆环稿第 4 节给出实际的闭荷作用，
+各替换由交换稿的手征交换子检验而彼此交换。置
+\[
+ P_i=\Delta_i-M_i^2,\quad Y_i=P_i X_i,\qquad
+ Z_{s,i}=(C_{s,i}-\rho_{s,i}(-2\partial_i/M_i)^s)X_i .
+\]
+称 $Y_i,Z_{s,i}$ 及其任意有限次中心微分、荷替换和线性组合为第 $i$ 端的余项。
+第一端余项在 $c$ 以下只可能有 $AA$ 连续谱，故有 $b$ 的间隙。
+第四端余项在 $d$ 以下只可能有 $AB$ 连续谱，故有 $c$ 的间隙。
+这些说法对手征词由两通道稿第 7、8 节成立，
+在任意有界快度段用同自旋输运。所用全体余项只涉及固定有限阶的运算。
+
+\newpage
+\section{相对动量和三种收敛区}
+以 $m=\M,\ p=\PP,\ H=\sqrt{m^2+p^2}$，取小窗投影 $\Pi$。
+置
+\[
+ S_p=\frac1m\begin{pmatrix}H&\ii p\\-\ii p&H\end{pmatrix},\quad
+ u=(x+y)/2,\quad a=(y-x)/(2\ii),\qquad
+ k_1=S_p\binom{u}{a},\quad k_4=S_p\binom{m-u}{-a}.
+\]
+两个变量 $x,y$ 独立复化，$k_1^2=t=xy,\ k_4^2=v=(m-x)(m-y)$。
+写 $l=(k_1-k_4)/2$，$e_l(r)=\exp(l\cdot r)$。
+$U_{J,K}(r)$ 用圆环稿第 2 节的去共同平移定义，
+只在 $|r|>3$ 使用。取 $\chi(r)$ 在 $|r|\le4$ 为零，$|r|\ge5$ 为一，光滑。
+对第 1、4 端余项 $J,K$ 定义初始向量
+\begin{equation}\label{T}
+       \TT(J,K)=\int\chi(r)e_l(r)U_{J,K}(r)\dd^2 r .
+\end{equation}
+在中心参数 $m=F,\ p=0$ 上沿下列路径：
+\[
+     e=\cos(8\gamma),\quad f=F-e,\quad k=\sin(8\gamma),\quad
+       x=e-\ii a,\quad y=e+\ii a,\quad .65\le a\le k .
+\]
+当间隙取 $(b',c')$ 时，圆环稿引理 2 的严格收敛条件为
+\[
+       b'>e,\qquad c'>f,\qquad (b'-e)(c'-f)>a^2 .
+\]
+这是将 $\re l$ 代入该引理，不要求 $t,v$ 已经取壳值。
+在 $(b,c)$ 下，差在起点大于 $.017$，终点小于 $-.11$。
+若间隙改成 $(c,c)$ 或 $(b,d)$，差在整段分别大于 $.09$ 和 $.004$。
+因此式 \eqref{T} 在起点附近全纯，
+而只要第一端消去 $AA$ 或第四端消去 $AB$，就在整条路径的复邻域全纯。
+以上保留充分小的共同谱窗，直接使用圆环稿的范数界。
+
+\newpage
+\section{两支都可用的方程}
+将第 $s$ 阶闭荷写为
+\[
+        L_s=\left(\frac m{H-p}\right)^s Q_s/q_{s,A},\quad
+        D_{s,i}=\left(\frac m{H-p}\right)^s C_{s,i}.
+\]
+这里 $D_{s,i}$ 是记在测试向量外的输出乘子与局部操作的乘积，
+不表示在局部支撑内引入非局部算子。
+$L_s$ 在窗内为闭对称算子。记 $W=\TT(J,K)$，
+$W_s=\TT(J,D_{s,4}K)$，$W_{sj}=\TT(J,D_{s,4}D_{j,4}K)$。
+等号 $\equiv$ 表示两边在起点相差一个已有整段全纯延拓的向量。
+令
+\[
+ A_s=x^s P_s(1/t),\qquad
+ P_s(\lambda(1-\lambda))=\lambda^s+(1-\lambda)^s .
+\]
+有
+\begin{equation}\label{a}
+ (L_s-A_s)W\equiv W_s,\qquad (L_j-A_j)W_s\equiv W_{sj}.
+\end{equation}
+事实上初始积分和一次替换都绝对收敛，有闭图下的两项求和公式。
+在第一端，把
+$C_{s,1}-(-2\partial_1)^sP_s(1/\Delta_1)$ 清去分母后用在 $J$ 上。
+它消去 $AA$，间隙因而可取 $c$。将中心微分移向指数时，打到 $\chi$ 的项
+支撑在固定环带，都是整函数。未打到它的项给相应动量符号，
+因 $(k_{1,t}-\ii k_{1,x})=(H-p)x/m$。
+除回 $t$ 的幂合法，因路径上 $t>.86$。这就得到式 \eqref{a}。
+同样，对第四端写
+\[
+ \lambda_\pm=\frac{v+1-B^2\pm\ii\sqrt{((1+B)^2-v)(v-(1-B)^2)}}{2v},
+\quad
+ B_s^\pm=(m-x)^s\{\lambda_\pm^s+\beta_s B^{-s}(1-\lambda_\pm)^s\},
+\]
+其中 $\beta_s=2\cos(6s\gamma)$。路径上 $5.65<v<5.80$，根取正。
+
+
+\newpage
+\subsection{同一根的两个荷}
+对任意 $s,j$ 有
+\begin{equation}\label{cross}
+  W_{sj}- B_s^- W_j-B_j^+ W_s+B_s^-B_j^+ W\equiv0 .
+\end{equation}
+说明如何使用局部插入来证明这个式子。
+暂将 $B_s^\pm$ 中的 $(m-x)^s$ 撤去，以 $b_s^\pm$ 表示其余因子。
+在同一个 $AB$ 动量点上，所有 $Z_s$ 同时取 $b_s^+$ 或同时取 $b_s^-$，
+两通道稿命题 2 保证了这种共同选择。
+所以
+\[
+                 (Z_s-b_s^-)(Z_j-b_j^+)
+\]
+及交换两根后的多项式都为零。
+将两式求平均及作差除以 $\lambda_+-\lambda_-$，得到两个关于 $Z$ 的多项式，
+系数是 $v$ 的有理函数，分母只有 $v$ 的幂，因反对称多项式可除以两根之差。
+两式在实际连续谱上同时成立，重根所在的阈值无非原子质量。
+恢复第 $s,j$ 阶光锥因子并清去分母，
+得到两个局部微分和荷替换的组合。
+具体地，在第四端以 $\Delta_4$ 代 $v$，以 $C_{s,4}/(-2\partial_4)^s$ 代 $Z_s$，
+整体乘 $(-2\partial_4)^{s+j}$。这两组合均把 $K$ 的间隙提高到 $d$。
+将各自的微分转到测试上，重新乘以输出归一化因子及路径上的根差，便得到式 \eqref{cross}。
+从未除以 $B_s^+-B_s^-$。
+\subsection{先延拓一个差，再延拓原向量}
+设 $U_s=W_s-B_s^- W$。由式 \eqref{a}、\eqref{cross}，
+\[
+   (L_j-A_j-B_j^+)U_s\equiv0,\qquad
+   (L_j-A_j-B_j^-)W\equiv U_j .
+\]
+这些式子仅含 $L_j$ 对原始积分的作用。
+不对等号 $\equiv$ 的余项施加无界算子。
+若 $(A_7+B_7^+,A_{11}+B_{11}^+)$ 沿路径为局部坐标，
+引理 \ref{chart} 对每个 $U_s$ 给出延拓。
+再以负号分支为局部坐标应用同一引理，即得到 $W$ 的延拓。
+
+\newpage
+\section{局部坐标的全路径核对}
+设 $z=m-x,\ h=(1+\ii\sqrt{4/t-1})/2,\ \lambda=\lambda_\pm$，记
+\[
+ P=h^s+(1-h)^s,\qquad Q=\lambda^s+\beta_s B^{-s}(1-\lambda)^s .
+\]
+相应分量为 $\Phi_s=x^s P+z^s Q$。对两个独立复变量求导得
+\begin{align*}
+ P'&=\frac{s(h^{s-1}-(1-h)^{s-1})}{t^2(2h-1)},\\
+ Q'&=s\{\lambda^{s-1}-\beta_s B^{-s}(1-\lambda)^{s-1}\}
+              \frac{\lambda(1-\lambda)}{2v\lambda-v-1+B^2},\\
+ \partial_x\Phi_s&=s(x^{s-1}P-z^{s-1}Q)+t x^{s-1}P'-v z^{s-1}Q',\\
+ \partial_y\Phi_s&=x^{s+1}P'-z^{s+1}Q'.
+\end{align*}
+记 $J_\pm=\partial_x\Phi_7\,\partial_y\Phi_{11}
+             -\partial_y\Phi_7\,\partial_x\Phi_{11}$。
+脚本 \texttt{fifth\_path.py} 以 192 位实球与复球代入上式。
+把 $[.65,.744]$ 全段按 $10^{-5}$ 等分，各支 9400 格。
+在 $m=F$ 的中心路径上用 $t=e^2+a^2,\ v=f^2+a^2$，
+每格取两个端点的区间包络，检验
+\[
+                 \re J_+>60,\qquad \re J_-<-60 .
+\]
+同时核对第 4 节的三种余量及根的范围。
+因 $k<.744$，这验证了所需的每一个局部坐标。
+\par 因而任意给定有限组 $J,K$ 的式 \eqref{T} 都可在某个共同谱窗中沿路径延拓。
+延拓与进一步缩窗对易，因为投影后的初值相同。
+对用于下文的每个余项，$L_s\TT(J,K)$ 在起点等于两个替换之和，
+两个替换也同样延拓，故由闭图性等式在终点仍成立。
+这一论证为所需的全部七个荷给出结论，即使只用了其中两个作坐标。
+
+\newpage
+\section{恢复两条外壳}
+在谱窗中取两个盘心的微分
+\[
+ \nabla_1=(-H/2+\partial_{r_t},\ii p/2+\partial_{r_x}),\qquad
+ \nabla_4=(-H/2-\partial_{r_t},\ii p/2-\partial_{r_x}).
+\]
+对任意常系数中心微分多项式 $N$，以 $n=N(-k_1,-k_4)$ 表示其符号，
+$N^\natural$ 仅对 $r$ 形式转置，定义
+\[
+      C_N(J,K)=\int \big(N^\natural(\chi e_l)-n\chi e_l\big)U_{J,K}(r)\dd^2r .
+\]
+这是固定环带上的整函数，允许 $J,K$ 本身为原代表。
+当两端为余项，分部积分给出
+\begin{equation}\label{ip}
+        \TT(N(J,K))=n\TT(J,K)+C_N(J,K).
+\end{equation}
+混合微分对两插入逐项作用，按线性组合理解。
+等式先在初始区成立，再随各项沿路径延拓。
+另有精确等式
+\begin{equation}\label{ring}
+        C_{MN}(J,K)= C_M(N(J,K))+m_M C_N(J,K)
+\end{equation}
+其中 $m_M$ 为 $M$ 的符号。直接展开，两项中的
+$m_M N^\natural(\chi e_l)$ 抵消，所有微分只在固定环带上移位。
+\subsection{取壳}
+在终点的复邻域代入
+\[
+ u=\frac{m^2+1-D^2}{2m},\qquad a=\sqrt{1-u^2},\qquad
+ x=u-\ii a,\qquad y=u+\ii a .
+\]
+在 $m=F$ 这正是终点。缩小谱窗后按第 2 节的带参数规则代入。
+此时 $P_1,P_4$ 的符号同时为零。置
+\begin{equation}\label{def}
+             \boxed{ v=\TT(Y_1,Y_4)-C_{P_1P_4}(X_1,X_4) . }
+\end{equation}
+若原积分在壳上绝对收敛，则该差就是圆环稿的极限，
+因为截断可写成远端截断减 $\chi$ 的近端项。本式在当前窗口仅用解析延拓。
+
+\newpage
+\subsection{带荷的环带项}
+记式 \eqref{def} 右侧把两代表换成 $J,K$ 后为 $\Amp(J,K)$。
+只在 $P_1 J,P_4 K$ 的相应积分已有延拓时使用。
+例如第一端换成 $Z_{s,1}$，由式 \eqref{ip}、\eqref{ring}，
+\begin{align*}
+ \Amp(Z_{s,1},X_4)
+  &=\TT(P_1 Z_{s,1},Y_4)-C_{P_1P_4}(Z_{s,1},X_4)\\
+  &= C_{P_1}(Z_{s,1},Y_4)-C_{P_1}(Z_{s,1},Y_4)=0.
+\end{align*}
+因为 $\TT(Z_{s,1},Y_4)$ 已延拓，其前面的 $P_1$ 符号可置零。
+第四端完全相同。这也说明对于两个壳向量相同的代表，若其差满足第 3 节的
+余项条件，则所得 $v$ 相同。换 $\chi$ 的差为紧支，在壳上由分部积分直接抵消。
+
+若 $N$ 为作用于第一端的普通微分，式 \eqref{ring} 以两种次序使用给出
+\[
+ C_{P_1P_4}(N X_1,X_4)=C_N(Y_1,Y_4)+n C_{P_1P_4}(X_1,X_4),
+\]
+因为 $P_1P_4$ 的符号为零。于是式 \eqref{ip} 给
+$\Amp(N X_1,X_4)=n\Amp(X_1,X_4)$。第四端同样成立。
+最后对 $v$ 作用 $Q_s/q_{s,A}$，在第一项用第 6 节末的闭图等式，
+对第二项在固定分离环带直接用替换公式，得
+\begin{align}
+  Q_s v/q_{s,A}
+    &=\Amp(C_{s,1}X_1,X_4)+\Amp(X_1,C_{s,4}X_4)\notag\\
+    &=\left(\frac{H-p}{m}\right)^s
+          \left[x^s+\rho_{s,4}\left(\frac{m-x}{D}\right)^s\right]v .
+             \label{ward}
+\end{align}
+每一项均在正时间相隔的盘上定义，且沿路径使用的是有限组插入。
+尤其没有将一个绝对值发散的积分直接当作向量极限。
+
+\newpage
+\section{谱支撑的识别}
+设 $u=\cos\alpha,\ a=\sin\alpha=D\sin\beta,\ m-u=D\cos\beta$，
+在目标点取 $\alpha=8\gamma,\ \beta=3\gamma$。
+对式 \eqref{ward} 应用任意更小的质量、动量投影。
+由于荷对称且 $q_{s,A}$ 为非零实数，
+\[
+   -\sin(s\alpha)+\rho_{s,4}\sin(s\beta)=0
+\]
+在 $v$ 的谱测度下几乎处处成立。分类稿 \texttt{ward\_pairs.tex} 的
+第 $14$ 行表明第七、第十一阶条件只允许
+\[
+ r_6,\quad r_5,\quad r_4,\quad r_3,\quad r_2,\quad r_7-r_4 .
+\]
+取 $I\subset(2.95,2.96)$ 即只剩 $r_5=F$。
+在该点有
+\[
+ e^{-8\ii\gamma}+4\cos(6\gamma)\cos(7\gamma)e^{3\ii\gamma}
+            =4\cos(6\gamma)\cos(4\gamma) .
+\]
+在第 60 分圆域对 $\exp(\ii\gamma)$ 作 $s$ 次幂的自同构，
+得到式 \eqref{ward} 括号中的量为 $4\cos(6s\gamma)\cos(4s\gamma)$。
+由此证得定理 \ref{main}。若磁化谱在 $F$ 没有原子，则每个单盘磁化测试
+在该质量壳的投影均为零，所以与 $v$ 的配对必为零。
+
+\subsection{适用范围与复核}
+本稿仅构造局部向量。没有证明混合三点函数从整个割面到该局部区域
+的边界值识别，也没有用数值权重代替磁化配对。
+后续若能建立相应非零配对，便可得到第五个指定质量的可见性。
+独立复核时宜检查两通道稿的阈值计数，
+本稿第 2 节的带谱参数代入、第 5 节两根同时消去及第 7 节的边界项符号。
+\par 算术复算可在本目录执行 \texttt{python -B fifth\_path.py}，
+使用前稿的 \texttt{python-flint} 环境。谱支撑的代数表用 \texttt{ward\_pairs.py}。
+\end{document}
+

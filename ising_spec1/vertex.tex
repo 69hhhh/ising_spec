@@ -1,0 +1,661 @@
+﻿% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{143255}\definecolor{teal}{HTML}{00675E}
+\usepackage[unicode,colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal,pdftitle={从欧氏三点函数到割平面}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{navy},beforeskip=.95em,afterskip=.45em},subsection={format=\normalsize\bfseries\color{teal},beforeskip=.75em,afterskip=.28em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{navy}从欧氏三点函数到割平面}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\newcommand{\F}{\mathcal F}\newcommand{\HH}{\mathcal H}
+\newcommand{\ve}{\varepsilon}\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.18em}
+\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+
+
+\newcommand{\cD}{\mathcal D}\newcommand{\cR}{\mathcal R}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\ph}{\mathrm{ph}}
+\begin{document}
+{\color{teal}\small\bfseries 第二质量比研究补稿 \quad / \quad 计算机辅助论证，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{navy}从欧氏三点函数到割平面}\par
+\vspace{4pt}{\large 单壳因果表示、双插入解算子及分布边界}\par
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}
+\newcommand{\cL}{\mathcal L}\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}\newcommand{\cW}{\mathcal W}
+\newcommand{\sP}{\mathsf P}\newcommand{\sM}{\mathsf M}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Trp}{^{\mathsf t}}
+\section{目标与归一化}
+使用本目录 \cite{I,C,V} 及其前稿的平面构造、低能谱及欧氏估计。
+令 $X$ 是中心化磁化场，暂不平滑，$A=m_1,\ B=m_2,\ u=B/A$，
+$T=(A+B)^2$。按 \cite{V} 取快度态内积 $2\pi\delta(\theta-\theta')$，
+磁化系数 $f_M=\sqrt{Mw\nu_M}>0,\ M=A,B$。写
+\[
+ F(s)=\frac{\F(s)}{4 f_A f_B}=w\sqrt{AB}\,\cL(s).
+\]
+$\F$ 是欧氏三点函数取 $A,B$ 双壳留数后除去平滑因子的函数。
+\begin{thm}\label{main}
+在上述输入下，$F$ 单值亚纯于 $\mathbb C\setminus[T,\infty)$。
+全部可能的极点仍是 \cite{C} 的四处简单极点。
+用 \cite{V} 的圆盘坐标 $z$ 和因子 $\cB$，$\cB(z)F(s(z))$ 有至多
+$C(1-|z|)^{-N}$ 的增长。其在去掉 $\pm1$ 的开弧上的分布边界由第 \ref{edge} 节的单壳公式给出。
+\end{thm}
+本稿着重证明这一解析结论。把边界认作两粒子矩阵元并检验正谱上界的散射极限论证，见本目录 \texttt{golden.tex} 第 3 至 5 节。
+我们不使用可积模型的形式因子公理。
+
+约定 Euclidean Laplace 核为 $\exp(k_t\tau+k_x x)$。
+记 Minkowski 动量 $k=(\lambda,q)$，$k^2=\lambda^2-q^2$，对应的欧氏向量是
+$k^e=(\lambda,-\ii q)$。固定另一条外腿的未来动量 $P=(B,0)$。
+自旋为零，允许同时把三条欧氏向量反号。所用三角形为
+$k^e,-P^e,(P-k)^e$，$s=(P-k)^2$。
+
+\section{重建和一个外腿的截取}\label{os}
+\subsection{线性增长条件}
+用 Osterwalder--Schrader 第二篇的 $E''\Rightarrow R'$ 定理 \cite{OS} 第 IV 节。
+为说明其适用性，先对未中心化的磁化场检验。其欧氏矩是正测度，由正场的格点
+Griffiths 不等式及取极限得到。令 $\psi$ 为支撑在固定大小方框中的非负光滑函数，
+在单位方块上至少为一。由前稿的局部指数矩，$\mathbb E e^{|\sigma_h(\psi)|}$ 有限，
+常数对平移一致。因而每个单位方块乘积上的 $n$ 点测度至多为 $C^n n!$：
+先用相应的 $\psi$ 乘积，再对随机变量用 Hölder。
+用单位方格求和，在每个变量取四次衰减便得到 \cite{OS} 式 (4.2)，即各因子使用
+同一个有限阶 Schwartz 半范数，常数至多按阶乘的固定幂增长。
+这也适用于中心化场，差项逐项展开即可。
+
+其余条件用前稿的平移、转动和反射不变性、对称性、反射正性及聚类性。
+聚类性对有界窗口的多项式可由物理谱隙沿分离方向得到，再由上述估计去掉尾部。
+因此有二维的局域 Wightman 标量场，仍记为 $X$，时空平移为 $e^{\ii Ht-\ii\sP x}$。
+欧氏正时间插入用以下约定
+\[
+        [X(\tau,x)]_{\rm ph}= e^{-\tau H+\ii x\sP}X(0)\Omega ,
+\]
+即把实参数 $t$ 上的 $X(-t,-x)$ 延拓至 $t=-\ii\tau$。
+有序的欧氏和实时间向量使用同一物理空间。确实，正时间有序乘积的内积由
+对应的 Wick 值唯一给定，有序间距从实正到复右半平面的向量全纯性由平方范数核得到。
+与所有欧氏向量正交即与其实时间分布边界正交，由真空循环性得零。
+欧氏平滑乘积可由严格有序测试逼近。这里近对角项按
+相邻目录 \texttt{ising\_currents.tex} 第 16 节的稠密性证明舍去。
+具体地，先在较大固定框内作外场倾斜，所有有限阶矩核局部可积。
+将正时间紧支测试分片，略去有两个因子的时间支撑相交的项。
+误差平方只涉及厚度趋零的等时带，故由绝对连续性趋零。
+在原框内的随机变量平方上使用该文的局部比较常数，便得到全平面下的同一极限。
+物理范数不超过随机变量的二阶矩范数。
+因而可以沿用已有的谱投影。
+
+\subsection{外壳上的分布}
+令 $P_\theta=(B\cosh\theta,B\sinh\theta)$。对两个实时间场的有序乘积，先在左边取
+$B$ 单粒子投影。它是快度变量取 $L^2(\dd\theta/(2\pi))$ 值的温和分布，
+也可与任意紧快度测试配对。抽出共同平移后，因标量场的 Lorentz 协变性，
+把相对变量逆变换到静止系，所得分布在快度方向平移不变，故是常分布。
+这给出了静止纤维的温和分布，并说明其余纤维是它的推前。
+这个论证可以先在任一紧快度段作，得到的静止分布由一个积分为一的快度测试取出。
+无需在一般 $L^2$ 函数上逐点求值。
+
+写 $r=(t,x)$，静止系的对称中心约定为
+\begin{align*}
+ a(t,x)&=e^{\ii Bt/2}\langle B,0|X(0)X(-t,-x)|\Omega\rangle,\\
+ d(t,x)&=e^{\ii Bt/2}\langle B,0|X(-t,-x)X(0)|\Omega\rangle,\qquad f=a-d .
+\end{align*}
+平面波意义下的 $X(0)$ 只表示提出共同平移，两个相对分布已按上段定义。
+$|t|<|x|$ 时 $f=0$。用 Fourier 核 $\exp(\ii E t-\ii qx)$，
+$\widehat a$ 和 $\widehat d$ 分别支撑在
+\[
+ E\ge\sqrt{A^2+q^2}-B/2,\qquad E\le-\sqrt{A^2+q^2}+B/2.
+\]
+由中间态在与真空邻接的一侧是 $X$ 的向量即可得到。
+$B<2A$，中间留有开隙。
+
+取 $b=1.998A$，令 $P_b(l)$ 为消去 $b$ 以下磁化质量平方的首一多项式，
+每个质量只取一次。由前稿可取有限集。记 $p(l)=P_b(l)$，令
+\[
+  \widehat f_b(E,q)=p((B/2+E)^2-q^2)\,p((B/2-E)^2-q^2)\widehat f(E,q).
+\]
+这仍为因果分布的 Fourier 变换，且在上述支撑条件中可把 $A$ 换为 $b$。
+这里用的是与真空邻接的单端谱投影被相应多项式消去。
+
+\subsection{欧氏的静止投影}\label{euvec}
+令 $\cU(\tau,x)$ 为 $B$ 静止系的欧氏两插入，提出共同平移。
+具体地，对称中心 $c=(t_0,x_0)$ 放在距截面足够远处，
+两点为 $c\pm(\tau,x)/2$，取物理向量的 $B$ 壳分量并去掉
+$e^{-t_0 B\cosh\theta+\ii x_0 B\sinh\theta}$。先作为紧快度段上的 $L^2$ 值分布。
+为不对固定中心作限制，可把中心用半径 $1/10$ 内的非负光滑核平均，
+再除以相应的共同平移因子均值，取径向核后该均值除平移外是严格正常数。
+共同平移的半群性质保证结果与所用的大时间及中心平滑无关。
+
+说明该分布在 $\theta=0$ 可求值。对相对测试 $\phi$，将整个双插入圆盘和一个
+磁化测试配对，在分离构形中作同时旋转。按 \cite{C} 及 \cite{S} 的谱输运，
+取 $B$ 壳后，快度导数等于相对变量旋转生成元乘以 $\pm\ii$。
+更具体地，以盘心间距为 $(T,X_0)$，先对
+$T\partial_{X_0}-X_0\partial_T$ 作 Laplace--Fourier 反演。
+在质量 $m$ 上它对核 $e^{-Tm\cosh\theta+\ii X_0m\sinh\theta}$ 的作用为
+$-\ii\partial_\theta$。另一项为旋转相对测试，
+中心径向测试不变。质量导数不出现，因而可限制到原子，磁化因子为非零常数。
+迭代此式，任意有限阶快度局部 Sobolev 范数均由有限阶旋转后的测试控制。
+
+在 $|\tau|\le 2$ 的条带上，$t_0$ 可固定。
+若 $\phi$ 支撑在单位方块内，未求快度导数的范数至多 $C\|\phi\|_\infty$。
+这是把平方范数写成反射四点积分，提出测试的上确界，逐项用未中心化的正矩和单位方块界。
+旋转求导至多增加方块位置的多项式及有限阶测试导数。
+因此静止投影在此条带温和。它在 $\tau\ne0$ 处由重建和谱表示分别是
+$a(-\ii\tau,x)$ 与 $d(-\ii\tau,x)$。两侧远处有时间指数衰减，因为谱隙为 $A-B/2>0$。
+这就定义了整个温和分布 $\cU$。
+
+\subsection{等时面}
+在 $x\ne0$ 处，$a,d$ 的管域边界在类空开集相同，由局部边缘楔定理，
+两侧给出横穿 $\tau=0$ 的同一解析函数。
+欧氏静止投影在这条线上也没有附加项。
+为此先把快度用任意紧支光滑函数平均，在 $|\tau|<\epsilon$ 以一致有界的测试配对，
+支撑限制在 $x$ 远离零的固定紧段。此配对随 $\epsilon\downarrow0$ 趋于零，
+因为平方范数中支配它的有限正矩在该等时面为零。
+事实上，对两个不同点，其差落在指定直线上的事件，在旋转不变正测度中为零：
+在旋转不变的大球内平均方向，对每个非零向量允许的角度为零测集。
+中心化展开中少掉某一变量时用该变量的 Lebesgue 测度。
+带反射的积分先把反射变量换回普通点坐标，再对同侧两点使用此论证。
+故作为快度和相对坐标的联合分布，无等时附加项。
+对任意外快度，分离坐标处的解析函数也由 Lorentz 输运给出，局部一致光滑。
+由上述快度正则性再取静止值。这里无需对 $r=0$ 排除接触项。
+
+\section{因果分解的接触项}\label{ret}
+对 $\ii f$ 作一次温和因果分解，写成
+\[
+ R_+ -R_-=\ii\widehat f,\qquad
+ \supp\check R_\pm\subset\{(t,x):\ \pm t\ge |x|\}.
+\]
+这里是指一对分布，$\check{\ }$ 表示逆 Fourier。
+在原点以外直接按锥分开，在原点用有限阶延展即可：
+先在测试上减去截断的有限 Taylor 多项式，再按二倍缩小的环带求和。
+温和分布在单位球有有限阶，减去阶数取得大于此阶后，切分函数导数的损失仍可和。
+分解的共同自由度只有多项式。
+$R_\pm$ 是相应管域 $\pm\im E>|\im q|$ 中全纯函数的分布边界。
+下文把共同的 $E$ 变量换为 $\lambda=B/2+E$，混用两者时均指出平移。
+在中间开隙两者由边缘楔定理拼接。
+
+
+
+\subsection{对称谱隙的因果表示}\label{jld}
+给出所需 Jost--Lehmann--Dyson 表示的推导，参见 \cite{D,St}。
+设 $g$ 是温和因果分布，$\widehat g=0$ 于
+$|E|<\sqrt{a_0^2+q^2}-B/2$，$a_0>B/2$。
+则任一上述因果分解的函数，除多项式及有限次减除外，是以温和分布为系数的下列核之和
+\begin{equation}\label{kernel}
+ \frac{1}{(q-v)^2+|\eta|^2-E^2},\qquad
+ \frac{2E}{((q-v)^2+|\eta|^2-E^2)^2},
+ \quad v\in\R,\quad\eta\in\R^2,
+\end{equation}
+其中系数支撑在
+\begin{equation}\label{range}
+ |v|\le B/2,\qquad |\eta|\ge a_0-\sqrt{B^2/4-v^2}.
+\end{equation}
+两个分支对 $E$ 分别从上下半平面取值。减除在 $(E,q)=(0,0)$ 作联合 Taylor 减除。
+
+\paragraph{波动方程。}
+引入二维辅助变量 $\eta$，把 $g(t,x)$ 乘以
+$J_0(|\eta|\sqrt{t^2-x^2})$ 再在 $t,x$ 上 Fourier 变换，记所得为 $V(E,q,\eta)$。
+这里 $J_0$ 为通常的零阶 Bessel 函数。
+为使乘子在全空间光滑，用 $y=|\eta|^2(t^2-x^2)$，把整函数
+$\sum_{l\ge0}(-y/4)^l/(l!)^2$ 乘以在 $y\ge-1$ 为一、$y\le-2$ 为零的光滑截断。
+在 $y\ge0$ 上由圆周平均或 Bessel 微分公式，各固定阶导数至多多项式增长。
+截断不影响因果支撑上的任何导数。因此 $V$ 联合温和，关于 $\eta$ 光滑取值于分布空间，
+在 $\eta=0$ 为 $\widehat g$，并满足
+\[
+ (\partial_E^2-\partial_q^2-\Delta_\eta)V=0.
+\]
+其在 $E=0$ 的两个 Cauchy 数据 $V_0,V_1$ 均温和。
+事实上对 $(q,\eta)$ 作 Fourier 变换，常微分方程的基解为
+$\cos(E|\xi|),\sin(E|\xi|)/|\xi|$。以逆基本矩阵乘解及其导数，
+所得分布与 $E$ 无关，故可对 $E$ 用固定紧支测试取出。
+
+\paragraph{确定 Cauchy 数据的支撑。}
+先只在 $E,q$ 以小支撑光滑逼近核卷积。得到光滑解，且在原开隙的任一紧子集上，
+$\eta=0$ 的值及全部导数为零。对 $\eta$ 的导数可直接从乘子级数看出。
+固定 $q_0$，取 $0<r_0<\sqrt{a_0^2+q_0^2}-B/2$。
+对任意空间导数 $\partial^\alpha_{q,\eta}V$，用三维 Kirchhoff 公式，
+在 $(q_0,0)$ 把解对 $E$ 分解为奇偶两部分，
+得两个数据的相应导数在半径 $0<r<r_0$ 的球面上的平均均为零。
+具体地，奇部是 $r$ 乘 $V_1$ 的球面平均，偶部是 $r$ 乘 $V_0$ 的球面平均的径向导数。
+
+于是数据在整个开球内为零。为看清这一步，对任意一个数据 $h$ 和任意常系数导数 $D$，
+其球面积分 $\int Dh=0$ 对所有半径成立。用散度定理积分
+$\partial_j Dh$，得到 $\int y_j Dh=0$，$y$ 为相对球心的坐标。
+归纳地对 $y^\beta Dh$ 使用同一公式，导数打在多项式上时次数更低。
+故球面上任意多项式乘 $h$ 的积分为零，由稠密性得到结论。
+撤去卷积，Cauchy 数据按分布收敛，这由上述基本矩阵公式可见。
+遍历球心，数据支撑必须满足
+\[
+       (q_0-v)^2+|\eta|^2\ge
+        \left(\sqrt{a_0^2+q_0^2}-B/2\right)^2 \quad(q_0\in\R).
+\]
+先令 $q_0\to\pm\infty$，再对 $2q_0v-B\sqrt{a_0^2+q_0^2}$ 取上确界，
+即得 \eqref{range}。特别地 $|\eta|$ 有严格正下界。
+
+\paragraph{取回因果分解。}
+初速度的波核是 $\operatorname{sgn}(E)\delta(E^2-|y|^2)/(2\pi)$，
+初位移的核为其 $E$ 导数。在 $\eta=0$ 代入这两个卷积即为 $\widehat g$。
+
+第一项由 \eqref{kernel} 的第一个核的上下边界之差给出，常数按
+$1/(d-(E+\ii0)^2)-1/(d-(E-\ii0)^2)=2\pi\ii\operatorname{sgn}(E)\delta(d-E^2)$ 选取。
+第二项可直接保留第一个核的 $E$ 导数，即 $2E/(d-E^2)^2$。
+
+对实 $(E,q)$ 的紧支测试，上述取值是先在 $(E,q)$ 对核配对，再与数据配对。
+因 \eqref{range} 排除了 $E=0$ 处的退化，且空间变量在测试后只需紧集，
+该步骤可由光滑逼近或直接的球面公式得出。
+
+为处理无穷远，先用固定光滑截断使 $|v|\le B/2+1$、
+$|\eta|\ge(a_0-B/2)/2$，截断在数据支撑附近恒为一。
+在 $|\eta|>4(1+B+a_0+|q|+|E|)$ 部分，减去联合 Taylor 多项式至 $L$ 阶后，
+任意指定有限阶 $v,\eta$ 导数均为
+$O_L((1+|E|+|q|)^{L+2}|\eta|^{-L-3})$，由几何级数得到。
+取 $L$ 大于数据的温和半范数所需阶数，必要时继续增大。
+其余部分在管域内有幂次界。确实，设 $\pm\im E>|\im q|$，则
+\[
+ \left|(q-v)^2+|\eta|^2-E^2\right|
+ \ge (|\im E|-|\im q|)^2 .
+\]
+可将分母分解为两个一次因子，利用
+$|\im\sqrt{(q-v)^2+|\eta|^2}|\le|\im q|$。
+因此所得函数具有因果锥的温和分布边界，逆变换支撑在相应锥内。
+此处使用凸锥 Fourier--Laplace 边界定理，也可对有限辅助截断逐项使用
+有质量波动方程的推迟、超前基本解，再用统一幂次界取分布极限。
+所有减除多项式对跳跃无贡献。两套因果分解的差同时支撑在两个锥的交，故只差多项式。
+
+\subsection{固定欧氏接触项}
+首先对 $g=f$ 取 $a_0=A$，写 $R(\lambda,q)$ 代表两支在开隙的共同延拓。
+考察 $R(B/2+\ii y,q)$，$y,q$ 实。由 \eqref{kernel}、\eqref{range}，
+分母为 $(q-v)^2+|\eta|^2+y^2$，故这是光滑、至多多项式增长的函数。
+对 $y,q$ 用逆核 $e^{-\ii y\tau+\ii qx}$，得到温和分布 $U$。
+在 $\tau>0$，它等于 $a(-\ii\tau,x)$，在 $\tau<0$ 等于 $d(-\ii\tau,x)$。
+例如正半轴，逐个核的逆变换等于其跳跃除以 $\ii$ 后，
+在 $E>0$ 取 $e^{-E\tau}$ 的 Fourier--Laplace 积分，负半轴取负的负频跳跃。
+常数可用 $(d+y^2)^{-1}$ 的逆变换 $e^{-\sqrt d|\tau|}/(2\sqrt d)$ 核对。
+对导数核取导即可。严格地先在辅助变量上截断，再以远离 $\tau=0$ 的测试取极限，
+指数衰减保证分布数据可配对。温和界和减除保证左边也收敛。
+
+与 $x$ 上远离零的测试配对时，$R(B/2+\ii y,q)$ 作空间逆变换后在 $|y|\to\infty$
+指数衰减，至多另有幂次因子。事实上在推迟或超前锥中 $|t|\ge|x|$，
+故可以留出固定的正指数余量再用温和估计。
+于是 $U$ 在这个区域对 $\tau$ 光滑，按第 \ref{euvec} 节，$U-\cU$ 只能支撑在原点。
+用一个共同的多项式修正 $R_\pm$ 后有
+\begin{equation}\label{wick}
+ R(B/2+\ii y,q)=\int e^{\ii y\tau-\ii qx}\cU(\tau,x)\dd\tau\dd x .
+\end{equation}
+下文固定这一选择。置
+\[
+ R_b(\lambda,q)=p(k^2)p(s)R(\lambda,q).
+\]
+这是 $\ii\widehat f_b$ 的因果分解。因此对 $R_b$ 仍可用 \eqref{kernel}，
+取 $a_0=b$，保留适当的多项式。现在谱隙已从 $A$ 增加到 $1.998A$。
+
+
+
+\section{和原三点函数的比较}\label{normal}
+取径向紧支平滑核 $\psi$，支撑半径小于 $1/10$，非负，积分为一，
+$\phi(k^2)=\int e^{k^e\cdot y}\psi(y)\dd^2y$。
+令 $X_\psi$ 为平滑磁化，$Y=p(\Delta)X_\psi,\ Z=p(\Delta)X_\psi/(\Delta-B^2)$，
+商指多项式相除。令 $W_\psi$ 为三个 $Y$ 的欧氏三点变换。
+在 $k$ 接近 $(B/2,0)$ 处有
+\begin{equation}\label{match}
+ W_\psi(k^e,-P^e,(P-k)^e)=
+ -2 f_B p'(B^2)\phi(B^2)\phi(k^2)\phi(s)\, R_b(\lambda,q).
+\end{equation}
+
+\subsection{先把两插入平滑}
+将第 \ref{euvec} 节两点都换成 $Y$，记得到的静止分量为 $U_{Y,Y}(r)$，$r=(\tau,x)$。
+它的 Fourier 变换为
+\[
+ \int e^{\ii y\tau-\ii qx}U_{Y,Y}(r)\dd^2r
+   =\phi(k^2)\phi(s)\,R_b(B/2+\ii y,q),\qquad \lambda=B/2+\ii y.
+\]
+确实，把平滑位移 $r_1,r_2$ 拆成中心平移与相对位移，中心乘子为
+$e^{-B(r_{1,t}+r_{2,t})/2}$，相对坐标变成 $r+r_1-r_2$。
+在 \eqref{wick} 中换元并将微分移回平滑核即得。
+对固定平滑核，\cite{C} 的引理 3（两插入向量估计）给出静止值的指数衰减。
+只需在 $B$ 壳的小快度窗取能量上界 $h$ 略大于 $B$，该引理给出
+$O(e^{-(b-h/2-\epsilon)|r|})$ 的 $L^2$ 界。
+按第 \ref{euvec} 节，快度导数由相对旋转给出，产生一个线性因子和导数插入，
+仍有同样形式的界。用一维 Sobolev 估计即可。
+所以左侧在 $y,q$ 的实轴附近全纯。
+
+\subsection{抽取第三盘的长时间系数}
+把 $Z$ 放在原点，两个 $Y$ 的中心为 $(t,X_0)$，相差 $r$。
+令 $m$ 在 $B$ 附近，取实小动量 $\xi$，$z=\sqrt{m^2+\xi^2}$，
+两腿之和为 $(z,-\ii\xi)$，半差在静止坐标取接近零的复向量 $\ell$。
+实际半差按 \cite{C} 第 3 节的复正交矩阵转出。
+对 $\xi$ 用积分为一的光滑核平均。三个盘至少有谱隙 $B$，
+初始 $m<B$ 时可在 $\ell$ 足够小时用半周长界，作靠近恒等的复旋转。
+这里半周长估计对第三盘用略小于 $B$ 的指数即可。
+其证明只用三盘单端的共同谱隙，允许各盘使用不同消去多项式。
+具体地先在 $m$ 略小于 $B$ 的固定点选一个开集，再沿复邻域延拓。
+
+用 \cite{C} 第 3 节同样的分解，$t\le|r|/2+2$ 的积分在 $m=B$ 附近全纯，
+只需 $\re z/2+|\re\ell_{\rm actual}|<B$，这在此处有余量。
+$t>|r|/2+2$ 的长时间部分，对 $Z$ 在 $B$ 壳外的分量，
+分母 $H-z$ 与零有正距离，因为 $Z$ 已消去其余低于 $b$ 的质量。
+两个 $Y$ 用 \cite{C} 的全向量界，积分全纯。
+对 $B$ 壳，空间反演把共同动量固定为 $\xi$，
+由 $\dd\theta=\dd\xi/E_B(\xi)$，$E_B(\xi)=\sqrt{B^2+\xi^2}$，
+积分核中的奇性因子恰为
+\[
+ \frac{f_B p'(B^2)\phi(B^2)}
+ {E_B(\xi)(E_B(\xi)-z)}.
+\]
+时间下限产生的指数在壳上为一，去共同平移后余下的是两点的相对变换。
+将原积分乘 $m^2-B^2$ 就是三个 $Y$ 的变换，分部积分先在原收敛域进行。
+令 $m\to B$，分母贡献 $-2$。再把平均核缩向 $\xi=0$，
+利用上述快度连续性和一致可积界，便得 \eqref{match}。
+这也解释了为何这里没有额外的 $2\pi$ 因子。
+
+在 $k=(\lambda,0),\,B/2\le\lambda\le A$，欧氏三角形最大边 $B<b$，
+\eqref{match} 左侧沿线全纯。右侧在 $R_b$ 的中间开隙延拓内，故公式沿线成立。
+以 $\lambda=A,q=0$ 为起点限制到 $k^2=A^2$，
+按 \cite{I,C} 的双壳归一化并除去平滑因子，有
+\begin{equation}\label{F}
+ \boxed{
+ R_b(\lambda,q)=-2 f_A\,p'(A^2)p(s)F(s),\quad
+      k^2=A^2,\quad s=A^2+B^2-2B\lambda .
+ }
+\end{equation}
+此式先在 $s=s_0=(B-A)^2$ 附近成立。上下文中 $R_b$ 也表示其各次延拓。
+
+\section{由因果表示覆盖的区域}\label{causal}
+为简化区域计算，本节至第 \ref{join} 节将所有动量和质量除以 $A$，
+写 $A=1,\ B=u,\ b=1.998$。多项式和函数仍理解为对原有量纲取值。
+置
+\[
+ \zeta=x+\ii y,\quad \lambda=\cosh\zeta,\quad q=\sinh\zeta,\quad
+ s=1+u^2-2u\cosh\zeta .
+\]
+$x>0,\ 0<y<\pi$ 对应下半 $s$ 平面。令
+\[
+ g_1=\cos y-b+(b^2-1)\cosh x/u .
+\]
+\begin{lem}\label{large}
+在 $g_1>0$ 内，$R_b(\cosh\zeta,\sinh\zeta)$ 由 \eqref{kernel} 单值全纯给出。
+它还穿过 $y=0$，以及满足此不等式的 $x=0,\ 0<y<\pi$。
+\end{lem}
+\begin{proof}
+令 $d^2=u^2/4-v^2,\ r=|\eta|$。
+分母为
+\[
+ D=r^2-d^2-1+u\cosh\zeta-2v\sinh\zeta .
+\]
+若 $0<y<\pi$，其虚部消失要求 $v=v_0=(u/2)\tanh x$。
+
+
+此时 $d=u/(2\cosh x)$，用 $r\ge b-d$ 得
+\[
+       \re D\ge b^2-1-2d(b-\cos y)=2d\,g_1>0 .
+\]
+若 $y=0$，则 $u\cosh x-2v\sinh x\ge2d$，故
+$D\ge b^2-1-u(b-1)>0$。
+这些不等式在参数紧集上给出离开数据支撑处奇性的正距离。
+在支撑附近取光滑截断，远处仍用第 \ref{jld} 节的减除，得局部全纯性。
+沿路径可用同一表示，因为核为有理式。
+在 $x=y=0$ 附近，$q$ 的两个符号相同地给出函数值，来自空间反射和 \eqref{wick}。
+故通过 $s=s_0$ 无分支。
+\end{proof}
+
+\subsection{大快度增长}
+在 $V=\cosh x\ge1.64$ 时，$g_1>.01$。
+在 $v=v_0$ 上 $\re D\ge b^2-1-u(b+1)/1.64>.02$。
+且当 $|u\sinh x-2v\cosh x|<\epsilon$ 时，$|v-v_0|<\epsilon/(2V)$，
+$d$ 的变化至多 $C\sqrt{\epsilon}$，上述实部估计只损失 $C'\sqrt\epsilon$。
+取足够小的固定 $\epsilon$。在其余部分 $|\im D|\ge\epsilon\sin y$。
+当 $\cos y\ge.3$ 时，另有 $\re D\ge b^2-1-u(b-.3)>0$。
+故在整个支撑上分母模的倒数至多
+\[
+                     C\left(1+\frac{1}{\pi-y}\right).
+\]
+把支撑限制到 $|\eta|\le C_1(1+V)$，该处任意固定阶数据变量导数只增加
+$(1+V)$ 和 $(1+1/(\pi-y))$ 的幂。严格地，先将截断取在数据支撑的
+$c(\pi-y)/(1+V)$ 邻域内，$c$ 固定且足够小，函数在一半邻域为一。
+用小球卷积构造，导数也只有幂次代价。余下无穷远部分使用 Taylor 减除。
+所以这一部分 $R_b$ 的增长由上述两变量的多项式控制。
+
+\section{由欧氏两插入解算子覆盖的区域}\label{cm}
+允许 $k^2$ 离开第一壳，仍固定 $P=(u,0)$。取 $s=(u-\lambda)^2-q^2$，
+$m=\sqrt s$ 满足 $\re m>0$。考虑相反号的两条腿 $-k^e,P^e$，
+在总动量静止坐标中半差为
+\begin{equation}\label{ell}
+ \ell=(\rho,\kappa),\qquad
+ \rho=\frac{k^2-u^2}{2m},\qquad \kappa=\frac{\ii u q}{m}.
+\end{equation}
+第一分量也等于第一腿能量减 $m/2$；
+第二分量由两腿行列式除以总质量得到。对这一对变量需要的开条件为
+\[
+                     g_2=\re m/2+|\re\ell|<b .
+\]
+
+\subsection{允许离壳变化的表示}
+用 \cite{C} 第 3 节的 $W_\psi$ 表示，其输入是三条施加 $p(\Delta)$ 的普通平滑磁化腿。
+对总动量作足够小的实平均，记其变量为 $\xi$，
+$z_\xi=\sqrt{m^2+\xi^2}$，$\ell_\xi$ 是 $\ell$ 经相应复正交矩阵的像。
+在 $g_2<b,\ \re m>0$ 的任意紧集上可保持
+$\re z_\xi/2+|\re\ell_\xi|<b-\epsilon$。
+以第三盘为原点，长时间截面仍取 $t_0=|r|/2+2$。
+短时间部分由半周长界一致全纯，长时间部分为
+\begin{equation}\label{res}
+ 2\pi\int_{\R^2}\left\langle v,\chi(\sP)
+ \frac{\exp(z_{\sP}t_0+\ell_{\sP}\cdot r)}{H-z_{\sP}}
+           v_{|r|/2+1}(r)\right\rangle \dd^2r .
+\end{equation}
+这里 $v$ 是第三盘的反射向量，$\chi$ 为实平均核，$v_{|r|/2+1}$ 是两个 $Y$ 的乘积向量。
+因 $v$ 无 $H<b$ 的分量，$\re m<b$ 时可在任意固定紧集上缩小动量支撑使用此式。
+若 $\im m\ne0$，则分母的倒数至多为 $C/|\im m|$，
+故同样给出全纯延拓。以上只用了两端消去低壳后的向量衰减。
+
+在 $\re m<b,\ g_2<b$ 时初始积分的收敛可直接核对。
+记三个点的半周长为 $L$，两点距离为 $R$，它们的中心纵坐标为 $t$。
+由 $L\ge R,\ L\ge |t|+R/2$，指数增长至多为
+\[
+        \max(\re m,\re m/2+|\re\ell|) L .
+\]
+于是先在静止坐标和足够小的共同复旋转上用原积分，再用 \eqref{res} 延拓。
+若 $k^2=1$ 而 $x=0$，对应的两腿本身是实欧氏向量，
+普通转动可将它们转到总动量静止系。在这个开段中恢复 \eqref{F} 的 $F$，
+即把 $W_\psi$ 除以
+\[
+      p'(A^2)p'(B^2)p(s)\,\phi(A^2)\phi(B^2)\phi(s)
+\]
+（此式写回原有量纲）。
+一般离壳情形在总动量静止系中按 \eqref{match} 反解出 $R_b$，称所得延拓为 $R_b^{\rm e}$。
+在 $(\lambda,q)=(u/2,0)$ 的邻域二者相同，因那里只需靠近恒等的复旋转。
+所有要覆盖的有界区域可以先把 $\psi$ 支撑取得足够小，
+使得其在所需紧集上的 $\phi$ 一致靠近一。以下只在 $p(s)\ne0$ 处除去该因子。
+
+\subsection{复角的覆盖检验}
+取 $x\ge0,\ 0\le y\le\pi$，记 $V=\cosh x,\ Y=\cos y$。有
+\begin{equation}\label{cover}
+             g_1\le .01\quad\Longrightarrow\quad
+ 1.70<\re m,\quad |m|^2<10,\quad g_2<1.997 .
+\end{equation}
+证明如下。凡需考察的点都在
+\[
+     V\in[1,1.64],\quad Y\in[-1,.17],\quad u\in[1.6083,1.6213].
+\]
+置 $t=1+u^2-2uVY,\ w_0=V^2-1$，则
+$D=\sqrt{t^2+4u^2w_0(1-Y^2)}=|s|$，$M=\sqrt{(D+t)/2}=\re m$。
+
+按 \eqref{ell}，
+\[
+ (\re\rho)^2=\frac{(1-u^2)^2M^2}{4D^2},\qquad
+ (\re\kappa)^2=\frac{u^2(1-Y^2)}{D^2}
+        \left(V M+\frac{u w_0 Y}{M}\right)^2 .
+\]
+从上述长方体开始，先检验 $g_1>.01$，再检验 \eqref{cover} 的三个严格界。
+若均未通过，把最长边平分，继续检验。
+\texttt{vertex\_cover.py} 用 176 位 Arb 区间算术，完成时 152 个盒满足第一项，
+851 个满足第二项，最大深度为 17。计算中无反三角函数或复平方根的分支选择。
+这证明了 \eqref{cover}。
+
+\section{解析拼接和边界增长}\label{join}
+在下半 $s$ 平面用 $x>0,\ 0<y<\pi$ 的一一参数化。
+在 $g_1>0$ 用因果表示 \eqref{F}，在 $g_1<.01$ 用 \eqref{res} 的壳上表示。
+两者的交集连通，因为在 $(V,Y)$ 坐标是斜带 $0<g_1<.01$
+与 $V>1,\ -1<Y<1$ 的交。它的闭包在 $V=1$ 上包含 $g_1=.005$ 的点。
+在该点 $.13<Y<.17$，故 $m<b$ 且仍有 $g_2<b$。
+第 \ref{causal} 节的表示可从 $y=0$ 沿 $x=0$ 到达该点，
+第 \ref{cm} 节的表示在那里是欧氏实三角形的原积分，
+两者都等于原双壳函数。由唯一性在整个交集一致。
+
+这里使用的平均核可在整个欧氏部分用同一个充分小的支撑。
+实轴 $s<T$ 上，$s\le s_0$ 对应 $y=0$，可用因果表示。
+$s_0<s<T$ 对应 $x=0$。前半段与 \cite{C} 的亚纯延拓一致，
+沿实轴的小圆盘在下半平面的部分逐个使用唯一性，便在整段一致。
+$p(s)=0$ 产生的可去点和极点也由该文识别。共轭给出上半平面。
+故除了 \cite{C} 允许的四个简单极点外无其它奇性。
+
+
+\subsection{端点增长}
+恢复原有量纲。有限割线段的两边可用 \eqref{res} 或第 \ref{causal} 节的估计，
+在任一固定有界区域，靠近割线时用 $C(1+|\im s|^{-1})^N$ 控制。
+在 $s=T$ 附近只需 \eqref{res}。为在实轴下方或上方接近 $s<T$ 时消去虚部的损失，
+令 $d$ 为到 $[T,\infty)$ 的距离，作半径 $d/2$ 的圆盘平均。
+对 $|F|^\delta$ 用次调和性，取 $0<N\delta<1$，
+缩放后的 $|\im s|^{-N\delta}$ 可积且平移后一致有界。
+因此在阈值附近有 $O(d^{-N})$ 的界。这里邻域取得足够小，避开所有极点。
+
+在大快度处 $1+V=O(1+|s|)$。$y$ 接近 $\pi$ 时有
+$1/(\pi-y)\le C(1+V)/|\im s|$，并且 $\re s>T$，其余 $y$ 无此损失。
+用割平面的圆盘反变换得
+\[
+ 1+|s|\le C(1-|z|)^{-2},\qquad
+ \operatorname{dist}(s,[T,\infty))\ge c(1-|z|)^2 .
+\]
+第二式由 $\sqrt{T-s}=\sqrt T(1-z)/(1+z)$ 的实部下界和平方映射得到。
+消去极点后，定理 \ref{main} 的幂次增长随之成立。
+
+\section{物理边界的单壳公式}\label{edge}
+用 $P_\theta$ 替代 $P$，令 $R_{\theta,+}$ 为第 \ref{ret} 节推迟分解按外快度变换的函数，
+即把 $k$ 作逆 boost 代入静止系 $R_+$。由于共同平移相位也按 $P_\theta$ 输运，
+这是相应外态下的因果分解。以下取 $E_A(q)=\sqrt{A^2+q^2}$，
+\[
+       k_\epsilon=(-E_A(q)+\ii\epsilon,q),\qquad
+       s_\theta(q)=(P_\theta+(E_A(q),-q))^2.
+\]
+假设两条未来动量速度不同。记 $F_-$ 为割线下岸的分布边界。
+
+\begin{prop}\label{boundary}
+在上述非等速开集上，按 $(\theta,q)$ 的局部分布有
+\begin{equation}\label{edgeid}
+ \boxed{\lim_{\epsilon\downarrow0}
+  (k_\epsilon^2-A^2)R_{\theta,+}(k_\epsilon)
+           =-2f_A F_-(s_\theta(q)).}
+\end{equation}
+\end{prop}
+这里先证明拉回的分布关系。其局部平方可积性需要两粒子态的估计。
+
+\subsection{靠近阈值时的离壳路径}
+先在静止系取 $q=-A\sinh x,\ x>0$，暂按前两节以 $A$ 为单位。
+对 $V=\cosh x\le1.64$ 考察实路径
+\[
+ (\lambda,q)=(u/2,0)\ \longrightarrow\ (-V,0)\
+                 \longrightarrow\ (-V,-\sinh x).
+\]
+沿线 $m>0$。在第一段 $g_2=\max(u,-\lambda)\le1.64$。
+第二段 $g_2$ 为两腿能量的最大值，因 $\kappa$ 纯虚。
+第二腿能量 $u(u+V)/m$ 随 $|q|$ 增大而增大，最大值
+$u(u+V)/\sqrt{u^2+1+2uV}<1.8$，
+对 $V$ 递增，用 $V=1.64$ 和 $u$ 的区间核算即可。
+第一腿能量 $m-u(u+V)/m$ 不超过 $V$。
+
+将整条路径的 $\lambda$ 加 $\ii\epsilon$，$q$ 保持实。
+此时 $\im s<0$，对小 $\epsilon>0$ 始终有 $g_2<b$。
+推迟分解在整条路径的管域内全纯，欧氏解算子表示也在其邻域全纯。
+取覆盖路径的同一个足够小的平均支撑和径向核，由 \eqref{match} 从起点延拓，
+得终点附近 $R_b=R_b^{\rm e}$。
+该表示在壳上与第 \ref{join} 节的 $F$ 一致：在 $y$ 充分接近 $\pi$ 而小于 $\pi$ 时，
+沿 $1\le V\le1.64$ 仍有 $g_2<b$，可由靠近 $V=1$ 的重叠区继续同一解析式。
+这一论证给出了离壳邻域的识别，不能仅由两个壳上边界的点值推出。
+
+\subsection{向复空间动量偏移}
+写
+\[
+ H_\epsilon(q)=
+ p(k_\epsilon^2)p((P-k_\epsilon)^2)R_+(k_\epsilon).
+\]
+在上述实 $q$ 的任一小紧段内，把 $q$ 进一步变为 $q+\ii h$，
+$k_\epsilon$ 的能量中也相应作这一代换。
+在壳上 $s'(q)=2Bq/E_A(q)<0$，竖直能量偏移对 $\im s$ 的一阶系数为
+$-2(B+E_A(q))$。因此 $\im s\le -c(\epsilon+h)$，对小的非负 $\epsilon,h$ 成立。
+上述表示给出 $H_\epsilon$ 在 $h>0$ 的延拓，
+有 $C(\epsilon+h)^{-N}$ 控制，且对固定 $h>0$，
+$\epsilon\downarrow0$ 时趋向 \eqref{F} 的右边。
+
+对 $V\ge1.64$，直接检查第 \ref{jld} 节的分母。仍以 $A$ 为单位，
+在边界 $\lambda=-V,\ q=-\sinh x$，若 $v\ge v_0$，
+\[
+ D\ge b^2-1-2bd-uV+2v\sinh x .
+\]
+右侧在 $v\ge v_0$ 上递增，在 $v_0$ 已严格正。
+因此在固定紧段内，数据支撑上分母可能为零的部分满足 $v<v_0-c$。
+在该部分对 $h$ 及 $\epsilon$ 的一阶虚部导数分别为
+\[
+                    2(v_0-v),\qquad 2(V+u/2).
+\]
+均严格正。于是有相同的全纯偏移和 $C(\epsilon+h)^{-N}$ 界。
+辅助变量无穷远照旧减除。对固定 $h>0$ 的极限仍由 \eqref{F} 给出，
+因为 $q$ 向上偏移对应 $\zeta$ 从 $x+\ii\pi$ 进入条带。
+选择较大或较小 $V$ 的分界两侧都有开邻域，局部支撑可有限次缩小。
+
+一般外快度下，先把中心实点 boost 到静止系。原坐标的 $\epsilon$ 方向变成未来类时向量。
+在大快度分母为零时，$(E,q-v)$ 为过去类时向量，
+因 $E=-V-u/2$ 且其平方 $|\eta|^2>0$，故此偏移仍使分母虚部严格增加。
+
+小快度部分的 $s$ 也是沿这样的虚偏移向下半平面移动。
+上述离壳路径的识别对偏移方向仍成立，因为终点附近可在未来类时锥内
+把偏移与原竖直方向用线段相连，$\im s<0$ 保持。
+若空间切向方向相反，则取 $q-\ii h$。
+具体地，$s_\theta'(q)=2(B\cosh\theta\,q/E_A(q)+B\sinh\theta)$，
+非等速正好保证它不为零。选 $\im q$ 与它异号，静止系中沿壳切向乘以一个
+严格正的快度坐标变换因子，必要时先作空间反射。
+全部估计在每个这样的局部紧集上一致。
+
+\subsection{分布取极限}
+说明上面的统一幂次界足够。以 $q+\ii h$ 为例，取实轴上的紧支光滑测试
+$\chi(\theta,q)$。把它延至窄条带，在虚方向取至 $N+2$ 阶的 Taylor 式
+$\sum (\ii h)^j\partial_q^j\chi/j!$，再乘一个上端为零的截断。
+其 $\bar\partial$ 导数在底边为 $O(h^{N+2})$。
+对全纯函数乘该测试用 Cauchy--Green 公式，
+底边积分等于条带内对 $\bar\partial$ 导数的积分乘固定常数。
+因此 $\epsilon\downarrow0$ 可由控制收敛移入，得到固定 $h>0$ 极限函数的分布边界。
+这个取法与圆盘的径向边界一致，因任意两条趋近曲线之间应用同样的公式，
+误差由薄层上可积的 $O(h^2)$ 给出。也可在 $s$ 变量中换元，使用其非零实导数。
+负向偏移同理。
+
+结果为
+\[
+ \lim_{\epsilon\downarrow0}
+ p(k_\epsilon^2)p((P_\theta-k_\epsilon)^2)R_{\theta,+}(k_\epsilon)
+ =-2 f_A p'(A^2)p(s_\theta(q))F_-(s_\theta(q)).
+\]
+在所取紧集上 $s_\theta(q)>T$，
+$p(k_\epsilon^2)/(k_\epsilon^2-A^2)$ 和 $p((P_\theta-k_\epsilon)^2)$
+分别以光滑拓扑收敛到两个非零因子。
+除去它们得到命题 \ref{boundary}，从而完成定理 \ref{main}。
+
+\newpage
+\section*{复算和审阅}
+运行 \texttt{python -B vertex\_cover.py} 会重做式 \eqref{cover} 的覆盖，
+并验证连接路径上使用的质量区间比较。程序没有验证分布延拓和边界识别。
+建议重点复核第 \ref{os} 节的静止投影、式 \eqref{wick} 的多项式选择、
+式 \eqref{match} 的截面归一化和命题 \ref{boundary} 的离壳路径。
+这里尚未使用散射态的完备性，也没有从代数荷的候选根直接断定三点极点存在。
+
+\begin{thebibliography}{9}\small
+\bibitem{I} 本目录 \texttt{isolate.tex} 及其所引的平面构造。
+\bibitem{S} 本目录 \texttt{bba\_strip.tex} 和 \texttt{shell\_pairing.tex} 的谱输运。
+\bibitem{C} 本目录 \texttt{continuation.tex}，两插入向量界与实区间延拓。
+\bibitem{V} 本目录 \texttt{response.tex}，三点响应与割平面判据。
+\bibitem{OS} K.~Osterwalder and R.~Schrader,
+\href{https://scispace.com/pdf/axioms-for-euclidean-green-s-functions-ii-with-an-appendix-4g1guiqrrx.pdf}{Axioms for Euclidean Green's Functions II}, Commun.\ Math.\ Phys.\ 42 (1975), 281--305,
+第 IV 节。
+\bibitem{D} F.~J.~Dyson, \href{https://doi.org/10.1103/PhysRev.110.1460}{Integral Representations of Causal Commutators},
+Phys.\ Rev.\ 110 (1958), 1460--1464.
+\bibitem{St} R.~F.~Streater,
+\href{https://cds.cern.ch/record/933219/files/CM-P00057209.pdf}{Proof of the Jost--Lehmann--Dyson Representation},
+CERN, 1960.
+\end{thebibliography}
+\end{document}
+

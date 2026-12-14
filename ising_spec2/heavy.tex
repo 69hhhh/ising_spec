@@ -1,0 +1,667 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={嵌入质量与第一粒子的混合割面}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}嵌入质量与第一粒子的混合割面}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用四倍阈值下的谱分解及因果表示，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}嵌入质量与第一粒子的混合割面}\par
+\vspace{4pt}{\large 排除三粒子消去因子的恒等退化，处理真实交叉壳}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\wt}{\mathcal W}
+\section{结论}
+采用 $A=1$，$a_*$ 表示原单位第一质量。
+设 $2<M<3$ 是物理原子，$v$ 为单位共同荷方向，
+第 $j$ 静止荷除以相应第一静止荷后为 $c_j$，
+$j\in\Sc=\{7,11,13,17,19,23,29\}$。
+本文主要应用是 $M=F=2.956295\ldots$，
+$c_j=\sigma_j(F)$，可取 \texttt{visible5.tex} 定理 1 给出的方向。
+\par 记 $X$ 是中心化磁化场，快度归一为 $2\pi\delta$。
+在外态静止系，置
+\[
+    s(w)=1+M^2+2M\cosh w,\quad s_0=(M-1)^2,\quad T=(M+1)^2 .
+\]
+先在 $w=\ii\pi+x,\ x\in\R$ 用第一粒子的实动量
+$k=(-\cosh w,\pm\sinh w)$ 定义
+\[
+       F_\pm(w)=\la v,0|X(0)|A,k\ra,\qquad
+       \ell(s(w))=\frac{F_+(w)+F_-(w)}{4\pi a_*\sqrt M}.
+\]
+在实动量上的矩阵元先按平移测试理解，下文给出解析版本。
+\begin{thm}\label{main}
+在下列输入及条件 \eqref{nonres} 下，$F_\pm$ 在 $0<\im w<\pi$ 亚纯并跨上边全纯。
+$\ell$ 在 $\CC\setminus[T,\infty)$ 单值亚纯，只有有限多个极点，
+在 $s\le s_0$ 全纯，且 $\ell(0)=0$。满足第 \ref{hardy} 节的 Hardy 界。
+\end{thm}
+
+\newpage
+\subsection{输入及限制}
+使用 \texttt{below4.tex}（分解稿）的有限重点谱与全部连续通道，
+\texttt{bdhigh.tex}（高段稿）的四变量引理，
+\texttt{multiframe.tex}（重建稿）对低于三的原子所给的局部列表示。
+因果构造沿用 \texttt{ad\_disks.tex}（外腿稿）、
+\texttt{ad\_edge.tex}（边界稿）、\texttt{ac\_strip.tex}（第三壳稿）
+及其输入。用 \texttt{visible5.tex} 的应力张量恒等式及正矩阵。
+所有荷均按上述静止值的归一化。
+\par 下文所给极点的有限候选集依赖未定原子和静止荷，
+不排除实轴外的极点。定理 \ref{main} 对 $M=F$ 还需核验条件 \eqref{nonres}。本文未把某一留数识别为非零，
+也未要求实快度散射已知。它提供从实际低谱到单值亚纯函数和范数估计的一步。
+
+\section{两粒子代数}
+对总动量记负、正光锥分量为 $q^-,q^+$，$s=q^-q^+$。
+记 $U_j=(q^+)^j Q_j/q_{j,A}$，书写谱值时记相同字母。
+在 $A,M$ 通道的一支上，以 $z$ 为第一粒子的负光锥分量，
+在 $M$ 的静止系有
+\begin{equation}\label{target}
+ q^-=M+z,\qquad q^+=M+1/z,\qquad
+        U_j=(q^+)^j(c_j+z^j).
+\end{equation}
+记该参数曲线为 $\Gamma$。用在局部场上的 $s,U_j$ 分别为
+质量平方微分和配平自旋的荷替换，取第三壳稿的符号。
+\par 考虑以下条件，对每个 $1\le Y<M-1$ 的物理原子及静止荷组 $y_j$，
+\begin{equation}\label{nonres}
+ \nexists\, u,v'>0:\quad u+v'=M,\quad 1/u+Y^2/v'=M,\quad
+             u^j+y_j(v'/Y)^j=c_j\quad(j\in\Sc).
+\end{equation}
+需要实多项式 $R(s,U)$，消去质量 $<1+M$ 的全部谱，
+但在 $\Gamma$ 上不恒为零。对真空和原子可取 $s$ 和所有
+$s-m^2$ 的积，有限性用 $1+M<4$。下文分别研究连续通道。
+
+
+\newpage
+\begin{lem}\label{two}
+每一对质量 $a,b$ 满足 $a+b<1+M$ 的两粒子联合通道，
+均有只用 $s,U_7$ 的消去多项式在 $\Gamma$ 上不恒为零。
+\end{lem}
+\begin{proof}
+设相应第七静止值为 $u_a,u_b$，第一分量乘 $q^+$ 后记 $x$。则
+\[
+    x^2-(s+a^2-b^2)x+sa^2=0,\qquad
+     U_7=\frac{u_a}{a^7}x^7+\frac{u_b}{b^7}(s-x)^7.
+\]
+两根上的差因子相乘即为实多项式。
+对 $\Gamma$ 取 $a=1,b=M$。其 $U_7$ 生成二次扩张
+\[
+       \CC(s)\left(\sqrt{(s-(1+M)^2)(s-(1-M)^2)}\right).
+\]
+事实上如波包稿 \texttt{isolated.tex} 最后一节，
+若两个值恒同，在 $s>(1+M)^2$ 取实根 $x_+>x_-$，
+则
+\[
+      \frac{c_7}{M^7}
+      =\frac{x_+^7-x_-^7}{(s-x_-)^7-(s-x_+)^7}.
+\]
+右侧在无穷趋于一，在阈值右侧趋于 $M^{-6}$，矛盾。
+另一通道的二次扩张在 $(1+M)^2$ 处无分支，
+因为 $(a-b)^2\le(a+b)^2<(1+M)^2$。
+故它的任一根都不能给出 $\Gamma$ 上的同一个代数函数。
+\end{proof}
+\section{三粒子通道与代数闭包}\label{three}
+在质量 $<1+M$ 的三粒子通道中只有 $AAY$，
+$1\le Y<M-1$。固定 $Y$ 的静止值 $y_j$，令
+$e_j=y_j/Y^j$。$Y=1$ 时 $e_j=1$。
+ 
+\newpage
+以 $X_1,X_2,X_3$ 表示三条实际负光锥分量各乘 $q^+$，
+不与磁化场符号混用。考虑复代数映射，其像由
+\begin{equation}\label{threeeq}
+ \begin{gathered}
+       X_1+X_2+X_3=s,\qquad
+         1/X_1+1/X_2+Y^2/X_3=1,\qquad X_i\ne0,\\
+        U_j=X_1^j+X_2^j+e_j X_3^j\qquad(j\in\Sc)
+ \end{gathered}
+\end{equation}
+给出。记像的 Zariski 闭包为 $V_Y$。
+\begin{lem}\label{escape}
+若 $(s,U)\in V_Y$，且 $s\notin\{0,1,Y^2\}$，则该点满足下列之一。
+\begin{enumerate}
+\item 存在式 \eqref{threeeq} 的实际复数解。
+\item 对所有 $j$ 有 $U_j=s^j$，或者对所有 $j$ 有 $U_j=e_j s^j$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+可取原像中一列点趋向所给点。这里用复构造集的通常闭包与
+Zariski 闭包相同，因每个局部闭分片在其闭包中含稠密开集，
+真代数子集在各未包含的不可约分支中无通常内点。
+也可将 $X_i$ 在三个射影直线上紧化后取图闭包再投影。
+\par 若有分量无界，取子列使各自在射影直线上收敛。
+三者不可能都趋于无穷，由倒数和式即见。也不可能只有一个无界，
+因总和有界。因此恰有两个无界，记为 $u,v$，
+$u/v\to-1$。第七次式的有界性要求两项的系数相同，
+其中至少一项为第一粒子，故两项系数均为一。于是
+\[
+                 (u^7+v^7)/(u+v)\sim 7u^6
+\]
+按多项式理解，推出 $u+v\to0$。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{escape} 的证明续。}
+余下有限分量必趋于 $s$，由倒数和式又必趋于其质量的平方，矛盾。
+故所有分量有界。若极限含零，倒数和式迫使至少两个为零，
+另一个为 $s\ne0$，于是得到第二项。否则极限本身给解。\hfill$\square$
+\begin{lem}\label{finite}
+若下面的条件 \eqref{nonres} 成立，沿 $\Gamma$ 取 $s\ne0$，可以实现式 \eqref{threeeq} 的参数 $z$ 只有有限个。
+\end{lem}
+\begin{proof}
+将 $X_i$ 除以 $q^+=M+1/z$，再添第四个分量 $-z$。
+于是四个数 $r_i$ 中前三个质量为一（含 $-z$），最后一个质量为 $Y$，
+经重排满足
+\begin{equation}\label{four}
+   \sum r_i=M,\qquad \sum m_i^2/r_i=M,\qquad
+      r_1^j+r_2^j+r_3^j+e_j r_4^j=c_j .
+\end{equation}
+高段稿第 3 节引理的条件 $M\ne0,\ M^2\notin\{1,Y^2\}$ 满足。
+故在任何正维分支上都有一对分量恒为相反数。
+\par 若这两者质量都为一，则剩余两个的和及质量平方加权倒数和
+都等于 $M$。它们满足通常二次式。在 $M>1+Y$ 时两个实际负光锥分量
+严格为正实数，给出一对相对速度非零的运动粒子。
+\emph{此处要保留被消掉的相反对的来源。}
+若被消掉的是两个输出第一粒子，则余下 $-z$ 已固定，不能给变动参数。
+若其中一个为 $-z$，则单靠式 \eqref{four} 确实允许 $z$ 自由变化，
+条件为某个相对运动的 $A,Y$ 对恰有 $M$ 的七个静止荷。
+下面单独处理这个条件。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{finite} 的证明续。}
+恒等的相反对若质量均为一，刚才的余下两粒子已经违反 \eqref{nonres}。
+若 $Y\ne1$ 且相反对含 $Y$，写为 $u,-u$，后者质量 $Y$。
+另两个数之和为 $M$，积记为 $V$。由倒数和式，
+\[
+         u=\frac{(1-Y^2)V}{M(V-1)}.
+\]
+第七次幂式为
+\[
+ M^7-7M^5V+14M^3 V^2-7MV^3+(1-e_7)u^7=c_7 .
+\]
+左边是 $V$ 的非常数有理函数，因末项在无穷有界。
+故只有有限个 $V$，所有坐标均只有有限个取值。
+最后，复代数集合只有有限多个不可约分支，
+若有无穷多个 $z$，则至少有一个正维分支上 $z$ 非常数。
+这与上面两种情形均矛盾。\hfill$\square$
+
+\begin{prop}\label{criterion}
+能取实多项式 $R(s,U)$ 在全部质量和 $<1+M$ 的自由通道和
+质量 $<1+M$ 的真空、原子上为零，且在 $\Gamma$ 上非恒零，
+当且仅当条件 \eqref{nonres} 成立。
+\end{prop}
+\begin{proof}
+若该条件成立，引理 \ref{finite} 与 \ref{escape} 说明 $\Gamma$
+不含于任何 $V_Y$。引理 \ref{escape} 的第二项只给单值的 $U_7$，
+由引理 \ref{two} 的二次扩张证明不可能在 $\Gamma$ 上恒同。
+所以可选一个定义 $V_Y$ 的多项式在 $\Gamma$ 上非恒零。
+可取实系数，因为参数化是实的，对系数取实部、虚部仍消去原像。
+将这些因子与第 2 节给出的其它因子相乘即可。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{命题 \ref{criterion} 的证明续。}
+若有 \eqref{nonres} 中排除的解，在三个分量中直接取
+$z,u,v'$，再一起乘 $M+1/z$，就对每个 $z>0$ 实现 \eqref{target}。
+即使只要求在该通道低于 $1+M$ 的相空间几乎处处消去，
+对真实的两个相对快度也是在开集上几乎处处为零，由实解析性处处为零。
+这就迫使 $R$ 在 $\Gamma$ 上恒为零。\hfill$\square$
+
+\subsection{可用的间隙}
+即使 \eqref{nonres} 不成立，也可取
+\[
+  d=\min\big(\{1+M\}\cup
+   \{2+Y:\ \text{有式 \eqref{nonres} 中排除的解}\}\big),
+      \qquad \delta=1+M-d .
+\]
+只需删去阈值不低于 $d$ 的通道即可。总有 $d\ge3>M$。
+这里的必要性只针对在各通道上消去的多项式，不能据此推出磁化矩阵元有奇点。
+\par 对 $D=2B\cos(7\gamma)$ 和 $F=2B\cos(4\gamma)$，
+$B=2\cos(6\gamma),\ \gamma=\pi/30$，取 $c_j=\sigma_j(M)$。
+当 $M=D$ 时只有 $Y=1$ 要检验，而
+$2\sigma_7(B)\cos(49\gamma)<0$，即 $c_7<0$，故排除。
+当 $M=F$ 时 $c_{11}=2\sigma_{11}(B)\cos(44\gamma)<0$，
+而 $Y=1,B$ 都有正十一阶静止值。故若有例外，
+由 \texttt{tilt.tex} 和 \texttt{seam.tex} 必有
+\begin{equation}\label{unknown}
+      1.753<Y<F-1<1.95630,\qquad 0<\delta<.20330 .
+\end{equation}
+上界可由 $\cos$ 在 $[0,\pi/2]$ 上的交错级数取至十二次验证。
+给定这样的 $Y$，式 \eqref{nonres} 的两条动量等式仅给两组
+$u,v'$，各自把七个未知的实数 $y_j$ 完全确定。
+
+
+\newpage
+\section{因果核的两个取值}
+取 $P_M=(M,0)$，$k=(\lambda,p)$，$t=k^2,\ s=(P_M-k)^2$。
+置 $P(t)=\prod_{0<m<2}(t-m^2)$，按不同物理质量取一次。
+$J=R X$ 的微分及荷取第三壳稿第 2 节约定，已使 $s\mid R$，
+故只须手征后裔与普通微分。定义 $\RR_{XJ}$ 为
+\[
+        \ii\la v,0|[J(0),X(-r)]|\Omega\ra
+\]
+的推迟变换。两种排序均按外腿稿第 2 节来做。特别说明，
+这里不需要一个有限局部盘在一段质量上只产生 $v$。
+\par 一端在真空上的带荷词用该节的质量矩界，中间端若有荷，
+按分离盘的闭图求和移给外端及真空端。外端是固定联合特征向量，
+中间端仅余普通磁化的能量型界。
+类空块上的有界逼近和两常数定理给物理向量的等式，
+再作紧能量投影即可。对静止值的选择，用该节的共同中心反演，
+在外壳上与定自旋盘配对而非与单个磁化盘配对。
+一组这样的盘在该有限维内部空间张成，旋转微分只给固定自旋因子，
+在各自标架中除去该因子即得到通常实 boost 微分式。
+所以从外快度 $L^2_{\rm loc}$ 值分布得到静止系版本。
+\par 对两个符号置
+\[
+ R_\pm(w)=R\left(s(w),
+       \left((M+e^{\mp w})^j(c_j+e^{\pm jw})\right)_{j\in\Sc}\right).
+\]
+这是非恒零的 Laurent 多项式。先在 $w=\ii\pi+x$ 上取 $s<0$，
+此时第一排序在 $t=1$ 附近只取 $A$，第二排序无支撑。
+按第三壳稿式 (2.1) 的同一 Cauchy 核计算，
+\begin{equation}\label{res}
+   -\frac{[P(t)\RR_{XJ}]_{k=(-\cosh w,\pm\sinh w)}}{2f_A P'(1)}
+                  =R_\pm(w)F_\pm(w).
+\end{equation}
+
+\newpage
+这里 $f_A$ 是磁化到 $A$ 的快度系数。取 $J=X$ 并在左侧再乘
+$P(s)$ 时，式 \eqref{res} 右端改用 $P(s)F_\pm$。
+先将 $P(t)$ 乘在推迟变换上，跳跃的第一端间隙是二，
+第二端经相应消去后为 $d$ 或二。在上述初始实段，
+等式两边可用分布边界读出，滤波后的分子却是解析取值。
+接触多项式经 $P(t)$ 后在壳上为零。
+\subsection{较高的第二端}
+取 $L=(1+\delta)/2$，按第三壳稿第 3 节及其波动方程输入，
+辅助分母及支撑为
+\begin{align*}
+   K&=(p-b)^2+\rho^2-(\lambda-L)^2,\\
+ (q-b)^2+\rho^2&\ge
+   \min\{\sqrt{4+q^2}-L,\sqrt{d^2+q^2}-M+L\}^2
+                                         \qquad(q\in\R).
+\end{align*}
+右端的两项在零相等，故 $b^2+\rho^2\ge(2-L)^2$。
+另有 $\rho\ge2-L,\ |b|\le\max(L,M-L)$，由 $q=b$ 及两个无穷端得到。
+取 $p=\sinh w$，反号时将 $b$ 也反号。记 $w=x+\ii\theta,\ H=\cosh x$。
+此时
+\[
+ K=b^2+\rho^2-L^2-1-2L\cosh w-2b\sinh w.
+\]
+在 $0<\theta<\pi$，若虚部为零，必有 $b=-L\tanh x$，
+故
+\begin{equation}\label{region}
+               \re K\ge 1-2\delta-(1+\delta)\cos\theta/H .
+\end{equation}
+在该右端严格为正的区域，分子有全纯表示。
+此处先用波动方程的表示从实隙继续，详见下页。
+
+
+\newpage
+在 $\theta=\pi$ 时 $t=1$ 的实动量满足
+\[
+             M-\sqrt{d^2+p^2}<\lambda<\sqrt{4+p^2}.
+\]
+故起点在实隙，式 \eqref{region} 的严格区域可沿固定 $x$
+增大 $\theta$ 回到上边。若 $\delta=0$ 就得到整个开带。
+在 \eqref{unknown} 中至少有
+\[
+       \frac{1-2\delta}{1+\delta}>.493 .
+\]
+因此即使有例外，对第五壳仍得到包含
+$\cos\theta<.493\cosh x$ 的区域。该区域的商只可能在
+$R_\pm$ 的有限个零点处有极点，阶数至多为相应消失阶。
+\subsection{普通的第二端}
+在 $P(t)P(s)\RR_{XX}$ 中用中心 $M/2$。
+辅助变量满足 $|b|\le M/2,\ \rho\ge2-\sqrt{M^2/4-b^2}$。
+令 $c=-\cos\theta$，取 $0<c_*<1$ 使 $3-M(2-c_*)>0$。
+当 $c\ge c_*$，按第三壳稿第 6 节有
+\[
+  \re K\ge 3+M\big(c\cosh x-\sqrt{4+c^2\sinh^2 x}\big)
+              \ge 3-M(2-c_*)>0 .
+\]
+故有跨越上边的普通公式。它在 $s<0$ 的初始实段给同一商，
+由唯一性沿上边传递。须说明 $P(s)$ 的零点在 $s\le s_0$ 可去。
+\par 此处不能仅凭两种因果公式比较。若 $s=Y^2$，
+$1\le Y\le M-1$，则 $P_M-k$ 正是一个真实的 $Y$ 壳动量，
+两个未滤波排序的频率都可能出现。下面先证明此时
+$\la v,0|X(0)|A,k\ra$ 是局部有界的实快度函数。
+
+\newpage
+\section{真实的交叉点}
+在总动量 $p$ 取零附近小带，第一粒子动量记为 $l$。
+在 $M$ 壳上，接近真实交叉点时，另一个转移动量在 $Y<2$ 壳邻域。
+在两个转移上取光滑紧支滤波，局部为一，
+在真空谱中分别只保留 $A,Y$。以 $X$ 的这个 $Y$ 转移滤波为外插入，
+$A$ 的产生列为内插入，作双列 $J_0$，先用未对称的源。
+真空上 $Y$ 系数可为零。对 $A$ 用普通磁化并除以 $f_A$。
+所有动量盒都取在无格折叠区域。
+\par 相对变量用 $l$ 或 $l-p/2$ 等价，记
+$h=e_1(l)+e_Y(p-l),\ e_a(q)=\sqrt{a^2+q^2}$。
+取总能量截断支撑在三以下，在目标上为一。此时有
+\begin{equation}\label{row}
+  J_0\ \text{在各纤维一致有界},\qquad
+  HJ_0-J_0 h\ \text{在源变量中为一致光滑的向量核}.
+\end{equation}
+这是重建稿第 3 节式 (3.1) 的平方范数论证。
+说明使用普通场和未对称源的细节。
+\par 在紧谱转移上可以改用一个欧氏普通径向小盘，
+除去该盘在转移平方上的解析乘子。该乘子在所用紧集上可取无零；
+在有序矩阵元上按能量动量差乘盘核的变换，这由谱定理在两面插入截断得到。
+盘宽外的固定时间可吸收进平滑测试。
+故可以用三粒子稿的分离分组估计，
+普通平滑场的全部有限矩及截面余量给相同的截断估计。
+平方 Gram 以外加的光滑总能量函数 $B(H)$ 计算，
+各真空配对只给光滑有界乘子乘 $B(h)$，
+或在 $Y=1$ 时再复合交换。其余项是全变量光滑核。
+
+
+\newpage
+因此取 $B$ 依次含 $1,H,H^2$ 的因子，
+计算第二个算子的平方 Gram 时主项全部抵消，交换也与 $h$ 对易。
+余下光滑核的相对 Fourier 系数在对角任意幂下降，
+取平方根即得 \eqref{row}。
+\par 投影到 $M$ 的给定方向，得到一致平方可积的行 $w_p(l)$，
+$(e_M(p)-h)w_p(l)$ 具有各阶一致导数。
+若 $M>1+Y$，在所考察的根上为单零，若 $M=1+Y$ 则为双零，
+由 $h$ 的严格凸性与极小值 $e_{1+Y}(p)$ 立得。
+分子必须消失到相应阶，否则不平方可积。
+故按一阶或二阶 Taylor 余项相除，行在交叉处局部一致有界。
+\par 在滤波为一处，还原快度密度后，该行就是
+$\la v,p|X(0)|A,l\ra$ 乘一个光滑无零的因子。
+动量标记在此均为空间动量。取一般 $p$，共同实 boost 可移回
+外态静止系，差快度局部换元有光滑逆。
+所以静止系的同一分布由有界函数给出。
+在 $P(s)\ne0$ 的邻点，第二排序在第一壳附近无谱，
+由普通单壳公式即得这个有界函数的亚纯代表。
+它不能在交叉处有极点。孤点上的分布项也由行的平方可积性排除。
+\subsection{上边接合和零点}
+两符号的实值参数化满足
+$F_+(\ii\pi+x)=F_-(\ii\pi-x)$，只需比较实际动量。
+由全纯性在上边相邻的两侧仍成立。
+故平均按 $s$ 接合，在 $x=0$ 也只含偶次幂。
+开带由 $\cosh$ 一一映到去掉两实射线的平面，
+现在可以恢复其中 $s\le s_0$ 的一条。
+
+
+\newpage
+在 $s=0$，$\lambda=(M^2+1)/(2M)$，$|p|=(M^2-1)/(2M)>0$。
+用 \texttt{visible5.tex} 第 4 节的中心化能量密度 $E$，
+有
+\[
+       s\,\RR_{XE}-(15h/8)p^2\RR_{XX}
+                               =\text{接触多项式}.
+\]
+该式只用分离微分恒等式及两种排序的因果分解。
+$E$ 用相应的能量型界，外端照第 4 节取静止值。
+乘 $P(t)P(s)$ 后两项在所考察的点有实隙，
+右端在 $t=1$ 消失，由 $P(0)\ne0$ 得两个 $F_\pm$ 均在这里为零。
+这就给出 $\ell(0)=0$。
+
+\section{全间隙下的幂界}
+以下至第 \ref{hardy} 节假设 \eqref{nonres}，即 $d=1+M$。
+在靠近上边的区域用普通公式，无穷处有关于 $1+|s|$ 的幂界，
+其余角度用固定高间隙的 $R$。令
+\[
+               a=1-\cos\theta/H .
+\]
+当 $|L\sinh x+b\cosh x|\le a/4$ 时，
+仍保留 $b^2+\rho^2$ 的共同下界，在最后一项与 $b=-L\tanh x$ 比较，
+则 $\re K\ge a/2$。否则 $|\im K|\ge a\sin\theta/2$。
+近 $w=0$ 有 $a\ge c_0|w|^2$，远处则有严格正下界。
+\par 因此第三壳稿第 6 节的截断证明可以用到 $w=0$ 附近。
+在辅助变量模长不超过 $C(1+H)$ 的部分，
+截断厚度可取 $c_1 a\sin\theta/(1+H)$，$c_1$ 足够小。
+每次固定阶求导只损失相应量的逆幂。
+在远部用因果表示的有限阶减除，取 $C$ 充分大即可。
+ 
+\newpage
+除以 $R_\pm$ 只引入有限点的有限阶极部和无穷远的幂损失。
+在 $w=0$ 附近到割线的距离至多是 $C'|w|^2$，
+也至多是 $C'\theta$，后者用同一 $x$ 的实边点作比较。
+一般情形该距离至多 $C'(1+H)\theta$，而 $H\le C'(1+|s|)$。
+在上边邻域以外 $\theta$ 和 $\sin\theta$ 可比。
+故清除内部极点后，增长至多为 $1+|s|$
+和到 $[T,\infty)$ 距离之倒数的多项式。
+映到下文单位圆盘后，这是 $(1-|z|)^{-1}$ 的固定幂界，
+也可直接用 $s=4Tz/(1+z)^2$ 与圆周点的差来验证。
+
+\section{任意能量的入、出向量}
+本节的波包结论本身无须 \eqref{nonres}。
+取 $A,M$ 的紧快度小矩形，两速度区间分开。
+以 $g,l$ 为两个光滑波包，$r$ 为共同实时间。
+用边界稿第 6 节的第一壳产生算子 $C_r(g)$，考察
+\[
+                   \Psi_r=C_r(g)|v,l\ra .
+\]
+\begin{lem}\label{hr}
+负、正实时间无穷的极限给平移等变的等距
+$I_{\rm in},I_{\rm out}$，每一等距包括两种速度次序。
+在该矩形的像上，在快度测度 $\dd\alpha\,\dd\eta/(2\pi)^2$ 下，
+归一化的 $Q_j$ 给乘子
+\[
+                        e^{-j\alpha}+c_j e^{-j\eta}.
+\]
+\end{lem}
+\begin{proof}
+先取 $M$ 波包在静止附近，$e_M(p)$ 在某个 $d_0<3$ 以下。
+按重建稿第 7 节有精确纯壳局部列，且能乘任意所需的光滑动量测试。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+
+\newpage
+\noindent\textbf{引理 \ref{hr} 的证明续。}
+对一般紧动量段，重建稿中的总能量上限 $d_i$ 改成
+$e_{d_i}(p)$，在稍大总动量紧段上工作。核对这一变化如下。
+\begin{enumerate}
+\item 所有保留的总能量仍有固定上界。用扩大后的单端动量平台，
+使各 $AY$ 段在 $h_Y\le e_{d_3}(p)$ 所需的动量都落在平台内部，
+按不变质量孤立 $A,Y$，再取充分小的格距。能量滤波的内平台允许依赖 $p$，
+在给定紧段上仍有严格余量。实物理总动量也用光滑平台并避免折叠。
+\item 第 2--5 节相位和除法只用总质量小于三，阈值次序在每个
+$p$ 上相同，严格分离在紧段上一致。极小点移动及源期望中的共同平移
+仍按第 6 节处理，光滑截止增加固定阶导数的有限代价。
+\item 第 7 节的有限覆盖在略大的紧段内作，或在圆上将所用平台
+向外光滑缩成零；后者在平台外的待逆算子为恒等。
+定自旋盘稠密性按相同质量快度输运。因此给定紧段上的纯原子列仍存在。
+\end{enumerate}
+为免将总能量与不变质量混淆，第一步中单端谱支撑不再要求能量小于二，
+只要求以质量小于二的孤立粒子作单端，用紧动量得到有限的能量代价。
+\par 对此列及第一场，用边界稿第 6 节和 \texttt{tripleq.tex}
+（荷稿）第 4 节的有序欧氏逼近。第一场的紧转移与任意紧能量输入间
+由外腿稿的能量型界给向量估计。先提出共同实时间平移，
+给两端加各自的自由相位。第二列在真空上是纯壳，
+所以其自由相位恰好抵消共同实时间平移在这条腿的作用。
+ 
+\newpage
+以 $n=\lceil |r|^{1/3}\rceil$ 截去第二列内部大于 $n$ 的位移，
+并将各有序间隔的光滑谱乘子按该次数展开，保留固定正时间。
+内部相对位移的快速尾及谱乘子的误差均为 $O_N(|r|^{-N})$。
+这里先在紧谱上用算子界估计内部尾，再在保留项上用欧氏时间展开。
+测试平移与微分的半范数代价至多多项式。
+自由波包在各速度组之外按非驻相位舍去，
+在剩余位置不同组之间距离至少 $c|r|$，
+欧氏展开系数 $e^{O(n)}$ 由组间的指数聚类吸收。
+\par 因此在平方范数主项可以恢复各自的乘子、位移及波包，
+在独立张量积中运算。对 $\partial_r\Psi_r$ 多出
+$\ii(H-e_1(p_1)-e_M(p_2))$，其中 $H$ 是总能量。
+在张量积主项为零，故导数范数任意幂下降。
+这给两个极限，普通内积的主项是自由内积。
+对不同矩形的交叉项按边界稿的速度细分，单独一端的分组真空值为零，
+交换配对的主项因质量不同为零。乘平移相位给交织。
+\par 最后按荷稿第 2--5 节，另以有限个有一次荷像的分离定自旋盘
+附紧谱测试逼近该纯壳单端。质量窗可缩到 $M$，固定紧动量。
+分解稿和低于三的谱输运给出七荷在此单端窗的有界性，
+所以单端误差及荷像误差可同时小于任意 $\epsilon>0$。
+用这些盘在分离位置作欧氏乘积得到图向量。
+在先固定 $\epsilon$ 再令 $|r|\to\infty$ 的顺序下，
+原列与图向量之差、一次荷像与自由乘子作用列之差的范数上极限均为
+$O_{g,l}(\epsilon)$。这是因为张量积中误差只在第二端，
+自由相位即使作用在很小的连续余量上仍为模一。
+以闭图取极限得结论。\hfill$\square$
+
+
+\newpage
+\section{下边和两种速度次序}
+仍取 $d=1+M$。对于物理快度差 $\alpha-\eta=u>0$，
+在外态静止系取 $\lambda=-\cosh u,\ p=-\sinh u$。
+这对应式 \eqref{res} 的正号和 $w=-u$。
+在 $b\ge b_*=L\tanh u$，分母实部至少 $1-1/\cosh u>0$。
+所以可能为零的辅助资料满足 $b<b_*$，
+在离开 $u=0$ 的紧段有一致余量。
+在动量上作偏移 $p\mapsto p+\ii h'$，
+同时取 $\lambda=-\sqrt{1+p^2}+\ii\epsilon$（根式也随动量改变），
+两种偏移在零处给分母虚部的导数
+\[
+                    2(b_*-b),\qquad 2(\cosh u+L).
+\]
+它们在可能的零点同为正。非零外快度时能量偏移变为未来类时，
+该处 $(\lambda-L,p-b)$ 过去类时，故同号。
+负快度差取另一空间偏移，仍用 $w=-|u|$，符号改为负。
+\par 沿动量作有限阶几乎解析延拓，
+用第 6 节同样的辅助截断得到 $O((h'+\epsilon)^{-N})$，
+取 $\bar\partial$ 误差为 $O((h')^{N+1})$。
+如第三壳稿第 7 节，Cauchy--Green 公式给分布边界
+\[
+ \lim_{\epsilon\downarrow0}(k_\epsilon^2-1)\RR_{XJ,\eta}(k_\epsilon)
+   =-2f_A\, (R_{\operatorname{sgn}u}F_{\operatorname{sgn}u})(-|u|+\ii0),
+ \qquad k_\epsilon=(-\cosh\alpha+\ii\epsilon,-\sinh\alpha).
+\]
+超前分解用下半带取值。式 \eqref{res} 在两个带的普通初始实段
+按同一动量相等。下半带以 $w\mapsto-w$ 写回上半带须把两符号交换，
+故超前侧对应 $|u|+\ii0$ 及 $-\operatorname{sgn}u$。
+ 
+\newpage
+\subsection{从带荷词回到原场}
+在紧矩形上按边界稿第 8 节用总动量测试 $\widehat H_0$。
+负频率排序在所取壳附近换成第一场的紧转移和平滑的
+$J(H_0)\Omega$。另一排序及被截掉的频率与所用壳分离，
+推迟时间截断的导数给快速下降，乘壳因子后余项消失。
+保留项为 $-2 f_A$ 乘
+\[
+       \epsilon\int_0^\infty e^{-\epsilon t}
+             \la\Psi_{-t},J(H_0)\Omega\ra\dd t
+\]
+及一阶小量，先在测试平台取一处计算。
+用引理 \ref{hr} 得到入射等距的伴随投影。
+对超前侧同理得到出射投影。
+\par 按对称性把 $J$ 中各荷逐个移给波包，
+得到相同的 $R_{\operatorname{sgn}u}(-|u|)$，超前侧是
+$R_{-\operatorname{sgn}u}(|u|)$，两者相等。
+这些运算只须对光滑紧能量截断后的真空向量施行。
+于是除有限个差快度外有
+\begin{align*}
+  I_{\rm in}^* X(H_0)\Omega
+       &=\widehat H_0(P_\alpha^A+P_\eta^M)\,
+                  F_{\operatorname{sgn}u}(-|u|+\ii0),\\
+  I_{\rm out}^* X(H_0)\Omega
+       &=\widehat H_0(P_\alpha^A+P_\eta^M)\,
+                  F_{-\operatorname{sgn}u}(|u|+\ii0).
+\end{align*}
+这里 $P_\theta^a=a(\cosh\theta,\sinh\theta)$。
+两种速度次序给同一岸的两个不同的值，不能在投影前相加。
+每一式局部为平方可积函数，先在离开有限例外点的开集取分布边界，
+下节处理这些点本身。
+
+
+\newpage
+\section{正谱界}\label{hardy}
+用 \texttt{visible5.tex} 第 6 节的两组词 $\wt_0,\wt_1$，
+各有 $49,71$ 项。写 $D_*=675\cdot81/8$，
+$A_0=b_*H_0-28G_0,\ A_1=G_1$，$b_*=(8/15)(11.00112+1/24)$，
+此处 $H_0$ 表示矩阵。取实矩阵 $Q_i\succeq0$，
+$\sum_i\Tr(Q_i A_i)\le1$，令 $y_\omega$ 表示第一壳的静止荷乘积。
+置
+\[
+ z=\frac{1-\sqrt{1-s/T}}{1+\sqrt{1-s/T}},\qquad
+ z=e^{\ii t}\ \text{时}\ V=\cos^2(t/2),\qquad \tau=s_0/T.
+\]
+以 $x_\pm$ 表示下式两根，按重数计，
+\[
+                 x^2-\left(1+\frac{1-M^2}{T}V\right)x+\frac VT=0 .
+\]
+对 $i=0,1$，依次定义
+\begin{align*}
+ U_i(x)&=\left(y_\omega\prod_{j\in\omega}
+       [x^j+c_jM^{-j}(1-x)^j]\right)_{\omega\in\wt_i},\\
+ W(x)&=\left(1-\frac{28V}{a_*^2T}\right)U_0(x)^{\mathsf t}Q_0U_0(x)
+         +\frac V{a_*^2T} U_1(x)^{\mathsf t}Q_1U_1(x),\\
+ Y(V)&=\frac{2 W(x_+) W(x_-)}{W(x_+)+W(x_-)},\qquad
+ \VV(t)=\frac{\sqrt V D_*\,2\pi M}{T\sqrt{1-\tau V}}Y(V).
+\end{align*}
+零分母处取零。则
+\begin{equation}\label{bound}
+        \int_{-\pi}^{\pi} \VV(t)|\ell(s(e^{\ii t}))|^2
+                                \frac{\dd t}{2\pi}\le1.
+\end{equation}
+确实，第一粒子占负光锥分量的比例为 $e^{-u}/(M+e^{-u})$，
+在两种速度次序上恰取所写两根。
+引理 \ref{hr} 给出 $U_i$。每一岸独立投影，
+从两快度换到总快度与差快度的行列式为一。
+
+\newpage
+于是如边界稿第 9 节及第三壳稿第 8 节，
+磁化质量测度的这一项是
+$|F|^2\dd u/(4\pi^2a_*\sqrt s)$ 在 $a_*\sqrt s$ 下的推前，
+$F$ 为该岸相应符号的值。
+乘 $D_* /(a_*\sqrt s)^3$，第一组另乘 $a_*^2s-28$，
+结合两组正矩阵不等式和
+$|\dd u/\dd t|=1/\sqrt{V(1-\tau V)}$，
+用
+\[
+         W(x_+)|a|^2+W(x_-)|b|^2\ge 2Y(V)|(a+b)/2|^2
+\]
+再对两岸平均就得到 \eqref{bound}。
+若两符号的值相等，上述 $Y$ 可换成两权重的算术平均。
+\subsection{圆盘函数}
+假设 $\VV$ 非恒零，取模平方为 $\VV$ 的外函数 $O$，
+以 $\mathcal B$ 表示覆盖 $\ell$ 的有限极点及其重数的 Blaschke 积。
+则有
+\[
+            \boxed{\displaystyle
+        \left\|O(z)\mathcal B(z)\,\frac{\ell(s(z))}{z}\right\|_{H^2}\le1 .}
+\]
+其中除以 $z$ 用了第 5 节的零点。
+$Y$ 是有界有理函数，故权重有界，对数可积。
+除有限点外外函数局部跨弧全纯。第 6 节的幂界给出圆盘函数的分布边界。
+按式 \eqref{bound}，除有限点外有范数不超过一的 $L^2$ 代表。
+差分布支撑在有限点，其负频系数为有限个多项式乘指数序列之和，
+同时必须平方可和。取多项式最高次，除以对应次数幂，
+模平方的 Cesàro 平均就等于各最高次系数模平方之和的极限值，故全为零。
+逐次降低次数得差分布为零。定理 \ref{main} 得证。\hfill$\square$
+\par 对 $M=F$，若不另行排除 \eqref{unknown} 中的七荷重合，
+第 4--5 节的部分区域与上边零点仍成立。
+这里也没有排除所有未知通道产生的额外孤立极点。
+\end{document}
+
+

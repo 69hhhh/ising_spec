@@ -1,0 +1,17 @@
+from bg_lp import *
+import inspect,sys
+code=inspect.getsource(run_lp).replace('95.','10.').replace('range(11)','range(1)')
+exec(code)
+src=src.replace('K=sum(l<=tail*1e4)','K0=sum(l<=tail*1e4)\n    K=min(K0,210)').replace('W[:K]@kernel(c,p[:K])','W[:K0]@kernel((l[:K0]+u[:K0])/2e4,p[:K0])').replace('W[K:]','W[K0:]').replace('l[K:]','l[K0:]')
+src=src.replace('np.linspace(-1.,1.,7)','np.linspace(-1.,1.,2)').replace('np.linspace(5.32729,5.33617,11)','np.linspace(5.32729,5.33617,5)').replace('np.arange(18)*np.pi/17','np.arange(10)*np.pi/9').replace(',18)',',10)').replace('.046)','.17)').replace('.045)','.19)').replace('.06)','.21)').replace('.019)','.08)').replace('.01):','.046):').replace('.08)))','.15)))')
+src=src.replace('1.e-5*(er+t','1.e-5*(er+t').replace('    def kernel','    cost*=eps\n    def kernel')
+exec(src)
+def run(m,cut,tag,h=.61,eps=1.,e=1.,top=1.):
+    global G1,G2,v1,v2
+    v1,v2=sig((cut-h,cut-h-.1))
+    from try8lp import G1,G2
+    print('PARAM',m,cut,eps,e,top,flush=True)
+    do(m,T=1.03+np.arange(16)*.16,nx=8,dx=.205,eps=eps,cut=cut,tail=cut-.54,top=top,pos=13.86,save='bgytest'+tag,Ewidth=e)
+if __name__=='__main__':
+ for i,(u,t,e) in enumerate([(1,1,1),(.2,.02,.01),(.2,.02,.05),(.1,.005,.01),(.02,.003,.01),(.05,.1,.03)]):
+    run(15.14,20.36,str(i),eps=u,e=e,top=t)

@@ -1,0 +1,291 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={两种粒子的计数与谱分解}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}两种粒子的计数与谱分解}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖三粒子稿和圆柱排除，待独立核查 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}两种粒子的计数与谱分解}\par
+\vspace{4pt}{\large 跨过第二粒子对的阈值，保留三个第一粒子的散射表示}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结论}
+取第一质量 $A=1$，$B=(1+\sqrt5)/2$。
+用 \texttt{tilt.tex} 的完整圆柱曲线排除，故取
+\[
+                     c=1.753,\qquad b_{\max}=2c=3.506.
+\]
+采用本目录产生列计数稿 \texttt{detector.tex}、两粒子表示稿
+\texttt{pairframe.tex}、三粒子稿 \texttt{triple.tex} 和荷稿
+\texttt{tripleq.tex} 的记号和研究输入。
+\begin{thm}\label{main}
+对任意 $b_*<b_{\max}$，质量 $0<\M\le b_*$ 的物理空间内只有有限多个
+有限重的点谱质量。余下部分为绝对连续谱，以下各项给出全部通道：
+\begin{enumerate}
+\item 两粒子无序对 $\{i,a\}$，其中 $i=A$ 或 $B$，
+$a\ge i$ 为物理原子，$i+a<b_*$，按 $a$ 的内部方向重复。
+相同质量用对称空间，不同质量保留两个速度次序。
+\item $AAA$，按带相位的置换投影取一次，条件为 $3<b_*$。
+\end{enumerate}
+各紧质量带和小总动量带上七个闭荷同时有界，
+在原子上同时对角化，在每个波算子给出的表示中为自由加法。
+\end{thm}
+确实，若两粒子都不属于前两种，则其质量和大于 $2c$。
+若三粒子有一个不属于第一种，质量和至少为 $2+B>2c$。
+这些算术约束只给通道候选。下面处理完备性，尤其是把
+$AB$ 列从两个方向检出时只计一次。
+
+\newpage
+\section{两套产生列}
+固定 $2B<b<2c$，$b_*<b$。取充分小的 $\epsilon>0$ 使
+\[
+     b<2c-6\epsilon,\quad c+2\epsilon<2(1-\epsilon),\quad
+     b+4\epsilon<2+B,\quad b+4\epsilon<4 .
+\]
+两种标号均使用同一个位置格 $\ell\mathbb Z$。
+对 $i=A,B$，用圆柱计数稿 \texttt{trace3.tex} 第 5 节的有界盘构造 $C^i_x$。
+在平面真空上其值为第 $i$ 壳的单位方向乘
+$\chi_i(p)\exp(\ii x\ell p)$，测度 $\mu(\dd p)=\ell\,\dd p/(2\pi)$。
+这里 $\chi_i$ 实偶光滑，在 $e_i(p)\le c$ 为一，支撑在 $e_i(p)<c+\epsilon$。
+第 $i$ 壳是单重的，均有磁化场的非零投影，
+故同一正弦逼近可在两壳上使用。
+谱差乘子支撑在
+\[
+                      i-\epsilon<\Delta E<c+\epsilon ,
+\]
+并取在相应单壳足够小的邻域。
+格距取到在所用紧盒内无动量折叠。
+可再减小 $\epsilon$ 或缩小乘子的质量支撑，避开其它真空谱。
+所有 $C^i_x$ 均在固定能量截断下使用。
+
+以 $\alpha=(i,x)$ 代替位置下标，记
+\[
+ T_r=\sum_{\alpha_1,\ldots,\alpha_r}
+ C_{\alpha_1}\cdots C_{\alpha_r}C_{\alpha_r}^*\cdots C_{\alpha_1}^*,
+ \qquad R=1-T_1+\tfrac12T_2-\tfrac16T_3 .
+\]
+同标号的产生与湮灭具有相同粒子种类。
+对不同标号，种类和位置都独立求和。
+故产生列计数稿引理 2 的连通分解、阶乘和树边求和完全保留。
+每次降低仍至少 $1-\epsilon$，出发能量在 $[0,b]$ 时两侧都至多三次。
+卷积对数 $Y$ 在固定盒中仍为 $O(L)$，且
+$\Tr\E_L(\dd E)R_L^2=\exp_* Y$ 在该区成立。
+
+\newpage
+\section{圆柱上的低能消去}
+对支撑在 $E<c-\epsilon/2$ 的光滑测试 $F$，置
+\[
+                   I_i(F)=L\int F(e_i(p))\,\frac{\dd p}{2\pi}.
+\]
+全部极限圆柱曲线在 $c$ 以下恰为单重的 $A,B$。
+由主稿第 6 节及 Poisson 公式，无插入部分的对数在该测试上为
+$I_A(F)+I_B(F)+O(L^{-\infty})$。这里用 $c<2(1-\epsilon)$，
+所以只有卷积对数的一次项。
+有插入部分亦只剩 $A_{10},A_{01},A_{11}$，沿用产生列计数稿的记号。
+
+写 $k^{ij}_{d,L}[F]=\la C^i_0\Omega_L,F(H_L)C^j_d\Omega_L\ra$。
+圆柱计数稿的真空比较给出其平面主项的周期化，
+\[
+      k^{ij}_{d}[F]=\delta_{ij}\int e^{\ii\ell dp}
+                              \chi_i^2(p) F(e_i(p))\dd\mu(p).
+\]
+误差对 $d$ 一致为 $O(L^{-\infty})$。
+一次降低后只能到真空。故 $A_{10}$ 和 $A_{01}$ 各为
+$(L/\ell)\sum_i k^{ii}_{0,L}[F]$，均等于上述无插入主项至快速误差。
+$A_{11}$ 的非连通分量也因支撑而消失。
+在出发间隔两端各降低一次得到两个真空间隔，因而
+\[
+ \begin{aligned}
+ A_{11}[F]
+   &=\frac L\ell\sum_{i,j}\sum_{d\bmod L/\ell}
+                k^{ij}_{d,L}[F] k^{ji}_{-d,L}[1]\\
+   &=\sum_{i=A,B} L\int \chi_i(p)^4 F(e_i(p))\frac{\dd p}{2\pi}
+                                  +O(L^{-\infty}).
+ \end{aligned}
+\]
+在第二个因子用能量平台代表 $1$ 即可。
+最后一式仍是两个 $I_i$ 的和至快速误差。
+系数为 $1-1-1+1$，故 $Y$ 在低段快速下降。
+其余对数取支撑 $E\ge c-2\epsilon$，两次卷积已在 $b$ 以上。
+得到 $\Tr f(H_L) R_L^2=O_f(L)$，$0\le f\in C_c^\infty((0,b))$。
+
+
+\newpage
+\section{平面不等式与两种输入}
+设 $\Pi$ 为 $(0,b)$ 内的紧能量窗。
+两次降低后能量 $<b-2+2\epsilon<B$，只可能是真空或第一壳。
+此带上 $\chi_A=1$，故两种列的单端平方和精确给出正能量恒等。
+三次降低后只可能是真空。
+记 $V_r$ 为按照全部标号的真空 $r$ 次产生的合成算子，
+仍有
+\[
+  \Pi R\Pi=\Pi(1-T_1+\tfrac12 V_2V_2^*+\tfrac13 V_3V_3^*)\Pi.
+\]
+有 $B$ 标号的三次真空产生在该输出窗为零。
+产生列计数稿第 5 至 7 节的 Schur 界、逐纤维的闭图及积分估计逐项适用，
+因为种类只有两个，固定平移下的快降常数可统一。
+故对几乎每个总格动量，$\Pi R\Pi$ 为 Hilbert--Schmidt 算子，且
+\begin{equation}\label{lower}
+                         \Pi\le \Pi R\Pi+\Pi T_1\Pi .
+\end{equation}
+
+一次降低后的正能量输入有以下两种：
+\[
+ \begin{array}{c|c|c}
+    \text{标号}&\text{输入上界}&\text{谱表示}\\ \hline
+    A& b-1+\epsilon<1+B&\text{有限重原子及 }AA\\
+    B& b-B+\epsilon<2&\text{有限重原子}.
+ \end{array}
+\]
+真空可另列。取 $b-1+\epsilon<d_0<d_1<d_2<d_3<1+B$，
+并用三粒子稿的 $\rho$ 和 $Y_y^a,Y_{yz}$。
+对第一行，两粒子表示稿仍可用 $C^A$ 作有序双列，
+因当 $e(p)+e(q)<d_3$ 时两个能量均小于 $B$。
+单端平台扩宽到 $c$，证明中的低能主项不变。
+第二行的谱可用第一行中相同的 $Y^a$ 及真空精确重建。
+在这一行还可给 $Y^a$ 加能量平台，
+在输入上界以前为一，严格支撑在 $2$ 以下，记作 $\widetilde Y^a$。
+
+\newpage
+\section{参照空间及物理列}
+每个物理原子先固定静止荷的公共正交标架。
+沿用三粒子稿的参照列。按不重复的无序对 $i\le a$ 排列，第一槽取 $i$。
+对 $i<a$ 保持全部有序动量，对 $i=a$ 取普通对称投影 $E$。
+相等情形只有 $AA,BB$。以 $e_{xy}=\exp(\ii\ell(xp+yq))$ 记，
+参照列为
+\[
+                r^{ia}_{xy}=e_{xy}\ (i<a),\qquad
+                r^{ii}_{xy}=\sqrt2 E e_{xy}.
+\]
+物理列一律用
+\[
+                     N^{ia}_{xy}=C^{i\prime}_x Y^a_y .
+\]
+这里 $C^{i\prime}$ 支撑在真空的单壳附近，单端平台在 $e_i\le d_0$ 为一，
+在 $e_i\ge d_1$ 为零，升能至少 $i-\epsilon$。
+用质量支撑分开其它谱，允许能量大于 $2$。
+$Y^a$ 的 $\rho$ 覆盖所有 $h_{ia}=e_i(p)+e_a(q)<b$ 的第二槽。
+两槽在真空上均为纯原子。
+三粒子列 $N^3$ 与参照列 $\sqrt6 E_3 e_{xyz}$ 按三粒子稿第 4 节，
+采用 $C^A$ 和原 $Y_{yz}$ 构造。$h_3<b$ 保证每一端 $e(p)<b-2<B$。
+
+对任意两列仍有三粒子稿引理 4 的快速误差等式
+\[
+      \la N_{\bf x}, F(H)N_{\bf y}\ra
+        =\la r_{\bf x}, F(h)r_{\bf y}\ra+O(D^{-\infty})
+\]
+对所有 $F\in C_c^\infty((0,b))$ 成立。
+确实，两个双列有两个远组时，只可能各组内均为同壳同方向的配对。
+按无序对取一次，异壳只有一种匹配，同壳有两种。
+三点与双列比较时，两点子列与任一端均正交。
+三点之间的比较和下标卷积不变。
+把同壳双列与三点列分别除以 $\sqrt2,\sqrt6$ 定义 $\mathcal J$，
+于是 $\mathcal J^*F(H)\mathcal J=F(h)P$ 模光滑核，$P$ 为相应投影直和。
+
+\newpage
+\section{从两种检出方向重建}
+取实 $f\in C_c^\infty((0,b))$。
+由第 4 节的两行输入及三粒子稿第 6 节的下框架界，
+$f(H)T_1 f(H)$ 被以下各类列的平方和乘固定常数控制，均在输出乘 $f(H)$：
+\[
+ \begin{array}{ll}
+      C^i_x\Omega &(i=A,B),\\
+      C^A_x Z_y,\quad C^A_x C^A_y C^A_z\Omega ,\\
+      C^B_x\widetilde Y^a_y .
+ \end{array}
+\]
+第一行在总动量纤维有限秩。第二行仍用三粒子稿的有界重建映射，
+双列改用 $C^{A\prime}$ 不影响分组，因为主项中第一槽在有效支撑上为一。
+新增的 $Ba$ 双列与第二行比较时，也有同一分组证明。
+单独的 $C^A_x$ 与两槽都不可能有非零单端配对。
+即使另一组中有 $B$ 原子，参照上的 $AB$ 已与 $Ba$ 正交。
+
+说明第三行。记 $u_x=\chi_B(p)\exp(\ii\ell xp)$，
+$v_y$ 为 $\widetilde Y^a_y$ 的单端系数。
+将这一列的参照系数选为
+\[
+  \begin{cases}
+       v_y\otimes u_x & a=A,\quad AB\text{ 段},\\
+       \sqrt2 E(u_x\otimes v_y)& a=B,\quad BB\text{ 段},\\
+       u_x\otimes v_y & a>B,\quad Ba\text{ 段}.
+  \end{cases}
+\]
+各段乘在 $\supp f$ 上为一的共同内平台。
+这给有界的系数映射 $D_B$。
+第三行的合成 $M_B$ 满足
+\[
+                  f(H)M_B=f(H)\mathcal J D_B+K_B ,
+\]
+其中 $K_B$ 在几乎每个总动量纤维为 Hilbert--Schmidt 算子。
+事实上，$\widetilde Y^a$ 可只用单端有界盘加截断，因其支撑严格低于 $2$。
+当 $|x-y|$ 大时，各参照向量的 Fourier 系数集中在相应两位置，
+按上述槽序或其对称化取值。
+
+
+\newpage
+对两物理列、两参照列及混合项分别用三粒子稿第 6 节的分组，
+把 $x,y$ 置于不同组。
+物理主项和参照主项均为 $u_x\otimes v_y$ 上的能量函数配对，
+$BB$ 交换项跨组而快速下降。$AB$ 的槽交换没有相位，
+因为此处比较的是远距离的局部列，按粒子种类固定槽的标记，
+不曾将任一双列改写成出射或入射波包。
+差的范数对 $|x-y|$ 快速下降。固定 $x=0$ 后平方求和，再分解共同平移，
+得到所称纤维估计。
+
+\section{完备性、阈值和荷}
+对略大内带取三粒子稿第 7 节的 $J_0$，$Q$ 为其像的正交补投影。
+Gram 式及上节重建使两种降低同时作用在 $f(H)Q$ 后为紧算子。
+由 \eqref{lower} 得 $f(H)Q$ 紧。
+参照空间增加的各段为一维相对动量段，
+阈值为 $\sqrt{(i+a)^2+p_{\rm tot}^2}$，极小点非退化。
+$BB$ 的对称投影在极小点两侧取偶函数。
+因此三粒子稿第 7 至 10 节的正交化、阈值差商、预解式和双向时间极限适用，
+其中允许若干阈值相同。唯一二维相对动量段仍是 $AAA$，
+其阈值处三次消失的证明不变。
+
+最后，在双列的分离波包上，两个原子质量都小于 $d_0<1+B$，
+故可用荷稿第 2 节的联合图范数逼近。
+$B$ 端可用磁化场乘单壳滤波精确实现；另一端若处在嵌入原子上，
+仍先固定单端精度，再取时间极限，最后令误差趋零。
+三点列沿用同一证明。各通道上得到乘子
+\[
+                  \sum_{\nu}q_{j,a_\nu}
+                 \left(\frac{e_{a_\nu}(p_\nu)-p_\nu}{a_\nu}\right)^j .
+\]
+有限重点谱用平面分解稿第 7 节。定理 \ref{main} 得证。
+\par\noindent\textbf{\color{rust}范围。}
+本篇未排除 $c$ 以上的未知原子，对应的静止荷仍应作为参数保留。
+上界 $2c$ 不包括等号。该谱分解本身不能证明一个给定质量有非零原子投影。
+\end{document}
+

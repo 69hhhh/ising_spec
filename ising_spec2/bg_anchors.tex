@@ -1,0 +1,451 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第二与第六质量的六个极点系数}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第二与第六质量的六个极点系数}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿的低谱分解与分离盘分析，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第二与第六质量的六个极点系数}\par
+\vspace{4pt}{\large 由固定盘融合求两个二阶项和四个一阶项}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\jj}{\mathcal J}
+\section{结果}
+使用 \texttt{bg\_angles}（实角表稿）和 \texttt{bg\_global} 的记号。
+以第一质量 $a_*$ 作单位，$\gamma=\pi/30,\ b=\ii\gamma$，
+$M_h$ 指动量 $M n_h$，$n_h=(\cos h\gamma,\sin h\gamma)$。
+置
+\[
+ A=1,\quad B=2\cos6\gamma,\quad C=2\cos\gamma,\quad D=2B\cos7\gamma,
+ \qquad F=2B\cos4\gamma,\quad G=BC .
+\]
+对中心化磁化场，$T_{ij}(\theta)$ 为实际快度归一的两腿矩阵元在正实欧氏角的值，
+$f_i$ 为单壳系数。固定方向如 \texttt{aac\_angles, bd\_local, bb\_g}，
+在 $F,G$ 只取所选反射偶单位向量。令
+\[
+ c_{ij}(h)=\res_{\theta=h\gamma}T_{ij},\qquad
+ c^{[2]}_{ij}(h)=\lim_{\theta\to h\gamma}(\theta-h\gamma)^2 T_{ij}(\theta)
+\]
+分别用于至多一阶、至多二阶处。留数变量始终为弧度。
+取 $S_j=S(jb),\ R_j=-\ii\res_{jb} S$，各用于正则点、极点。
+定义
+\begin{align*}
+ g&=\sqrt{R_{20}},&m&=\sqrt{R_{12}},& k&=\sqrt{R_2},& H&=m\sqrt{S_6},\\
+ X&=S_8 g k/m,& L&=k\sqrt{S_4},& N&=k^2\sqrt{S_{14}}/g,& t&=Xg/k,\\
+ z&=-\frac{L X S_8}{m S_4}.
+\end{align*}
+根号均为正根。这里 $X,H$ 表示系数，$N^2=-\ii\res_{2b}S_{BB}$。
+
+\newpage
+\begin{thm}\label{main}
+在本节所列研究输入下，
+\begin{align}
+ c_{BG}(29)&=-N f_B,&
+ c_{BG}(25)&=\frac{H X}{N} f_C,\notag\\
+ c_{BG}(23)&=H N\, T_{AB}(10\gamma),&
+ c_{BG}(21)&=\frac{t H m}{N}T_{AB}(0),\label{first}\\
+ c^{[2]}_{BG}(19)&=-N t z\, f_F,&
+ c^{[2]}_{BG}(13)&=\frac{N X z}{k}\, c_{AF}(4).\label{double}
+\end{align}
+$T_{AB}(0)$ 是从正角到平行的极限。
+\end{thm}
+在式 \eqref{double} 中取的是最高允许阶的系数，
+即使函数实际阶数较低也取这个极限。
+这些式子都不含待判定的 $c_{BG}(3)$。
+
+\subsection{研究输入}
+采用实角表稿及其输入，特别是 \texttt{aac\_angles}（第一、第五腿实角稿）
+第 2--6 节的一般盘、长弧与 Taylor 系数公式，
+\texttt{below5, bycount, bb\_phase} 的低谱分解、单重性与第二腿散射，
+\texttt{seven\_split, bbb\_fibers} 的分组定理与两手征操作，
+\texttt{bd\_local}（小角稿）、\texttt{bg\_dd} 的 $AB,BD,AD$ 构造。
+$AA,AB,AC$ 的常数和反向投影用
+\texttt{visible6, ac\_res, acf}。所有这些稿所列的前提也作为输入。
+尤其用 $A,B,C,D$ 单重以及 $D$ 以下无其它正质量原子。
+本文不假定一般的三粒子形状因子公理。
+
+记 $\BB^O$ 为分离盘商，$O$ 是输出盘，输入各施
+$(\Delta_i-M_i^2)/(-2)$，其余分割消去式除以相应壳上符号。
+写 $UV(h)\to d\,Y$ 表示任意固定盘在该正角差处
+至多简单，角留数为 $d\BB^O_Y$，右端方向用动量和。固定盘可不对称，
+反射构形用反射盘。取 $O$ 为磁化场小径向平滑时，右端为
+$d\,\phi(Y^2) f_Y$，$\phi$ 是可取为非零的平滑变换。
+
+\newpage
+\section{普通位置和换序}
+将融合对加上一条旁观腿。在长弧即旁观方向处于融合两方向的较大补弧时，
+仍可用上述箭头，右端再带旁观腿。这里用的三输入为
+$AAA,AAB,ABB,BBB$。前三条第一腿的情形及 $AA$ 融到 $B$ 后接一条 $B$
+的情形已由第一、第五腿实角稿与实角表稿处理。
+下面列出其余需用的普通位置，避免从固定盘公式直接跳到带旁观腿的式子。
+
+\subsection{三点收敛}
+令 $P(s)=s(s-1)(s-B^2)(s-C^2)$。除最后一行外输出只施 $P$，
+间隙 $j=2$。最后一行再消去 $AA$，得 $j=2.4<D$。
+下表是融合后的两腿，记为 $U_h,V_0$。其输入间隙为 $2,d$，
+其中 $d=2$ 对 $A,B,C$，$d=2.618$ 对 $D$，$d=1+C$ 对 $F$。
+取 $\alpha=(2+d-j)/2$。逐行有
+\[
+ |v|<\alpha,\qquad |U n_h-v|<2-\alpha,\qquad |V n_0+v|<d-\alpha .
+\]
+各余量大于 $.001$。这是三个位置差的指数分配。
+\[
+\begin{array}{c|c|c|c}
+ UV &h& v &\text{用途}\\\hline
+ AB&18&(-.81,.35)& AB(18),\ BB(24)\text{ 后接 }B\\
+ AB&24&(-.81,.35)& AB(24),\ AB(18)\text{ 后接 }A\\
+ AC&25&(-.995,0)& AB(14)\text{ 后接 }A\\
+ AD&27&(-1.2,.1)& AB(8)\text{ 后接 }A\\
+ BB&20&(-.81,.466)& BB(20)\text{ 后接 }B\\
+ BD&23&(-1.202,.45)& BB(14)\text{ 后接 }B\\
+ AF&26&(-1.28,.18)& BB(8)\text{ 后接 }A
+\end{array}
+\]
+另有 $AB(8)$ 后接 $B$，用小角稿第 5 节的 $BD(27)$。
+对 $AB$ 融合，旁观腿取与其中的 $B$ 反向；对 $BB$ 取与任一条反向。
+以上只需在相应开集的一般点取值。
+
+\newpage
+\subsection{为何可再积分}
+融合前的四点绝对收敛对 $AAB,BBB$ 取实角表稿第 4 节，
+对 $ABB$ 取小角稿第 5 节。两组使用同一输出操作。
+最后一行的 $AA$ 消去式在 $AF$ 上非恒零，因为
+$\sigma_7(F)/F^7\ne1$，当 $F$ 的负分量占主导时，
+$U_7/s^7$ 的极限与 $AA$ 不同。$U_7$ 为配平的正手征七次荷。
+其余各对分母在所取融合面上也可在一般点非零。
+
+在这些开集，固定旁观位置，把输出与旁观盘合为一盘。
+用第一、第五腿实角稿第 6 节的论证，融合对乘子保持完整，
+其余各对的正手征操作在融合两腿上换成符号，余下一部分作用于旁观腿。
+若融合面分母零阶为 $a$，则分子低于 $a-1$ 的系数为零，
+$a-1$ 阶为固定盘留数乘分母首项。可以补乘质量平方差使 $a\ge1$。
+固定位置时大盘近边的变更由单端壳微分消去。
+四点余量使每个系数可再积分；融合后三点余量使旁观腿操作可化为符号。
+融合前后的动量及七荷相同，故消去符号后就是所述长弧等式。
+这些普通位置只需正手征；与全商的比较在 $ABB$ 用小角稿正手征增乘，
+在其余情形用实角表稿第 4--5 节。沿长弧亚纯继续。
+普通位置的论证均在一般点完成，允许继续到所用乘子符号为零的点。
+
+\subsection{两种越过}
+设融合对从高角到低角为 $i,k$，旁观为 $l$。进入短弧，
+从低角一侧越过 $k$ 时，乘 $S_{lk}(\ii(\theta_l-\theta_k))$；
+从高角一侧越过 $i$ 时，乘
+$S_{il}(\ii(\theta_i-\theta_l))$，即反向差因子的倒数。
+这由相遇处正角支等于负角支乘 $S$ 得到，先在相遇邻域，
+再沿短弧用亚纯唯一性。融合后的相对角沿出发一侧继续，
+不要求固定盘本身反射对称。
+
+
+\newpage
+\section{从两条第一腿到两条第二腿}
+首先有
+\begin{align*}
+ AA(20)&\to-g A,&AA(12)&\to m B,&AA(2)&\to-k C,\\
+ AB(24)&\to m A,&AB(18)&\to-H B,&AB(8)&\to\kappa D,\\
+ AC(21)&\to(gm/k)B,&AC(3)&\to-L F .
+\end{align*}
+$AA,AC$ 用第一、第五腿实角稿第 5 节；
+$\kappa=-a_D\ne0$ 由小角稿给出。
+$AB(24),AB(18)$ 的输出可只用 $P$，见第 2 节。
+于是各留数只依赖目标单壳系数。确实，换成该壳系数相同的盘，
+差在施其余质量因子后仍有间隙二，去掉目标质量因子再分部积分即得零。
+用磁化平滑及 $f_A,f_B>0$ 标定，由 \texttt{visible6} 式 (4.2)
+及 $\partial_\theta s=-2B\sin\theta$ 得表中系数。
+一般盘用旋转 Fourier 分量及配平微分复原，
+如第一、第五腿实角稿第 5 节，因总质量非零。
+同理以下等式可旋转和反射。
+
+\subsection{三个中间系数}
+由下列三行依次得
+\begin{align}
+ AB(14)&\to X C,& AC(13)&\to-\frac{m\kappa}{k}D,&
+ AD(17)&\to-\frac{Xm}{k}D .\label{aux}
+\end{align}
+每次只剩两条相交简单极面，或由限制反推右端至多简单。
+把三条角按降序记为 $\alpha,\beta,\eta$。用两个邻差偏离目标的量作坐标；
+若用首尾差代替某一邻差，则它是两个邻差之和。
+在其中一条面上，另一差的增量恰为剩余正角差的增量。
+第一行从高侧进入短弧时，须同时计入换序因子。
+\begin{enumerate}
+ \item $A_{14},A_6,A_{-6}$。后两条先合为 $B_0$，得系数 $m$；
+ 首尾先合为 $A_4$，旁观 $A_6$ 从高侧进入，给 $S_8$。
+ 保持首尾差时，$\beta-\eta-12\gamma$ 就是旁观与 $A_4$ 的角差
+ 减去 $2\gamma$。故 $m X=(-g)S_8(-k)$。
+\end{enumerate}
+
+\newpage
+\begin{enumerate}[start=2]
+ \item $A_{13},A_1,A_{-1}$。后两条合为 $C_0$；前两条合为 $B_7$，
+ 与 $A_{-1}$ 差八，终点为 $D_4$。故 $(-k)c=m\kappa$。
+ 这里 $c$ 表示所求固定盘系数。
+ \item $A_{17},B_3,A_{-5}$。后两条合为 $D_0$；
+ 前两条合为 $C_8$，与 $A_{-5}$ 差十三。故
+ $\kappa c=X(-m\kappa/k)$。
+\end{enumerate}
+两条 $AAA$ 用 \texttt{f3\_all} 及一般盘复原。
+第三行用实角表稿第 3--5 节，另一对 $AA(22)$ 正则，
+$AD$ 的亚纯性用 \texttt{bg\_dd} 第 2 节。
+三个点的各对与总动量平方均非零，故清去相交的两个简单因子后全纯。
+
+\subsection{第二腿的表}
+写 $y=-\kappa X/k$。有
+\begin{equation}\label{btable}
+ \begin{aligned}
+ BB(24)&\to-H A,& BB(20)&\to t B,\\
+ BB(14)&\to y D,& BB(8)&\to z F,
+ \end{aligned}
+ \qquad c_{BB}(12)=-Hm\,T_{AB}(0).
+\end{equation}
+最后一个等式只取磁化盘，$T_{BB}$ 可等价地由该盘的商除以 $\phi$ 定义。
+考察 $B_h,A_6,A_{-6}$，设
+\[
+ r=\theta_2-\theta_3-12\gamma,\quad
+ p=\theta_1-\theta_2-(h-6)\gamma,\qquad q=p+r.
+\]
+沿 $r=0$ 取留数给 $m\BB^O_{BB}$。
+实角表稿第 6 节说明另一个简单因子为 $p$ 或 $q$，没有第三个因子。
+即使 $h=24$，首尾反向，因 $A\ne B$，该对动量平方仍不为零。
+在 $r=0$ 上，$p=q$ 都是余下角差的增量。
+
+\newpage
+对 $h=24,20,14$，另一因子为 $p$。先合前两腿，得到
+\[
+ \begin{array}{c|c|c|c}
+ h&\text{中间腿}&\text{与 } A_{-6}\text{ 的差}&\text{两步系数}\\\hline
+ 24&B_{18}&24&-H m\\
+ 20&C_{15}&21&X gm/k\\
+ 14&D_{11}&17&-\kappa Xm/k
+ \end{array}
+\]
+这些角差在 $p=0$ 上的增量都是 $r$，故最后一列除以 $m$ 即得。
+对 $h=8$ 先在 $q=0$ 上合首尾得 $C_3$。
+$A_6$ 从高侧进入，换序给
+\[
+         S_{AB}(2b)=S(8b)S(-4b)=S_8/S_4 .
+\]
+在 $q=0$ 上 $A_6$ 与 $C_3$ 的正差为 $3\gamma+r$，故
+$m z=X(S_8/S_4)(-L)$。
+
+对 $h=12$，在 $q=0$ 上首尾合为 $B_6$，旁观 $A_6$ 从低侧进入。
+此时换序给 $S(\ii(12\gamma+r))$，关于 $r$ 的留数为 $m^2$。
+余下角度为零。实角表稿的 $AB$ 表及 \texttt{phase} 第 3 节给出
+$T_{AB}(0)$ 有限；具体地，阈值处相位常数为零，
+$\Omega$ 为 $\sqrt{T-s}$ 的非零解析函数，商在阈值可去。
+因 $S_{AB}(0)=1$，两侧的值相同。于是
+$m c_{BB}(12)=-Hm^2T_{AB}(0)$。两侧平滑因子取同一总动量，已约去。
+这里出现 $S$ 的极点，不能用其普通函数值。
+
+\section{平行的第一、第二腿}
+还须在磁化盘上证明
+\begin{equation}\label{bd}
+              \kappa c_{BD}(5)=z\,c_{AF}(4)
+\end{equation}
+及 $BD(5)$ 至多简单。取 $A_3,B_3,B_{-5}$，总质量为 $r_7=BD$。
+小角稿中对特定点排除四条第一腿的检验不能直接使用，
+因为 $C_2+C_{-2}$ 的总质量就是 $r_7$，各荷也匹配静止值。
+
+\newpage
+\subsection{共同分母}
+以角差为两个复变量，在目标点附近，所有成对与总动量平方均非零。
+对 $ABB$ 用小角稿的各对乘子。第四端消去到 $1+2B$，
+对真空、原子、双粒子用正手征，对
+\[
+                       AAA,\quad AAB,\quad AAC,\quad AAAA
+\]
+用两手征。这已列全三、四粒子，因为 $C<D$，$2+D>1+2B$，
+$1+B+C>1+2B$。$AAC$ 的像包含在 $AAAA$ 的像内，
+用 $C_\theta=A_{\theta+1}+A_{\theta-1}$ 同时分裂动量与两组荷。
+这里下标仍以 $\gamma$ 为单位。$C$ 单重反射偶，故
+\texttt{bbb\_fibers}（三第二腿稿）第 2 节的有序围道论证也适用于 $C$。
+先施正手征乘积，后施两手征乘积；只在剩余的已知偶壳散射道上
+使用反射荷的对角作用。
+
+\begin{lem}\label{div}
+上述选择有非恒零分母。经过该点的共同零曲线只可能是
+两条角差为 $8\gamma$ 的直线。
+\end{lem}
+\begin{proof}
+各对的零点集合有限，平行的 $AB$ 不是强制零点，
+由实角表稿第 2 节的 $AA$ 最大公因式及单壳严格低于 $1+B$ 即知。
+若总分割在某曲线上强制为零，因各通道可独立选择因子，
+该曲线包含于某个通道的代数像闭包的逆像。
+对单壳和双粒子，直接用小角稿第 4 节的极点论证。
+该部分只用各对与总动量平方非零，未使用指定点的三、四粒子检验。
+单壳无曲线。双粒子时，该论证中最高两项的情形迫使
+一输入与一输出相消，余下两输入合为质量严格小于其质量和的单腿。
+最高三项情形同样给两输入合为一条输出，或总动量平方为零。
+因此必须有一对差固定，且不可能是平行的一对。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+
+\newpage
+\noindent\textbf{证明续。}
+对 $AAA,AAB,AAAA$ 的实际非零复分量解，把输出变号，
+由 \texttt{seven\_split} 定理 1，至多七条腿可分成独立约消的组，
+每组内的比值只有有限种。确实沿曲线在函数域有限扩张取解，
+对有非常数比的组再分，直到组内比值固定。
+若三条输入各在不同组，每个 $B$ 至少需要一个 $B$ 或两个 $A$，
+而输入 $A$ 至少要占一个输出。这在三种输出中均不可能。
+所以至少两条输入在同一组。三条都在一起则两个输入比都固定，
+不成曲线。
+若固定的恰是平行 $AB$，剩余的 $B$ 仍须一个 $B$ 或两个 $A$。
+故平行对至多有两个输出可用，有两个时只能是 $AA$。
+单个 $A,B$ 的质量不符，两个 $A$ 被上述最大公因式排除。
+
+对像的边界，三第二腿稿第 4 节的紧化论证只涉及输出本身。
+三输出有分量逃逸时，剩一条并保留动量和第七荷。
+四个 $A$ 有三项最高时也一样；两项最高时只剩 $AA$，
+保留动量和直至二十三次的正次荷。只有趋零而无发散时交换手征，
+对输入亦取倒分量。
+前一种用单壳论证，后一种仍用小角稿的四项论证，具体地将一输出
+归一化，余下 $A,B,B,A$。三个最高项只用到 $7,11,13,17,19$。
+两个最高项时以 $23$ 代 $29$，
+在余项有界后相反对之和为 $O(P_0^{-22})$，$P_0$ 为最高尺度，
+乘其它五个至多一次增长的和仍趋零。因此有恒相反对。
+由此边界也只能给非平行的固定角差。
+这些限制也排除某一通道覆盖整个输入像，因否则可取一般过点曲线。
+证毕。\hfill$\square$
+
+\newpage
+\subsection{与正手征商的比较}
+四点收敛及相遇界用小角稿第 5 节，输入各间隙二，各对及第四端
+均用相应质量之和。两手征只在第四端，故相遇时另一组仍按固定盘估计。
+现在证明所得商就是小角稿的正手征商。
+保持平行附近的 $AB$ 一对使用完整乘子，先取其两方向稍分开，
+总向量平行于 $e=(1,0)$，第三条 $B$ 取 $-e$ 方向。
+其它各对和总输出只用 $P$。按实角表稿第 4 节两列投影，
+所选一对的两投影和均为该对动量和的模，严格小于 $1+B$。
+其它割在分开之前已严格小于二，因为其模只可能为
+$0,1,B,B-1$。故有开集。
+在这个开集，按该稿同节的有序操作比较，逐圈用总 Ward 等式，
+最外圈在所选一对上作为共同操作，保持其质量消去；
+固定旁观位置，在该对反向附近先化为符号，再在双输入商上延伸回此开集。
+因而两种第四端乘子均给同一个只用 $P$ 的商。
+取两种分开次序，再由各自互异角区域上的亚纯唯一性完成比较。
+这一步没有要求两种手征在未知壳上对易。
+
+正手征商给出相遇处的局部换序，$S_{AB}(0)=1$ 且在零附近全纯非零。
+引理 \ref{div} 可用于两侧拼接的商，因为相遇平行面本身有一般点
+分母非零，另两条面在相遇面外已有比较。
+令
+\[
+ p=\theta_A-\theta_{B'}-8\gamma,\qquad
+ r=\theta_B-\theta_{B'}-8\gamma,\qquad B'=B_{-5}.
+\]
+在 $p=0$ 的一般点，$B$ 位于长弧时，留数为
+$\kappa\BB^O_{BD}$，由小角稿第 5 节。
+在 $r=0$ 的一般点，$A$ 位于长弧时，第 2 节及式 \eqref{btable}
+给 $z\BB^O_{AF}$。各自沿面至多简单。
+
+\newpage
+用相遇处的可逆因子把两支转到同一局部亚纯函数。
+乘 $pr$ 后，由引理 \ref{div} 和 Hartogs 定理在交点全纯。
+取 $p=0$ 的留数时，合成腿为 $D_{-2}$，
+旁观腿 $B$ 从高侧来，剩余正角差为 $5\gamma+r$。
+取 $r=0$ 的留数时合成 $F_{-1}$，旁观 $A$ 也从高侧来，
+剩余正角差为 $4\gamma+p$。
+两支换序因子在交点为一，故两重系数相等，$BD(5)$ 至多简单，
+并得式 \eqref{bd}。对磁化平滑盘，$BD$ 的商除以 $\phi$ 即此处
+$T_{BD}$ 的定义，不需要它在全割面上的表示。
+反射偶性给反向角的相同取值。
+
+\section{三条第二腿限制到第六腿}
+用三条腿 $B_h,B_1,B_{-1}$，按此顺序记
+\[
+ r=\theta_2-\theta_3-2\gamma,\qquad
+ p=\theta_1-\theta_2-(h-1)\gamma,\qquad q=p+r .
+\]
+在交点邻域取磁化平滑盘，整个三腿商除以共同的非零平滑变换，
+记为 $\mathcal U$。实角表稿第 5、7 节给
+\[
+            \res_{r=0}\mathcal U=-N\,T_{BG}(h\gamma+p).
+\]
+其 $29$ 处的系数已在该稿第 2 节由两端投影给出，避免了相反对。
+其余各点的额外可能简单极面如下，表内数字为对应的 $BB$ 角差标号。
+\[
+ \begin{array}{c|ccccc}
+ h&25&23&21&19&13\\\hline
+ p=0&24&-&20&18&12\\
+ q=0&-&24&-&20&14
+ \end{array}
+\]
+在同一点出现两条额外极面时，三因子仅有两个独立变量。
+
+\newpage
+\subsection{一阶项}
+$h=25,21$ 取 $p=0$，前两腿分别合为 $A_{13},B_{11}$，
+与末腿的角差分别为 $14\gamma+r,12\gamma+r$。故由式 \eqref{btable}
+\[
+ -N c_{BG}(25)=-H X f_C,\qquad
+ -N c_{BG}(21)=t\,(-Hm)\,T_{AB}(0).
+\]
+$h=23$ 取 $q=0$，首尾合为 $A_{11}$，旁观 $B_1$ 从低侧越过末腿，
+产生
+\[
+                 S_{BB}(\ii(2\gamma+r))=\frac{N^2}{r}+O(1).
+\]
+剩余正角差为 $10\gamma-r$，$AB(10)$ 正则。
+由此 $-N c_{BG}(23)=-H N^2 T_{AB}(10\gamma)$。
+这些比较分别用 $rp$ 和 $rq$ 乘原商后取值。
+
+\subsection{二阶项}
+$h=19,13$，$K_0=(rpq\,\mathcal U)(0,0)$ 存在。
+在 $r=0$ 有 $p=q$，所以 $K_0=-N c^{[2]}_{BG}(h)$。
+在 $q=0$ 有 $p=-r$，此时先合首尾分别给 $B_9,D_6$，
+旁观腿仍从低侧越过末腿。于是
+\[
+ K_0=\lim_{r\to0}(-r^2)S_{BB}(\ii(2\gamma+r))
+ \begin{cases}
+          t T_{BB}(8\gamma-r),&h=19,\\
+          y T_{BD}(5\gamma-r),&h=13 .
+ \end{cases}
+\]
+另一个负号来自角差的增量为 $-r$，所以
+\[
+ K_0=N^2
+ \begin{cases}
+     t z f_F,&h=19,\\
+     y z\, c_{AF}(4)/\kappa,&h=13.
+ \end{cases}
+\]
+用 $y=-\kappa X/k$ 即得式 \eqref{double}，定理得证。\hfill$\square$
+
+\par \texttt{python -B bg\_anchors.py} 在分圆域复核融合方向、两手征荷、
+各相交面的标号，并以实球复核第 2 节的严格余量。固定盘提升、分母比较
+和相遇等式是解析论证，未由此程序验证。
+\end{document}
+
+

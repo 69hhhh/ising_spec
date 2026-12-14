@@ -1,0 +1,591 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{143255}\definecolor{teal}{HTML}{00675E}
+\usepackage[unicode,colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal,pdftitle={联合守恒荷与混合三点留数}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{navy},beforeskip=.95em,afterskip=.45em},subsection={format=\normalsize\bfseries\color{teal},beforeskip=.75em,afterskip=.28em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{navy}联合守恒荷与混合三点留数}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\newcommand{\F}{\mathcal F}\newcommand{\HH}{\mathcal H}
+\newcommand{\ve}{\varepsilon}\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.18em}
+\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+
+
+\newcommand{\cD}{\mathcal D}\newcommand{\cR}{\mathcal R}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\ph}{\mathrm{ph}}
+\begin{document}
+{\color{teal}\small\bfseries 第二质量比研究补稿 \quad / \quad 计算机辅助论证，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{navy}联合守恒荷与混合三点留数}\par
+\vspace{4pt}{\large 第四十层的二点谱约束，单个极点的误差界与两个极点的精确消元}\par
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\pp}{\varphi}
+\newcommand{\trp}{^{\mathsf t}}
+\newcommand{\one}{\mathbf 1}
+\section{一个新的充分条件}
+沿用 \cite{P,C,H,Q,M,W,I} 的平面、局部场和有限比较输入。取 $h=9/(2\pi)$，记
+\[
+ A=m_1,\quad B=m_2,\quad u=B/A,\quad \pp=(1+\sqrt5)/2,\quad v_*=2\cos(\pi/30).
+\]
+固定前两腿为 $A,B$ 的磁化三点双壳函数，令 $\mathcal P$ 为在第三腿不变量
+$0\le s<4A^2$ 上有极点的质量 $\sqrt s$ 的集合。按 \cite{M,W}，
+$\mathcal P\subset\{A,B,C\}$，其中 $C$ 代表唯一可能的额外极点，若有则
+$1.9778<C/A<1.993$。这并不限制不产生该极点的其它质量。
+\begin{thm}\label{exact}
+若 $B\in\mathcal P$ 且 $\mathcal P$ 至少有两个元素，则
+\[
+ \boxed{\frac{m_2}{m_1}=2\cos\frac\pi5=\frac{1+\sqrt5}{2}.}
+\]
+其中若 $C\in\mathcal P$，还有 $C/A=v_*$。
+\end{thm}
+新增的情形是 $B,C\in\mathcal P$。在这种情形中无需检验 $AA$ 与 $C$ 的耦合，
+也可允许 $C$ 壳有重数。证明将使用第七阶和第十一阶的 Ward 等式。
+\begin{thm}\label{numeric}
+对单个极点，有以下三个独立推论。
+\[
+\begin{array}{c|cc}
+ \text{前提} & |u-\pp|\ \text{上界} & |C/A-v_*|\ \text{上界}\\\hline
+ A\in\mathcal P&1.03\cdot10^{-8}&\text{不涉及}\\
+ B\in\mathcal P&3.90\cdot10^{-10}&\text{不涉及}\\
+ C\in\mathcal P&1.05\cdot10^{-8}&2.08\cdot10^{-9}
+\end{array}
+\]
+\end{thm}
+\noindent 本稿尚未证明 $\mathcal P$ 非空。定理 \ref{numeric} 的有限精度结论不能替代定理 \ref{exact} 的精确等式。
+
+\newpage
+\section{无需极点假设的荷估计}\label{intro}
+令 $\calS=\{7,11,13,17,19,23,29\}$。按 \cite{C} 第 7 节及其有理证书选每个 $J_{s+1}$。
+对 $M=A,B$，在壳上将 $Q_s$ 的乘子写成 $q_{s,M}e^{-s\theta}$，并令
+\[
+ R_{s,M}=q_{s,M}/M^s.
+\]
+这里 $E=M\cosh\theta$，$p=M\sinh\theta$，$\partial$ 的乘子为 $-Me^{-\theta}/2$。
+\begin{thm}\label{charges}
+对所有 $s\in\calS$，$R_{s,A}$ 和 $R_{s,B}$ 均非零，且
+\[
+ \boxed{\left|\frac{R_{s,B}}{R_{s,A}}\frac{\pp^s}{2\cos(s\pi/5)}-1\right|<.0024 .}
+\]
+这组结论只使用二点谱、前稿的计数和局部荷作用。
+\end{thm}
+这里的 $\pp$ 只用作比较中心。特别地，定理 \ref{charges} 没有将
+$q_{s,B}/q_{s,A}$ 预先设为 $2\cos(s\pi/5)$。
+
+\subsection{谱的输入}
+由 \cite{W} 第 1、6 节和 \cite{I} 第 2 节，
+\begin{align}
+ &5.32729<A<5.33658,\quad 8.583<B<8.63702,\quad 1.6083<u<1.6213,\label{ub}\\
+ &|R_{7,A}-.72478146|<.00000148,\qquad |R_{7,B}+.01542786|<.00000080,\label{seven}\\
+ &.0212850<-R_{7,B}/R_{7,A}<.02128745 .\notag
+\end{align}
+以 $T=L_{-2}\Omega$ 的正质量测度归一化为概率，两个原子的概率下界取为
+\begin{equation}\label{weights}
+ p_A>p=.929895,\qquad p_B>q=.0207 .
+\end{equation}
+第一式由 \cite{I} 中的分解得到，具体地
+\[
+ \sqrt{p_A}>.9716\sqrt{.99781}-.133\sqrt{.00219}
+ -.1962\sqrt{1.04\cdot10^{-11}}-10^{-8}>\sqrt p .
+\]
+第二式直接用 \cite{W}。这两个原子在本文所用的局部场族内各只有一个方向。
+同一族中质量不超过 $9.11$ 的正质量方向已由这两个穷尽。
+
+\newpage
+\section{联合单项式与临界正矩阵}\label{gram}
+对纯手征真空后裔 $W$ 记
+\[
+ \mathcal D_s W=\Res_{z=0}Y(J_{s+1},z)W,\qquad \mathcal V_s W=-2^{-s}\mathcal D_s W .
+\]
+在 \cite{Q} 第 2、3 节中把 $7$ 换成任意 $s\in\calS$，有
+$Q_s W_h=(\mathcal D_s W)_h$，此式在正时间的物理向量上成立。
+以下列明推广时所需的估计。
+\begin{itemize}[leftmargin=1.6em]
+\item 若 $W$ 的级数为 $n$，取 $D_0=\max(n,s+1)$，局部逼近阶数 $L>24D_0$。
+$K$ 的量纲为 $s-1+1/8<s+1$。故在固定小围道上，
+两级逼近之差的物理平方范数仍为 $O(2^{-(L-4D_0)j})$。
+依 \cite{C} 的对称性和闭图逼近，围道等于 $Q_s W_h$。
+\item 缩小至半径 $r$ 后，$J$ 项提出 $r^{-n-s}$，$K$ 项相对多出 $hr^{15/8}$。
+二者均投到自旋 $n+s$。共同大圆上的双插入比较只用到 $D_0,L$，
+在场强 $\lambda=hr^{15/8}$ 的误差是 $O(\lambda^{2/5})$。
+径向传递放大至多 $O(r^{-1/8})$，净误差为 $O(r^{5/8})$。
+零场项为 $\mathcal D_s W$。这也适用于奇数级的中间后裔。
+\item 在紧快度段上，由壳的单重性和闭图性，\cite{Q} 第 4 节的乘子结论适用于每个 $Q_s$。
+对任意固定的手征 $W$ 因此有
+\[
+ \mathsf E_M(\mathcal V_s W)_h=R_{s,M}\,\mathsf E_M\partial^s W_h .
+\]
+负号来自 $s$ 为奇数。这里先对每个插入使用一次闭图等式，再在壳上迭代标量乘子。
+\end{itemize}
+不要求不同的闭算子在整个物理空间上强交换。
+下文每个词固定一种次序。迭代后仍是有限级的手征后裔，所以每一步的定义域由上面同一论证给出。
+
+\newpage
+\subsection{四十九个同级向量}
+记 $\mathcal W$ 为由 $\calS$ 的元素组成的非降词 $a=(s_1,\ldots,s_j)$，
+要求 $|a|=\sum s_i\le38$，并含空词 $0$。取
+\[
+ W_a=L_{-1}^{38-|a|}\mathcal V_{s_1}\cdots\mathcal V_{s_j}T,\qquad
+ G^0_{ab}=
+ \frac{\displaystyle\sum_{l=0}^{40}\frac{\langle L_1^l W_a,L_1^l W_b\rangle}{(l!)^2}}
+ {\displaystyle\sum_{l=0}^{40}\frac{\|L_1^l W_0\|^2}{(l!)^2}}.
+\]
+取有理缩放
+\[
+ \tau_7=.72478146,\qquad \tau_s=G^0_{0,(s)}/.944\quad(s\ne7),\qquad
+ \tau_a=\prod_{s\in a}\tau_s .
+\]
+各 $\tau_s\ne0$。置
+\[
+ G_{ab}=\frac{G^0_{ab}}{\tau_a\tau_b},\qquad
+ x_{s,M}=\frac{R_{s,M}}{\tau_s},\qquad (y_M)_a=\prod_{s\in a}x_{s,M}.
+\]
+空积为一。$G$ 的逆在区间计算中存在，且 $G_{00}=1$。
+\begin{lem}\label{ell}
+有同时的正矩阵不等式
+\[
+ G\succeq p_A y_A y_A\trp + p_B y_B y_B\trp .
+\]
+\end{lem}
+\begin{proof}
+由 \cite{H} 第 2、3 节，$G$ 是第 40 级上述向量的总质量矩阵，已除去空词的平方长度及各自缩放。
+由 \cite{Q} 第 5 节导数嵌入，$W_0$ 的质量概率与 $T$ 一致；
+这是因为 $\partial^{38}$ 的平方模带来 $(m/2)^{76}e^{-76\theta}$，
+在恢复第 40 级的质量测度时，$m$ 和快度两项同时消去。
+前页的乘子迭代说明 $M$ 壳上的每个归一化投影正是空词投影乘以 $(y_M)_a$。
+取矩阵测度的两个原子后其余部分仍半正定。
+\end{proof}
+
+
+\newpage
+\subsection{有限有理矩阵的计算}
+按 \cite{C} 的 Clifford 基，用整数 $4L_{-k}$，正指标取转置。
+为便于独立实现，下面给出 \texttt{fusion\_gram.py} 对一般 Virasoro 词作用的两个递推。
+作用在 $T$ 上时，态场的斜对称性给出
+\begin{equation}\label{skew}
+ \mathcal V_s T=2^{-s}\sum_{j=-1}^{s+1}\frac{(-1)^{j+1}}{(j+1)!}
+ L_{-1}^{j+1}L_j J_{s+1}.
+\end{equation}
+确实，将 $e^{zL_{-1}}Y(T,-z)J_{s+1}$ 取留数，再乘 $-2^{-s}$ 即得。
+对一般输入，用 $Y_{m,n}(v)$ 记 $Y(v,1)$ 的输入第 $n$ 级、输出第 $m$ 级块。
+证书中的词只有 $L_{-1},L_{-2}$，分别用
+\begin{align}
+ Y_{m,n}(L_{-1}v)&=(m-n-\deg v)Y_{m,n}(v),\\
+ Y_{m,n}(L_{-2}v)&=\sum_{k=2}^{m}L_{-k}Y_{m-k,n}(v)
+ +\sum_{k=-1}^n Y_{m,n-k}(v)L_k .
+\end{align}
+末式是 $T$ 的正规排序公式。在 $J_{s+1}$ 上取 $m=n+s$ 恰是所需留数。
+程序直接作用在整数列向量上，$L_{-1}$ 连串给出下降阶乘。
+第 40 级的 Clifford 基维数为 $784$，$\#\mathcal W=49$。
+临界平面内积的 $l$ 项用 $(40!/l!)^2\,4^{2(40-l)}$ 乘以 $(4L_1)^l$ 后的整数内积，
+再统一约去公共因子及各列分母。
+有两个与 \cite{Q} 相同的有理数校验
+\[
+ G^0_{0,(7)}=\frac{15773}{23040},\qquad
+ G^0_{(7),(7)}=\frac{25107941039}{50606899200}.
+\]
+本计算不对第 40 级以上的场作截断近似。引理 \ref{ell} 是总质量测度在这 49 个确切检验向量上的限制。
+
+\newpage
+\section{利用第七阶的近似值约束其余各阶}\label{linear}
+对一条质量壳简记 $y=y_M$，$x_{7,M}=r+t$，该壳概率下界记为 $p_0$。
+以 $e_a$ 为 $\mathcal W$ 的坐标向量。矩阵 $C_r,L$ 的首行分别为 $e_0\trp,0$，
+以后每个以 $7$ 开头的词 $a=(7,b)$ 各给一行
+\[
+ (C_r)_a=e_a\trp-r e_b\trp,\qquad L_a=e_b\trp.
+\]
+共有 28 行。记 $e$ 是 28 维空间的首坐标向量，则 $C_r y=e+tLy$。
+定义
+\begin{align*}
+ V&=GC_r\trp(C_rGC_r\trp)^{-1},& H&=VL,\\
+ R&=G-VC_r G,& c&=Ve,\qquad d=Hc .
+\end{align*}
+这里的 $R$ 是矩阵。令 $\eta=(I-VC_r)y$，于是
+\begin{equation}\label{linearid}
+ y=c+tHy+\eta,\qquad
+ \eta\eta\trp\preceq (p_0^{-1}-1)R .
+\end{equation}
+为证不等式，取任一行向量 $a$，则 $a(I-VC_r)$ 在 $G$ 内积中垂直于 $C_r$ 的全部行，
+尤其垂直于 $e_0\trp$。两行在 $G$ 上的 Gram 矩阵为
+$\operatorname{diag}(1,aRa\trp)$。引理 \ref{ell} 说明从中减去
+$p_0(1,a\eta)\trp(1,a\eta)$ 后仍半正定。取行列式即得。
+
+\subsection{第一条壳}
+取 $r=1,\ p_0=p,\ T_0=2.1\cdot10^{-6}$，由 \eqref{seven} 有 $|t|<T_0$。
+对矩阵或向量的 $|\cdot|$ 按元素取绝对值，$\|\cdot\|_\infty$ 是向量最大范数和相应的矩阵行和范数。
+从 \eqref{linearid} 得
+\[
+ \zeta=y_A-c-td=\eta+t^2 Hd+tH\zeta .
+\]
+按有理矩阵或区间数计算 $\|H\|_\infty<408$，故 $T_0\|H\|_\infty<1$。
+这里保留 $t$ 为同一个未知数，这一点会用于三点极点的比较。
+
+\newpage
+具体地，设
+\begin{equation}\label{firsterr}
+ b_i=\sqrt{(1/p-1)R_{ii}}+T_0^2|(Hd)_i|,\quad
+ E=b+T_0|H|\one\frac{\|b\|_\infty}{1-T_0\|H\|_\infty}.
+\end{equation}
+先估计 $\|\zeta\|_\infty$，再代回逐坐标估计，得到
+\[
+ y_A=c+td+\zeta,\qquad |\zeta_i|\le E_i,\qquad \max E_i<6.71\cdot 10^{-11}.
+\]
+对单字坐标有 $c_{(s)}-T_0|d_{(s)}|-E_{(s)}>.9989$，尤其没有一个 $R_{s,A}$ 为零。
+
+\subsection{第二条壳}
+取 $r=-.01542786/.72478146,\ p_0=q,\ T_1=1.11\cdot10^{-6}$，$|t|<T_1$。
+本小节内 $H,c,d,R$ 均按这个 $r$ 取值。由 \eqref{linearid} 只展开两次
+\[
+ y_B=c+td+\eta+tH\eta+t^2H^2y_B .
+\]
+无需 $T_1\|H\|_\infty<1$。由引理 \ref{ell} 及 \eqref{linearid}，
+置 $U=HRH\trp$，$Z=H^2G(H^2)\trp$，就有
+\[
+ |(y_B-c-td)_i|\le
+ \sqrt{R_{ii}/q}+T_1\sqrt{U_{ii}/q}+T_1^2\sqrt{Z_{ii}/q}.
+\]
+将两组单字区间相除，公共的 $\tau_s$ 相消，得到定理 \ref{charges}。
+下表给出该定理左端的逐项上界。
+\begin{center}
+\begin{tabular}{cccccccc}
+\toprule
+$s$&7&11&13&17&19&23&29\\\midrule
+上界&.000055&.001965&.001936&.002243&.001707&.001646&.001840\\
+\bottomrule
+\end{tabular}
+\end{center}
+以下恢复 $c,d,E,t$ 为第一条壳的量。
+单字界已能保证各次消元中的非零性。若要利用全部约束，则还需保留 $G$ 的非对角元和多字列。
+
+\newpage
+\section{混合留数的相容性}\label{poly}
+只需对每个荷单独作三点 Ward 替换。按 \cite{M} 第 2 至 4 节和 \cite{J} 第 2 至 4 节，
+每条腿施加消去 $b<2A$ 以下质量的多项式后，三点函数具有半周长衰减。
+改用 $s\in\calS$ 时，所有局部近似物仍只有有限阶。取逼近阶数高于所需量纲和导数阶，
+截断误差仍可任意指数小，半周长估计用的谱锥和重合区的分部积分不变。
+在质量 $M$ 的第三腿用 $(-2\bar\partial/M)^s Q_s$ 标量化。
+该操作给出有限维厄米矩阵，其证明仍是先在紧快度段上使用对称性，再取局部多项式逼近。
+不需要这个空间对所有荷有同时选定的本征基。
+
+设 $M\in\mathcal P$，两条入腿与合向量的夹角分别为 $\alpha,\beta$，故
+\[
+ A e^{\ii\alpha}+B e^{-\ii\beta}=M,\quad
+ u=\frac{\sin\alpha}{\sin\beta},\quad
+ \frac MA=\frac{\sin(\alpha+\beta)}{\sin\beta}.
+\]
+非零留数给出上述厄米矩阵的非零左本征向量，所对应的特征值是
+$q_{s,A}e^{\ii s\alpha}+q_{s,B}e^{-\ii s\beta}$。它必须为实数，因而
+\begin{equation}\label{sine}
+ q_{s,A}\sin(s\alpha)=q_{s,B}\sin(s\beta).
+\end{equation}
+若 $M=A$ 或 $B$，等长两腿还直接给出
+\begin{align}
+ A\in\mathcal P&\ \Longrightarrow\
+ q_{s,B}=2T_s(u/2)q_{s,A},\label{aab}\\
+ B\in\mathcal P&\ \Longrightarrow\
+ q_{s,A}=2T_s(1/(2u))q_{s,B},\label{bba}
+\end{align}
+其中 $T_s(\cos t)=\cos(st)$。由两壳单重性，反向选第三腿不改变此处的非零条件。
+若 $A,B$ 同在，用 $s=7$ 消元就得到
+\[
+ (X-1)^2(X^2-3X+1)(X^2-4X+1)=0,\qquad X=u^2.
+\]
+由 \eqref{ub} 得 $X=(3+\sqrt5)/2$，即 $u=\pp$。
+
+\newpage
+\subsection{由第二和第三个候选极点消元}\label{elim}
+设 $B,C\in\mathcal P$。仍用 $X=u^2$，置 $Y=(C/A)^2$。引入多项式
+\begin{align*}
+ P_s(a,b)&=\sum_{j=0}^{(s-1)/2}(-1)^j\binom{s-1-j}{j}a^{s-1-2j}b^j,\\
+ f_s&=P_s(Y+1-X,Y),\qquad g_s=P_s(Y-1+X,XY),\\
+ b_s(X)&=2u^s T_s(1/(2u)).
+\end{align*}
+取 $z=(A/C)e^{\ii\alpha}$，有 $Yz+Y\bar z=Y+1-X$，$(Yz)(Y\bar z)=Y$。
+以 $P_s$ 表示两根的 $s$ 次幂之差除以根差，另一腿用 $Y(1-z)$。
+故 \eqref{sine} 等价于 $R_{s,A} f_s=R_{s,B}g_s$。又由 \eqref{bba}，
+$R_{s,A}=b_s R_{s,B}$。由定理 \ref{charges} 可除去 $R_{s,B}$，得
+\[
+ g_s-b_s f_s=0 .
+\]
+令
+\[
+ l=(X-Y)^2-2X-Y+1,\quad m=(X-1)^2-XY,\quad P=(X-1)(X-Y)lm .
+\]
+对 $s=7,11$，以下商都是整系数多项式
+\[
+ D_s=\frac{g_s-b_s f_s}{sP}.
+\]
+直接展开得
+\begin{align*}
+ D_7&=X^3-2X^2Y-3X^2+XY^2+2XY+3X-Y^2+Y-1,\\
+ \deg_{X,Y}D_{11}&=(9,6).
+\end{align*}
+消去 $Y$，计算 $D_7,D_{11}$ 的 Sylvester 行列式，
+得到
+\begin{equation}\label{res}
+ \boxed{\operatorname{Res}_Y(D_7,D_{11})=
+ (X-1)^6(X^2-3X+1)^2(X^4-8X^3+14X^2-7X+1)^2.}
+\end{equation}
+这些是可在 \texttt{fusion.py} 中独立检验的多项式恒等式。
+
+\newpage
+\subsection{排除其余根并确定额外质量}
+在矩形
+\[
+ 1.6083^2\le X\le1.6213^2,\qquad 1.9778^2\le Y\le1.993^2
+\]
+内，用 \cite{M} 的有理 Bernstein 系数比较得到
+\[
+ -l>6,\quad -m>7,\quad -(X^4-8X^3+14X^2-7X+1)>17.
+\]
+所以 $P\ne0$，两个 $D_s$ 必同时为零。式 \eqref{res} 给出 $X^2-3X+1=0$，
+由区间得 $X=(3+\sqrt5)/2$，即 $u=\pp$。
+
+现在无论 $A$ 是否为极点，都有第七阶的 \eqref{aab}。事实上令
+$r(X)=X^3-7X^2+14X-7$，则
+\[
+ X^2-3X+1\ \bigm|\ b_7(X)r(X)-X^3.
+\]
+并用 \eqref{bba} 即有 $R_{7,B}/R_{7,A}=r(X)/X^3$。再由 $C$ 的 \eqref{sine}，
+\begin{align*}
+ 0&=X^3 f_7-r(X)g_7\\
+  &=-7(X-1)(Y-1)\big((X-1)^2-Y\big)D(X,Y)L(X,Y),\\
+ D&=X^2-XY-2X+Y^2-2Y+1,\\
+ L&=X^3-X^2Y-3X^2+XY^2-2XY+3X-Y^2+2Y-1.
+\end{align*}
+同一矩形上 $Y-(X-1)^2>1.25$，$-L>10$，故 $D=0$。由 $Y>(X+2)/2$ 选根，
+\[
+ Y=\frac{X+2+\sqrt{3X(4-X)}}2
+   =2+\cos(2\pi/5)+\sqrt3\sin(2\pi/5)
+   =4\cos^2(\pi/30).
+\]
+$X=2+2\cos(2\pi/5)$ 和 $\pp=2\cos(\pi/5)$ 可由五次单位根之和取实部得到。
+定理 \ref{exact} 证毕。
+
+注意这一证明没有在 $C$ 壳上比较两个不同的三点线性型。
+对每个 $s$ 只用同一个非零混合留数所确定的特征值为实数。
+
+
+\newpage
+\section{单一极点的数值约束}\label{bound}
+对定理 \ref{numeric} 的三个前提，分别以 $\rho_s$ 表示由该前提给出的 $R_{s,B}/R_{s,A}$。
+采用下表的参数 $z$，原点是待比较的中心，$k$ 为参数个数。
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+极点质量&$k$&参数 $z$& $\rho_s$\\\midrule
+$A$&1&$u-\pp$&$2u^{-s}\cos(s\arccos(u/2))$\\[2pt]
+$B$&1&$u-\pp$&$[2u^s\cos(s\arccos(1/(2u)))]^{-1}$\\[2pt]
+$C$&2&$(\alpha-3\pi/10,\beta-\pi/6)$&
+$\displaystyle\frac{\sin(s\alpha)}{\sin^s\alpha}\frac{\sin^s\beta}{\sin(s\beta)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+前两行由 \eqref{aab}、\eqref{bba}，第三行由 \eqref{sine} 和正弦定理。
+所有分母在各自的初始框内均不为零。
+\subsection{选定初始框}
+按 \cite{W}，若 $A\in\mathcal P$ 则 $1.618029<u<1.618039$，
+若 $B\in\mathcal P$ 则 $1.618023<u<1.618046$。
+两者的起始半宽分别取 $6\cdot10^{-6}$、$13\cdot10^{-6}$。
+若 $C\in\mathcal P$，设 $v=C/A$，则
+\[
+ \cos\alpha=(1+v^2-u^2)/(2v),\qquad
+ \cos\beta=(u^2+v^2-1)/(2uv).
+\]
+在第 \ref{elim} 节的矩形上有 $v^2>u^2+1$，
+两个余弦均关于 $u$ 递减，关于 $v$ 递增。计算角点即得 $|z_1|<.014,\ |z_2|<.005$。
+在此框中 $-\rho_7$ 关于 $\alpha$ 递增，关于 $\beta$ 在 $\pi/6$ 处取最小值。
+可分别对两因子的绝对值取对数求导，得到
+$-7\sin(6\alpha)/(\sin(7\alpha)\sin\alpha)$ 和
+$7\sin(6\beta)/(\sin(7\beta)\sin\beta)$。
+在 $z_1=-.0003$ 的两个 $\beta$ 端点有 $-\rho_7<.02123$，
+在 $z_1=.0003,\ z_2=0$ 处有 $-\rho_7>.02139$。
+由 \eqref{seven} 后的比值界，初始半宽可缩到 $(.0003,.005)$。
+
+\newpage
+\subsection{从 49 个分量同时挑选检验行}
+令 $D(z)$ 是对角元为 $\rho_a(z)=\prod_{s\in a}\rho_s(z)$ 的矩阵，则
+\begin{equation}\label{join}
+ y_B=D(z)y_A=D(z)(c+td+\zeta).
+\end{equation}
+从 $m(z)=D(z)c$ 在原点的值及导数构造
+\[
+ J=(\partial_1m(0),\ldots,\partial_km(0),m(0)),\quad
+ \Lambda=(J\trp G^{-1}J)^{-1}J\trp G^{-1},\quad \Sigma=\Lambda G\Lambda\trp .
+\]
+区间计算验证两次求逆成功。$\Lambda J=I$，故 $\Lambda m(z)$ 的前 $k$ 个分量有一次项 $z$，
+常数项为零，最后一项的常数项为一。用星号表示最后一行。
+线性化只用来挑选行。下面在整个参数框中计算非线性误差。
+
+设 $b=\Lambda y_B$。由引理 \ref{ell} 有 $qbb\trp\preceq\Sigma$。先使用
+\begin{equation}\label{simple}
+ |b_j|\le\sqrt{\Sigma_{jj}/q},\qquad 1\le j\le k.
+\end{equation}
+最后两步对第 $j$ 行再减去 $\kappa_j=\Sigma_{j*}/\Sigma_{**}$ 倍的末行。
+相减后两行按 $G$ 正交。与 \eqref{linearid} 的行列式计算相同，
+\begin{equation}\label{schur}
+ |b_j-\kappa_j b_*|^2\le
+ \left(\Sigma_{jj}-\frac{\Sigma_{j*}^2}{\Sigma_{**}}\right)
+ \left(q^{-1}-\frac{b_*^2}{\Sigma_{**}}\right).
+\end{equation}
+这一步保留同一条质量壳在末行上已经消耗的谱权。
+式 \eqref{simple} 的右端向上取整分别为
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+极点&第 1 行&第 2 行\\\midrule
+$A$&$1.469\cdot10^{-8}$&\\
+$B$&$5.420\cdot10^{-10}$&\\
+$C$&$1.263\cdot10^{-8}$&$8.782\cdot10^{-11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+这些数尚未计入 \eqref{join} 中的 $t,\zeta$。
+
+\newpage
+\subsection{可分离的区间展开}
+为减少区间依赖，对极点 $A$ 或 $B$ 令 $\Delta=1,\ P_a=\rho_a,\ Q_a=1$。
+对极点 $C$，置 $\alpha_0=3\pi/10,\ \beta_0=\pi/6$，
+$m_s=\lfloor 38/s\rfloor$，$n_s(a)$ 是字母 $s$ 在词 $a$ 中的重数。
+写
+\[
+ U=\frac{\sin\alpha}{\sin\alpha_0},\qquad
+ V_s=\frac{\sin(s\beta)}{\sin(s\beta_0)},\qquad
+ \Delta=U^{38}\prod_s V_s^{m_s}.
+\]
+则 $\Delta>0$，且 $\Delta\rho_a=P_a(z_1)Q_a(z_2)$，其中
+\begin{align*}
+ P_a&=U^{38-|a|}\prod_{s\in a}\frac{\sin(s\alpha)}{\sin^s\alpha_0},\\
+ Q_a&=(\sin\beta)^{|a|}\prod_{s\in\calS}
+       \frac{V_s^{m_s-n_s(a)}}{(\sin(s\beta_0))^{n_s(a)}}.
+\end{align*}
+空词给出 $\Delta$。这样两变量只需分别作一元展开。
+
+对每个一元因子 $F$，以初始半宽 $r$ 在零点展开到第 23 次。
+第 24 次系数用 $F^{(24)}([-r,r])/24!$ 的包络，依 Taylor 余项定理，所得区间多项式在初始框上有效。
+实现时取 \texttt{arb\_series} 的常数项为区间，线性项为一，读取所需系数。
+对每行，先按系数合并
+\begin{align*}
+ U_j(z)&=\sum_a\Lambda_{ja}c_aP_a Q_a-\widetilde z_j,\qquad
+ V_j(z)=\sum_a\Lambda_{ja}d_aP_a Q_a,\\
+ \widetilde z_j&=z_j\quad(1\le j\le k),\qquad \widetilde z_*=0.
+\end{align*}
+用 $V_j(z)$ 表示此处的和，与上面单个正弦比值的 $V_s$ 区分。
+先减去确定的一次项，再对当前框用嵌套 Horner 法计算。
+由 \eqref{join} 可知
+\[
+ \Delta b_j-\widetilde z_j\in I_j:=
+ U_j(z)+[-1,1]\Big(T_0|V_j(z)|+\sum_a |\Lambda_{ja}| E_a |P_a Q_a|\Big).
+\]
+
+\newpage
+\subsection{收缩并验证误差}
+首次至第七次更新，用 \eqref{simple}，将当前各坐标区间与
+\[
+ -I_j+[-1,1]\,|\Delta|\sqrt{\Sigma_{jj}/q}
+\]
+相交后，取覆盖该交集的对称区间。具体程序只取旧半宽与新区间绝对值上界中的较小者。
+第八、九次，由 $b_*\in I_*/\Delta$ 及 \eqref{schur}，使用
+\[
+ -I_j+\kappa_j I_*+
+ [-1,1]\,|\Delta|\sqrt{\left|
+ \left(\Sigma_{jj}-\Sigma_{j*}^2/\Sigma_{**}\right)
+ \left(q^{-1}-(I_*/\Delta)^2/\Sigma_{**}\right)\right|}.
+\]
+外加绝对值只为处理区间下端可能小于零的情形。
+每步使用同一旧框同时更新各坐标，因此不丢失真解。
+下表为若干次更新后向上取整的半宽。表内数不作为下一步的输入。
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+次数&$A$&$B$&$C$ 的 $z_1$&$C$ 的 $z_2$\\\midrule
+1&$1.60\cdot10^{-8}$&$2.10\cdot10^{-9}$&$.0003$&$.00188$\\
+2&$1.49\cdot10^{-8}$&$5.61\cdot10^{-10}$&$.0003$&$.000202$\\
+3&$1.49\cdot10^{-8}$&$5.61\cdot10^{-10}$&$4.78\cdot10^{-5}$&$2.92\cdot10^{-6}$\\
+4&$1.49\cdot10^{-8}$&$5.61\cdot10^{-10}$&$1.21\cdot10^{-7}$&$2.90\cdot10^{-9}$\\
+7&$1.49\cdot10^{-8}$&$5.61\cdot10^{-10}$&$1.28\cdot10^{-8}$&$9.11\cdot10^{-11}$\\
+9&$1.02\cdot10^{-8}$&$3.87\cdot10^{-10}$&$8.70\cdot10^{-9}$&$6.30\cdot10^{-11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+对第三种情形，在未取整的最终框上应用
+\[
+ u=\frac{\sin\alpha}{\sin\beta},\qquad
+ \frac CA=\frac{\sin(\alpha+\beta)}{\sin\beta},
+\]
+得到 $|u-\pp|<1.05\cdot10^{-8}$、$|C/A-v_*|<2.08\cdot10^{-9}$。
+前两种情形直接读出 $u$ 的误差，定理 \ref{numeric} 证毕。
+全程未把一个近似等式作为零代入结式。
+
+\newpage
+\section{为何不能把条件换成任意两个极点}\label{limit}
+这里讨论上述代数和正矩阵检验的逻辑强度。设只有 $A,C$ 两个非零混合留数的约束。
+对任意接近 $\pp$ 的 $u$，取
+\[
+ \delta=\arccos(u/2),\qquad
+ \alpha=\pi/2-\delta,\quad\beta=\pi/6,\qquad C/A=2\cos(\delta-\pi/6).
+\]
+这组角满足三角形关系。对每个与 $6$ 互素的正整数 $s$，取任意实数 $q_{s,A}$，置
+\begin{align*}
+ q_{s,B}&=2\cos(s\delta)q_{s,A},\\
+ q_{s,C}&=2\cos(s(\delta-\pi/6))q_{s,A}.
+\end{align*}
+由于 $\cos(s\pi/2)=0$ 且 $\sin(s\pi/2)=2\sin(s\pi/6)$，
+\[
+ q_{s,A}e^{\ii s\alpha}+q_{s,B}e^{-\ii s\beta}=q_{s,C}.
+\]
+这同时满足 $AAB,ABC$ 的荷关系，甚至满足 $AAC$ 的等长腿关系。
+因此在这些自旋上继续加入同样形式的等式，仍不能仅凭这些式子选出 $\delta=\pi/5$。
+
+\subsection{有限 Gram 不等式也允许一个偏离中心的点}
+取 $u=\pp+10^{-10}$，并把 \texttt{fusion\_bounds.py} 的 \texttt{witness()} 中七个有理小数
+作为 $x_{s,A}$。按以上公式生成 $x_{s,B}$ 及相应的列 $y_A,y_B$。
+这些数据满足 \eqref{seven} 及其后的比值界。置 $Y_0=(y_A,y_B)$，计算
+\[
+ S_0=\operatorname{diag}(1/.930,1/.021)-Y_0\trp G^{-1}Y_0.
+\]
+其首个对角元大于 $.015$，行列式大于 $.32$。
+故 $S_0\succ0$，Schur 补给出引理 \ref{ell} 的矩阵不等式，且所取两权重都严格超过 \eqref{weights} 的下界。
+这个例子只说明本稿列出的有限约束有余量。它没有构造另一种满足全部 Ising 关联函数条件的场论。
+
+\newpage
+\section{尚缺的步骤与复算}
+用 $r_M$ 表示双壳函数在第三腿 $s=M^2$ 处的留数，若可去则记为零。
+高处候选不存在时取 $r_C=0$。由定理 \ref{exact}，现有下列充分条件
+\[
+ \boxed{\, |r_B|^2\left(|r_A|^2+|r_C|^2\right)>0 \quad\Longrightarrow\quad u=\pp .\,}
+\]
+因此也可以绕开 $AAB$ 的非零性。
+\cite{I} 检出的非零量位于 $s=(B-A)^2$，与 $s=A^2,B^2,C^2$ 分离。
+在一点取非零值并且在 $s=0$ 消失，这两个局部条件本身也可由线性函数满足，
+无法从中推出上式的严格不等式。这里尚需关于三点函数的额外估计。
+
+\subsection{程序与精度}
+在本目录依次执行以下命令。
+\begin{verbatim}
+python -B fusion.py
+python -B fusion_gram.py
+python -B fusion_bounds.py
+\end{verbatim}
+第一个程序用有理系数计算第 \ref{elim} 节的结式、分解及矩形符号。
+第二个程序从相邻目录的守恒流证书生成 \texttt{tmp/fusion\_gram.json}。
+第三个程序使用 512 位的 Arb 区间算术。各步骤的输出见同名 \texttt{.log} 文件。
+脚本的有效比较直接在有理数或球区间上进行。数值复算不检验前稿的连续极限或定义域论证。
+
+\begin{thebibliography}{9}\small
+\bibitem{P} 本目录 \texttt{m2\_plane.tex}，第二个阈下质量，研究稿。
+\bibitem{C} 相邻目录 \texttt{ising\_spec/ising\_currents.tex}，特别是第 7、9、14 至 17 节。
+\bibitem{J} 本目录 \texttt{shell\_pairing.tex}，局部多项式和留数替换。
+\bibitem{H} 本目录 \texttt{second\_shell.tex}，质量矩阵与单重性。
+\bibitem{Q} 本目录 \texttt{shell\_charge.tex}，手征后裔上的荷作用。
+\bibitem{M} 本目录 \texttt{mixed\_poles.tex}，混合第三腿的极点。
+\bibitem{W} 本目录 \texttt{twist.tex}，斜环面热迹与质量界。
+\bibitem{I} 本目录 \texttt{isolate.tex}，第一、第二质量之间的响应。
+\end{thebibliography}
+\end{document}
+
+

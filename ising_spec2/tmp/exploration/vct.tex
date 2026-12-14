@@ -1,0 +1,553 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿的谱分解和热迹比较，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}次阶计数与第三质量的单重性}\par
+\vspace{4pt}{\large 扣除二次卷积后，圆柱热迹在两粒子阈值附近的精度}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\section{结论和证明路线}
+取 $w=2\pi,\ h=9/w$。沿用 \texttt{virial.tex}（下界稿）的全部输入和定理，
+以及 \texttt{tilt.tex}（斜迹稿）的热迹、能隙和曲线界。下文用
+$\gamma=\pi/30,\ g=2\cos(6\gamma)$。取
+\[
+           5.32729<A<5.33617,\quad B=gA,\quad C=2A\cos\gamma .
+\]
+用 \texttt{aa\_divisor.tex} 等稿中 $C$ 的存在性。
+\begin{thm}\label{thm}
+在以上研究稿的前提下，平面物理质量在 $(0,10.68]$ 中的原子
+恰为 $A,B,C$ 各一份。特别地，$2A$ 处没有额外的原子。
+\end{thm}
+\noindent 此处按完整物理空间计重。$[2A,10.68]$ 中仍有连续谱。
+按斜迹稿和 \texttt{seam.tex}，只需在 $[9.36,10.68]$ 排除 $C$ 之外
+的另一份原子，包括另一份 $C$。
+
+对圆周 $Pw$，$P$ 为二的非负整数次幂，记 $Z_P$ 为已去真空的能量、动量联合计数测度，
+$*$ 为两个变量同时卷积。令
+\[
+    H(Z)=Z-Z*Z/2,\qquad D_P(f)=H(Z_P)[f]/P,
+    \qquad J_f(m)=\int_\R f(\sqrt{m^2+p^2},p)\dd p.
+\]
+这里的 $Z_P$ 就是下界稿的 $Z'_P$。将构造非负测试 $f_*$ 使
+\[
+    \limsup_P D_P(f_*)<6566.315 .
+\]
+若另有一份原子，下界稿将给出 $\liminf_P D_P(f_*)>6566.39$。
+
+\newpage
+\section{三个截断与正性}
+用文件 \texttt{data/virial\_f.txt} 的三行十六列十进制有理数 $w_{kj}$。取
+\begin{align*}
+ t_j&=1.25+.15j,\quad x_k=.4k,\quad V_{kj}=w_{kj}e^{8.65t_j},\\
+ f(E,p)&=\sum_{k=0}^2\sum_{j=0}^{15} V_{kj}e^{-t_j E}\cos(x_kp),
+ \qquad z=e^{-.12(E-a_0)},\quad a_0=5.229 .
+\end{align*}
+所有所用圆周的第一正能量都大于 $a_0$。取 $(n_1,n_2)=(64,205)$。
+以 \texttt{data/virial\_v1.txt} 和 \texttt{data/virial\_v2.txt} 中的系数定义
+\[
+ L_i(z)=\sum_{k=0}^{n_i} v_{ik} P_k^{(8,14)}(2z-1),\quad
+ G_i(E)=K_i(z)=
+ \frac{\int_0^z u^{14}(1-u)^8 L_i(u)^2\dd u}
+      {\int_0^1 u^{14}(1-u)^8 L_i(u)^2\dd u}.
+\]
+$P_k^{(\alpha,\beta)}$ 是 Jacobi 多项式。$K_i$ 在 $[0,1]$ 单调递增，从零到一。
+再取第 \ref{sec:smooth} 节的 $\chi(E)$，值在 $[0,1]$，在 $[a_0,14.36]$ 等于一，
+在 $[14.679,\infty)$ 等于零。记
+\[
+      f_*=f G_1G_2\chi.
+\]
+在 $E<a_0$ 处以非负光滑函数截断到 $E>5.20$，在 $a_0$ 邻域保留原式。
+$K_i(z)$ 在 $z>1$ 仍为正。取 $b=14.68<A+9.36$，即满足下界稿的支撑条件。
+
+\subsection{验证的点态界}
+令 $q(E)=(1-e^{-.3(E-10.458)})^2$，$u=E-10.5$。
+由 \texttt{virial\_test.py}，
+\begin{align}
+     0\le f(E,p)&\le2000e^{1.25(8.65-E)} &&(E\ge5.20),\label{pos}\\
+     f(E,p)&\le .000305e^{-1.25(E-12)}+.046e^{-4(E-12)}
+                                      &&(E\ge12.96).\label{high}
+\end{align}
+
+\newpage
+所有动量上还有
+\begin{align}
+ (1-G_1)f &\le e^{-1.25u}\big(5\cdot10^{-7}+.00273q(E)\big)
+                                              &&(E\ge10.458),\label{p1}\\
+ G_1(1-G_2)f &\le e^{-1.50u}\big(5\cdot10^{-7}+.000285q(E)\big)
+                                              &&(E\ge10.458),\label{p2}\\
+ G_1G_2 f &\le .00000635 e^{-1.75u}           &&(E\ge14.36).\label{p3}
+\end{align}
+验证方法如下。将 $f$ 除以 $e^{1.25(8.65-E)}$ 后，在
+$X=e^{.15(8.65-E)}$ 上按十五次 Bernstein 基展开。每个系数都是
+$c=\cos(.4p)$ 的二次式 $U+cV+(2c^2-1)W$。
+对 $[-1,1]$ 上的最大值用端点、凹时的顶点或三角不等式上界，
+最小值对负式同算。各段用 Bernstein 基的凸包性，失败就二分。
+式 \eqref{pos} 覆盖 $0\le X\le1.70$，式 \eqref{high} 先算到 $E=35$，
+再覆盖 $0\le X\le e^{.15(8.65-35)}$，舍去右端第二项。
+\par 对 \eqref{p1}--\eqref{p3} 在 $E\le40$ 用单调性在端点取 $G_i$ 界。
+程序先按
+\[
+ [z^\ell] P_k^{(8,14)}(2z-1)=(-1)^{k-\ell}
+       \binom{k+14}{k-\ell}\binom{k+22+\ell}{\ell}
+\]
+算多项式，再在附近的 $j/32$ 做平移，以避免大系数相消的区间损失。
+区间内点的选择不参与正确性判断。$E\ge40$ 时
+$e^{1.25u}f\le .000305e^{1.875}$ 由上段最后一个检验直接得到。
+对第一式已足够，后两式到 $80$ 用 $G_i(40)$。
+此后设 $z_{80}=e^{-.12(80-a_0)}$，在 $[0,z_{80}]$ 给 $K_1(z)/z^{15}$ 取上界；
+$15\cdot .12>.5$ 故剩余指数只需代 $E=80$。第三式还用 $G_2(40)$。
+\par 以上各值和后文的系数绝对和只依赖文件中写出的数值，
+不依赖试探函数的选择过程。
+
+\newpage
+\section{初始圆柱的能级}
+\subsection{截断和序号}
+沿用 \texttt{ising\_spec1} 中的 \texttt{m2\_plane.tex}
+（圆柱稿）第 6--10 节及 \texttt{gap\_cylinder.py}。
+使用其单位，略去共同的 $-1/24$，算子 $D_0-9V$ 满足
+$\pm 9V\le .07D_0+13.5$。真空本征值满足
+\[
+                 -11.00112<E_0<-10.99504 .
+\]
+两端由 \texttt{gap\_cylinder.log} 第一行向外取整。取非负动量
+$p\le20$，每个扇区保留圆柱稿两张表中自由能
+$k+p+a/8$ 满足 $k+p\le N$ 的列。$a=0,1$，$k$ 的步长为 $1+a$。
+手征表上限 $Q$ 对应最高半整数标号 $Q/2$。
+\[
+\begin{array}{c|rrrrr}
+ p&0&1\text{--}10&11&12&13\text{--}20\\\hline
+ N&24&23&22&22&22\\
+ Q&24&34&34&34&42
+\end{array}
+\]
+最大单块维数 $1186$，扣去真空、计入负动量后保留 $25441$ 个序号。
+这里序号均指在固定动量扇区内从零开始的递增本征值序号。
+\par 写 $H$ 为截断块，$T$ 为余块，$U$ 为非对角块。对
+$c=18.3$，以及 $1\le p\le9$ 时另取的 $c=9.3,11.5,13.2$，计算
+\[
+          S_c=U(.93D_0-c)^{-1}_{\text{余}}U^* .
+\]
+余块 $D_0\ge N+1$，分母大于 $3$。若真实本征值 $\lambda_j<c-13.5$，
+则 $\lambda_j$ 是 $H-U(T-\lambda_j)^{-1}U^*$ 的第 $j$ 个本征值，
+由配方后负空间和零空间维数不变得到。故
+\[
+ \lambda_j\ \ge\ \min\big\{c-13.5,\ \lambda_j(H-S_c)\big\}.
+\]
+
+\newpage
+另从 Ritz 得上界 $\lambda_j(H)$。若已知 $\lambda_j<c-13.5$，则
+$T-\lambda_j\le 1.07D_0+24.502$，所以可用
+\[
+      \lambda_j\le\lambda_j(H-\theta S_c),\qquad
+      0<\theta<\frac{.93(N+1)-c}{1.07(N+1)+24.502}.
+\]
+\texttt{virial\_levels.py} 仅在扣真空后的已有上界小于 $c-2.51$ 且
+$c<14$ 时用此式。所有下界还与 $.93D_0-2.51$ 的逐序号激发能界取大。
+最后对前十七行与原 \texttt{gap\_bands.txt} 交叠。两种次序的对应
+按原稿逐动量首若干个本征值的序号确定。
+输出 \texttt{data/virial\_levels.txt} 每行依次是动量、序号及以
+$10^{-4}$ 为单位的激发能下上界，按下界排序。
+
+\subsection{扩大手征表后的误差}
+保留圆柱稿第 10 节的普通 binary64 点积假设、矩阵分解后验检验和
+有理 Virasoro 消元。说明新上限仍在允许误差内。
+现在 $Q\le42$，两张手征表各自至多 $620$ 行，\texttt{polys} 的次数
+至多 $84$。同样由每层计算内积绝对值小于 $1.01$ 反推各行在该层的
+二范数小于 $1.01$。记 $\gamma_r=r2^{-53}/(1-r2^{-53})$。
+输入逐项误差 $<4\cdot10^{-16}$，每个内积误差小于
+\[
+       \gamma_{1240}(1.01)^2+
+        2\sqrt{620}\,(1.01)\,4\cdot10^{-16}+10^{-18}<1.7\cdot10^{-13}.
+\]
+逆级数前至多 $43$ 项的计算绝对和小于 $7$，按原稿的定点递推误差，
+定点误差至多 $65621\cdot2^{-72}$。计入到 binary64 的转换，单个卷积系数误差小于 $1.4\cdot10^{-12}$。镜像后每个多项式的
+$\ell^1$ 误差小于 $1.2\cdot10^{-10}$，计算绝对和小于 $3$。
+
+\newpage
+带权点积仍取 $M=65536$，检查基础列平方和小于 $1.4$，
+分母大于 $3$。即使把分母相对误差放到 $10^{-14}$，
+带权点积误差仍小于 $8\cdot10^{-12}$，由
+$\gamma_{2M}1.4/3$ 及原稿列误差界得到。
+点积结果逐元小于 $.50$，两次与多项式收缩后每项误差小于
+\[
+    (3.01)^2\,8\cdot10^{-12}+2(3.01)(.51)\,1.2\cdot10^{-10}
+       +10^{-12}<4.5\cdot10^{-10}.
+\]
+最后一项覆盖长度至多 $85$ 的两次点积舍入。
+将此误差乘 $81\cdot1200$。再加无穷尾，后者据圆柱稿系数界至多
+\[
+     \frac{81\cdot401}{16\cdot .92}(1-84/M)^{-5/3}
+                 \frac35(M-1)^{-5/3}<.000016.
+\]
+这里 $401$ 由左右系数绝对和之积的行和检验 $<400$ 再放宽得到。
+故 $S_c$ 算子范数误差小于 $.00007$。
+\par $H$ 输入误差仍小于 $10^{-9}$，每次 \texttt{diag} 复核矩阵重构、
+正交缺陷、维数及最大本征值的绝对值，故圆柱稿的 $6\cdot10^{-8}$ 误差仍适用。
+具体地，下界在 $\widehat H-\widehat S_c$ 的计算值上加 $10.99449$，
+另与 $c-2.50501$ 取小。普通 Ritz 上界加 $11.001123$，
+含 $\theta$ 的上界加 $11.00164$。截断表端点再各向外多取一格。
+
+\subsection{其余序号}
+余下自由能量均至少 $21$。以 $b_{d,j}$ 表示
+$\prod_{r\ge0}(1+X^{d+2r})^2$ 的 $j$ 次系数，$d=1,2$。
+对热时间 $t\ge1.25$，舍去两表的奇偶限制，对第二表再舍去 $1/8$，
+未计入部分的上界为
+
+\newpage
+\begin{align}
+ T(t)={}&\sum_{d=1}^2\sum_{\substack{42\le j\le80\\ j\ {\rm even}}}
+            b_{d,j} e^{-t(.93j/2-2.51)}
+         +2\exp\left(\frac1{\sinh(.2)}+2.51t-40(.93t-.4)\right).\label{tail}
+\end{align}
+第一表的两个手征次数同奇偶，故其和是偶数。第二表的两个次数
+本身均为偶数。最小的遗漏总次数至少 $42$，上式中显式有限和
+在这个范围内用无投影的重数。末项用 $X=e^{-.2}$ 处的生成函数，
+因 $\log(1+x)\le x$，每张表的对数上界为 $2\sum_{r\ge0} e^{-.2(1+2r)}=1/\sinh(.2)$。
+\subsection{第一次的次阶计数}
+以 $p_i,[l_i,u_i]$ 记表中各行的动量和能量区间，
+$h_i=1+\mathbf1_{p_i>0}$。前 $47$ 行对 $Z_1[f]$ 按
+$\sum h_i\max_{l_i\le E\le u_i}f(E,p_i)$ 给上界。
+其余各行下端均高于 $12.96$，用 \eqref{high}。
+\par 令 $W(t)=\sum_{i>47}h_i e^{-t(l_i-12)}+e^{12t}T(t)$，得到
+\[
+     Z_1[f]\le 6567.280042+.000305 W(1.25)+.046 W(4),
+        \qquad W(1.25)<135.344,\quad W(4)<.253 .
+\]
+
+对 $-Z_1*Z_1/2$ 只保留前七行的有序对。$p_i,p_j$ 的符号平均
+将 $\cos(x_k(p_i+p_j))$ 换成 $\cos(x_kp_i)\cos(x_kp_j)$。
+取 $[l_i+l_j,u_i+u_j]$ 上负测试的最大值，乘 $h_ih_j/2$ 后求和，
+得到上界 $-1.455578$。所有最大值如斜迹稿在网距 $10^{-4}$ 的格内用
+一阶 Taylor 式加二阶区间余项。于是
+\begin{equation}\label{init}
+                        D_1(f)<6565.878 .
+\end{equation}
+
+\newpage
+\section{倍增与换轴}
+记 $R_L(t,x)=\Tr e^{-tH_L+\ii x\PP_L}$，$H_L$ 已扣真空，
+$S_L(t)=R_L(t,0)$。$\mu=\delta_{(0,0)}$，$L=Pw$，置
+\[
+                Y_P=(\mu+Z_P)^{*2}-\mu .
+\]
+则
+\begin{equation}\label{cube}
+ \frac1{2P}H(Y_P)-\frac1P H(Z_P)
+             =-\frac1P\left(Z_P^{*3}+\tfrac14 Z_P^{*4}\right).
+\end{equation}
+因此在非负测试下，右边可舍去，在 $f_*$ 上则严格等于零。
+在 $e^{-tE}\cos(xp)$ 上计算时，由反射对称取实数，卷积化为乘积。
+令 $R=R_L(t,x)$，$\Delta=R_{2L}(t,x)-R^2$，需要上界的换轴项为
+\begin{equation}\label{ax}
+ \frac1{2P}(H(Z_{2P})-H(Y_P))[e^{-tE}\cos(xp)]
+        =\frac{(2-R^2)\Delta-\Delta^2/2}{2P}.
+\end{equation}
+取 $D=\sqrt{t^2+x^2},\, a=Lt/D,\, b'=-Lx/D$，
+$\tau=R_D(a,b')-1,\, \tau'=R_D(2a,2b')-1$。
+由相邻目录 \texttt{twist.tex} 的斜环面换轴式，
+\begin{align}
+ \Delta&=R^2\left(e^{t(2F(L)-F(2L))}
+                     \frac{1+\tau'}{(1+\tau)^2}-1\right),\label{change}\\
+ |\tau|&\le r=S_D(a)-1,\qquad |\tau'|\le r^2 .
+\end{align}
+$F(L)$ 是压力减去体项的余量。引用斜迹稿的不等式
+\[
+  0\le F(2L)\le F(L),\quad F(w)<3.6\cdot10^{-15},\quad
+  L F(L)\le .008(4\cdot10^{-11})^P,\quad
+  S_L(1.25)\le e^{.0082 P}.
+\]
+在 $r<1$ 时，式 \eqref{change} 中的分式距一至多 $(2r+2r^2)/(1-r)^2$。
+
+\newpage
+\subsection{不带截断的四次倍增}
+$P=1$ 时，用 \texttt{twist\_small.txt} 的上界 $r_{jk}<1.1\cdot10^{-11}$。
+取 $q_0=F(w)-F(2w)/2$。由
+\[
+ \frac{1+\tau'}{(1+\tau)^2}-(1-2\tau)
+           =\frac{\tau'+(3+2\tau)\tau^2}{(1+\tau)^2}
+\]
+及 $|R-1|\le e^{.0082}-1$，式 \eqref{ax} 距 $t_j q_0-\tau$ 至多
+\[
+         .00028(3.6\cdot10^{-15}t_j+r_{jk})+2\cdot10^{-21}.
+\]
+这里 $(2-R^2)R^2=1-(R^2-1)^2$，且 $(e^{.0164}-1)^2<.00028$。
+$\tau$ 的下界可取
+\[
+ \tau\ge 2\exp(-w^2t_j d_{jk}/D^2)-r_{jk}.
+\]
+事实上零动量第一激发态的相位为一，其余项用绝对值。
+在 $D$ 圆周按 \texttt{twist\_cylinder.py} 取耦合
+$g_D=9(D/w)^{15/8}$，以 $N=12,Q=20,c=7$ 的零动量块计算。
+对 $d_{jk}$ 用第一激发态 Ritz 上界加 $10^{-6}$，
+减去真空能下界
+$\min\{7-1.5g_D,\lambda_0(\widehat H-\widehat S_7)-.000502\}$。
+这里 $d_{jk}$ 用未乘 $w/D$ 的单位。取压力项的共同系数，
+即用 $3.6\cdot10^{-15}\max(0,\sum V_{kj}t_j)$，
+其余项按上述区间求和，第一次换轴小于 $.142028$。
+\par 对 $P=2,4,8$ 用 $r_{jk}^P$，
+$\Lambda=\sum|V_{kj}|<3.5\cdot10^{13}$。
+按 \eqref{ax}、\eqref{change} 每次总误差至多
+\[
+     5\Lambda e^{.0328P}\left(.008(4\cdot10^{-11})^P
+                                  +(1.1\cdot10^{-11})^P\right).
+\]
+
+\newpage
+\subsection{两次多项式截断后的倍增}
+$P=16,32$ 在 $fG_1$ 上比较，$P=64,128,256,512$ 在 $fG_1G_2$ 上比较。
+这时 $3.05\le t\le 2P-.8,\ |x|\le.8$，从而 $a/w\ge .96P$。
+当 $D\ge5$，取二的幂 $d$ 满足 $5d\le D<10d$，有 $d\le P/2$。
+由 \texttt{ising\_spec1/mass\_ratio.tex} 第 3 节，
+$S_D(dw)-1<e^{-23.9d}$。对正和取 $a/(dw)$ 次幂得 $r<e^{-22.944P}$。
+当 $D<5$，由
+\[
+       S_D(w)\le e^{D F(w)}S_w(D),\qquad
+       S_w(D)-1\le(e^{.0082}-1)e^{-(D-1.25)5.3274}
+\]
+得到 $S_D(w)-1<e^{-14.3}$，故 $r<e^{-13.728P}$。
+按 \eqref{ax}、\eqref{change}，吸收 $R^4$ 及压力误差后每一项可分别取
+$20e^{-22.7P},20e^{-13.5P}$。例如 $2tF(L)<.006(4\cdot10^{-11})^P$，
+分式误差小于 $3r$，且 $|R|^4\le e^{.0328P}$。
+\par 记 $K_i(z)=\sum c_{i,j}z^j$，取
+$L_i^+=\sum|c_{i,j}|e^{.12a_0 j}$，$L_i^-$ 只取 $j<32$。
+小于五的时间只可能来自这部分。由 \texttt{virial\_test.py}
+\[
+\begin{array}{c|cc}
+ &\text{全部时间的系数绝对和}&\text{短时间的系数绝对和}\\\hline
+ fG_1&\Lambda L_1^+<e^{350}&\Lambda L_1^-<e^{170}\\
+ fG_1G_2&\Lambda L_1^+ L_2^+<e^{1350}&\Lambda L_1^- L_2^-<e^{365}
+\end{array}
+\]
+故 $1\le P\le512$ 的所有换轴项上界之和小于 $.143$。
+
+\newpage
+\section{改变测试的代价}
+依次在 $P=16,64,1024$ 乘 $G_1,G_2,\chi$。每次旧测试减去新测试
+记为 $h\ge0$。由定义
+\[
+             D_P(\text{新})-D_P(\text{旧})
+                  \le (Z_P*Z_P)[h]/(2P).
+\]
+对右侧用 \eqref{p1}--\eqref{p3}，最后一次仅 $E\ge14.36$ 有贡献。
+取
+\[
+          U_P(t)=\frac{e^{10.5t}}{2P}(S_{Pw}(t)-1)^2,\qquad
+          d_0=e^{.3(10.458-10.5)}.
+\]
+则 $e^{-tu}$ 的积分为 $U_P(t)$，$q(E)e^{-tu}$ 的积分为
+$U_P(t)-2d_0 U_P(t+.3)+d_0^2 U_P(t+.6)$。
+尤其需要中间项的下界。对
+$t=1.25,1.55,1.85,1.50,1.80,2.10,1.75$，
+由 \texttt{twist\_cylinder.estimate} 得 $S_t(w)<1+10^{-10}$。
+矩形换轴给出
+\[
+  S_{Pw}(t)=S_w(t)^P e^{t(PF(w)-F(Pw))}
+                      \frac{S_t(Pw)}{S_t(w)^P}.
+\]
+末分式在 $(1+10^{-10})^{-P}$ 与一之间。
+故 $S_w(t)$ 由本稿能级表及 \eqref{tail} 上下夹住后，
+可直接给出 $U_P(t)$ 的双侧区间。三次代价分别小于
+\[
+                    .165082,\qquad .047718,\qquad .079975 .
+\]
+综合 \eqref{init} 及上节换轴，得
+\begin{equation}\label{1024}
+             D_{1024}(f_*)<6565.878+.143+.293=6566.314 .
+\end{equation}
+以下还需使此界在往后的无穷次倍增中保持精度。
+
+
+\newpage
+\section{固定光滑截断后的无穷次倍增}\label{sec:smooth}
+写 $z=(1+\cos y)/2$，$0\le y\le\pi$。在 $2\pi$ 周期圆上取
+$\mathbf1_{\{|y|\le1.922\}}$，依次卷积 $44$ 个
+$[-\delta,\delta]$ 上的均匀概率测度，$\delta=.000297$，
+再卷积任意偶的光滑概率密度，支撑在 $[-.00005,.00005]$。
+结果为 $\chi(E)$。因
+\[
+ y(14.36)<1.9086<1.922-44\delta-.00005,\qquad
+ y(14.679)>1.9353>1.922+44\delta+.00005 ,
+\]
+满足所需的两个端点条件。$E=a_0$ 附近取常数延拓。
+设 $P=1024\cdot 2^j,\ m=5+2j,\ N=9P$，用 $z^{-m}\chi$ 的 $N$ 阶
+Fourier 部分和 $T_N$。在 $\pi$ 附近原函数定义为零。因是偶函数，
+$T_N$ 是 $z$ 的至多 $N$ 次多项式。
+\subsection{一致逼近}
+取圆上非归一化积分的 $L^1$ 范数。对 $1\le l\le44$，
+\[
+              \|\chi^{(l)}\|_1\le2\delta^{1-l}.
+\]
+一次导数打在指示函数上，其余各打在不同的均匀测度上，
+每次至多增加 $\delta^{-1}$。$\chi$ 支撑的复 $.06$ 邻域内
+$|z|=|\cos(y/2)|^2>e^{-1.32}$，故 $z^{-m}$ 的 $i$ 次导数模至多
+$e^{1.32m} i!/.06^i$。用 Leibniz 公式和 $44\delta/.06<.22$，
+\[
+ \|(z^{-m}\chi)^{(44)}\|_1
+ \le e^{1.32m}\left(\frac{2\delta^{-43}}{1-44\delta/.06}
+                              +2\pi\,44!\,.06^{-44}\right)
+ <4e^{1.32m}\delta^{-43}.
+\]
+
+\newpage
+分部积分 $44$ 次后求和，
+\begin{equation}\label{fourier}
+ \|T_N-z^{-m}\chi\|_\infty
+       \le \eta_j=\frac{4 e^{1.32m}}{43\pi(N\delta)^{43}},
+ \qquad \eta_0<4\cdot10^{-18}.
+\end{equation}
+将 $f_*$ 换为 $fG_1G_2 z^m T_N$。由 \eqref{pos}，逐点损失至多
+\[
+               2000 e^{1.25\cdot8.65+.12ma_0}\eta_j e^{-sE},
+                       \qquad s=1.25+.12m .
+\]
+要把此界用于 \eqref{ax}，需 $S_{2Pw}(s)$ 及 $S_{Pw}(s)^2$ 的一致界。
+取二的幂 $Q$ 满足 $j+1\le Q<2(j+1)$。由 $Qw$ 换轴，
+\begin{align*}
+ \log S_{2Pw}(s)
+    &\le \frac{2P}Q\left(s F(Qw)+\log S_{Qw}(s)\right)\\
+    &\le \frac{2P}Q\left(s\cdot .008(4\cdot10^{-11})^Q
+                  +.0082 Q e^{.0082 Q-(s-1.25)a_0}\right)<1 .
+\end{align*}
+第二行用 $Qw$ 的能隙和 $S_{Qw}(1.25)$。代入 $Q$ 的两个端点后，
+第一项小于 $10^{-5}$，第二项小于 $.75$，对 $j$ 都递减。
+同一上界适用于 $2\log S_{Pw}(s)$。
+\par 所以 $Y_P$ 和 $Z_{2P}$ 在时间 $s$ 的热迹都小于二，
+$H(Y_P), H(Z_{2P})$ 取全变差后分别至多四。又由 \eqref{cube}
+其右端作用在 $f_*$ 上严格为零，故只需在换轴差中换测试。
+损失至多
+\[
+                 \frac4P\,2000 e^{1.25\cdot8.65+.12ma_0}\eta_j .
+\]
+按 \eqref{fourier} 求和小于 $10^{-9}$。这一步只对原来的紧支测试用支撑，
+不要求 Fourier 部分和保持非负。
+
+\newpage
+\subsection{多项式系数与换轴}
+令 $r_0=e^{.12a_0}$。次数为 $n$ 的 $\cos(ny)$ 写成
+$\mathrm{Ch}_n(2z-1)$，$\mathrm{Ch}_n$ 为第一类 Chebyshev 多项式。
+其根都在 $(0,1)$，所以系数按 $r_0^k$ 加权的绝对和正好是
+$\mathrm{Ch}_n(1+2r_0)\le e^{2.25n}$。
+$T_N$ 每个复 Fourier 系数至多 $e^{1.32m}$，
+于是多项式测试化成指数余弦的系数绝对和至多
+\[
+                e^{1350} r_0^m (2N+1) e^{1.32m+2.25N}
+                          < e^{22P}.
+\]
+最小时间至少 $1.25+.12(30+m)>5$，最大时间至多
+$3.5+.12(584+m+N)<2P-.8$。可用此前 $D\ge5$ 的换轴估计，
+各次加起来至多 $\sum_{j\ge0}20e^{-.7P}<10^{-9}$。
+加上逼近损失和式 \eqref{1024}，即得
+\begin{equation}\label{up}
+                         \limsup_P D_P(f_*)<6566.315.
+\end{equation}
+
+\section{平面计数下界}
+\subsection{不截断的曲线积分}
+用 $J=J_f$。对 $t>0,\ D=\sqrt{t^2+x^2}$，
+\[
+   \int_\R e^{-t\sqrt{m^2+p^2}}\cos(xp)\dd p
+            =\frac{2tm}D K_1(Dm).
+\]
+这里 $K_\nu$ 是第二类修正 Bessel 函数。
+可按斜迹稿先以 $p=m\sinh v$ 代换再移线。
+右侧关于 $m$ 的 Taylor 系数 $c_i$ 在中心 $m_0>0$ 满足
+\[
+ \begin{aligned}
+ c_0&=2tm_0 K_1(Dm_0)/D,\qquad c_1=-2tm_0K_0(Dm_0),\\
+ m_0(i+2)(i+1)c_{i+2}
+   &=(1-i)(i+1)c_{i+1}+D^2(m_0c_i+c_{i-1}),\qquad c_{-1}=0 .
+ \end{aligned}
+\]
+
+\newpage
+半径 $R<m_0$ 的复圆上模至多
+$2t(m_0+R)K_1(D(m_0-R))/D$。在 $r<R$ 内取到 $n$ 次，乘
+$(r/R)^{n+1}/(1-r/R)$ 控制尾项。每次都先将所有指数余弦项的
+Taylor 系数按 $V_{kj}$ 求和，再作实区间代入。
+\par 在 $5.332$ 附近取 $r=.005,\ R=.5,\ n=16$，
+各质量按比值缩放三个长度。对 $A$ 以 $.000005$ 为步长覆盖
+$[5.32729,5.33617]$，同时求值，得到
+\begin{equation}\label{abc}
+         J(A)+J(B)+J(C)-J(2A)/4>6566.129 .
+\end{equation}
+对后文其它 $J(m)$ 的计算，用形如 $i/2+.25$ 的中心，
+$r=.30,R=1.55,n=26$。每次检查 $|m-m_0|<.30$，加减尾项。
+在 $[9.36,10.68]$ 上步长 $.001$ 给出
+\begin{equation}\label{more}
+                        J(m)>1.
+\end{equation}
+
+\subsection{三条已知曲线及假设的另一条的截断损失}
+对每个 $A\le m\le10.68$，
+\begin{equation}\label{loss}
+                 0\le J(m)-J_{f_*}(m)<.00010 .
+\end{equation}
+验证时 $E\in[5.229,14.36]$ 每格长至多 $.005$。
+对 $[l,r]$ 用 $1-G_1(r)G_2(r)$，$f$ 对所有动量按第 2 节取上界。
+$p\ge0$ 的宽度至多 $\sqrt{r^2-l^2}$，这是在 $m=l$ 的值。
+若 $l>10.68$，则可改用
+$\sqrt{r^2-10.68^2}-\sqrt{l^2-10.68^2}$。
+乘二后总损失小于 $.0000571$。$E\ge14.36$ 用 \eqref{high} 积分，
+$\dd p/\dd E$ 在 $14.36,10.68$ 处取上界，得到小于 $.000041$。
+负号的阈值交换项可直接用未截断的 $-J(2A)/4$。
+
+\newpage
+\subsection{两个散射积分}
+记 $Y_1=A,Y_2=B,\ s_l=\sin(l\gamma)$，
+\[
+       m_k(u)=\sqrt{A^2+Y_k^2+2AY_k\cosh u},\quad
+       I_1=\{2,10,12\},\quad I_2=\{6,8,12,14\}.
+\]
+由下界稿式 (7.1)、(7.2) 和 $f_*\ge0$，
+两项散射积分之和不小于 $-B_1-B_2$，其中
+\[
+      B_k=\frac{k}{\pi}
+        \int_{\substack{u\ge0\\m_k(u)<14.68}}
+             J(m_k(u))\cosh u
+              \sum_{l\in I_k}\frac{s_l}{\sinh^2u+s_l^2}\dd u .
+\]
+这里先利用相位下界，才把测试换成更大的 $f$。
+在 $[0,2]$ 上以 $1/4000$ 分格，$A$ 代入整个区间，
+用上述局部 Taylor 多项式给出每格区间上界，
+到质量下端大于 $14.68$ 为止。$m_k$ 在 $u\ge0$ 单调。
+\[
+                     B_1<.736,\qquad B_2<.0001.
+\]
+若多一份原子，应用下界稿的定理，保留四份，其余非负原子项舍去。
+由 \eqref{abc}--\eqref{loss}，
+\[
+             \liminf_P D_P(f_*)>
+             6566.129+1-4\cdot.00010-.736-.0001>6566.39 .
+\]
+这与 \eqref{up} 矛盾。定理 \ref{thm} 得证。\hfill$\square$
+
+\subsection{对第五壳的推论}
+换回以 $A$ 为单位的写法，$F=2g\cos(4\gamma)$ 为第五质量。
+\texttt{heavy.tex} 中未决的三粒子重合要求有物理原子
+$1.753<Y<F-1<1.95630$。而 $g<1.753$，$2\cos\gamma>1.95630$，
+且 $2A<10.68$，故没有这种原子。
+于是该稿在第五壳的整带亚纯延拓和两组 Hardy 估计适用。
+要从中推出第七质量的磁化可见性，还需控制混合极点及留数。
+
+\newpage
+\section{复算与依赖}
+在本目录使用 \texttt{reproduce.ps1} 所设环境。相邻目录
+\texttt{ising\_spec1} 的 \texttt{tmp/gap\_bands.txt}、
+\texttt{tmp/twist\_small.txt} 和真空区间来自
+\texttt{gap\_cylinder.py}、\texttt{twist\_cylinder.py}，依赖圆柱稿的
+识别、型界及手征矩阵。按以下顺序运行。
+\begin{enumerate}
+\item \texttt{virial\_levels.py} 生成能级表。此步有有理计算和二进制矩阵运算，
+误差按第 3 节放宽。输出第一列标号为 $p$，而非壳的质量序号。
+\item \texttt{virial\_test.py} 从三个十进制系数表验证非负性、指数界、
+截断系数范数。这里用 Arb 球算术，Jacobi 积分和坐标平移以 $3100$ 位计算。
+\item \texttt{virial\_upper.py} 计算 \eqref{init}、前三个截断代价和换轴项，
+对无穷次余项按第 \ref{sec:smooth} 节另留 $10^{-6}$。
+\item \texttt{virial\_lower.py} 计算 \eqref{abc}--\eqref{loss} 和两项相位积分。
+数值下界仅用于反证中另有一份原子的情形。
+\end{enumerate}
+\par 这些程序只检验有限数值不等式。它们没有验证从格点到连续圆柱的识别、
+局部重建、次阶计数下界和质量比的分析证明。特别是此处移除了一个
+涉及未知质量的条件，并未独立确认此前各稿的前提，也未从谱重数
+推出任意较高原子的磁化矩阵元非零。
+\end{document}
+
+

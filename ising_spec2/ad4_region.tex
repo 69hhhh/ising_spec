@@ -1,0 +1,521 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第一、第四质量的四点反射构形}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第一、第四质量的四点反射构形}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿输入，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第一、第四质量的四点反射构形}\par
+\vspace{4pt}{\large 七个分割的独立谱隙、短时间证书和长时间谱积分}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{目标和约定}
+采用 \texttt{four.tex}（四点稿）、\texttt{fourth.tex}（第四壳稿）、
+\texttt{ad\_window.tex}（全区间稿）、\texttt{ad\_plane.tex}（斜截面稿）
+及其引用的分析和谱输入。令
+\[
+ A=1,\quad \gamma=\pi/30,\quad B=2\cos(6\gamma),\quad
+ D=2B\cos(7\gamma),\quad F=2B\cos(4\gamma).
+\]
+在四条腿 $1,2,3,4$ 依次使用全区间稿的 $X_1,X_4,X_1,X_4$。
+三个二二分割 $12,13,14$ 分别记为 $S,T,U$。考虑
+\begin{align}
+ a&=\cos(\gamma v),\qquad k=\sin(\gamma v),\qquad f=B+a,\quad 8\le v\le15,\nonumber\\
+ q_1&=(a,k),\qquad q_2=(f,-k),\qquad q_3=(-a,k),\qquad q_4=(-f,-k).\label{path}
+\end{align}
+这条曲线上 $q_1^2=q_3^2=1$，三个分割的总动量平方是
+\[
+ s=m^2=(B+2a)^2,\qquad t=4k^2,\qquad u=B^2 .
+\]
+在 $v=8$ 有 $q_2^2=q_4^2=D^2$ 和 $m=F$。在 $v=15$ 有 $t=4$。
+本文允许四动量在总和为零的条件下独立微扰，考察两端以及中间的积分。
+\begin{thm}\label{main}
+对第 2 节表内任一组合，带因子的四点积分在 $10.5\le v\le14.5$ 的复邻域绝对收敛。
+在 $8\le v\le10.5$ 向 $\im\sqrt{s}>0$ 或 $<0$ 延拓，
+在 $14.5\le v\le15$ 向 $\sqrt{t}\notin[2,\infty)$ 延拓。
+每段靠近实轴的非全纯部分有第 9 节的局部谱积分表示。
+\end{thm}
+\textbf{\color{rust}范围。} 保留提高各分割谱隙的荷多项式。这一步没有从变换中除去它们，
+也没有给出 $F$ 的非零投影。
+
+\newpage
+\section{七个分割}
+设 $b=2,c=2.618,d=2.753$。以 $x_i$ 表示中心，$C_{j,i}$ 表示第 $i$ 腿作归一化荷替换，
+即除以静止荷 $q_{j,A}$，$j=7,11,13,17,19,23,29$。
+令 $C_{j,I}=\sum_{i\in I} C_{j,i}$，$D_I=\sum_{i\in I}(-\partial_{t_i}+\ii\partial_{x_i^{\rm sp}})$，
+$\Delta_I=(\sum_{i\in I}\nabla_i)^2$。在期望内各操作对易，荷之和为零。
+以 $G$ 表示四个盘的期望乘 $\prod_{i<l}\chi(x_i-x_l)$，
+其中径向光滑 $\chi$ 在半径 $\le4$ 为零，在 $\ge5$ 为一。
+所有微分在截断外作，荷替换只作用在相应盘上。先用
+\[
+ \mathcal P=\prod_{i=1}^4(\Delta_i-M_i^2)
+    L_d(\Delta_S)L_c(\Delta_T)L_b(\Delta_U),\qquad
+ (M_i)=(1,D,1,D),
+\quad L_h(z)=z\prod_{0<\mu<h}(z-\mu^2).
+\]
+乘积取不同的物理质量原子，有限性采用两通道稿及计数补稿。
+在分割 $I$ 说消去 $AA$ 或 $AB$，指乘以同自旋的荷多项式，
+在 $D_I,\Delta_I,C_{j,I}$ 上取相应通道的值时为零。
+可用斜截面稿第 10 节或两通道稿末节的式子，清去全部分母。
+先在 $S$ 消去 $AA,AB$，再选表中一行（允许同时交换 $1,3$ 及 $2,4$）。
+\[
+\begin{array}{c|c|c|cccc|ccc}
+ &\text{再去 }AA&\text{再去 }AB&1&2&3&4&S&T&U\\\hline
+0& T,1& - &c&c&b&c&d&c&b\\
+1& T&2 &b&d&b&c&d&c&b\\
+2& 1&2 &c&d&b&c&d&b&b\\
+3& 1&4 &c&c&b&d&d&b&b\\
+4& -&2,4 &b&d&b&d&d&b&b
+\end{array}
+\]
+所得各间隙记为 $g_I=g_{I^c}$。允许再乘任意多项式。
+记结果为 $W$，其变换 $\widehat W$ 是固定 $x_4=0$ 以
+$\exp(\sum_i q_i\cdot x_i)$ 积分，初始在绝对收敛的开集。
+
+\newpage
+\section{一个分割上的低谱消失}
+在任意实轴按一个分割 $I$ 将四点分成两个相隔充分远的集合，且跨该分割的截断恒为一。
+在两组间放入物理谱投影 $\mathbf1_{H<g_I}$，则 $W$ 的该部分为零。
+这句话对两组内部坐标的任意固定阶导数也成立。
+\begin{proof}
+其他分割上的替换和导数先分配给两个集合，组内截断保留。
+该分割上的共同微分不会打到它们。
+在单端分割上，恰用全区间稿两个代表的性质。
+第一端可以直接取间隙二，因为 $AA$ 的阈值就是二。
+在二二分割上，$\Delta_I$ 给 $\M^2$，$L$ 去掉真空及低原子。
+将 $I$ 取作正时间侧，或把整个操作换到补集，奇次荷及 $D$ 同时改号。
+在小总动量带上，按圆环稿第 4 节和两通道稿第 7 节，
+$C_{j,I}$ 在分离二盘的向量上是归一化闭荷。
+在低非原子谱上，全部替换等于参照通道上的乘子，
+故该侧在所指质量区间的投影为零。其他因子展开后可能产生任意固定的手征词，
+仍可逐次应用闭荷。对组内距离在截断变化区间的项，截断的导数只是固定系数。
+
+说明小动量带为何足够。先将这一侧两盘共同平移到足够深的正时间处，
+使包住它们的大盘可绕其中心转过整周。对旋转后的任意构形，上述小动量结论
+仍成立，因为荷多项式有确定的自旋。亦可逐项按自旋分组。
+于是绕盘心的每个旋转 Fourier 分量都有同样的小动量消失。
+按单通道稿的快度分解及定自旋盘的两点输运，除去共同平移和自旋指数后，
+这样的分量在每条质量双曲线上有与快度无关的内部向量。
+该论证可先用于反射配对，以小带上范数平方为零推出任一紧带上范数平方为零。
+大盘内分离后裔可取有界逼近后作旋转平均，用留正时间余量的范数收敛取极限。
+由旋转的连续性及 Fourier 唯一性复原原方向。最后去掉共同正时间平移，
+其乘子无核。由此实际消去的是质量 $<g_I$ 的部分。\hfill$\square$
+\end{proof}
+
+\newpage
+\section{加权的四点衰减}
+对四个实数 $y_i$ 按降序排列为 $y_{\pi_1},\ldots,y_{\pi_4}$，令
+\[
+ B_g(y)=\sum_{j=1}^3 g_{\{\pi_1,\ldots,\pi_j\}}(y_{\pi_j}-y_{\pi_{j+1}}).
+\]
+记 $R_{ij}=|x_i-x_j|,\ R_*=\max R_{ij}$。令
+\[
+ \Lambda_g(x)=\tfrac12\sup_{e,z}\{B_g(p+z)+B_g(p-z)\},\qquad
+ p_i=e\cdot x_i,\quad |e|=1,\quad |z_i-z_j|\le R_{ij}.
+\]
+则 $\Lambda_g\ge2R_*$，且对任意 $\epsilon>0$，
+\begin{equation}\label{dec}
+                  |W(x)|\le K_\epsilon e^{-\Lambda_g(x)+\epsilon R_*}.
+\end{equation}
+下界取直径轴及 $z=0$。连续性由对 Lipschitz 函数作延拓再限制和 $B_g$ 的连续性得到。
+为证式 \eqref{dec}，按四点稿第 3 节对除以直径后的极限构形合组，
+以任意小误差选严格 Lipschitz 且一般位置的组值。用该稿的有界逼近，
+组内位置和权保持不动，组心时间改为
+\[
+        R_*(p_i^*\cosh w+z_i\sinh w),\qquad
+   |\re w|\le N,\qquad |\im w|\le\pi/2-\eta .
+\]
+$p_i^*$ 为实际参考时间除以直径，$p_i$ 以下指极限形状的投影。
+同组直径为 $o(R_*)$。跨排序的管域拼接不变。
+原点误差可取 $e^{-K R_*}$，矩形内的粗界可取 $e^{\delta R_*+o(R_*)}$，
+$K$ 任意大，$\delta$ 任意小。所用后裔及其导数总数固定，
+同时截断时把其余盘的固定量纲损失放入单个径向逼近的误差即可。
+
+在竖边上，按原轴各时间间隔至少为 $\kappa R_*$，其中 $\kappa>0$
+可依赖于 $N,\eta$ 和极限构形。对每一间隔插入
+$\mathbf1_{H\ge g_I}+\mathbf1_{H<g_I}$。全取高能的项逐段给所需指数。
+低能误差须专门处理，因为有界逼近本身未必满足闭荷关系。
+
+\newpage
+\subsection{低能误差在竖边上的传递}
+用包含排斥展开，含低能的项只指定非空一组间隔放低能投影，其余间隔不放投影。
+如其中有一个单端间隔，按圆环稿的单盘逼近，在距盘心固定正时间的截面上，
+该端低能误差在乘其余有界插入之前可压到 $e^{-K'R_*}$。
+实际上把表中该端的消去多项式整体留在该端，先将其他微分逐项展开，
+精确向量在这个投影上为零。虚时间平移为酉算子，投影都为压缩。
+其他插入及其导数只有 $e^{\delta R_*+o(R_*)}$ 的代价。
+
+余下只在正中的二二间隔放一个低能投影。对该分割保持共同荷替换和共同导数。
+把一侧向量在距最近组固定正时间余量的截面取出，另一侧作有界估计。
+若该侧两点同组，内部坐标未动，按第 3 节在实构形低能为零，
+以反射平方范数估计逼近误差即可。若两点分属两组，它们各为单点，
+内部时间间隔的实部为 $\ge\kappa R_*$，虚部为 $O_N(R_*)$。
+固定较近点的时间，将间隔写作 $R_*\zeta$。
+所取低能向量对 $\re\zeta>\kappa/2$ 全纯，任一所需有界子域中范数至多
+$e^{\delta R_*+o(R_*)}$。在实间隔的一段固定正长区间上，
+第 3 节及反射平方范数逼近给 $e^{-K'R_*}$。
+反射构形各盘分离且距反射面有固定余量，故径向截断误差在这一段一致。
+对任意单位向量作配对，在包住目标紧集的较大矩形内挖去该实线段，
+两常数定理给线段的调和测度有正下界。
+因此增大 $K'$ 后仍得任意指定的指数精度。共同虚时间的平移只产生酉因子。
+这也覆盖导数落在其他分割截断上的各项。
+
+于是竖边可用调和权
+\[
+        R_*\,\re\left(\tfrac12 B_g(p+z)e^w+
+                        \tfrac12 B_g(p-z)e^{-w}\right)
+\]
+至多损失 $O(R_*e^{-N})+o(R_*)$。水平边权为 $O(R_*e^N\sin\eta)$。
+依次选大 $N$、小 $\eta,\delta$ 和大 $K,K'$，最大模原理给式 \eqref{dec}。
+
+
+\newpage
+\section{短时间的有理数检验}
+写 $S_0=(x_1+x_2-x_3-x_4)/2$，$T_0=(x_1+x_3-x_2-x_4)/2$，
+$r=x_1-x_2,\ r'=x_3-x_4$。以下四种限制中按表选择：
+\[
+\begin{array}{ll}
+ {\rm S}:&2(S_0)_t\le R_{12}+R_{34},\\
+ {\rm R}:&2(S_0)_t\le R_{12}+(.603,.896)\cdot r',\\
+ {\rm T}:&2(T_0)_{\rm sp}\le R_{13}+R_{24},\\
+ {\rm full}:&\text{无限制}.
+\end{array}
+\]
+在 $8\le v\le10.5$ 采用 S，行 0 至 2 另允许 R。在 $10.5\le v\le14.5$
+均用 full。在 $14.5\le v\le15$ 行 0、1 用 full，其余用 T。
+交换两对同时反射时间即给交换行的限制。
+\begin{lem}\label{cert}
+在上述各区间和限制下有 $\sum q_i\cdot x_i\le .99915\Lambda_g(x)$。
+\end{lem}
+\begin{proof}
+置 $x_4=0,\ \Lambda_g=1$。六个位置分量绝对值及六个距离均不超过 $1/2$。
+将六个距离按 $12,13,14,23,24,34$ 排列，按三组对边和的六种可能顺序分别检验。
+对任意两个整数四元组 $w,w'$，和各自为零，且
+$|w_I|,|w'_I|\le1000g_I$（下标表示子集和），有
+\begin{equation}\label{cone}
+ \left|\sum_i(w_i+w'_i)x_i\right|+
+ \mathsf{OT}(w-w')\le2000 .
+\end{equation}
+事实上按次序求和给 $w\cdot y\le1000 B_g(y)$。
+分取 $p+z,p-z$ 后，对 $e,z$ 分别最大化。
+第二项是以 $R_{ij}$ 为成本从正部到负部的最小运输费用，
+由有限线性规划对偶得到，亦可在完全图上允许转运再以三角不等式去掉。
+若一端只有一个点，费用确定。二对二时自由度为一，
+由对边和的次序决定选哪一个端点。因此式 \eqref{cone} 在每块上只有一个范数及一个线性式。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{cert} 的证明续。}
+遇到这些界不够的子块，用以下附加不等式。
+取单位有理方向 $e$ 以及距离的整数线性组合 $z_i$。
+每个 $z_i-z_j\le R_{ij}$ 由至多三个三角或次序不等式相加再用距离非负性验证。
+对 $y=p\pm z$ 各任选一个顺序 $\sigma$，按该顺序置
+$w_{\sigma_j}=1000(g_{I_j}-g_{I_{j-1}})$，$I_j$ 为前 $j$ 个点，
+$g_\emptyset=g_{\rm all}=0$。对所有 $w_I>1000g_I$ 任选 $i_I\in I,j_I\notin I$。
+则
+\[
+ 1000B_g(y)\ge w\cdot y-
+       \sum_{w_I>1000g_I}(w_I-1000g_I)(y_{i_I}-y_{j_I})_+ .
+\]
+按 $y$ 的实际顺序求和即知，因分割 $I$ 的实际正间隔不超过所选差的正部。
+两式相加后左端至多 $2000$，对所有正部的符号分支分别加到检验中。
+
+\texttt{ad4\_geometry.py} 从 \texttt{data/ad4\_geometry.json} 读入树及叶上的系数。
+每个叶上用非负组合的线性限制，式 \eqref{cone} 中用向量与范数的对偶界，
+并加上 $h\cdot(x_i-x_j)-|h|R_{ij}\le0$。所有根号向上舍入，
+最后剩余的位置系数用绝对值、距离系数用正部，求和乘 $1/2$。
+沿用三粒子欧氏稿的有理 Taylor 值，全部三角近似共留 $10^{-11}$。
+节点间距 $1/2$，目标的二阶导数绝对值至多 $3\gamma^2/2$，
+故插值损失至多 $3\gamma^2/64$。共 606 个检验，计入损失后的最大值小于
+$.999145$。\hfill$\square$
+
+由紧性，给短时间限制右边增加任何固定常数，在大直径处仍有严格余量。
+故所指部分对小复微扰均绝对收敛。中间段已经得到定理的结论。
+
+
+\newpage
+\section{长时间切分}
+先取 $8\le v\le10.5$。按 $S$ 分割作转移。左对位置差 $r$，
+右对反射后的差 $\theta r'$，其中 $\theta(\tau,x)=(-\tau,x)$。
+未作复微扰时，两侧在各自正时间坐标中的相对动量同为 $l=(-B/2,k)$。
+对端点间隙 $(i,j)$ 至少为 $(b,d)$ 或 $(c,c)$ 的一侧用 $L(r)=|r|$。
+对只达到 $(b,c)$ 的一侧用
+\[
+   Q=1.0005\,(-1,2k)/(3-2a),\qquad L(r)=\max(|r|,Q\cdot r).
+\]
+后一种情形仅在行 0 至 2 的右对发生，或交换后的左对发生。
+在每个路径点固定这个实 $Q$ 再作复延拓。
+取 $\lambda=10$，令
+\[
+   T_*=\lambda_1+\lambda_2,\qquad
+   \lambda_1=\lambda+L_1(r)/2,\qquad
+   \lambda_2=\lambda+L_2(\theta r')/2.
+\]
+脚本 \texttt{ad4\_long.py} 给出 $-.603<Q_t<0$ 和 $0<Q_x<.896$。
+故若 $Q\cdot\theta r'>|r'|$，则 $r'$ 两坐标均为正。
+$(S_0)_t\le T_*$ 的部分由 S 或 R 控制。
+
+修正复扰动后先共同旋转，使分割动量为 $(m,0)$，
+$m=\sqrt s$，两相对动量记为 $l,l'$（右边暂不作反射）。
+再作斜截面稿的小复旋转
+\[
+ z=\sqrt{m^2+p^2},\qquad S_p=m^{-1}\begin{pmatrix}z&\ii p\\-\ii p&z\end{pmatrix},
+ \qquad l_p=S_p l,\quad l'_p=S_p l'.
+\]
+取总积分一的小动量带光滑权 $\eta(p)$，除以共同旋转的自旋因子再平均。
+只需对总自旋 $\ell$ 固定的项作此处理，第二次旋转的因子是
+$\rho_p=((z-p)/m)^\ell$。在初始绝对收敛区按实旋转协变性和唯一性，
+得到同一变换。以下记号已略去第一次旋转的非零因子。
+
+\newpage
+\subsection{谱积分的含义}
+在长时间 $(S_0)_t>T_*$ 所有跨侧截断为一。
+同第四壳稿第 4 节，把单腿操作保留在各自的盘上，对同侧截断也作相应导数。
+记 $V_\lambda(r)$ 为一侧的物理向量，下标表示两盘平均时间。
+在有界能量上记 $U(r)=e^{\lambda H}V_\lambda(r)$。
+对外层的微分始终在选取实际平均时间之前进行。
+其他多项式展开后是有限个这样的配对，允许有 $H,\PP$ 按谱作用的多项式。
+先把表内单腿提高间隙的操作保留为一个整体，
+二二分割的微分及替换则可在其外展开。
+写 $\dd K$ 为这些配对插入联合谱 $\E(\dd h,\dd p)$ 的总和，
+右对取反射及相应的共轭操作，平均时间分别用 $\lambda_1,\lambda_2$。
+则长时间部分是
+\begin{equation}\label{long}
+ 2\pi\int\dd^2r\dd^2r'\int
+ \frac{\eta(p)}{\rho_p}
+ \frac{\exp(zT_*+l_p\cdot r+l'_p\cdot r')}{h-z}\,\dd K .
+\end{equation}
+第 3 节给出 $\M<d$ 时总和为零，可以先限制到 $\M\ge d$ 再分项。
+在初始点 $v=10.5$ 有 $m<d$。由空间 Fourier 反演、时间积分即得上式。
+可先把两相对位置限制在紧集，再用下节的界去掉限制。
+
+\subsection{每侧的两个估计}
+令 $R=|r|,\ \delta=(i-j)/2$。固定导数阶数和 $\epsilon>0$。
+按斜截面稿第 5 节，对 $h<i+j$ 有
+\begin{align*}
+ \|\mathbf1_{H\le h}U(r)\|&\le C e^{-\delta r_t-(i+j-h)R/2+\epsilon R},\\
+ \|V_{\lambda+R/2}(r)\|&\le C e^{-\delta r_t-(i+j)R/2+\epsilon R}.
+\end{align*}
+固定阶能量幂由 $\lambda$ 的余量吸收。$R\le5$ 上的项用分离测试的局部界。
+对能量函数乘子可按能量作足够窄的分割，损失计入 $\epsilon$。
+对两侧谱配对用 Cauchy 不等式，无需假设谱有密度。
+
+
+\newpage
+\section{一侧的斜截面与两变量延拓}
+置 $h_*=4.61$，$\mathbf e=(1,0)$。对只达到 $(b,c)$ 的一侧，
+以下 $r$ 指该侧在正时间方向的差，定义
+\[
+   l_h=l+(m-h)Q/2,\qquad
+   G_{ij}(h)=\frac{i+j-h}{2}-|l_h-(i-j)\mathbf e/2|.
+\]
+\texttt{ad4\_long.py} 在 $[8,10.5]$ 以 $10^{-4}$ 步长作 192 位实球检验，
+得到
+\begin{align*}
+   &G_{bc}(h_*)>.0000916,\qquad G_{bc}(d)>.0216\quad(v=10.5\text{ 时}),\\
+   &G_{bd}(h),\ G_{cc}(h)>.00179 \qquad (d\le h\le h_*).
+\end{align*}
+第一行第一式在整段成立。第二行只须核对端点再用凹性。
+对至少达到 $(b,d)$ 或 $(c,c)$ 的一侧，还核对了
+\[
+ \frac{i+j-h}{2}-|l-(i-j)\mathbf e/2|>.0095\qquad(h=m,d)
+\]
+中两组基本间隙的情形，提高任一间隙不减小左边。
+因此这一侧用全能量界和原来的 $R/2$ 即可。
+
+在另一侧，先看实截面。$H>h_*$ 的部分按斜截面稿第 5 节从 $R/2$ 再传播
+$(Q\cdot r-R)_+/2$，余量至少 $G_{bc}(h_*)$，允许小损失。
+在 $d\le H\le h_*$ 将时间下限中 $L(r)$ 换成 $Q\cdot r$，
+在 $Q\cdot r\le R$ 扣回差额。
+两指数在此补集均可用 $l_{h_*}\cdot r+h_*R/2$ 控制，
+因为 $(h_*-h)(Q\cdot r-R)\le0$，且 $m<h_*$。
+两指数的差在 $z=h$ 消失，差商全纯且只多至多一次的距离因子。
+另一侧若也是提高了间隙的，保持原下限即可。
+在 $v=10.5$，$G_{bc}$ 对 $h$ 的凹性还给出完整线性公式的绝对收敛。
+
+\newpage
+\subsection{中间能量的线性公式}
+反射换元并对第一槽用共轭参数后，可按正时间侧写待处理的因子为
+\[
+ \int e^{[l_p+(z-H)Q/2]\cdot r}\Pi U(r)\dd^2r,\qquad
+ \Pi=\mathbf1_{d\le\M,\,H\le h_*,\,|\PP|\le p_0}.
+\]
+其余因子 $e^{(z-H)\lambda}$ 及固定多项式均有界。实际计算中先把所有其他分割
+的共同导数展开，$\chi$ 的导数只给紧环带的整函数。
+两单端余项仍分别只有 $AA,AB$ 的低非原子支。
+在 $p=0$ 以 $h$ 作中心，令 $E=h/2+(l_h)_t,\ K=(l_h)_x$。
+按斜截面稿第 6、7 节对相对动量的两个分量作独立复化。
+提高两种单端之一后的积分全纯，正是上页的 $G_{cc},G_{bd}$。
+还需核对两条根支的延拓条件。
+
+令 $\alpha=\arg(E-\ii K),\ \beta=\arg(h-E+\ii K)$，
+$t_1=E^2+K^2,\ t_2=(h-E)^2+K^2$。脚本验证
+$.1<t_1<3.99999,\ .5<t_2<(1+B)^2,\ K>0$。把 $E-\ii K$
+分成两个单位复数 $z_1,z_2$，把 $h-E+\ii K$ 分成 $z_3+Bz_4$，
+$z_3,z_4$ 也为单位复数。后一分解有两种取向。
+对每种取向，以下两个条件至少一个成立。
+\begin{enumerate}
+\item $\sum_{i=1}^3 z_i^j+\sigma_j(B)z_4^j$ 对 $j=7,11,13,17$ 中某个不实。
+\item 四行 $(1)_i,(z_i^{-2})_i$ 及下式中任选的某两行有非零行列式：
+\[
+ (z_1^{j-1},z_2^{j-1},z_3^{j-1},\sigma_j(B)z_4^{j-1}/B),\qquad j=7,11,13 .
+\]
+\end{enumerate}
+在 $[8,10.5]\times[d,h_*]$ 的实球二分中共访问 274475 个节点，最大深度 24。
+故可用斜截面稿的有界左逆或两个独立荷坐标，先延拓差再延拓原积分。
+闭图和带谱参数代入同该稿。用紧性取小动量带和小复邻域。
+这里同时延拓到 $Q$ 的小复邻域，因它只改变独立坐标中的代入值。
+
+
+\newpage
+\section{斜率随路径改变时的相容性}
+为避免 $\max$ 在变化角域上造成的非解析依赖，在每个路径点 $v_0$
+固定 $Q_0=Q(v_0)$，仅在
+\[
+                Q_0\cdot r>(1+\xi)R
+\]
+内用 $Q(v)\cdot r$ 代 $R$，其余方向均用 $R$。这里 $\xi>0$ 一致充分小，
+缩小参数邻域使 $|Q(v)-Q_0|<\xi/4$。真实截断的短时间界不变。
+前节补集两指数的估计只损失 $O(\xi R)$，因补集有
+$Q(v)\cdot r\le(1+2\xi)R$。损失取小于严格余量的四分之一。
+固定角域内，复 $Q$ 对高能界只改变实部，额外传播时间仍至少 $\xi R/4$。
+中间能量的修正项和线性公式已在前节一起延拓。
+
+短时间积分按固定 $Q_0$ 的值加两截面间的有向积分理解。
+在变化角域内，两对间时间间隔至少为 $2\lambda+\xi R/4$，
+故按原轴复化该共同时间。在半径 $c_0(1+R)$ 的复盘内，
+$c_0>0$ 一致充分小，所有跨组截断恒为一。
+被积函数在此盘内全纯，乘指数后有 $e^{C(1+R_*)}$ 的粗界。
+确实两侧向量可在留一单位余量后取出，中间为收缩传递，
+组内固定阶导数由第 6 节的估计或实时间排序控制。
+实直径上由引理 \ref{cert} 有 $C_1e^{-\epsilon_0 R_*}$ 的严格界。
+对此可把 $c_0$ 取小于 $\xi/10$，同时将短时间不等式右端放宽
+$O(\xi R)+O(1)$，极限形状的紧性允许此放宽。
+对上下半盘分别用两常数定理，缩小同一固定比例后仍有严格指数衰减。
+这里 $R_*$ 可取原实截面上的直径，在盘内实时间变化只改变固定小比例。
+缩小 $Q$ 的复邻域使有向积分路径位于小盘内，即得所需的联合全纯性。
+
+\newpage
+\subsection{相邻角域的拼接}
+在两个邻域的公共实段取相同的 $Q(v)$。角域的对称差上
+$Q(v)\cdot r\le(1+2\xi)R$，因此两种时间下限间的积分绝对收敛。
+在该差集内，长时间的两个公式相减，完整线性项相同，
+剩下高能项及中能修正的差。由式 \eqref{long} 的时间积分恒等式，
+差恰与短时间有向积分相反。此处直接作有限时间积分，
+$\frac{e^{(z-h)t_1}-e^{(z-h)t_2}}{h-z}$ 在 $h=z$ 有可去值，
+故这个比较在复参数上也成立。两种角域的共用线性项由同一条路径上的荷坐标延拓，
+选相同小谱带即可。可以先把 $v$ 与细小的独立动量偏移同时作参数，
+把 $Q$ 看成 $v$ 的函数。拼接后从初始区域延拓固定动量时的参数独立性，
+就得到四动量自身的函数。非实分割质量位于同一侧的局部域连通，
+可用恒等定理。此步骤无须在整个实段选一个同时适用的常斜率。
+
+\section{局部谱表达}
+在 $S$ 段取实中心附近小闭质量窗 $I$ 和小动量带。
+在 $\M\notin I$ 的补集，分母有正距离，故该部分全纯。
+对 $\M\in I$，把 $m,l,l'$ 当作独立变量，在
+\[
+       \frac1{h-z}=\frac{h+z}{\mu+m}\frac1{\mu-m},\qquad
+       \mu=\sqrt{h^2-p^2}
+\]
+的分子中令 $m=\mu$，差商全纯。具体地，将两个向量函数及有界乘子
+在窗中心展成幂级数，再用差幂公式，较小窗上绝对收敛。
+反射侧用共轭参数，第一槽共轭线性。此时 $z=h$，两个时间下限完全消失。
+相对导数的分部积分先在绝对收敛区作，再用全纯延拓，
+保留外腿因子对同侧截断的作用。
+
+
+\newpage
+\subsection{模全纯项的公式}
+以 $\equiv$ 表示相差全纯项。在 $S$ 段令 $V_1,V_2$ 为反射约定下
+$U$ 的相对变换，限制到小窗，旋转矩阵取 $S_p(\mu)$。
+只保留两单端因子和各自的荷替换在这两个向量内。
+对其他微分取动量符号，荷多项式逐项分配到两槽，用 $\sum_{\rm terms}$ 表示这个展开，
+用 $N$ 表示相应的数值系数及微分符号。则有
+\begin{equation}\label{res}
+ \widehat W\equiv
+ 2\pi\sum_{\rm terms}\left\langle V_2,
+ \frac{\eta(\PP)}{\rho_{\PP}}\frac{H}{\M}
+ \frac{L_d(\M^2)L_c(t)L_b(u)N}{\M-m}V_1\right\rangle .
+\end{equation}
+其中 $\rho,t,u,N$ 均在 $m=\M$ 取值，$t,u$ 在该坐标中本来就独立于 $m$。
+若将分子有界全纯因子的取值从 $\M$ 改回 $m$，也只差全纯项。
+固定小窗内可以先扩大所用向量的谱窗再作限制。
+所有单端组合的相对变换都按第 7 节存在，故这里写成各单项不会要求
+未提高间隙的四点函数先有延拓。特别地，在 $v=8$、$\M=F$，
+无额外替换的向量正是全区间稿的投影。两条相对变量路径有相同终点和根号取向，
+按该稿齐次方程的唯一性给相同取值。
+
+\subsection{另一端的 $T$ 分割}
+对行 2 至 4，在 $14.5\le v\le15$ 令空间轴作时间，
+采用 $T$ 分割和两边长度之半加 $\lambda$ 的普通下限。
+短时间用引理 \ref{cert}。两组相对动量沿新空间轴，大小分别为 $a,f$。
+单腿间隙至少为 $(b,b)$ 以及 $(c,d)$ 或其交换。满能量估计的条件为
+\[
+        k+a<2,\qquad k+\sqrt{f^2+.0675^2}<(c+d)/2.
+\]
+第二式在脚本中以 $k=1$、$a=\cos(14.5\gamma)$ 取上界。
+因此只剩 $\sqrt t$ 接触二的分母。
+
+\newpage
+在 $v=14.5$ 的邻域由第 5 节绝对收敛，故式 \eqref{long} 的对应推导成立。
+此处中间谱限制为 $\M\ge2$。在二附近同样得到式 \eqref{res}，
+分母改为 $\M-\sqrt t$，三个因子改为 $L_c(\M^2)L_d(s)L_b(u)$，
+两侧按新分组取值。行 0、1 在这里已有全纯邻域。
+这证明定理 \ref{main}。
+
+\subsection{两个以后可用的恒等式}
+在同一行中将某条外腿的操作乘上
+\[
+ C_{j,i}-\sigma_j(M_i)M_i^{-j}D_i^j .
+\]
+则该腿原有的 $\Delta_i-M_i^2$ 可先撤去，保留同样的间隙和估计。
+事实上在该腿孤立时，括号使指定原子消失，其余单端谱只可能为允许的连续谱，
+再乘表中因子仍给原间隙。在两盘成组时，用的是组的共同因子，
+与撤去的单端因子无关。原变换因此等于撤去后变换的 $q_i^2-M_i^2$ 倍，
+先在初始区分部积分，再延拓。特别地，在该腿壳上可以用
+$\sigma_j(M_i)(q_i^-/M_i)^j$ 代相应的额外荷，其中 $q^- =q_t-\ii q_{\rm sp}$。
+此处讨论的是保持表中已有因子的额外替换。
+
+另在共同的绝对收敛开集内，所有微分均可以作为符号使用，
+只要被微分的变换本身在那里绝对收敛。例如原点附近对保留 $\mathcal P$
+但未作附加消去的各单项，有四个单腿及三个分割都至少为二的估计。
+故各行间通过多项式相乘得到的恒等式先在这里成立，
+再沿直线缩放到各行共同的绝对收敛区，随后作唯一延拓。
+这两个恒等式均未假定某个荷多项式在交叉壳上可逆。
+
+\medskip
+\noindent\textbf{\color{rust}复核要点。} 第 3、4 节的组投影、复时间误差及第 8 节的变斜率拼接
+属于分析步骤。两个程序只验证有限证书和区间不等式，不能替代这些步骤。
+\end{document}
+

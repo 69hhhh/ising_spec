@@ -1,0 +1,524 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{143255}\definecolor{teal}{HTML}{00675E}
+\usepackage[unicode,colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal,pdftitle={带空间平移的热迹与第二质量下界}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{navy},beforeskip=.95em,afterskip=.45em},subsection={format=\normalsize\bfseries\color{teal},beforeskip=.75em,afterskip=.28em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{navy}斜环面热迹与第二质量}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\newcommand{\F}{\mathcal F}\newcommand{\HH}{\mathcal H}
+\newcommand{\ve}{\varepsilon}\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.18em}
+\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+
+
+\newcommand{\cR}{\mathcal R}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\begin{document}
+{\color{teal}\small\bfseries 第二质量比研究补稿 \quad / \quad 计算机辅助论证，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{navy}带空间平移的热迹与第二质量下界}\par
+\vspace{4pt}{\large 混合三点函数在质量 $10.55$ 以下的极点}\par
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}
+\section{结果}
+取 $w=2\pi,\ h=9/w$，沿用 \cite{P,R,H,S,Q,M} 的分析输入和有限矩阵误差约定。
+记 $A=m_1,\ B=m_2,\ u=B/A$。以 $R_M=q_M/M^7$ 记静止七阶荷的归一化值。
+本稿从圆柱热迹中保留动量，用同一谱的三个空间平移同时控制低能质量。
+
+\begin{thm}\label{mass}
+在上述输入下，
+\begin{align*}
+ 5.32729<A<5.33658,\qquad 8.583<B<8.63702,\qquad
+ \boxed{1.6083<u<1.6213}.
+\end{align*}
+在前稿的局部场族中，去掉 $A,B$ 后没有质量不超过 $9.11$ 的正质量方向。
+对 \cite{P} 的零动量测度 $\nu$，有 $\nu(\{B\})>.001915$。并且
+\[
+ |R_A-.72478146|<.00000148,\qquad |R_B+.01542786|<.00000080.
+\]
+\end{thm}
+
+\begin{prop}\label{poles}
+把中心化磁化三点函数的两腿分别取 $A,B$ 壳留数，记第三腿不变量为 $s$。
+在 $0\le s\le10.55^2$ 的邻域内，所得函数 $F_{AB}(s)$ 仅可能在 $A^2,B^2$ 有简单极点。
+在 $10.55^2<s<4A^2$ 至多有一个额外极点。若有，质量 $M=\sqrt s$ 满足
+\[
+             10.553<M<10.618,\qquad 1.9778<M/A<1.993 .
+\]
+\end{prop}
+\noindent
+由 \cite{M} 第 6 节，至少还有一个质量方向在 $(9.11,10.622)$；
+它是否贡献上述额外极点尚未确定。这里也没有证明 $A^2,B^2$ 两处留数非零。
+第 \ref{last} 节说明这两个非零条件与精确比值的关系。
+
+\newpage
+\section{斜环面的换轴恒等式}
+以 $H_L$ 为真空能归零的圆柱 Hamiltonian，$\mathsf P_L$ 为空间动量。
+令
+\[
+ R_L(t,x)=\Tr e^{-tH_L+\ii x\mathsf P_L},\qquad S_L(t)=R_L(t,0),\qquad t>0 .
+\]
+\cite{P} 的每单位时间压力为 $G(L)=LB_{\rm bulk}+F(L)$。置
+\[
+ D=\sqrt{t^2+x^2},\qquad a=Lt/D,\qquad b=-Lx/D .
+\]
+有
+\begin{equation}\label{eq:tilt}
+ e^{tG(L)}R_L(t,x)=e^{aG(D)}R_D(a,b).
+\end{equation}
+下面补足由矩形到一般周期的论证。对 $x$ 的符号选择由空间反射消去。
+
+\subsection{零场归一化}
+把两周期写为 $L,x+\ii t$，令 $\tau=(x+\ii t)/L$，$q=e^{2\pi\ii\tau}$。
+零场按 \cite{P} 第 5 节的两张能量表计入平移和 Casimir 项，NS 部分和 R 部分依次为
+\begin{align*}
+ &\tfrac12|q|^{-1/24}
+ \left(\left|\prod_{n\ge1}(1+q^{n-1/2})\right|^2+
+       \left|\prod_{n\ge1}(1-q^{n-1/2})\right|^2\right),\\
+ &|q|^{1/12}\left|\prod_{n\ge1}(1+q^n)\right|^2 .
+\end{align*}
+前者为偶投影，后者的零模由奇偶唯一决定。由 Jacobi 乘积，它们的和为
+\[
+ Z_0(\tau)=\frac{|\theta_2(0|\tau)|+|\theta_3(0|\tau)|+|\theta_4(0|\tau)|}
+                   {2|\eta(\tau)|} .
+\]
+由高斯 Poisson 求和，$\tau\mapsto-1/\tau$ 时三个 theta 常数的模交换 $2,4$，
+共同乘 $|\tau|^{1/2}$；由 $2\eta^3=\theta_2\theta_3\theta_4$ 分母也乘同一因子。
+换基为 $(x+\ii t,-L)$ 再旋转得到 $(D,b+\ii a)$，故式 \eqref{eq:tilt} 在零场成立。
+
+\newpage
+\subsection{有场和任意平移}
+有场时将零场配分函数乘以归一化环面矩
+$\mathbb E_0\exp(h\int \sigma)$。为说明两种方向确实给出同一对象，
+取沿第一周期水平的方格逼近，另一周期的高度和水平位移都按格距取整。
+零场转移矩阵的迹多一个循环平移，它和转移矩阵交换。
+固定能量截断中，各模的平移因子趋于 $e^{\ii x p}$，$p$ 是左右层差乘 $w/L$。
+大能量尾只增加一个范数为一的因子。因此 \cite{P} 第 5 节以分离时间识别
+平滑行自旋矩的证明仍成立。具体地，先在矩形环面得到各对正热时间夹住的
+行算子的 Hilbert--Schmidt 界，沿共同子列识别所有有限能量块；
+平移在这些块上以动量对角作用。把插入间剩下的热时间用于截尾，
+所得带平移的迹即为相应斜环面矩乘 $Z_0$。
+
+\cite{BI} 第 2.1 节和定理 13 允许不共线的极限周期。
+其归一化自旋矩在同时旋转、换周期基后相同。也可分别看这两个操作：
+换基不变性先对同一离散格的整系数换基成立，再取极限；
+旋转协变性来自该文以第一周期归一化的公式，标量场的量纲因子只依赖周期长度。
+取局部框时以最短非零周期长度代替矩形短边。依 \cite{P} 的局部比较，
+碰撞区域的代价仍为 $O(r^{15/4-2})$，且固定环面上指数矩一致有界。
+所以两边全空间积分的各次系数相同。
+
+最后，常外场的有序展开中，缝上的平移在热时间内可自由移动，
+在 Schatten 不等式中范数为一。有限层截断取为平移不变；
+由 \cite{P} 的相同单纯形估计，第 $n$ 项仍由
+$C_t^{n+1}/\Gamma(3(n+1)/4)$ 控制。撤掉截断时，可先在正热时间下取强极限，
+再由各动量块的有限低能谱收敛与统一热尾取迹。
+因此该展开给出 \eqref{eq:tilt} 的两边。有场、无场归一化一致，
+且实外场的右侧环面期望严格正。
+
+将式 \eqref{eq:tilt} 分别用于 $2L,L$，得到
+\begin{equation}\label{double}
+ R_{2L}(t,x)= R_L(t,x)^2 e^{t(2F(L)-F(2L))}
+      \frac{R_D(2a,2b)}{R_D(a,b)^2}.
+\end{equation}
+若 $r=S_D(a)-1<1$，则该分式与一的差的模至多为
+$(2r+2r^2)/(1-r)^2$，因为分子与一的差的模不超过 $r^2$。
+
+
+\newpage
+\section{两个带动量检验和计数不等式}
+在 $L=Pw$ 上，$P=1,2,4,\ldots$，动量 $p$ 在 $P^{-1}\mathbb Z$ 中。
+由 \cite{H} 第 6 节，所有非真空能量大于 $5.03$。取
+\[
+ t_j=1.25+.15j,\quad x_k=.4k,\quad
+ f(E,p)=\sum_{k=0}^2\sum_{j=0}^{15} w_{kj} e^{t_j(8.65-E)}\cos(x_k p).
+\]
+两组有理数 $w_{kj}$ 逐行逐列取自 \texttt{twist.py} 的
+\texttt{FB}、\texttt{FC}。以 $B,C$ 标记这两次检验。
+按 \cite{H} 第 7 节记
+\begin{align*}
+ X(E)&=e^{-.141(E-5.03)},&
+ H_P(E)&=\Pr\{\operatorname{Bin}(6P,X(E))\ge3P\},\\
+ B_P(E)&=\prod_{16\le Q\le P}H_Q(E),&
+ B_\infty(E)&=\lim_{P\to\infty}B_P(E).
+\end{align*}
+乘积仅用二次幂，空积为一。这些函数在 $E\ge5.03$ 上非负且随 $E$ 不增。
+定义
+\begin{align}
+ U_P&=P^{-1}\Tr'_{Pw}( f(H_L,\mathsf P_L) B_{P/2}(H_L)),\notag\\
+ I(m)&=2\int_0^\infty f(\sqrt{m^2+p^2},p) B_\infty(\sqrt{m^2+p^2})\dd p .
+ \label{integral}
+\end{align}
+下文验证 $f$ 在 $E\ge5.03$、所有 $p$ 上为正。
+对前稿所用任一有限族独立的离散质量方向，有
+\begin{equation}\label{count}
+                \sum_m I(m)\le\liminf_{P\to\infty} U_P .
+\end{equation}
+确实，按 \cite{R} 第 3、5 节和 \cite{H} 第 7 节，先在紧动量段上
+对各独立向量取质量小窗，原子矩阵的秩给出各格的最低维数。
+固定窗宽后让 $P\to\infty$，动量步长恰为 $1/P$。在能量小窗中取
+$f(\cdot,p)$ 的下确界和右端的 $B_\infty$，依次缩窄小窗、放大动量段。
+$f$ 联合连续，单调因子在动量半轴上只有至多可数个间断点。于是得到 \eqref{count}。
+这里圆周能量和动量同时取值，故在 $p$ 上比较检验函数时不损失其振荡信息。
+
+\newpage
+\section{热迹递推的上界}
+\subsection{整个动量轴上的二次式}
+置 $z=e^{.15(8.65-E)}$，$c=\cos(.4p)$，
+$P_k(z)=\sum_j w_{kj}z^j$，则
+\[
+ e^{1.25(E-8.65)}f(E,p)=P_0(z)+cP_1(z)+(2c^2-1)P_2(z) .
+\]
+对 $0\le z\le1.73$ 右侧严格正，覆盖所需范围。写 $Z=E-10.5$，还有
+\begin{align}
+ f(E,p)&\le y e^{-1.25Z} &&(E\ge10.575),\label{y}\\
+ f(E,p)&\le b_1 e^{-1.25Z}+d_1 e^{-4Z} &&(E\ge10.06),\label{early}\\
+ f(E,p)H_{16}(E)&\le h_1e^{-4Z} &&(E\ge10.06).\label{late}
+\end{align}
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+检验 & $y$ & $b_1$ & $d_1$ & $h_1$\\
+\midrule
+$B$& $.000045$ & $.0000405$ & $.000089$ & $.000049$\\
+$C$& $.00150$ & $.000159$ & $.00203$ & $.00099$\\
+\bottomrule
+\end{tabular}
+\end{center}
+说明复核算法。对区间系数 $a_0,a_1,a_2$ 的二次式
+$a_0+c a_1+(2c^2-1)a_2$ 求上界。若 $a_2\ge0$ 或顶点一定在区间外，
+用 $a_0+|a_1|+a_2$；若 $a_2<0$ 也可用无约束上界
+$a_0-a_2-a_1^2/(8a_2)$。符号不定则可保守用绝对值之和。
+负二次式同法。各 $P_k$ 先在区间中点平移再代入。对整段无法通过的一侧比较，
+二等分后重做，脚本记录检验通过的区间数。此过程没有对 $p$ 作离散采样。
+
+在式 \eqref{y}、\eqref{early} 中乘以 $e^{1.25 Z}$，只需计算二次式乘
+$e^{-1.25\cdot1.85}$。对 $E\in[10.06,25]$，式 \eqref{late} 还需以小区间左端的
+$H_{16}$ 及右端的 $e^{2.75Z}$ 为上界。对 $E\ge25$，式 \eqref{early}
+仅用第一项，在闭区间 $0\le z\le e^{.15(8.65-25)}$ 验证。
+式 \eqref{late} 用 \eqref{y} 及 $H_{16}\le2^{96}X^{48}$，因为 $48\cdot .141>2.75$。
+
+\newpage
+\subsection{初值和配对}
+圆周 $w$ 上取 \cite{S} 第 8 节的数据文件 \texttt{tmp/gap\_bands.txt}。
+前十七行所对应的绝对动量依次是
+\[
+       0,1,2,3,4,5,6,\ 0,1,7,2,3,4,8,5,9,6 .
+\]
+它们由 \texttt{gap\_cylinder.py} 中逐动量的序号给出；非零动量均计两次。
+每行能量区间分成宽 $10^{-4}$ 的小格，固定动量后把三个多项式合并为 $P$。
+去除共同指数，能量导数为 $P\mapsto-1.25P-.15zP'$。
+用一阶 Taylor 多项式加整格上二阶导数的余项取上界。
+其余行及未列的尾项均用 \eqref{early}，因为下端已超过 $10.575$。
+尾热迹用 \cite{H} 的 \texttt{shell\_bounds.tail}，包括自由能级指标 $16$ 到 $40$
+的逐项计数以及更高部分的指数估计。
+
+由式 \eqref{double}，在 $2P$ 上将 $fB_P$ 的每一指数项的迹换为 $P$ 上的迹平方。
+相位相乘使一对状态取总动量 $p_1+p_2$，能量为 $E_1+E_2$。
+扣除双真空后，恰有一项为真空的部分在除以 $2P$ 后至多为 $U_P$，
+因为 $0\le B_P\le B_{P/2}$。即使 $B_P(0)$ 很大，双真空仍逐项精确抵消。
+余下双激发用 \eqref{early}、\eqref{late} 及 \cite{S} 第 8 节的
+$S_{Pw}(t)-1$ 界。两段累积上界依次为
+\begin{align*}
+ &\sum_{P\le8}\tfrac P2
+  \big(b_1\cdot5.72^2 e^{.0164P}+d_1\cdot2.181^2 e^{3.4\cdot10^{-9}P}\big),\\
+ &\frac{h_1\cdot2.181^2}2
+ \sum_{P\ge16} P e^{3.4\cdot10^{-9}P}\prod_{32\le Q\le P}H_Q(10.06).
+\end{align*}
+第二个和算到 $2048$。其后保留已有乘积，再用
+$H_P(10.06)\le[4X(10.06)(1-X(10.06))]^{3P}<e^{-.00076P}$。
+由 $P$ 逐次倍增，剩余和由首项的上界除以 $1-2e^{-.00075\cdot4096}$ 控制。
+
+
+\newpage
+\subsection{斜环面的误差}
+在 $P=1$，对 $16\times3$ 组 $(t_j,x_k)$ 计算 $r_{jk}=S_D(wt_j/D)-1$。
+令 $g=9(D/w)^{15/8}$，$\tau_0=w^2t_j/D^2$。用 \cite{P} 第 6、10 节的型界
+$\pm gV\le .07D_0+1.5g$ 和有限矩阵误差。型界由 $g=9$ 按比例减小得到。
+取 $N=12,Q=20$，对 $|p_{\rm index}|\le6$ 的各块用 $c=7$ 的 Schur 界。
+记 $e_0$ 为零动量最小 Ritz 值加 $10^{-6}$，将每块 $H_0-S_7$ 的有限本征值
+减去 $.000502$ 再与 $7-1.5g$ 取较小，得 $\ell_i$。
+扣去零动量首项，各项按重数计算，得到
+\[
+ r_{jk}\le \sum_i' e^{-\tau_0(\ell_i-e_0)}
+  +2\exp\left(\frac1{\sinh(.2)}+\tau_0(1.5g+e_0)-7(.93\tau_0-.4)\right).
+\]
+最后一项覆盖其它动量和各块截断序号以外的项，它们的自由能级均至少为 $7$。
+所得上界向上取到 $10^{-22}$ 的倍数 $\bar r_{jk}<1.1\cdot10^{-11}$。
+首步的总换轴误差至多为
+\[
+ \frac{e^{.0164}}2\sum_{jk}|w_{kj}|e^{8.65t_j}
+     \left(e^{7.2\cdot10^{-15}t_j}-1+2.001\bar r_{jk}\right).
+\]
+这里用 $0\le F(2L)\le F(L)$，$F(w)<3.6\cdot10^{-15}$，
+$S_L(t)^2\le e^{.0164P}$ 及式 \eqref{double} 后的估计。
+对 $P=2,4,8$，将 $\bar r_{jk}$ 换成其 $P$ 次方，
+且 $LF(L)\le .008(4\cdot10^{-11})^P$。
+
+对 $P\ge16$，展开 $f B_P$ 后每项 $|x|\le .8$，
+\[
+ 8<1.25+.141(6P-48)\le t\le3.5+.141(12P-96)\le2P.
+\]
+故 $a\ge .99 Pw$，$D\le2.1P$。取二次幂 $d$ 满足 $5d\le D<10d$，
+则 $d\le P/2$。由 \cite{R} 第 3 节，$S_D(dw)-1<e^{-23.9d}$。
+对非负谱和取 $a/(dw)$ 次幂得 $r<e^{-23.6P}$。
+于是计入压力项与 $S_L(t)^2$ 后单项误差小于 $5e^{-22P}$。
+
+\newpage
+由于 $1+2e^{.141\cdot5.03}<e^{1.63}$，系数绝对和从
+$\sum_{jk}|w_{kj}|e^{8.65t_j}<2\cdot10^{12}$ 至多增至
+$2\cdot10^{12}e^{1.63(12P-96)}$。
+因为 $22-12\cdot1.63>2.4$，从 $P=2$ 起的换轴误差之和小于 $10^{-8}$。
+汇总得下表，各项为上界。末行用未取整的数求和。
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+来源 & $B$ 检验 & $C$ 检验\\
+\midrule
+前十七行 & $889.479045$ & $1722.497619$\\
+其它初值 & $.018732$ & $.084359$\\
+换轴第一步 & $.020662$ & $.009521$\\
+双激发 $P\le8$ & $.014092$ & $.115278$\\
+双激发 $P\ge16$ & $.006428$ & $.129872$\\
+\midrule
+$\sup_P U_P$ & $889.5391$ & $1722.837$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{质量曲线积分的下界}
+\subsection{先精确求出第一壳的未截断积分}
+第一壳项约占总上界的千分之九百九十以上。为控制扣除它时的误差，
+先在式 \eqref{integral} 中去掉 $B_\infty$，将结果记为 $J(m)$。
+对每项，写 $D=\sqrt{t^2+x^2}$，有
+\[
+ \Phi(m)=\int_\R e^{-t\sqrt{p^2+m^2}}\cos(xp)\dd p
+          =\frac{2tm}{D}K_1(mD).
+\]
+事实上，将指数写为
+$\frac{t}{2\sqrt\pi}\int_0^\infty v^{-3/2}\exp(-v(p^2+m^2)-t^2/(4v))\dd v$
+后作高斯积分即得。由 $\Phi'=-2tm K_0(mD)$，
+$m\Phi''=\Phi'+mD^2\Phi$，以 $m_0=5.332$ 为中心的系数递推为
+\[
+ m_0(n+2)(n+1)c_{n+2}
+  =(1-n)(n+1)c_{n+1}+D^2(m_0c_n+c_{n-1}),\qquad c_{-1}=0 .
+\]
+将各项乘 $w_{kj}e^{8.65 t_j}$ 后先逐阶求和，再代入质量区间。
+
+\newpage
+在 $|m-m_0|=.5$ 上，用 $K_1$ 的双曲余弦积分表示可得
+$|K_1(Dm)|\le K_1(D(m_0-.5))$。绝对值加权后 $|J|<3\cdot10^7$。
+取到十四阶，在 $|m-m_0|\le.005$ 上余项小于
+$3\cdot10^7\cdot .01^{15}/.99$。
+这个实区间再分成两百段代入。使用这一段的理由是 \cite{S,Q} 给出
+$A>5.32729$ 且 $A^2\le s_a<5.33658^2$，其中 $s_a$ 是第一试探向量的质量二阶矩上界。
+
+\subsection{截断代价}
+对 $E\le9.8$，$X(E)>1/2$，用 \cite{H} 第 7 节的二项概率递推得到 $B_\infty$ 下界。
+具体地，在 $n=3P$ 处从质量 $\binom{2n}n (X(1-X))^n$ 开始，
+向下按比率 $j(1-X)/((2n-j+1)X)$ 递推，余尾按递减比率求和。
+从首个未算的 $P$ 开始，余下乘积下界为 $1-q/(1-q)$，
+$q=(4X(1-X))^{3P}$。对更高能量用零作下界。
+
+用非负性，对 $J(A)-I(A)$ 作上界。能量从 $l=5.327$ 到 $10.575$ 以 $.002$ 分格，
+取 $1-B_\infty$ 在右端的上界。令 $h_0=5.337$，
+每格 $[E_1,E_2]$ 的动量在
+\[
+ [\sqrt{(E_1^2-h_0^2)_+},\sqrt{E_2^2-l^2}]
+\]
+之内，以此求 $f$ 的区间上界。若 $E_1\ge h_0$，
+积分区间长度至多为 $\sqrt{E_2^2-h_0^2}-\sqrt{E_1^2-h_0^2}$，
+这是因为 $\dd p/\dd E$ 随质量增加。其余格用整个动量区间长度。
+更高尾部用 \eqref{y} 与 $2(\dd p/\dd E)/1.25<3.2$，得至多 $3.2y$。
+两个检验的结果为
+\[
+\begin{array}{c|ccc}
+ & J(A)> & J(A)-I(A)< & I(A)>\\\hline
+ B&888.65299&.000315&888.6526\\
+ C&1718.22732&.005602&1718.221
+\end{array}
+\]
+上下界均对整个质量区间成立。
+
+
+\newpage
+\subsection{直接对其余质量求下和}
+在 \cite{Q} 第 7 节中，第二试探向量 $v_b$ 在 $A$ 壳上的概率小于
+$e_*=1.04\cdot10^{-11}$，故 $(1-e_*)B^2\le s_b<8.63701^2$，
+特别地 $B<8.63702$。第一试探向量和第二试探向量的这些界仅用到前稿的质量范围。
+
+现每个质量段宽至多 $.005$，非负动量段宽 $.003$，截到 $p=6$。
+以 $.001$ 为单位，对于质量格 $[i,j]$ 和动量格 $[p,p+3]$，
+$B_\infty$ 取在
+$(\lfloor\sqrt{j^2+(p+3)^2}\rfloor+1)/1000$ 的下界。用原格的整个能量与动量区间
+计算 $f$ 的下界，负数换为零。不用被积函数的质量单调性。对质量段再取最小值，得
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+检验 & 质量区间 & $I$ 的严格下界\\
+\midrule
+$B$& $[8.385,8.583]$ & $.891$\\
+$C$& $[8.583,8.638]$ & $3.839$\\
+$C$& $[8.780,9.110]$ & $.796$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+假如 $B\le8.583$，因 \cite{S} 已有 $B>8.385$，
+式 \eqref{count} 在第一个检验下给出
+\[
+       889.5391>I(A)+I(B)>888.6526+.891=889.5436,
+\]
+矛盾。再假定有第三个方向 $C\le9.11$，据 \cite{S} 必有 $C>8.78$，
+使用第二个检验得
+\[
+       1722.837>I(A)+I(B)+I(C)>1718.221+3.839+.796=1722.856,
+\]
+亦矛盾。故定理 \ref{mass} 中的质量及计数部分成立。特别地
+\[
+    1.6083<8.583/5.33658<u<8.63702/5.32729<1.6213 .
+\]
+这两次反证只用二点质量测度和带平移的热迹，不需要任何三点耦合的非零假设。
+
+\newpage
+\section{七阶荷和第二壳的权重}
+\subsection{两个试探向量}
+依 \cite{Q} 第 5 至 7 节，将第二十四级的两个整数列按 $G$ 范数归一为
+$v_a,v_b$。在相应质量测度的 Hilbert 空间中记
+$p_M(v)=\|\mathsf E_M v\|^2$，$\mathsf E_M$ 为原子投影。置
+\[
+ l=5.32729,\qquad m=8.583,\qquad t=9.11,\qquad
+ r_a=.72478146,\qquad r_b=-.01542786.
+\]
+将新质量界代入 \cite{Q} 第 7 节，得到
+\begin{align*}
+ p_A(v_a)&>\frac{m^2-5.33658^2}{m^2-l^2}=p_*>.99781,\\
+ p_B(v_b)&>\frac{t^2-8.63701^2-e_*(t^2-l^2)}{t^2-m^2}=q_*>.9002 .
+\end{align*}
+特别地，利用前稿的中心化误差，
+\begin{align*}
+ |R_A-r_a|&<.000000013+.00003123\sqrt{(1-p_*)/p_*}<.00000148,\\
+ |R_B-r_b|&<.000000006+.000002378\sqrt{(1-q_*)/q_*}<.00000080,\\
+ .0212850&<k=-R_B/R_A<.02128745 .
+\end{align*}
+同一平方误差用于另一壳，可得
+\[
+ \|\mathsf E_B v_a\|\le .00003123/|R_B-r_a|<.000043 .
+\]
+
+\subsection{由试探向量转回应力张量}
+记 $T_*$ 为第一坐标向量的归一化，所代表的场是 $\partial^{22}T$ 的非零倍数。
+用实部内积 $(\cdot,\cdot)$；由 \texttt{twist\_charge.py} 中有理矩阵的平方比较，
+\[
+ .9716<\alpha=(T_*,v_a)<.9717,\quad
+ .1961<\beta=(T_*,v_b)<.1962,\quad |(v_a,v_b)|<10^{-8}.
+\]
+置 $e=T_*-\alpha v_a-\beta v_b$，则 $|(e,v_b)|<10^{-8}$，
+$\|e\|^2\le1-\alpha^2-\beta^2+2\cdot10^{-8}<.133^2$。
+
+\newpage
+令 $q=p_B(v_b)$，$u_b=\mathsf E_B v_b/\sqrt q$。因为 $(u_b,v_b)=\sqrt q$，
+$\|u_b-\sqrt q\,v_b\|=\sqrt{1-q}$，所以
+\begin{align*}
+ \|\mathsf E_B T_*\|&\ge (T_*,u_b)\\
+ &\ge \beta\sqrt q-\alpha\|\mathsf E_Bv_a\|-\|e\|\sqrt{1-q}-10^{-8}\\
+ &>.1961\cdot.9487-.133\cdot.316-.00005>\sqrt{.0207}.
+\end{align*}
+由 \cite{R} 第 6 节的应力张量公式及 \cite{Q} 的导数嵌入，$T_*$ 的质量概率为
+\[
+ \dd\omega=\frac{m^{-3}\nu(\dd m)}{\int m^{-3}\nu(\dd m)}
+           =\frac{675\cdot81}{8}m^{-3}\nu(\dd m).
+\]
+这里 $\rho=w\nu$，$\int m^{-3}\rho(\dd m)=4/(675\pi h^2)$。
+故 $\nu(\{B\})>.0207\cdot8.583^3\cdot8/(675\cdot81)>.001915$。
+这就完成定理 \ref{mass}。
+
+\section{额外混合极点的位置}\label{last}
+沿用 \cite{M} 第 4、5 节。若 $M\ne A,B$ 且 $A\le M<2A$ 的混合留数非零，
+$Y=(M/A)^2$ 必为下列多项式的第五个正根。令 $X=(B/A)^2$，
+\begin{align*}
+ p(a,b)&=a^6-5ba^4+6b^2a^2-b^3,\\
+ \mathcal D(X,Y)&=p(Y+1-X,Y)+k\,p(Y-1+X,XY).
+\end{align*}
+在 \cite{M} 已隔离的区间 $1.935<\sqrt Y<1.994$ 内仅有此根，左正右负。
+把 $X$ 限制到 $[1.6083^2,1.6213^2]$，$k$ 取本节之前所得两端。
+在 $\sqrt Y=1.9778,1.993$ 处分别乘 $+1,-1$，所有关于 $X$ 的
+Bernstein 系数均大于 $.01$。这给出命题 \ref{poles} 中的比值范围。
+
+直接乘 $A$ 的独立上下界会损失精度。为此置 $j=A^2,d=B^2$，固定待检质量 $v$，令
+\[
+              L_v(j,d)=j^6\mathcal D(d/j,v^2/j) .
+\]
+它是关于 $j,d$ 的多项式，保留了两变量所用同一分母的信息。
+
+\newpage
+在矩形 $[5.32729^2,5.33658^2]\times[8.583^2,8.63702^2]$ 上，
+将每个坐标仿射归一到 $[0,1]$，记幂次系数为 $c_{ab}$，两方向的次数分别为 $n,m$。
+按式
+\[
+ D_{il}=\sum_{a\le i,\,b\le l}
+ \frac{\binom ia\binom lb}{\binom na\binom mb}c_{ab}
+\]
+计算 Bernstein 系数。对 $k$ 的两个端点，$L_{10.553}$ 的系数都大于
+$3.03\cdot10^7$，$-L_{10.618}$ 的系数都大于 $2.32\cdot10^7$。
+由凸组合及关于 $k$ 的仿射性即得两处异号，且两处都在第五根的原隔离区间内。
+这证明 $10.553<M<10.618$。由 \cite{M} 的亚纯性，命题 \ref{poles} 成立。
+
+\subsection{与精确质量比的关系}
+记 $\cR_{AAB}$、$\cR_{BBA}$ 为 $F_{AB}$ 在 $A^2$、$B^2$ 的留数，
+允许前稿中的非零归一化因子。由 \cite{Q} 第 8 节，两项分别给出
+\begin{align*}
+ \cR_{AAB}\ne0&\Longrightarrow
+ k=-1+7u^{-2}-14u^{-4}+7u^{-6}
+ \Longrightarrow 1.618029<u<1.618039,\\
+ \cR_{BBA}\ne0&\Longrightarrow
+ k=-1/(1-7u^2+14u^4-7u^6)
+ \Longrightarrow 1.618023<u<1.618046 .
+\end{align*}
+后两个区间由单调性与有理端点比较得到。若同时非零，消去 $k$ 后得到
+\[
+ (u^2-1)^2(u^4-3u^2+1)(u^4-4u^2+1)=0,
+ \qquad u=\frac{1+\sqrt5}{2}=2\cos\frac{\pi}{5}.
+\]
+特别地，现在只需证明 $F_{AB}$ 在 $[0,10.55^2]$ 上有两个不同的极点。
+
+\noindent\textbf{尚未得到的推论。}
+\cite{S} 所得 $\sum_{B\le M<10.55}q(M)a_M>0$ 中，$a_M$ 固定的是 $A,M$ 两壳，
+第三腿的不变量为 $(M-A)^2$。这里排除的是固定 $A,B$ 两壳后在 $s=M^2$ 的极点。
+两种取值不同。这一极点排除不能消去该和中的 $a_M$，
+也不能用 $a_B\ne0$ 替代以上任一个三重留数条件。
+
+\newpage
+\section*{复算与范围}
+在已有 \cite{P,H,S,Q} 的计算环境下，从本目录运行
+\begin{verbatim}
+$env:OPENBLAS_NUM_THREADS='2'
+python -B shell_cylinders.py
+python -B gap_cylinder.py
+python -B twist_cylinder.py
+python -B twist.py
+python -B twist_charge.py
+\end{verbatim}
+若已有前两步的 \texttt{tmp/shell\_bands.txt} 与
+\texttt{tmp/gap\_bands.txt} 数据，可从第三步开始。第三步的每行按 $j,k$ 输出
+$10^{22}\bar r_{jk}$，第一列为行号。第四步对 \texttt{FB}、\texttt{FC}
+的十进制系数使用 Arb 区间复算。第五步的计算为有理数运算。
+三个新增脚本各有同名的 \texttt{.log} 记录。
+
+有限计算依赖 \cite{P} 第 10 节的矩阵误差约定。数值复算不涵盖平面模型的构造、
+有场斜环面极限的识别、联合质量方向的计数和闭荷的局部作用。
+这些分析输入以及此前研究稿中的论证仍需独立审阅。
+
+\begin{thebibliography}{9}
+\bibitem{P} 本目录 \texttt{m2\_plane.tex}，尤其第 3、5、6、10 节。
+\bibitem{R} 本目录 \texttt{mass\_ratio.tex}，第 2、3、5、6 节。
+\bibitem{H} 本目录 \texttt{second\_shell.tex}，第 2 至 8 节。
+\bibitem{S} 本目录 \texttt{subthreshold.tex}，第 1、8 节。
+\bibitem{Q} 本目录 \texttt{shell\_charge.tex}，第 5 至 8 节。
+\bibitem{M} 本目录 \texttt{mixed\_poles.tex}，第 1 至 6 节。
+\bibitem{BI} B. Bayraktaroğlu, K. Izyurov.
+\href{https://arxiv.org/pdf/2506.11324}{\emph{Critical Ising correlations on a torus}}.
+arXiv:2506.11324，第 2.1 节、定理 13 及推论 27。
+\end{thebibliography}
+\end{document}

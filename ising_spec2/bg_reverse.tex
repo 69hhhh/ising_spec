@@ -1,0 +1,447 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={交换第二、第六壳的取值顺序}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}交换第二、第六壳的取值顺序}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用点插入与前稿的解析输入，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}交换第二、第六壳的取值顺序}\par
+\vspace{4pt}{\large 在第二壳静止系离壳除法，以三点谱积分补充因果核的区域}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ch}{\cosh}
+\newcommand{\sh}{\sinh}
+\newcommand{\cP}{\mathcal P}
+\section{结果}
+沿用前稿，$\gamma=\pi/30$，第一质量为单位。
+设
+\[
+ B=2\cos6\gamma,\quad C=2\cos\gamma,\quad D=2B\cos7\gamma,\quad
+ G=BC,\qquad d=B+G .
+\]
+记 $\LL$ 为 \texttt{bg\_global} 的磁化函数，
+$s=B^2+G^2+2BG\ch w,\ w=x+\ii\theta,\ x\ne0,\ 0<\theta<\pi$。
+令
+\[
+         i=2,\qquad g=1+D,\qquad j=3.418 .
+\]
+\begin{thm}\label{main}
+在下文输入与计算条件下，若 $s$ 是 $\LL$ 的极点，则
+\[
+                  .01<|x|<.89,\qquad .40\gamma<\theta<12\gamma.
+\]
+并且不可能同时满足下表任一列的两个上界。
+\[
+\begin{array}{c|rrrrrrrrrr}
+ |x|\le &.89&.83&.74&.65&.59&.51&.41&.32&.20&.10\\
+ \theta/\gamma\le &.40&.67&1&1.30&1.50&1.75&2&2.20&2.40&2.50
+\end{array}
+\]
+\end{thm}
+此前 \texttt{bg\_arc, bg\_more} 只从较大的角或较大的 $|x|$
+给出非实极点的限制。这里从小角一侧另得一组限制。
+
+\newpage
+\subsection{思路与输入}
+在第一端用 \texttt{point}（点插入稿）选出第六壳上
+\texttt{bb\_g} 的 $v_G$，外态为单重的第二壳。
+记 $t$ 为第一端平方。将 $2B$ 以下除第六方向外的谱消去，
+另消去 $g$ 以下其余原子。剩余连续谱中，阈值 $<g$ 的
+仅须再处理 $BB$。实际上 \texttt{vir8} 末节的多项式杀掉
+$AA,AB,AC,AAA$ 的整个代数像；$1+D=g$，
+其余未知质量 $Y$ 有 $1+Y>j$，且 $B+C,2+B>g$。
+注意 $G<2B<g<j$。
+\par 在 $t=G^2$，第一端的荷恰等于两条 $B$ 的加法荷。
+因此在该端消去 $BB$ 时，连同 $G$ 原子本身也已消去。
+本篇证明这种组合的变换在表中区域有两复动量的全纯邻域。
+另一端若施足总消去式，则用一外态因果核。两者结合后，
+共同零曲线由 \texttt{bbb\_fibers}（三第二腿稿）排除。
+这里先在两个动量变量中除法，最后才取 $t=G^2$。
+\par 用到前述各稿及 \texttt{below5, bycount} 的分解与计数，
+\texttt{bg\_known, bg\_cone} 的非实匹配判别。
+三点分析用 \texttt{ad\_plane, ad\_disks}（斜截面稿、外腿稿）、
+\texttt{dd\_eight} 的三边估计、谱平均、一外态投影和接触项规则，
+及各稿所列研究输入。只用正手征操作。
+
+\section{固定第二外态的变换}
+记 $P_B=(B,0),\ k=(\lambda,p),\ k^\mp=\lambda\mp p$，
+$t=k^+k^-,\ s=(P_B-k)^2$。写
+\[
+ F_N(v)=(v,N^2/v,(\xi_{N,l}(v/N)^l)_{l\in\jj}),\quad
+ \jj=\{7,11,13,17,19,23,29\},
+\]
+$\xi_{N,l}$ 为实际静止荷，$B,G$ 用分圆共轭。
+$V_T$ 表示通道 $T$ 中各腿 $F_N$ 之和的复代数像闭包。
+
+\newpage
+在 $B$ 的静止系，写 $b=F_B(B)$，$q^\mp=-k^\mp$，
+其余 $q_l$ 是第六端的正手征替换取负。另一端记为 $b+q$。
+目标点
+\[
+                q_0=F_G(G e^w),\qquad k_0^\mp=-G e^{\pm w}.
+\]
+若从相反的快度差记录壳分量，换为对应的另一个分支。
+壳上变换在上边用的是 $\la B|X|v_G\ra$。
+为不依赖复共轭的记号，以下检验
+$\LL^\#(s)=\overline{\LL(\bar s)}$。每个表格对 $x$ 改号不变，
+故所得排除对 $\LL$ 同样成立。
+\par 令 $X$ 为中心化磁化，$Y$ 为上一节给出的点插入，
+包括其中的真空和低谱消去，在所选方向的壳系数为一。
+取标量输出 $O=W_0 X$，$W_0$ 由质量平方和配平荷制成，
+在 $b+q_0$ 非零，消去低于 $d$ 的全部谱但放过匹配的通道。
+匹配指 $b+q_0\in V_T$。由已知道稿和计数，放过的只有
+\begin{equation}\label{tab}
+           X_1 X_2,\quad X_1+X_2<d,\qquad
+           AAY_1,\quad 2.418<Y_1<d-2 .
+\end{equation}
+其中双支至少一条质量 $>2.418$，所以 $O$ 的间隙至少 $j$。
+取质量原子的因子不会损失非实目标点。
+由 $s\ne0$，配平坐标和未配平坐标的匹配等价，见整轴稿第 2 节。
+
+\subsection{线性约定}
+记 $\RR[U]$ 为
+$\ii\la B,0|[O(0),Y(-r)]|\Omega\ra$
+的推迟变换，按 $e^{\ii\lambda r_t-\ii p r_x}$ 取值，
+附加多项式 $U=U(q)$。荷单项式按固定次序作用在 $Y$，
+动量系数在变换外乘。固定各单项式的接触项，取
+\[
+                     N[U]=(t-G^2)\RR[U].
+\]
+
+\newpage
+按点插入稿第 5、7 节，两种排序给温和分布，差有因果支撑。
+第一排序用 $Y$ 的真空谱，第二排序可把各次替换从 $Y$
+转到外壳和 $O$，故第一端坐标为 $q$ 时第二端坐标确为 $b+q$。
+这一移位可先在分离欧氏构形的第二壳投影上进行，
+移过真空端时各次操作按反序再换号。
+在第二壳上外荷为标量，定快度的微分式同外腿稿。
+去掉传播后由两半平面的唯一性再取分布边界。
+所以只在验间隙的实际低能带内使用荷的联合谱。
+接触项不改变两种排序之差的傅里叶支撑。
+
+令 $I$ 为 $V_{BB}$ 的消失理想，$J$ 为式 \eqref{tab} 匹配表
+的并的消失理想平移到 $q$ 坐标，即 $q\in V(J)$ 意指
+$b+q$ 属于该并。空表取单位理想。
+\begin{enumerate}
+\item 对 $U\in J$，$N[U]$ 的两端间隙至少为 $(2B,d)$。
+\item 对 $U\in I$，$\RR[U]$ 的两端间隙至少为 $(g,j)$。
+这里没有乘 $t-G^2$。因 $G=B(e^{\ii\gamma}+e^{-\ii\gamma})$，
+相应两点在七个荷上相加也为第六壳值，故 $U$ 在该壳恒为零。
+真实真空端的符号统一取负不影响 $V_{BB}$，各阶为奇数。
+\end{enumerate}
+任一多项式不附条件时 $N[U]$ 至少有间隙 $(2B,j)$。
+这些变换均以 $k=0$ 附近共同的实开隙为初始芽。
+
+\section{第一种延拓}
+令 $U\in J$。用 \texttt{bg\_cone} 第 4 节的波动方程表示，
+外质量改为 $B$，两端间隙取 $(2B,d)$，
+中心 $L=(2B+B-d)/2=(2B-G)/2>0$。
+在 $k^\mp=-a e^{\pm w}$，$0<a\le G$，分母为
+\[
+              K=(p-v)^2+\rho^2-(\lambda-L)^2 .
+\]
+
+\newpage
+当 $\im K=0$ 时 $v=-L\tanh x$，
+由支撑在空间动量零处的界 $v^2+\rho^2\ge(2B-L)^2$，
+\[
+       K\ge 2B(d-B)-a^2-2La\cos\theta/\ch x .
+\]
+在 $a=G$ 为 $2LG(1-\cos\theta/\ch x)>0$，
+在 $a=0$ 为正，故闭线段全正。由紧支及远部有限次减除，
+径向线段各点均有全复邻域。允许在 $a>0$ 时让 $w$ 遍历整条开带。
+\par 记 $U_*$ 表示代入 $q=F_G(G e^w)$，$W_{0,*}$ 则代入
+$b+F_G(G e^w)$。有
+\begin{equation}\label{shell}
+       N[U]\big|_{t=G^2}=
+           -2\,U_* W_{0,*}\,2\pi a_*^2\sqrt{BG}\,\LL^\#(s),
+\end{equation}
+$a_*$ 为原单位下的第一质量。
+确实，取 $w$ 在 $\ii\pi$ 附近的上边实快度段。
+在 $k^0=\sqrt{G^2+p^2}$ 处第一排序只有第六方向，
+真空系数一，Cauchy 核乘 $t-G^2$ 后给 $-2$。
+第二排序因 $j>B$ 在此无谱。
+$O$ 的实际矩阵元按外荷与第六荷之差给 $W_{0,*}$，
+由整轴稿第 6 节的反序矩阵元和伴随关系得到式 \eqref{shell}。
+上边接入可以先取 $x=0$，此时 $p=0$，
+$|\lambda-L|<2B-L$；再取附近小段。故由亚纯唯一性
+在整条开带成立。推迟分解的接触项在乘 $t-G^2$ 后无贡献。
+
+\section{第二种延拓的三点公式}
+设 $U\in I$，目标为延拓 $\RR[U]$ 本身。
+把 $U$ 在 $Y$ 端实现为点荷替换及中心微分，记为 $Y_U$。
+此时实际推迟分解与规定的 $\RR[U]$ 至多差一个多项式。
+可按自旋分开；$I$ 对复伸缩不变，所以每个齐次分量也在 $I$ 中。
+
+\newpage
+用三个径向小平滑盘，第二壳输入盘用磁化消去质量低于二的
+其它原子，并归一成 $B$ 系数一。给它外加
+$(\Delta-B^2)/(-2)$，微分作用于近边截断以外。
+另两盘用 $Y_U,O$。在以外壳动量为 $-P_B$ 的坐标中，
+三盘动量分别为 $-P_B,k,P_B-k$，欧氏空间分量为 $-\ii$ 乘
+Minkowski 空间分量。全体反号只是转动 $\pi$，定自旋项带已知相位。
+用斜截面稿的三个近边截断，各盘间距离足够大时均为一。
+\par 按外腿稿第 3 节，在 $k=0$ 附近此三点变换等于
+$\RR[U]$ 乘 $Y_U,O$ 的两个平滑因子，另加整函数，
+容许固定非零归一常数。说明该节的条件。
+未加第二壳微分时三边间隙为 $B,g,j$，满足严格三角不等式，
+$j>B$。第二壳以外有开隙，在两盘相对积分的起点有余量
+$g(j-B)>0$。先把第二壳试取质量从下方趋于 $B$，
+长时间只由该壳贡献，空间总动量用小平均再收紧。
+短时间部分在乘壳因子后为零，因时间下限为相对距离的一半加常数，
+且 $j>B$，正是外腿稿的短时间检验。
+\par 余下两盘的投影在距离足够大时等于两点排序的平滑，
+逆变换上的差紧支。确实两排序在类空区一致，
+因果核的欧氏延展只在原点有歧义。这里初始实隙可由中心
+$(g+B-j)/2$ 沿实段到零，两端均有严格余量。
+固定自旋时先同转近边截断，在复旋转中除以非零自旋因子即可。
+沿下文紧路径可选足够小的平滑，使这两个整因子均无零点，
+因为缩小到点时它们在紧集上一致趋于一。
+因此只需延拓此三点变换。
+
+\newpage
+\subsection{总静止系}
+两输入用 $B$ 和变动质量 $a$，总平方根 $m$ 取正实部。
+总静止系的欧氏动量写成 $(e,K_0),(f,-K_0)$，其中
+\begin{align*}
+ m^2&=B^2+a^2+2aB\ch w,\qquad m=e+f,\\
+ e&=(m+(B^2-a^2)/m)/2,\qquad f=(m-(B^2-a^2)/m)/2,\\
+ K_0&=\pm\ii Ba\sh w/m .
+\end{align*}
+横向符号按动量方向固定。此变换在 $a=0$ 对应普通坐标，
+附近用实旋转恒等式的复化，定自旋乘子在 $m\ne0$ 处局部可逆。
+不用 $a,w$ 在零点作坐标；根号和两个分量均可由原复动量直接计算，
+例如 $a^2=t,\ a\ch w=-\lambda,\ a\sh w=p$。
+\par 设 $E=\re e,\ F=\re f,\ k_*=\re K_0,\ M=\re m$。
+沿下列严格条件所在路径，
+\begin{equation}\label{cauchy}
+     M>g-i,\qquad E<i,\qquad F<g,\qquad
+                      (i-E)(g-F)> k_*^2,
+\end{equation}
+只要 $m$ 避开 $[j,\infty)$，就有联合全纯的延拓。
+此处使用第二壳已施微分，故第一输入的间隙为 $i=2$。
+下面给出切分的细节以说明为什么此处不需要 $M<j$。
+
+\section{相对积分的余量}
+两输入位置取 $y\pm r/2,\ y=(T,X'),\ r=(\tau,u),\ R=|r|$，
+输出在零。指数为
+\[
+                   mT+(e-f)\tau/2+K_0 u.
+\]
+当 $M\ge j$ 时用实际输出间隙 $l=j$。
+当 $M<j$ 时可用 $l=M$；全积分若需严格余量，
+另可把 $l$ 略增。两种选择都有 $g-i<l<i+g$。
+
+\newpage
+\subsection{短时间}
+取 $T\le R/2+C_0$，$C_0$ 足够大。按斜截面稿第 3 节，
+衰减为下式减任意小倍直径
+\[
+  L=\alpha R+(i-\alpha)|y+r/2|+(g-\alpha)|y-r/2|,
+               \qquad \alpha=(i+g-l)/2 .
+\]
+该稿对固定盘的有界逼近在此仍适用。
+由点插入稿第 4、5 节，可以先固定圈距与平滑，再用任意高阶
+径向逼近及矩截断，误差和上确界仍满足该稿条件。
+近边截断的导数支撑内，两盘相距有界，保留远端的间隙。
+\par 后两项至少为 $lT+(i-g)\tau/2$。
+因此扣去指数实部，在齐次极限 $T\le R/2$ 下有下界
+\[
+          \frac{i+g-M}2 R-\frac{E-F-i+g}2\tau-k_* u .
+\]
+式 \eqref{cauchy} 恰使它在 $R\ne0$ 严格为正。
+若 $R=0$，则 $T\le0$，由原式 $l|y|-MT$ 即得。
+在归一化直径上用紧性，得到所需严格余量。
+当 $M<j$，在 $T\ge0$ 还可将 $l=M$ 略增，
+增加的时间项为正，$R$ 的损失任意小，
+故所得全积分本身绝对收敛。
+
+\subsection{长时间}
+在初始开集引入小空间总动量 $p'$ 的光滑平均 $\beta$，
+积分为一。取 $z=\sqrt{m^2+(p')^2}$，在 $p'=0$ 为 $m$，
+令
+\[
+   L_{p'}=\frac1m
+     \begin{pmatrix}z&\ii p'\\-\ii p'&z\end{pmatrix}
+                   \binom{(e-f)/2}{K_0}.
+\]
+自旋校正按外腿稿作，因子为 $((z-p')/m)$ 的整数幂，
+在小带内有上下界。短时间亦使用该平均。
+
+\newpage
+设 $V_{T_*-\lambda_0}(r)$ 为两输入平均时间 $T_*-\lambda_0$
+的物理向量，包含相对近边与第二壳微分。
+$T_*=R/2+C_0$，$\lambda_0$ 固定且给输出留足余量。
+按斜截面稿第 5 节的全能量界，
+\[
+       \|V_{T_*-\lambda_0}(r)\|
+            \le C_\epsilon
+              e^{-(i+g)R/2-(i-g)\tau/2+\epsilon R}.
+\]
+具体地在 $H<i+g$ 以小能量窗用 \texttt{annulus} 第 2 节的
+两盘估计，再传播至 $T_*-\lambda_0$。末窗及以上
+从 $|\tau|/2$ 加固定余量处按实际时间排序、再用能量下界传播。
+近边导数只在有界相对位置内。
+故除自旋因子，长时间积分
+\[
+  2\pi\int\dd^2r\int
+        \frac{\beta(p')e^{z T_*+L_{p'}\cdot r}}{h-z}
+        \la w_O,\E(\dd h,\dd p') V_{T_*-\lambda_0}(r)\ra
+\]
+有全纯意义。$w_O$ 是输出盘反射侧的向量，$\E$ 是能动量联合谱。
+分母在所用紧段的实际谱上离零，分子的余量在 $p'=0$ 时
+就是上一页的严格下界，缩小平均带后仍成立。
+谱积分用 Cauchy 不等式，任意小复变化仍有余量。
+由初始开集的小复旋转恒等式及解析唯一性，
+可在整条紧路径上使用同一个充分小的平均带。
+这证明式 \eqref{cauchy} 的判据。
+
+\section{两种延拓的相容路径}
+固定目标 $x,\theta$ 属于定理 \ref{main} 某列。
+从 $a=0$ 到 $G$ 先取 $w=x+\ii\epsilon$，
+$0<\epsilon\le\theta$ 充分小。在 $\epsilon=0$ 时
+$K_0$ 为纯虚，$m\ge B>g-i$，
+两个能量不超过取 $a=G,\ |x|=.89$ 的值。
+
+\newpage
+这是因为两能量分别为 $\sqrt{B^2+P^2},\sqrt{a^2+P^2}$，
+$P=Ba|\sh x|/m$，且 $P$ 关于 $a,|x|$ 不减，
+由直接求导可见。两上界分别小于 $1.903,3.371$。
+因此取小正 $\epsilon$ 后仍有式 \eqref{cauchy}，且
+$a>0$ 时 $\im m\ne0$。到 $a=G$ 后将角由 $\epsilon$ 增至 $\theta$，
+式 \eqref{cauchy} 的验证见末节。全程也在第 3 节所用的区域。
+故
+\[
+ \begin{array}{c|c}
+ U\in J& N[U]\text{ 全纯}\\
+ U\in I& \RR[U]\text{ 全纯，故 } N[U]\text{ 在 }t=G^2\text{ 为零}
+ \end{array}
+\]
+在同一路径的全复邻域成立。这里相容指在出发处
+均由固定的推迟分解得到，动量多项式线性恒等式在延拓中保持。
+取壳为零使用的是未乘 $t-G^2$ 的第二种延拓，
+仅有乘后全纯并不足够。
+
+\section{局部除法}
+当 $t\ne0$，$BB$ 的两个负分量 $v_1,v_2$ 由
+\[
+           v_1+v_2=q^-,\qquad v_1 v_2=B^2 q^-/q^+
+\]
+恢复。其加法荷为对称式，故给单值有理截面 $Q(k)$，
+只在 $q^+=0$ 可能有分母，动量分量为 $-k$。
+在 $k_0$ 得 $q_0$，因为两分量为 $B e^{w\pm\ii\gamma}$。
+\begin{lem}\label{none}
+对 $R\in J$，记 $H_R=R(Q(k))$。这些有理函数的共零集
+在 $k_0$ 附近至多含一个孤立点。
+\end{lem}
+
+\newpage
+\begin{proof}
+若有曲线，则 $b+Q(k)$ 沿曲线属于某一个匹配通道的闭包。
+在目标附近两根非零且互异。把 $B$ 静止腿及上述两根作为三输入。
+两个根都固定则 $k$ 固定，故在模去共同伸缩的输入空间中仍为曲线。
+总平方非实，各对平方非零。其中一对在目标为 $G^2$，
+另两对为
+\[
+       2B^2(1+\ch(w\pm\ii\gamma)).
+\]
+后两值若为实，因 $x\ne0$ 且 $0<\theta\le2.50\gamma$，
+只能为大于 $4B^2$ 的数。
+\par 双支用三第二腿稿第 3 节，只用正手征。
+排除总平方零或一对相反后，必有一对合为质量 $h<d-B=G$，
+不可能。对 $AAY_1$ 用该稿第 4、6 节，仍只用正手征。
+边界无曲线；实际提升上若有曲线，排除总平方零、一对相反和单壳后，
+必有某一对合为 $A,B$ 或 $Y_1$。
+三者均小于 $G$，亦不可能。
+\end{proof}
+
+取有限多个 $R$ 即可，由理想有限生成得到。
+乘以足够高次的 $q^+$ 清去 $H_R$ 的分母，等价地将 $R$
+也乘同一个动量因子，沿下文仍用原记号。则
+$R-H_R\in I$，因为清分母后在 $BB$ 稠密开集恒为零。
+由固定的动量线性约定，
+\[
+                 H_R\,N[1]=N[R]-N[R-H_R].
+\]
+因此右边在目标附近全纯，各式的商由初始芽的交叉相乘相容。
+由引理 \ref{none}，在目标穿孔邻域给出同一全纯函数。
+两复变量的 Hartogs 定理使它在中心也全纯。
+选取至少一个 $H_R$ 在 $t=G^2$ 上非恒零；
+否则共同零集含该曲线。由式 \eqref{shell} 和第 6 节的壳上消失，
+在此壳上除去 $H_R$ 后得到
+\[
+          N[1]=-4\pi a_*^2\sqrt{BG}\,W_{0,*}\LL^\#(s).
+\]
+
+\newpage
+因为 $W_{0,*}$ 在目标非零，且 $\partial_w s\ne0$，目标不是极点。
+如此证明全部列的排除。结合间隙稿 \texttt{bg\_more} 定理 1 的
+$|x|<.89$ 与第一列，即得新的统一角下界。\hfill$\square$
+
+\section{区间复算}
+在复旋转后的 $a=G$ 端，实球程序 \texttt{bg\_reverse.py}
+在全部矩形（包括零边）验证
+\[
+     M>j,\qquad E<2,\qquad F<g,\qquad
+            (2-E)(g-F)-k_*^2>.0002 .
+\]
+零边只用于算术包络，不用于穿过谱分母。
+横坐标取 $|x|$，因为共轭改变 $\sh w$ 的实部符号时
+$M,E,F,k_*^2$ 均不变。
+按 $3\Delta |x|$ 与 $\Delta(\theta/\gamma)$ 中较大者对应的方向二分，
+先以整数百万分点记端点，再由 Arb 向外包围上下界。
+各矩形的访问数和最大深度为
+\[
+\begin{array}{rr|rr}
+ |x|_{\max}&(\theta/\gamma)_{\max}&\text{访问数}&\text{最大深度}\\\hline
+ .89&.40&99&13\\
+ .83&.67&149&14\\
+ .74&1&77&12\\
+ .65&1.30&91&13\\
+ .59&1.50&85&13\\
+ .51&1.75&77&12\\
+ .41&2&51&12\\
+ .32&2.20&47&11\\
+ .20&2.40&35&12\\
+ .10&2.50&39&15
+\end{array}
+\]
+复算只涉及数值余量。本文尚未排除例如角接近 $3\gamma$
+而实部不为零的全部可能性。
+若要在第二种延拓中再提高 $g$，下一个需要额外消去的
+连续通道是 $AD$，其贡献不能由这里的 $BB$ 截面公式直接消去。
+\end{document}
+

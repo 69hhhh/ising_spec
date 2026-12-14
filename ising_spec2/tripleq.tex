@@ -1,0 +1,273 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={三粒子表示中的守恒荷}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}三粒子表示中的守恒荷}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖三粒子稿，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}三粒子表示中的七个守恒荷}\par
+\vspace{4pt}{\large 先作分离波包的时间极限，再提高嵌入原子的单端精度}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{要证明的交织}
+沿用 \texttt{triple.tex}（三粒子稿）的记号、结论及研究输入，$A=1$。
+令 $j=7,11,13,17,19,23,29$。在有限重原子方向上，
+以 $q_{j,a}$ 记未归一化的静止荷。在自由表示中写
+\[
+    b_j(p_1,\dots,p_n)=
+               \sum_{\nu=1}^n q_{j,a_\nu}
+                 \left(\frac{e_{a_\nu}(p_\nu)-p_\nu}{a_\nu}\right)^j ,
+\]
+其中质量列为 $1,a$ 或 $1,1,1$。
+该式在相同质量的置换下不变，故保持带相位的置换子空间。
+\begin{thm}\label{main}
+在 $b_*<2B$ 的任意质量紧窗和足够小的总动量带内，
+七个闭荷在整个物理谱子空间上有定义且有界。
+对三粒子稿的两个波算子，
+\[
+                         Q_j W^\pm=W^\pm b_j .
+\]
+各有限重原子上仍可同时对角化。
+\end{thm}
+原子部分已由平面分解稿第 7 节得到，因为只用了有限重和分离多项式。
+需证的是剩余通道。在 $Aa$ 中，$a$ 可以嵌入 $AA$ 连续谱，
+且静止荷可能恰与连续谱的一组取值一致。
+本篇不用一个多项式在连续谱中精确选出该原子。
+
+\newpage
+\section{低能的定自旋盘}
+采用流稿第 16 节的分离正时间多项式及其一次荷替换。
+将包含该多项式的盘向前平移，取绕心旋转的 Fourier 平均。
+可在固定余量下积分，其荷像同样积分。
+原自旋为 $n$ 时，荷像自旋为 $n+j$。
+在定自旋的快度标架上，去掉盘心平移和测度因子后，
+原盘是 $e^{-n\theta}v(m)$，荷像是 $e^{-(n+j)\theta}v'(m)$。
+这是 \texttt{ab\_no\_pole.tex} 第 2 节所用的联合谱输运，
+相同的配对证明可用于质量连续带，
+因为分布上的快度平移方程在限制质量集合之前已经成立。
+需在标架中同时表示有限个盘时，可对它们的 Gram 矩阵使用这一公式。
+
+在 $H\le d_2<1+B$ 的单端能量区域，闭荷满足
+\begin{equation}\label{low}
+          \|Q_j v\|\le C_j\|v\|
+\end{equation}
+对所取定自旋盘及其谱截断的线性组合成立。
+原子部分已知。连续部分是单重 $AA$，
+在小总动量带中已由两通道稿或平面分解稿给出。
+其中 $Q_j/(H-\PP)^j$ 在该通道为只依赖质量的有界函数，
+因为两个分量的光锥比例由总质量唯一决定至交换。
+将此式作用于每个定自旋盘，按上述谱输运便得到任一紧快度带的同一关系。
+紧带上 $H-\PP$ 有界，证得 \eqref{low}。
+各定自旋盘及其紧谱乘子张成稠密空间，
+故也可按闭图延伸。无需对无界快度区域给统一界。
+
+\subsection{单端逼近}
+对每个正质量原子方向 $a\le b-1$，取三粒子稿的 $Y^a_0$，
+在 $\mu$ 标架上为 $\rho(e_a(p))$ 乘该方向。
+在 $H<d_2$ 内用有限个上述定自旋盘附光滑谱乘子逼近，
+在所需紧动量带上单端物理范数误差可小于任意 $\delta>0$。
+这是因为分离盘的稠密性和定自旋分解，或先选有限个盘使
+该壳的方向精确，再缩小质量支撑。
+
+\newpage
+后一做法中，用质量多项式或小支撑去掉其它离散质量，
+连续部分的范数随支撑收缩趋零，由有限谱测度在该点的非原子性即可。
+将所有测试取在能量紧支、动量不折叠处。
+对已选方向在单端壳上的乘子记为 $b_{j,a}(p)$，
+在所需动量带外作有界光滑周期延拓。
+由 \eqref{low}，若逼近向量为 $Z_a$，则同时有
+\[
+       \|Z_a-Y^a_0\|<\delta,\qquad
+       \|Q_j Z_a-b_{j,a}(\PP)Z_a\|\le C\delta
+\]
+对七个荷成立，常数与 $\delta$ 无关。
+第一质量可用普通磁化场的单盘，附单壳光滑滤波，
+在所需动量上与 $C_0\Omega$ 或 $C'_0\Omega$ 完全相同。
+所用全部单端在真空上中心化。
+
+\section{时间极限所需的波包}
+取自由动量的光滑紧支波包 $u$，
+支撑在低能内带及互不相交的速度小区间上。
+在相同质量槽中先用一个次序上的波包，再施置换投影 $P$。
+这些波包的线性张成稠密，相同速度处的测度为零。
+对每个时间方向，三粒子稿的极限可用未投影的源波包计算。
+因为 $\mathcal J(1-P)$ 具有逐总动量紧的误差，
+施于自由弱零演化趋于零，紧带上的一致界允许积分。
+为选定降序位置，可预先以某个带相位的置换改写 $u$，
+它在 $P$ 的像上给相同向量且与所有 $b_j$ 对易。
+于是对 $AAA$ 可要求 $-\operatorname{sgn}(t)e'(p_i)$
+按三个槽的次序严格降序。$AA$ 同理，$Aa$ 保持指定的两个槽。
+也可将域内波包重新分成有限多个小支撑再作这一选择。
+
+\newpage
+写 $R=|t|$。在自由波包 $e^{-\ii th}u$ 的格 Fourier 系数中，
+只需保留每个 $x_i\ell/t$ 在其负速度区间的固定小邻域内。
+因支撑隔开，所有所用位置间距 $\ge cR$。
+丢掉的系数在任意给定次数的位置加权绝对和中为 $O(R^{-\infty})$，
+由非驻相位分部积分逐变量得到。
+在保留区域，位置求和的代价至多多项式。
+因而 $AAA$ 在三粒子稿第 5 节的两种分组下，
+施加输出平台后均可改为 $C_x C_y C_z\Omega/\sqrt6$，
+$AA$ 为 $C'_x C'_y\Omega/\sqrt2$，$Aa$ 为 $C_xY_y^a$。
+相应常数来自合成映射的归一化。
+提出共同的 $e^{\ii t H}$ 后，下文只比较这些列的波包和。
+令输出能量平台为 $\beta(H)$，取在原自由波包的能量支撑上等于一。
+
+\section{把波包换成有荷像的欧氏乘积}
+对 $Z_a$ 或普通第一壳真空向量，取单端滤波的正时间和格移位逼近，
+次数 $\lceil R^{1/3}\rceil$。如主稿第 8 节，误差在单端范数及
+七个荷的图范数中均为 $O_\delta(R^{-\infty})$，
+系数和 $\le C_\delta e^{C_\delta R^{1/3}}$。
+在上述分离位置上取各逼近的实际欧氏乘积，
+不同单端之间仍有 $cR/2$ 的空间余量。
+用同样的波包系数、归一化和输出平台，记所得向量为 $v_{t,\delta}(u)$。
+乘积各项均在七个荷的定义域中，每个荷是单次替换之和。
+原来的分离多项式和旋转积分可逐项使用，
+固定 $t,\delta$ 下在图范数收敛。输出平台和共同实时间平移保图。
+
+为与原列作范数比较，还需要把原列改写成有序欧氏盘。
+$C_x,C'_x$ 的乘子按两粒子表示稿第 2 节处理，
+三个位置时用三个间隔能量及三个动量差，
+按实际次序逐段保留固定正时间，再用多项式逼近剩下的紧支测试。
+这是有限次插入，仍由两截面估计控制向量误差。
+
+\newpage
+\subsection{嵌入原子的原列}
+$C_x Y^a_y$ 里，$Y^a_y$ 已有三粒子稿引理 3 给出的快速收敛局部列表示。
+先把其内部位移截在 $\le R^{1/3}$，
+尾项在范数中快速下降，因为系数任意幂下降，且最外面的
+$C_x$ 在相应能量截断上有一致界。
+每个保留项的盘数有固定上界，
+内部能量截断包括双列的源乘子和输出平台，
+可照样用有序欧氏移位逼近。
+若有快速下降系数随参数变化，先把其固定有限阶半范数计入代价，
+总和仍是多项式量级。
+全部内部位移和有序的附加时间为 $O_\delta(R^{1/3})$，
+故远单端仍与整个嵌入原子列分离。
+此处原列仅用于范数比较，不对其有界盘单独施荷。
+
+\subsection{在张量积中恢复乘子}
+展开平方范数时，对不同速度位置的相应盘按速度组聚类。
+需要以下三种配对：原列之间、原列与新的欧氏乘积之间、
+两份欧氏乘积且每侧可有一次荷替换。
+在每个配对中两侧同一速度位置的格下标可不同，
+但不同速度组的整个支撑相距 $\ge cR/2$。
+主稿第 8 节的指数聚类逐组用，
+有界盘与分离多项式的混合估计可由截断和任意高阶局部矩得到，
+荷替换用径向逼近，对每个固定 $\delta$ 固定盘数和正时间余量。
+故总误差由 $e^{-c_\delta R+O_\delta(R^{1/3})}$ 乘固定多项式控制。
+
+在每个张量积上，先把整组插入对应的有序乘子恢复，
+再恢复每个单端的谱滤波。
+若最外面施 $\beta(H)$，在原列和新列的配对中它取各组能量之和。
+可直接把 $\beta$ 放在整组的能量测试内一起逼近；
+对分离乘积侧也可在乘积形成后用共同正时间多项式逼近，
+所需范数的一致界先用无平台的聚类得到。
+恢复后，原列恰为目标纯单端的乘积，新列则用 $Z_a$ 替代 $Y^a_0$。
+
+
+\newpage
+\section{误差的次序与闭图}
+在张量积中可以放回全部格位置的波包和，误差为
+$O_\delta(R^{-\infty})$。这一次在恢复所有乘子之后才放回，
+因此不再付出欧氏逼近的指数系数。
+格 Fourier 求和给出的乘子就是 $e^{-\ii th}u$，
+在每个因子的实际动量上取值。即使 $Z_a$ 带有少量不同质量，
+自由相位仍按指定的 $a$ 计算，它的模恒为一。
+于是以原列的波包记为 $z_t(u)$，在提出共同时间演化的约定下，
+\[
+ \begin{aligned}
+ \limsup_{t\to\pm\infty}\|z_t(u)-v_{t,\delta}(u)\|
+                        &\le C_u\delta,\\
+ \limsup_{t\to\pm\infty}
+ \|Q_j v_{t,\delta}(u)-v_{t,\delta}(b_j u)\|
+                        &\le C_{u,j}\delta .
+ \end{aligned}
+\]
+确实，第一行的张量积误差至多为各单端差的范数乘其余单端范数、
+平台上界和波包上确界之积。
+第二行取一次替换之和，张量积误差的每一项含有
+$Q_j Z_a-b_{j,a}(\PP)Z_a$，或第一质量上严格为零的相应差。
+所以右端常数可独立于 $\delta$。所有聚类误差先在 $\delta$ 固定时取极限。
+
+取 $\delta\downarrow0$ 并依次选足够大的同一方向时间，
+使两行及所有 $b_j u$ 的第一行同时成立至任意小附加误差。
+把 $e^{\ii tH}$ 乘回去。三粒子稿的强极限与闭图性给出
+\[
+             Q_j W^\pm P u=W^\pm P b_j u .
+\]
+自由乘子在紧能量区均有界，$P$ 与其对易，
+故按稠密性和闭性推广至全部相应自由带。
+三粒子稿第 10 节的反向极限给出满射，
+加上第 1 节的原子部分，证明定理 \ref{main}。
+该证明没有把只占自由表示一部分的等距极限当作完整连续谱。
+
+\newpage
+\section{可消去的低能连续谱}
+说明供四点函数使用的代数后果。取严格小于 $2B$ 的上界 $d$，
+令 $\zeta_j$ 表示某组插入的总荷除以 $q_{j,A}$。
+以 $z_i$ 为各粒子的负光锥分量除以各自的质量 $a_i$，
+在每个通道上有
+\[
+       P^-=\sum_i a_i z_i,\qquad P^+=\sum_i a_i/z_i,\qquad
+       \zeta_j=\sum_i(q_{j,a_i}/q_{j,A}) z_i^j.
+\]
+每个含两粒子的通道可用两个二次分解支的共同消去式，
+如两通道稿末节。这里只需将第二质量及其静止荷换成实际的值。
+三粒子段有 $a_i=1$，置 $t=P^-P^+$，$Z_j=\zeta_j/(P^-)^j$，
+$u_i=z_i/P^-$。则
+\[
+         \sum_i u_i=1,\quad
+         \sum_{i<k}u_i u_k=t\,v,\quad v=u_1u_2u_3 .
+\]
+故 $Z_j=N_j(t,v)$，其中
+\[
+ N_0=3,\quad N_1=1,\quad N_2=1-2tv,\qquad
+ N_j=N_{j-1}-tvN_{j-2}+v N_{j-3}\quad(j\ge3).
+\]
+在 $j=7,11,13$ 等式中消去 $v$ 得到标量多项式，
+例如对 $N_7-Z_7,N_{11}-Z_{11}$ 取关于 $v$ 的结式。
+任何这样的恒等式均在非原子 $AAA$ 通道为零。
+清去分母后，用相应光锥微分及总荷替换即可在分离盘上实现。
+刚证的交织作用先在小总动量带上使用，
+再由四点区域稿第 3 节的旋转分解传到其余快度。
+
+\par\noindent\textbf{\color{rust}限制。}
+若某个目标壳值自身满足同一消去方程，不能直接在该点除回因子。
+特别地，三个第一粒子的代数分解允许复快度，
+这与实连续谱的支撑条件有区别。
+本篇没有证明第七或第八壳的非零性。
+\end{document}
+
+

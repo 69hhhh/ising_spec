@@ -1,0 +1,292 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 含区间计算，依赖系列稿的研究输入，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第二与第六质量的非实极点排除}\par
+\vspace{4pt}{\large 两次局部除法与磁化函数的实极点表}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ch}{\cosh}
+\newcommand{\sh}{\sinh}
+\newcommand{\jj}{\mathcal J}
+\section{结论}
+以第一质量为一，记
+\[
+ \gamma=\pi/30,\quad \zeta=e^{\ii\gamma},\quad B=2\cos6\gamma,\quad
+ C=2\cos\gamma,\quad D=2B\cos7\gamma,\quad G=BC,\quad d=B+G .
+\]
+采用 \texttt{bg\_global}（整轴稿）的磁化函数 $\LL(s)$，
+以原单位第一质量 $a_*$ 归一，在实欧氏夹角 $\alpha$
+处实际矩阵元为 $2\pi a_*^2\sqrt{BG}\,\LL(s)$。
+\begin{thm}\label{main}
+在第 2 节所列研究输入和本文计算条件下，
+$\LL$ 在 $\CC\setminus[d^2,\infty)$ 亚纯，全部可能极点为
+\[
+          u_h=B^2+G^2+2BG\cos(h\gamma)
+\]
+中下表各项，重数上界如下。
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ h&29&25&23&21&19&17&15&13&11&9&7&3\\\hline
+ \text{阶数}&1&1&1&1&2&1&1&2&1&1&1&1
+\end{array}
+\]
+\end{thm}
+表中 $u_3=r_8^2$。本稿的结论允许省去此前未确定的非实点，
+仍须证明在 $u_3$ 的留数非零。
+
+\newpage
+\section{输入与目标点}
+除整轴稿、\texttt{bg\_angles}（实角稿）外，采用
+\texttt{bg\_known, bg\_cone, bg\_arc, bg\_five, bg\_more, bg\_reverse,
+bg\_ad, bg\_six, bg\_aab, bg\_window, bg\_rectangle} 及所引研究输入。
+后三篇下称三腿稿、谱窗稿、矩形稿。
+实极点表已由实角稿与整轴稿证明。因此设存在非实极点，
+取换序稿 \texttt{bg\_reverse} 的相应取向 $\LL^\#$，写
+\[
+  s=B^2+G^2+2BG\ch w,\qquad w=x+\ii\theta,\quad
+                .01<|x|<.89,\quad 2\gamma<\theta<12\gamma .
+\]
+上下两个半平面的选择按换序稿，所有排除允许 $x$ 的两种符号。
+这里使用三腿稿定理 1。记
+\[
+ F_M(v)=(v,M^2/v,(\xi_{M,l}(v/M)^l)_{l\in\jj}),\quad
+ \jj=\{7,11,13,17,19,23,29\},
+\]
+其中 $\xi$ 是静止荷，已知腿取相应分圆共轭；未知腿只用其实性。
+写 $b=F_B(B)$，$q_0=F_G(Ge^w)$。
+用 $V_T$ 表示各腿的 $F$ 之和的代数像闭包。
+在推迟变换中 $k=(\lambda,p)$，$q^\mp=-k^\mp$，
+$k^\mp=\lambda\mp p$。令
+\[
+        I_B=I(V_{BB}),\qquad I_T=I(V_{AAB}),\qquad A=1 .
+\]
+$J$ 为 $b+q$ 属于下列在 $b+q_0$ 匹配的输出通道之并的消失理想：
+\begin{equation}\label{out}
+ \begin{array}{ll}
+ XY,\ X=A,B,C,D,&2.4184<Y<d-X,\\
+ AAY,&2.4184<Y<d-2 .
+ \end{array}
+\end{equation}
+这里 $Y$ 是质量，和点代表的记号分开。
+
+\newpage
+该表由三腿稿第 2 节给出。核对其对扩大角带的适用范围。
+已知腿排除、$|x|$ 上界、$\theta<12\gamma$ 及
+$E_{2.989}(4.418)\le0$ 均在三腿稿之前成立。
+用 \texttt{bg\_ad} 第 2 节的单调性只需 $\cos\theta>0$
+和 $|x|<.89$。因此匹配通道仍有阈值大于 $j=4.418$，
+$W_0$ 可在目标不消失。消去第六端低谱用的是三腿稿第 2 节
+的壳上判据，与角无关。谱窗稿在第六端增乘的因子在指定方向归一成一。
+
+\section{共同曲线的几何}
+\begin{lem}\label{none}
+在 $q_0$ 附近，$V(I_T+J)$ 的各不可约分量均投影到固定动量。
+\end{lem}
+\begin{proof}
+用 \texttt{bg\_more} 第 3 节的切片，只须处理投影动量非常数的曲线。
+三腿稿第 3 节在 $q_0$ 的分解为
+\[
+      e^w(B\zeta^n,\zeta^a,\zeta^c),\qquad
+        (n,a,c)=\pm(1,5,-7),\quad\pm(5,-5,-3)
+\]
+（列负分量）。称这三条为内腿，静止 $B$ 为外腿。
+先排除输出双支的 $X=A,D$ 两种，计算见下节。
+对 $X=B,C$ 拆成两条 $A$。
+于是统一为 $AAY$，$2.4184<Y<G$。
+\par 以下逐项说明三腿稿第 4--6 节的曲线分类在本角带中仍适用。
+第一处变化是部分内腿负分量的实部可能不为正。
+四条输入的负分量辐角都在
+\[
+       [\min(0,\theta-7\gamma),\theta+7\gamma]
+\]
+中，长度至多 $19\gamma<\pi$。共同旋转到开右半平面即可知
+任意非空输入子和不为零。正分量用相反角区间，结论相同。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+这足以在三腿稿第 4 节的边界曲线论证中排除两项、三项约消。
+实际提升上，六腿分类只依赖 $Y$ 的范围，不使用 $\theta$。
+故把两输出 $A$ 移至输入侧后，六条中有二、三或四条恒约消。
+\par 第二处是含外腿的合成平方。若取一或两条内腿，静止质量为 $M$，
+则加外腿得到
+\[
+              B^2+M^2+2BM\ch(x+\ii\beta).
+\]
+单内腿 $|\beta|\le19\gamma$；双内腿移去 $A_h$ 时
+\[
+ M=M_h=|G-\zeta^h|,\quad \delta_h=\arg(G-\zeta^h),\quad
+ \beta=\theta+\delta_h,\quad |\delta_h|<2.53\gamma ,
+\]
+移去 $B_n$ 时另两条 $A$ 的快度角在它们的角区间内。
+所以 $|\beta|<\pi$，合成平方为实只可能 $\beta=0$，
+质量严格大于 $B+M$。因而三腿稿第 5 节的排除均保持。
+具体说，只含一条输出且含二至三输入的组需合成单位质量，
+不可能。含两输出及一输入的组所余三输入不能合成 $Y<G$。
+含两输出及二输入时，内 $AA$ 留 $BB$，内 $AB$ 与
+输出 $AA$ 的第七荷不合，外 $B$ 加内 $B$ 留下 $B,C$ 之一，
+外 $B$ 加内 $A$ 与输出 $AA$ 则由实角稿的两行公因式及上述实平方排除。
+\par 剩下是单个内 $A$ 与一输出 $A$ 相消。按三腿稿第 6 节
+在 $Y$ 静止系对余下四分量用极点分组，再用外腿恢复尺度，得到
+\[
+              q=F_A(U)+c,\quad c^\mp=M_h e^{\pm(x+\ii\beta)},
+              \qquad h=\pm3,\pm5,\pm7 .
+\]
+$U$ 非常数，$c$ 恒定。若原本是 $XY$，$X=B,C$，
+因 $|\beta|<14.53\gamma<\pi/2$，$B+c^\mp$ 的实部仍为正。
+故三腿稿的无穷远比较适用，排除此种情形。
+
+\newpage
+因此只余 $AAY$，$2.4184<Y<2.837$。
+$c$ 加外腿必须配平 $A+Y$。
+对 $h=\pm5$，实角 $\beta=0$ 仅在 $\theta=2\gamma$ 或负角，
+均已排除。下节的实性检验排除此后所有情形，证明引理。\hfill$\square$
+
+\section{扩大角带的区间检验}
+两种任务统一记为 $B+M\to X+Y$，其中
+\begin{enumerate}
+ \item 原输出双支 $M=G,\ X=A,D$，置 $v=\sin\theta$；
+ \item 单内腿相消后的 $M=M_h,\ X=A$，置 $v=\sin|\beta|$。
+\end{enumerate}
+各取 $r=\sh|x|\in[.01,1.02]$，$H=\sqrt{1+r^2}$，$u=\sqrt{1-v^2}$。
+第二类的角绝对值小于 $14.53\gamma$。在 $M$ 静止系取
+$z=\exp(\pm(|x|+\ii\arcsin v))$ 为外腿的快度指数，
+允许同时共轭。$M$ 的荷值为
+\[
+ f_l=\xi_{G,l}\quad\text{或}\quad
+       f_l=(\xi_{G,l}-\zeta^{lh})e^{-\ii l\delta_h}
+\]
+及相应共轭。$V$ 是 $X$ 在 $Y$ 静止系的快度指数，
+\[
+ \frac{V+V^{-1}}2=
+ \frac{B M Hu+(B^2+M^2-X^2-Y^2)/2+\ii BMr v}{XY}.
+\]
+令 $Q=(Y+XV)/(M+Bz)$。实性必要条件为
+\begin{equation}\label{real}
+ \im\{\xi_{B,l}(zQ)^l+ f_l Q^l-\xi_{X,l} V^l\}=0
+                          \qquad(l\in\jj).
+\end{equation}
+当 $f_l$ 全实且 $v>0$ 时除以 $v$。$h=\pm5$ 对应 $M=D$
+及 $f_l=\xi_{D,l}$，使用这一做法。其余 $h$ 不除。
+
+\newpage
+\subsection{区间覆盖}
+三腿稿第 7 节已检验第一类 $v\in[.12,.62]$、
+第二类 $v\in[0,.79]$。直接用同一组函数
+\texttt{bg\_aab.xy\_go, bg\_ad.go, bg\_aab.go}
+在下列范围复算，程序为 \texttt{bg\_strip.py}。
+\begin{itemize}
+ \item 第一类用 $[.60,.96]$，$\sqrt{d-X-Y}$ 分别在 $[0,1.191]$
+ 及 $[0,.115]$。程序附带的 $(4-B^2)H\le G(2+B u)$ 在此自动成立。
+ \item 第二类用 $[.75,.999]$，$Y\in[2.4184,2.837]$。
+\end{itemize}
+因 $\sin(12\gamma)<.96,\ \sin(14.53\gamma)<.999$，覆盖所需范围。
+每个盒用三腿稿的复根式及向外舍入检查式 \eqref{real}，
+至少一行严格排除零才能停止，分母未定则细分。
+常数由三腿稿的 Arb 核验。下表为访问数及最大深度，
+列按 $z,V$ 的两个符号。$-3,-7$ 行表示相应共轭常数。
+{\small
+\[
+\begin{array}{c|rrrr}
+ &++&+-&-+&--\\\hline
+ X=A&2656161/33&6275483/35&2414275/34&630519/36\\
+ X=D&1146499/24&41739/21&315557/24&34691/24\\\hline
+ \pm5&2544751/36&10930581/39&3691523/39&2944885/36\\
+ 3&6267683/39&9713789/33&10237159/41&803705/30\\
+ -3&1601217/30&7801585/39&1818373/33&9604659/39\\
+ 7&4861757/39&86322235/47&2014381/33&2646547/33\\
+ -7&3440415/33&7087071/33&47651307/46&13097425/39
+\end{array}
+\]
+}
+各行均无未定盒。每种符号最多允许 $180000000$ 个节点、深度 $81$，
+任一上限导致未定时脚本报错。
+
+\newpage
+\section{两次局部除法}
+令 $t=k^-k^+$，$k_0^\mp=-G e^{\pm w}$。
+先在多项式环内确定所有需要的替换。由引理 \ref{none}
+及三腿稿第 9 节的零点定理，存在 $Z(q_0)\ne0$ 和 $n_\pm\ge1$ 使
+\begin{equation}\label{div}
+          (k^\pm-k_0^\pm)^{n_\pm}Z=A_\pm+C_\pm,
+     \qquad A_\pm\in I_T,\quad C_\pm\in J .
+\end{equation}
+具体地，在不通过目标的各分量上取在目标非零的消去式，
+乘相应坐标差后在全部分量上为零。取幂进入理想，再统一 $Z$。
+\par 对 $I_B$ 按换序稿第 7 节，用两根之和 $q^-$ 与积
+$B^2 q^-/q^+$ 写出 $BB$ 截面 $Q_B(k)$。
+$Q_B(k_0)=q_0$。取 $J$ 的有限生成元 $R$，
+$H_R(k)=R(Q_B(k))$，用同次的 $q^+$ 清分母，
+清过后仍写 $R,H_R$。于是 $U_R=R-H_R\in I_B$。
+$H_R$ 在 $k_0$ 附近共零集至多为孤立点。
+事实上换序稿的三条第二腿论证中，两条内腿的平方和不变量为 $G^2$，
+另外两对分别为
+\[
+                  2B^2(1+\ch(w\pm\ii\gamma)).
+\]
+若为实则大于 $4B^2$，因为 $|\theta\pm\gamma|<\pi$。
+其余论证只用匹配表 \eqref{out} 的阈值，仍然成立。
+
+\subsection{先给输出选定幂次}
+在矩形稿中只需使用有限多个 $A_\pm U_R\in I_B I_T$。
+故可一次选定 $O=W^nW_0 X$。全部推迟变换 $\RR$ 对此同一输出定义，
+令 $N[U]=(t-G^2)\RR[U]$。实际低谱消去的各条恒等式均保持，
+不必因 $O$ 可能消去更多通道而更改 $J$。
+
+\newpage
+\subsection{第一步}
+用固定的动量线性，式 \eqref{div} 给
+\[
+ (k^\pm-k_0^\pm)^{n_\pm}\RR[Z U_R]
+         =\RR[A_\pm U_R]+\RR[C_\pm U_R].
+\]
+右端第一项由矩形稿全纯，第二项用
+$I_B J$ 的 $(1+D,d)$ 因果表示，见 \texttt{bg\_ad} 第 3 节。
+两者从 $k=0$ 沿 $k^\mp=-a e^{\pm w}$，$0\le a\le G$
+有共同的全复邻域。初始芽的交叉相乘恒等式因而传至末端。
+两个商在目标穿孔邻域相同，Hartogs 定理给全纯解。
+故 $N[Z U_R]$ 在 $t=G^2$ 上为零。
+
+\subsection{第二步}
+有
+\[
+                  H_R\,N[Z]=N[ZR]-N[Z U_R].
+\]
+第一项由 $J$ 的 $(2B,d)$ 因果表示在相同径向路径上全纯。
+第二项在末端已证全纯，沿路径内部由第一步相除即可，
+因为各坐标差在到达末端前不消失。
+由交叉相乘与 $H_R$ 的共零集结论，再用 Hartogs 定理得到
+$N[Z]$ 在目标全纯。至少有一条 $H_R$ 在 $t=G^2$ 上非恒零，
+否则共零集含曲线。故限制到该壳并用换序稿式 (3.1)，得到
+\[
+     \left.N[Z]\right|_{t=G^2}
+        =-4\pi a_*^2\sqrt{BG}\, Z_* W_*^n W_{0,*}\,\LL^\#(s) .
+\]
+星号表示动量及其荷取壳值，$Z$ 取 $q$，两个输出乘子取 $b+q$。
+它们在目标都非零，$s$ 对 $w$ 的导数也非零。
+这与原设的极点矛盾。定理 \ref{main} 得证。\hfill$\square$
+
+\newpage
+\section{对第八质量的归约}
+令
+\[
+ z(s)=\frac{1-\sqrt{1-s/d^2}}{1+\sqrt{1-s/d^2}},\qquad
+ z_h=z(u_h).
+\]
+若第八磁化原子不存在，由 \texttt{bg\_dd, dd\_eight}，
+$u_3$ 的留数为零。因至多简单，故该点正则。
+写 $m_h$ 为第 1 节的阶数上界，
+$\mathcal P=\{29,25,23,21,19,17,15,13,11,9,7\}$。
+此时整轴稿末节的 Hardy 界成为
+\[
+ \boxed{\displaystyle
+ \left\|\frac{O_{\rm out}(z)\LL(s(z))}{z}
+       \prod_{h\in\mathcal P}\left(\frac{z-z_h}{1-z_h z}\right)^{m_h}
+ \right\|_{H^2}\le1 .}
+\]
+$O_{\rm out}$ 是整轴稿权的外函数。
+这里乘子总次数为十三。可以先按第七可见性稿的方法消去部分已知相位，
+再对新圆盘写同类界。二阶点要求区别最高 Laurent 系数与一阶留数。
+\par 本文不主张此不等式本身已有矛盾。要用它证明第八质量，
+需有足够的独立求值或其它下界。
+区间算术只检查第 4 节的有限不等式，
+并未机械验证前稿的物理谱分解、荷的作用或延拓。
+\end{document}

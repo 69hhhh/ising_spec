@@ -1,0 +1,533 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={磁场中的能量密度与高动量极限}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}磁场中的能量密度与高动量极限}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\RR}{\mathcal R}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sig}{\gamma}
+\newcommand{\Vv}{\mathcal V}
+
+
+\newcommand{\EE}{\mathcal E}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\cc}{c_{\rm Vir}}
+\newcommand{\bT}{\overline T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\N}{\mathcal N}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 高动量比较的分析部分，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}磁场中的能量密度与高动量极限}\par
+\vspace{4pt}{\large 空间重参数化、两种挖孔的差与手征投影}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{用途}
+令 $w=2\pi,\ h=9/w,\ d_\sigma=1/8,\ y=2-d_\sigma,\ \kappa=\pi yh/2$。
+用 $X=\sigma_h-\mu$ 表示磁化场减均值，$T_h,\bT_h$ 表示临界左右应力张量的
+同心挖孔插入。沿用相邻目录的研究输入，详见下一页。写
+\begin{equation}\label{energy}
+      \EE=\frac{T_h+\bT_h}{2\pi}-\frac{\kappa}{\pi}X,\qquad
+      \EE(f)=\int f(v)\EE(0,v)\dd v .
+\end{equation}
+坐标为 $z=t+\ii v$，$H,\PP$ 为平面能量与动量，真空能归零。
+\begin{thm}\label{form}
+在下列输入下，$\EE(f)$ 在 $H$ 的型域有连续的配对。
+对实光滑紧支 $f$ 且 $1+f>0$，
+\begin{equation}\label{lower}
+                  H+\EE(f)\ \ge\
+             -\frac1{48\pi}\int_\R\frac{f'(v)^2}{1+f(v)}\dd v .
+\end{equation}
+\end{thm}
+在第 6--8 节中同时缩小空间、增大动量。平面质量和内部方向保留在同一 Hilbert 空间。
+所得极限在手征向量和任一固定向量间的配对由临界手征应力张量给出。
+在两条物理壳 $A,B$ 间则由混合三点函数给出。式 \eqref{lower} 使两个输入同时
+离开手征空间时的余项可控。
+\par 本目录 \texttt{visible4.tex} 将上述比较用于第四个极点。本文不主张手征向量在
+物理质量空间中稠密，也不主张手征质量矩矩阵给出完整质量算子的谱。
+
+\newpage
+\section{研究输入和圆周归一化}
+用到以下结论。
+\begin{enumerate}
+\item 相邻目录 \texttt{ising\_spec/ising\_currents.tex}（流稿）第 4--18 节的
+临界径向空间、自旋点场的热阻尼界、同心演化、位置微分、
+外部泛函与局部多项式逼近。使用相应两点和多点极限，包括平面局部矩与缓冲环估计。
+\item \texttt{ising\_spec1/m2\_plane.tex}（圆柱稿）第 5、6 节的圆柱构造，
+及本目录 \texttt{q8.tex} 第 2 节的变场压力上界。圆周 $L$ 上的临界空间为
+左右 Virasoro 不可约模的有限直和，每个手征中心荷 $\cc=1/2$。
+记 $D_L$ 包含临界 Casimir 能 $-\pi\cc/(6L)$。物理能量为
+\[
+    H_L=D_L-h\int_0^L\sigma(v)\dd v+G_h(L),\qquad
+    G_h(L)=B_h L+F_h(L).
+\]
+$F_h(L)\to0$，$B_{a h}=a^{2/y} B_h$ 对 $a>0$ 成立。
+由压强的临界比较，$F_{ah}(L)\to0$ 在 $a$ 的任意正紧段上一致，
+也可用 $F_{ah}(L)=a^{1/y}F_h(a^{1/y}L)$。
+\item \texttt{ising\_spec1/second\_shell.tex} 第 2--4 节及
+\texttt{shell\_charge.tex} 第 2--4 节的手征质量矩、分离乘积、平移作用及荷的闭图。
+用 \texttt{vertex.tex} 第 2 节的重建和本目录 \texttt{channel.tex} 的双曲线谱分解。
+\item 本目录 \texttt{boost.tex} 第 5 节的双壳识别和 \texttt{third\_pole.tex} 的谱隙。
+这里只用 $X$ 在第一、第二壳上的权重非零、单重性以及其余磁化谱有严格余量。
+\end{enumerate}
+以下导出定理 \ref{form}。临界应力张量的共形变换律用 Fewster--Hollands
+\cite{FH} 第 3、5 节。加上磁场后的不等式还要验证耦合项和能量插入的识别。
+
+\newpage
+\section{圆周上的变系数能量}
+写 $D_L(v)$ 为临界能量密度，对两个分量均用圆柱应力张量，包括常数项。
+取正光滑周期函数 $a$。取保向的圆周变换 $\phi$，使
+\[
+       \phi'(v)=d/a(v),\qquad d=\frac{L}{\int_0^L a^{-1}\dd v}.
+\]
+用两个手征表示同时实现空间重参数化，第二个按相反手征坐标作共轭变换。
+在变换后的坐标 $u=\phi(v)$，有
+\begin{align}
+ \int a D_L(v)\dd v&\ \sim\
+ d D_L-\frac{\cc}{24\pi}\int\frac{a'^2}a\dd v,\notag\\
+ h\int a\sigma(v)\dd v&\ \sim\
+ d h\int (a(v)/d)^y\sigma(u)\dd u .\label{diffeo}
+\end{align}
+符号表示同一个酉变换下的等式。首行每手征的异常项为
+$-\cc/(24\pi)$ 乘 $\int a\{\phi,v\}\dd v$，
+$\{\phi,v\}=-a''/a+(a'/a)^2/2$。将 Casimir 项计入密度后使用平直坐标的 Schwarzian。
+第二行来自 $\sigma(v)\mapsto\phi'(v)^{d_\sigma}\sigma(\phi(v))$。
+\subsection{第二行的型意义}
+在有限能量向量间用临界自旋的两个初级场 Ward 关系相加。
+以空间向量场 $b$ 为参数，所产生的无穷小变换为
+$b\,\partial_v\sigma+d_\sigma b'\sigma$。符号由空间平移固定。
+这里可先取有限 Fourier 和。圆柱稿点场界给出
+$(1+D_L+C)^{-\eta}\sigma(v)(1+D_L+C)^{-\eta}$ 一致有界，取 $1/8<\eta<1/2$，
+$C$ 使底数不小于一。应力张量的平滑生成元在光滑能量向量上作用连续
+\cite{FH}。故上述等式在任意光滑测试下延伸到光滑向量，另允许 $b$ 在光滑拓扑取极限。
+沿从恒等到 $\phi$ 的光滑路径，以反向输运的测试微分其矩阵元，
+两项抵消，得所需有限变换律。各模选相同的中心乘子，路径上整体相位消去。
+这避免假设点自旋为有界算子。
+
+\newpage
+\subsection{压力的恰好抵消}
+按变场压力公式，对连续正轮廓 $g$ 有
+\[
+     D_L-h\int g(u)\sigma(u)\dd u
+        \ \ge\ -\frac1L\int_0^L G_{hg(u)}(L)\dd u .
+\]
+可先以时间换轴和 Schatten 不等式处理阶梯轮廓，再在光滑能量核上取极限。
+固定实光滑紧支 $f$，$a=1+f>0$，在足够长的圆上作周期延拓。
+于是 $d\to1$，式 \eqref{diffeo} 的轮廓 $g=(a/d)^y$ 值域在正紧段上。
+体压力给出
+\[
+       d\int B_{hg(u)}\dd u=d B_h\int (a/d)^2\,\frac d a\dd v
+                        =B_h\int a(v)\dd v .
+\]
+热余项为 $o(1)$。真空平移不变，故
+$\EE_L(v)=D_L(v)-h\sigma(v)+G_h(L)/L$ 恰好中心化。
+得到
+\begin{equation}\label{circ}
+  H_L+\int f(v)\EE_L(v)\dd v
+     \ \ge -\frac1{48\pi}\int\frac{f'^2}{1+f}\dd v-o(1).
+\end{equation}
+对 $\pm t f$ 取足够小的 $t>0$，可见等时插入为能量连续型。
+在圆上临界光滑向量是型核，因磁化扰动相对临界能量的型界为零。
+\subsection{必须识别的插入}
+圆柱 Hamiltonian 中的 $D_L(v)$ 是割开时间截面后插入的临界场。
+流稿中的 $T_h$ 用同心圆挖孔。两个正则化之间有一个正比于 $\sigma$ 的有限差。
+下一节算出每个手征应加 $\pi h/16$ 乘 $\sigma$，这样在两分量之和
+除以 $2\pi$ 后，从 $-h$ 恰好变成 $-15h/16$。
+若略去这一差项，能量守恒和后文的壳公式就无法同时满足。
+
+\newpage
+\section{带状挖孔与同心挖孔}
+\subsection{局部计算}
+固定半径 $R$，外部插入均在半径 $2R$ 外，取插入点为原点。
+在临界理论中先移除磁场带 $|\re z|\le\epsilon$，在中心插 $T$。
+用径向坐标写此带外的轮廓 $a_\epsilon(r,\theta)$，取值为零或一。
+同心挖孔相应取 $\mathbf1_{r>\epsilon}$。用 $U_\epsilon(R,r)$ 表示从 $r$ 到 $R$
+的演化，不作能量移位，含其间的磁场。按最内一次场插入展开，除共同的
+$R^{-2}T$ 外，内状态为
+\begin{equation}\label{inner}
+ h\int_0^R r^{-d_\sigma}U_\epsilon(R,r)
+ \int a_\epsilon(r,\theta)V_\theta T\,\dd\theta\,\frac{\dd r}{r}.
+\end{equation}
+$V_\theta$ 表示临界单位圆上的自旋点场，径向相位已包含在内。
+式 \eqref{inner} 由 $r^{y-2}=r^{-d_\sigma}$ 得出。
+\begin{lem}\label{strip}
+两种轮廓的式 \eqref{inner} 之差在外圆范数下趋于
+$\pi h/16$ 乘以真实的磁化插入的内状态。
+\end{lem}
+\begin{proof}
+先分出 $V_\theta T$ 沿最低奇态的分量
+$\tfrac1{16}e^{-2\ii\theta}|\sigma\ra$，由初级自旋的二阶极点得到。
+余项在能量 $D\ge 1+d_\sigma$ 内。流稿按单点作的热阻尼界不依赖角度。
+在任一半径比为二的区间内，Dyson 级数绝对收敛，
+相对于自由演化的算子范数差为 $O(h r^y)$，其中 $r$ 是该段内半径。
+当输入为 $V_\theta T$ 时也有此差界，因为最内段在点场一侧多付一个
+对数时间的 $-d_\sigma$ 次幂。相邻两端同时为点场时总幂 $-2d_\sigma>-1$，
+按流稿第 9 节的单纯形积分仍可求和。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{strip} 的证明续。}
+对从 $r$ 到 $R$ 的完整演化，未移位范数由
+$\prod_j(1+C h(2^{-j}R)^y)$ 控制，非整段可并到相邻段。
+给 $D\ge d'$ 的输入，在第一次用到扰动差之前全部用自由演化，
+则当 $0<d'<y$ 时上界为
+\[
+ C_R (r/R)^{d'}+C_R\sum_{s} h s^y (r/s)^{d'}\ \le C'_R r^{d'} ,
+\]
+其中 $s$ 沿加倍序列取值，最内整段吸收点场。
+取 $d'=1+d_\sigma$，式 \eqref{inner} 的余项被 $O(r)\dd r/r$ 控制。
+固定 $r>0$ 时两轮廓同趋于一，按角度和有序积分的支配收敛，差趋零。
+在 $r$ 靠近 $R$ 时另用可积的 $(\log(R/r))^{-d_\sigma}$ 界。
+
+对最低奇态，$r^{-d_\sigma}U_\epsilon(R,r)|\sigma\ra$ 在
+$r,\epsilon\downarrow0$ 时范数趋于全磁场的内状态。确实在任意小的固定半径
+$\rho$ 以内忽略扰动，误差经外传至多为
+$C_R\sum_{s\le\rho} h s^{y-d_\sigma}$，其余区间固定后可用支配收敛。
+同心轮廓在此项的角积分为零，带状轮廓对应
+\[
+  \int_{|\cos\theta|>\epsilon/r}e^{-2\ii\theta}\dd\theta
+    =4(\epsilon/r)\sqrt{1-(\epsilon/r)^2}\quad(r\ge\epsilon).
+\]
+它对 $\dd r/r$ 的总积分趋于 $4\int_0^1\sqrt{1-u^2}\dd u=\pi$，
+质量集中于 $r\to0$，证毕。\hfill$\square$
+
+该计算在任一固定圆柱上也成立。可将小邻域用指数坐标送至平面，
+归一化在中心的导数为一。光滑场强因子在半径 $r$ 处相差 $O(r)$，
+带边与圆周的角条件相当于将 $\epsilon/r$ 微扰 $O(r)$。
+角测度改变量 $O(\sqrt r)$ 在原点可积，且两种轮廓在固定圆周最终相同。
+相应同心插入用原平直局部坐标还原，临界 Schwarzian 常数照常计入。
+
+
+\newpage
+\section{取到平面及型域}
+\subsection{先在有限时间作比较}
+固定 $L$，从临界真空出发，仅在 $[-S,S]$ 开场，在中间一条时间截面
+放 $D_L(f)$，其余测试与截面有严格时间距离。移除截面两侧宽度 $\epsilon$ 的磁场，
+这时临界应力张量插入正由带状挖孔给出。事实上先在指数坐标的平面上
+展开两侧倾斜，临界应力张量配对由有限能量 Ward 关系及圆柱变换确定。
+因与带外留有热时间，临界应力的平滑能量界及圆柱稿点场界给出逐阶绝对可积和收敛。
+
+送 $\epsilon\downarrow0$，在算子侧得到有场传播两端夹住原 $D_L(f)$ 的型。
+例如截面一侧的向量为 $e^{-\epsilon D_L}e^{-(t-\epsilon)(D_L-h\int\sigma)}v$，
+$t>0$ 固定，它在临界能量型范数收敛，因两型域等价。
+另一侧相同。空间平滑的 $D_L(f)$ 由临界变换律或临界型不等式控制。
+在欧氏侧则按引理 \ref{strip} 取极限。任意固定外圆之外，
+带状删减趋零在反演后两份临界内积中均可用紧支指数矩控制。
+临界 Casimir 和坐标变换常数在中心化后消去。
+故将 $-h\sigma(f)$ 也计入时，局部表达式正是式 \eqref{energy}，此时均值在各自几何下扣除。
+
+\subsection{长时间与大圆周}
+这里说明用于把局部计算传到平面的紧性。中心移到零，取坐标
+$\zeta=L(e^{2\pi z/L}-1)/(2\pi)$。在固定邻域上坐标趋于恒等，
+场轮廓为 $h|1+2\pi\zeta/L|^{-y}$，在小圆上偏离 $h$ 至多 $C r/L$。
+对圆内同心挖孔插入，前节余项有相同可积控制，
+最低奇态新产生的角积分为 $O(r/L)$。故内状态范数收敛到平面常场的内状态。
+外部测试限于任意给定紧集，$S,L$ 充分大时都在坐标的单值区域。
+
+\newpage
+把倾斜权限于小圆外，分母仍除以未挖孔的配分函数。
+这一外泛函在固定小圆的临界径向空间有一致范数界。为检查，先限 $S$ 有限，
+映射后两端避开 $\zeta=-L/(2\pi)$ 及无穷远，是非负紧支场。
+沿流稿第 10 节外泛函估计，将平方范数写成圆外源和反演源的配分函数比，
+乘上两份测试的矩。只在以固定圆为中心的缓冲环上要求原场和反演场有一致上界。
+去掉环带后由零场缓冲比较拆开，两部分各自的配分函数由非负性及反演受分母控制。
+固定窗口的矩用局部密度比，反演一侧由对称性同样控制。
+因此上界与映射后远处的场强无关。若圆心处有反演截点，先挖去再按范数取极限。
+
+在稠密的内部普通测试上，该泛函可看成有场矩乘以内盘场的反倾斜。
+先送 $S\to\infty$，再送 $L\to\infty$，由圆柱稿的真空极限及固定窗口比较得平面结果。
+反倾斜可先用多项式，一致局部指数矩控制去截断。圆盘边界的测试可以从内外逼近，
+用局部高阶矩和薄层的二阶矩趋零。故外泛函弱收敛，配以内状态的强极限即得所需收敛。
+这里对 $D_L(f)$ 的时间极限也由型界及两侧留有时间余量的真空投影给出。
+
+\subsection{型核}
+取正时间局部多项式列，离截面留正余量。其能量形式值随 $L\to\infty$ 收敛：
+在不超过余量的共同时间平移上用局部极限，保留一半余量后由谱定理
+对时间导数作一致控制。式 \eqref{circ} 因此传到该列。
+这组列在 $\operatorname{Dom}(1+H)^{1/2}$ 为型核，因为在物理范数稠密，
+且共同正时间移位把物理范数控制变成型范数控制，再令移位趋零。
+对两个符号的 $t f$ 使用不等式和极化即可延伸到型域，定理 \ref{form} 得证。
+局部后裔插入只要与截面分离，就可按流稿的范数逼近并保留一段共同平移，
+故该延伸在分离配对上给出原插入。
+
+\newpage
+\section{在同一空间中取极限}
+\subsection{光锥坐标}
+在真空之外，按质量和快度分解物理空间，取 $\KK$ 为质量变量连同内部重数的空间。
+记 $p$ 为正数，$r\downarrow0$ 为长度尺度。作酉识别
+\[
+ J_r:L^2((0,\infty),\dd p/p;\KK)\longrightarrow\HH\ominus\mathbb C\Omega,\qquad
+    p=r(H-\PP)/2 .
+\]
+$\KK$ 的选择可用 boost 输运，见单通道稿第 3 节。固定质量 $m$ 时
+$\theta=-\log(2p/(rm))$，按快度 $2\pi\delta$ 的外态归一化，
+对应快度波函数为 $\sqrt{2\pi}$ 乘 $p$ 波函数。在此识别下
+\[
+      H_r=rH=p+\frac{r^2\M^2}{4p},\qquad
+      P_r=r\PP=-p+\frac{r^2\M^2}{4p}.
+\]
+把真空另列为一个共同单位向量。令
+\[
+ E_r(g)=r\int g(v/r)\EE(0,v)\dd v.
+\]
+以下算符放在 $J_r$ 的同一侧使用，省略 $J_r$。对 $g$ 实且 $|g|\le1$，
+定理 \ref{form} 给出
+\begin{equation}\label{qei}
+ -H_r-C_g\le \eta E_r(g)\le H_r+C_g,\qquad
+ C_g=\frac{\eta^2}{48\pi(1-\eta)}\int |g'|^2,\quad 0<\eta<1 .
+\end{equation}
+取 $g$ 的实部与虚部可分别使用此式。若 $g$ 在无穷远趋零且 $g'\in L^2$，
+本稿只用有多项式衰减的光滑 $g$，可用紧支截断。
+具体地，对差 $b$ 用 $b/t$ 及固定 $\eta$，取 $t=\|b\|_\infty+\|b'\|_2$，
+得到相对于 $1+H_r$ 的型范数为 $O(t)$，常数与 $r$ 无关。
+下文可取任一子列弱极限，配对先在 $p$ 有正下界、$p,m$ 有上界的紧窗进行，
+再由式 \eqref{qei} 延伸到 $1+p$ 的型域。称所得型为 $E_\infty(g)$。
+可分性与一致界保证这种极限存在。
+
+\newpage
+\subsection{手征嵌入}
+第 $n\ge2$ 级临界手征向量 $W$ 的对应内向量记为 $[W]\in\KK$，使
+\[
+    r^n W_h(rt,rv)\Omega
+         \ \longleftrightarrow\
+    p^n e^{-tH_r+\ii vP_r}[W],\qquad t>0 .
+\]
+这里左边为欧氏正时间插入。由手征质量矩归一化
+\[
+ \|[W]\|^2=\frac{G_n(W,W)}{(2n-1)!},\qquad
+ \|\M[W]\|^2=\frac{\pi h\mu H_n(W,W)}{(2n-1)!},\qquad [D W]=-[W],
+\]
+$D=L_{-1}$。第一式也可由两点函数在 $r\downarrow0$ 时的首项直接检验。
+$[T]$ 指向正磁化方向，因为 $(H+\PP)T_h=\kappa(H-\PP)X$ 在真空向量上成立。
+记所有 $[W]$ 张成的闭包为 $\KK_0$。取不同级的内积时用 $-D$ 升级。
+投影到质量紧窗后再去掉时间平移即可得到上述等距识别，随后用谱定理去窗。
+对整条双曲线使用同一内部方向，可由单点插入的自旋关系得到：
+与一组定自旋小盘多项式取联合两点测度，剥去自旋幂后只余质量和快度 Lebesgue 测度。
+任意正时间多项式以盘包住后按旋转分解，故这些测试足以确定相应的内部空间。
+
+当 $r\downarrow0$，上式的波函数强趋于 $p^n e^{-tp-\ii vp}[W]$，
+连同 $H_r^{1/2}$ 的作用趋于 $p^{1/2}$ 乘该极限。
+这里 $p^n e^{-tp}[W]$ 本身也在 $H_r$ 型域，因为有二阶质量矩。
+这些极限向量及其空间平滑张成 $L^2(\dd p/p;\KK_0)$ 的 $1+p$ 型核，
+对每个 $W$ 只须固定一个 $t>0$，用空间 Fourier 唯一性即得。
+因此临界手征真空模去掉真空后与这部分空间等距，对应仍取 $p^n$ 的约定。
+这一识别没有将 $\KK_0$ 换成 $\KK$。
+
+\newpage
+\section{手征空间与正交补之间的配对}
+记 $E^+(g)$ 为临界理论 $T/(2\pi)$ 的同一空间平滑。
+\begin{thm}\label{lin}
+在第 6 节的任一弱极限中，若 $u$ 属于手征空间，$v$ 为任意固定向量，
+两者均在 $1+p$ 型域，则
+\[
+           \la v,E_\infty(g)u\ra=\la \Pi_0 v,E^+(g)u\ra ,
+\]
+$\Pi_0$ 为逐点投影到 $\KK_0$，真空保留。若 $v$ 为手征向量也有相应共轭公式。
+\end{thm}
+\begin{proof}
+\textbf{第一步，分离核。}
+在临界手征向量的型核上用第 6 节的真实缩放插入 $u_r$。
+以 $E_r(g)$ 插在中间，另在每个时间间隔留正的缩放余量。
+一个或两个能量插入的核在 $r\downarrow0$ 时趋于临界全能量密度
+$(T+\bT)/(2\pi)$ 的相应核。确实缩放使场强变为 $hr^y$，
+式 \eqref{energy} 的 $X$ 项带因子 $r^y$，常数项也消失。
+对互相分离的固定盘，用流稿的局部逼近同时代替各盘。
+任意一次差的径向误差为 $O(2^{-(N-n_0)j})$，
+其余有限多个盘的固定阶矩代价为 $O(2^{k n_0j})$，
+$n_0$ 包住最大级数，$k$ 为盘数。取 $N$ 足够大，可先把所有盘用同一级逼近。
+误差在有界小场强下统一，再由有限多项式的临界极限取回真插入。
+若单盘逼近系数随场强变动，可在固定级先用流稿图空间递推的连续性；
+递推可由有限段逐项取极限，也可直接用其 $O(h r^y)$ 偏差界。
+空间测试先取紧支。式 \eqref{qei} 和间隔余量允许去掉截断。
+同一方法适用于任意固定的共同空间平移。将某一能量插入放入正时间侧的有序乘积，
+所得向量确为由相应型加时间阻尼给出的向量，这可与负时间稠密多项式配对验证。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{定理 \ref{lin} 的证明续。}
+\textbf{第二步，去掉反手征分量。}
+取 $\tau>0$，令 $b_r=e^{-\tau H_r}E_r(g)u_r$，该向量由连续型定义，
+范数一致有界。对 $a\ge0,\ v\in\R$，上一步给出
+\[
+ \la b_r,e^{-aH_r+\ii vP_r}b_r\ra
+  \longrightarrow
+ \la b_0,e^{-aH_{\rm cr}+\ii vP_{\rm cr}}b_0\ra ,
+\]
+其中 $b_0$ 用临界全能量密度，临界空间保留左右两手征。
+这给出相应联合谱测度的弱收敛。质量总和在 $a=v=0$ 收敛，
+又因 $\tau$ 可留一半，能量尾有一致指数界；谱锥控制动量，变换确定测度。
+对 $\lambda>0$ 乘 $e^{-\lambda(H_r+P_r)}$，则
+\[
+ \lim_{r\to0}\|e^{-\lambda(H_r+P_r)}b_r\|^2
+     =\|e^{-\lambda(H_{\rm cr}+P_{\rm cr})}b_0\|^2 .
+\]
+在固定识别空间中该乘子强趋于一，故对 $b_r$ 的弱极限无影响。
+让 $\lambda\to\infty$，得任一弱极限的范数至多为
+$\|\mathbf1_{H_{\rm cr}+P_{\rm cr}=0} b_0\|$。
+临界向量 $u$ 的反手征部分为真空，$\bT$ 作用于该真空后无零能量部分。
+所以右端正是 $\|e^{-\tau p}E^+(g)u\|$。
+
+\textbf{第三步，饱和范数。}
+和任一缩放的手征测试配对，第一步的一次插入极限给出
+$e^{-\tau p}E^+(g)u$，其范数已达到上界。
+因此弱极限的全部正交补分量为零。另一方面按式 \eqref{qei}，测试向量取紧谱窗，
+$u_r$ 可以换为极限向量，$e^{-\tau H_r}$ 在测试侧可换为 $e^{-\tau p}$，
+误差都趋零。该论证也允许将 $u_r$ 逐次截到紧窗，因型范数尾在取极限时可控。
+由紧窗稠密及型界得到所述配对。第一槽为手征时用 $\bar g$ 并取共轭。\hfill$\square$
+
+
+\newpage
+\section{两条物理壳间的核}
+\subsection{分离插入的守恒关系}
+取快度态归一化 $\la\theta|\theta'\ra=2\pi\delta(\theta-\theta')$，
+两壳内部单位向量 $e_A,e_B$ 用单盘磁化重叠为正定相。
+令 $s=(E_A-E_B)^2-(P_A-P_B)^2$，用下标 $A,B$ 表明两条未来双曲线上的点，
+$\Delta E,\Delta P$ 为二者之差。在此归一化下，
+\begin{equation}\label{ABkernel}
+ \la A|\EE(0)|B\ra
+      = y h\,\frac{(\Delta P)^2}{s}\,w\sqrt{AB}\LL(s).
+\end{equation}
+在 $s=0$ 用可去值。左端指对空间测试的配对核。
+先说明它在全部有限动量上是实解析函数。
+
+在两外端取相同的径向磁化盘测试 $X_0$，其两壳系数均非零。
+中间取式 \eqref{energy}，空间以紧支光滑 $g$ 平滑。固定两个外动量的紧邻域，
+取 $\widehat g$ 在相应动量差处不为零。在两端的时间依次取 $T,T$，
+对应能量函数在动量 $k$ 处记为 $a(k),b(k)$。
+在第二端以
+\[
+   \frac{e^{-H}-e^{-a(k)}}{e^{-b(k)}-e^{-a(k)}}
+\]
+乘原波函数，这只需把第二时间多平移一个单位再作动量线性组合。
+在两端分别乘 $e^{Ta(k)},e^{Tb(k)}$ 后，按型界和两端的磁化谱隙，
+所得配对以指数速度趋于第一、第二壳间的配对，局部按动量分布理解。
+确实在紧带中用 $L^2$ 波包，去掉指定壳后剩余向量的能量型范数均为
+$O(e^{-\delta T})$ 乘波包范数，$X_0$ 的小盘半径可由一单位传播吸收。
+任意两变量紧支测试可用包围盒上的光滑 Fourier 展开，系数绝对和受固定阶导数控制。
+因此上述收敛在分布意义下有固定阶的指数误差界。
+
+\newpage
+\subsection{解析性与无额外的光状项}
+未乘逆指数的两个有序核在两空间变量有一致指数衰减界，允许常数按
+$e^{C T}$ 增长。说明如下。若最大空间间隔为 $R$ 且 $R\gg T+1$，沿空间轴
+将三盘分为两组，最大相邻间隔至少 $R/2$。每项有孤立的中心化一端。
+在间隔中取出质量隙，余下固定盘的一般场可先取局部有界逼近。
+这里只有一个应力插入，逼近级取 $\lfloor\epsilon R\rfloor$，
+固定矩代价为 $e^{O(\epsilon R)}$，实配对误差由任意高径向阶压低。
+对 $R=O(T+1)$ 直接用局部矩及分离盘逼近。同样论证适用于分别以
+$X,T_h,\bT_h$ 放在中心的核。外盘用平滑测试，可取中心微分。
+因此上述经处理的核在小复动量邻域全纯且有 $O(e^{C'T})$ 界。
+
+对 $T$ 取正整数，将相邻差按 \texttt{boost.tex} 第 5 节的高阶消矩卷积和
+两常数定理处理，得到更小复邻域内指数收敛。因而 $\EE$ 的壳间核解析，
+其中 $\widehat g$ 和两外盘的已知壳系数在局部除掉。
+对中心 $X$，同一结论可用变场压力给出的型界：
+在有限圆柱将常场改成 $h\pm t g$，$t$ 足够小，变场压力差为 $O_g(1)$，
+传到平面与第 5 节相同。中心 $X$ 的壳间核为 $w\sqrt{AB}\LL(s)$。
+原点附近的归一化由 \texttt{boost.tex} 第 5 节的双壳留数计算给出，
+沿所有有限动量用上述实解析性，因 $s\le(B-A)^2<A^2$，
+右端没有极点。这里两个时间都增长，第二端已先精确消去第一壳。
+
+还须将应力张量的微分等式传到这两个核。按流稿第 11 节，
+在中心与两外盘有严格时间余量时有
+$\bar\partial T_h=\kappa\partial X$ 及其反手征式。
+消去一次导数后得
+\[
+        (\partial_t^2+\partial_v^2)\EE=-y h\,\partial_v^2 X .
+\]
+事实上 $4\partial\bar\partial\,\EE=
+(2\kappa/\pi)(\partial-\bar\partial)^2 X$。
+
+\newpage
+中心时间微分可用两端反向时间移位，在两边各留一个单位时间后仍有同一型估计，
+只增加有限次能量幂。空间微分移至测试。取两壳得
+$s\la A|\EE|B\ra=yh(\Delta P)^2\la A|X|B\ra$，
+由解析性得式 \eqref{ABkernel}。特别地，不能仅在分布意义下除以 $s$。
+
+\subsection{缩放后的归一化}
+令 $q,p$ 依次为两壳的正光锥变量。写 $u=B/A$，$x=q/p$，则
+\begin{align}
+ S(x)&=1+u^2-xu^2-1/x,\qquad s=A^2 S(x),\notag\\
+ f_{AB}(x)&=\frac{15}{8}\frac{9\sqrt u}{A}
+                 \frac{(1-x)^2}{x}\frac{\LL(A^2 S(x))}{S(x)} .\label{f}
+\end{align}
+因为 $r^2(\Delta P)^2\to(q-p)^2$，式 \eqref{ABkernel} 乘 $r^2$ 后的极限为
+$q p f_{AB}(q/p)$。空间符号取正时间插入相位 $e^{\ii vP}$，
+以下取正时间一侧为输入。
+对于输出 $q$、输入 $p$ 的系数为
+\[
+       \widetilde g(p-q)=\frac1{2\pi}\int g(v)e^{\ii(p-q)v}\dd v .
+\]
+具体地，把中心移至零后，两外盘同时减去该位移，
+故相位为 $e^{\ii v(P_A-P_B)}$，缩放后即 $e^{\ii v(p-q)}$。
+由第 6 节快度波函数的换算，极限型为
+\begin{equation}\label{wave}
+ \la \psi_A e_A,E_\infty(g)\psi_B e_B\ra=
+ \int_0^\infty\!\int_0^\infty
+  \overline{\psi_A(q)}\psi_B(p)\widetilde g(p-q)f_{AB}(q/p)\dd q\dd p .
+\end{equation}
+这一推导先在正紧动量带成立。对下面所用波函数，右侧绝对收敛：
+由第三极点稿的圆盘 $H^2$ 界和归一化求值，在 $x\downarrow0$ 时
+$f_{AB}(x)=O(x^{-1/2})$，在 $x\uparrow\infty$ 时为 $O(x^{1/2})$。
+可用包含四个极点的乘积，因为实曲线上远离这些极点。
+左侧则由型连续性去掉紧截断。
+
+\newpage
+\section{可用的两个动量平均}
+取正整数 $a,b$，$c=a+b+1$。记
+\[
+    g(v)=(1+\ii v)^{-b-1},\quad
+    \psi_j(p)=p^j e^{-p},\quad
+    \beta_{ab}=\int_0^1 x^a(1-x)^b\dd x=\frac{a!b!}{c!}.
+\]
+有 $\widetilde g(k)=\mathbf1_{k>0}k^b e^{-k}/b!$。
+对任一弱极限定义有界配对
+\[
+ \la v,M_{ab}u\ra=
+       \frac{b!\,2^{2c+1}}{\beta_{ab}(2c)!}
+               \la\psi_a v,E_\infty(g)\psi_c u\ra,\qquad u,v\in\KK .
+\]
+由式 \eqref{wave}，令 $q=px$，先积 $p$，得到
+\begin{equation}\label{beta}
+              \la e_A,M_{ab}e_B\ra
+            =\frac1{\beta_{ab}}\int_0^1 x^a(1-x)^b f_{AB}(x)\dd x .
+\end{equation}
+在 $\KK_0$ 上由定理 \ref{lin} 计算 $M_{ab}$ 及其伴随，二者保持该子空间。
+在 $\KK$ 上由式 \eqref{qei} 得
+\begin{align}
+ \|M_{ab}\|&\le\frac2\eta\,\frac{c!}{a!}\,2^{b+1}
+       \sqrt{\frac{(2a)!}{(2c)!}}
+       \sqrt{\left(1+\frac C a\right)\left(1+\frac C c\right)},\label{operator}\\
+ C&=\frac{\eta^2(b+1)^2}{48(1-\eta)}
+          \frac{\binom{2b+2}{b+1}}{2^{2b+3}} .\notag
+\end{align}
+确实两实分量导数的平方积分各为 $\tfrac12\int|g'|^2$，
+因 $\int(g')^2=0$。而在 $\dd p/p$ 下，
+$\|\sqrt{p+C}\,\psi_j\|^2=(2j)!2^{-2j-1}(1+C/j)$。
+对实分量用型夹逼后的算子范数，最后用三角不等式。
+\begin{thebibliography}{9}\small
+\bibitem{FH} C. J. Fewster, S. Hollands,
+\href{https://arxiv.org/abs/math-ph/0412028}{Quantum energy inequalities in two-dimensional conformal field theory}，
+尤其第 5 节的 Virasoro 表示积分。式 \eqref{lower} 对磁场扰动的推广由本文第 3--5 节论证。
+\end{thebibliography}
+\end{document}
+

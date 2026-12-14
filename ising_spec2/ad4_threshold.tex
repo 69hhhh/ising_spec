@@ -1,0 +1,370 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={四点函数穿过第一双粒子阈值}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}四点函数穿过第一双粒子阈值}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿分析输入，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}四点函数穿过第一双粒子阈值}\par
+\vspace{4pt}{\large 两条第一质量腿的波包极限与第二质量交叉壳}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{要拼接的两个函数}
+采用本目录 \texttt{ad4\_region.tex}（区域稿）、
+\texttt{ad4\_remove.tex}（极面稿）、\texttt{aa\_causal.tex}（因果稿）、
+\texttt{aa\_scat.tex}（散射稿）及 \texttt{aa\_fusion.tex}（融合稿）的研究输入。
+用 $\Sc$ 表示第一粒子的弹性散射乘子。沿用极面稿的 $W_R=W_R[1]$，
+$X_1$ 只用中心微分多项式施于双重平滑的普通磁化场，
+选其第一质量真空系数 $f_1\ne0$ 为实数。这种选择可行，因为第一壳单重。
+记
+\[
+ q_1=(a,k),\quad q_3=(-a,k),\quad q_2=(f,-k),\quad q_4=(-f,-k),
+ \qquad k=\sqrt{1-a^2},\quad \sigma=2\ii\arcsin a .
+\]
+此处 $f$ 是动量参数。取 $a$ 靠近零，$f$ 靠近 $B$。
+两条第一质量腿的总质量 $\sqrt t=2\cosh(\sigma/2)$。
+极面稿给出两个全纯函数
+\[
+   N_\pm(a,f)=K_1 K_B W_R,\qquad \pm\re a>0 .
+\]
+两者取同一欧氏解析元在不同参数处的值。
+\begin{thm}\label{jump}
+$N_+$ 与 $\Sc(\sigma)N_-$ 拼成 $0<|a|<\epsilon,\ |f-B|<\epsilon$
+上的一个全纯函数，可缩小 $\epsilon$。因此 $W_R$ 在两条第一壳的正侧
+沿 $f=B+a$ 没有极点。其限制等于负侧同一限制的解析延拓乘 $\Sc(\sigma)$。
+\end{thm}
+最后一句使用第 7 节的负侧普通积分。这里无需对 $a=0$ 处的奇点作分类。
+
+\newpage
+\section{从普通积分接近阈值}
+先不给 $S$ 分割乘 $R$，仅保留区域稿的 $\mathcal P$，允许在 $D$ 盘上作任意固定阶荷替换。
+此时各单端间隙至少 $2,1+B,2,1+B$。各二二分割均可用二。
+第四端的界可以用 $1+B$ 的精确值，因为其非原子部分在低质量窗只有 $AB$，
+所有较低的原子也已消去。令空间方向为新时间，新空间方向取原时间的负向。
+
+在 $a=0$、$0\le f\le B$，区域稿第 5 节的 T 短时间限制下，
+指数不超过 $.928\Lambda_g$，这里 $g$ 可降至单端 $2,c,2,c$，各分割二。
+脚本 \texttt{ad4\_threshold.py} 以该节相同的有理数检验，
+对 $f=0,B$ 和六种对边和排序给出十二个证书，中间用线性插值。
+因此一个共同复邻域内短时间项全纯。
+在 $0\le f<B$ 的任意紧段，长时间所需两个不等式是
+\[
+             k+|a|<2,\qquad k+|f|<1+B
+\]
+（先对实点写）。两对用区域稿第 9 节的满能量界，均有严格余量。
+故有越过 $\sqrt t=2$ 以外各点的局部谱积分，分母是 $H-\sqrt{t+p^2}$。
+在 $a\ne0$ 实且足够小时为普通绝对收敛积分。
+确实保留两组间 $e^{-2(T-T_*)}$ 并与区域稿式 (4.1) 取几何平均，
+给后者任意小的正权，以同时控制组心的空间差。
+特别地，在 $f<B$ 充分接近 $B$、$a$ 实且非零充分小时，
+这里的积分与极面稿的函数在同一开集相符：先从原点沿动量缩放，
+再在绝对收敛区作表中各项的恒等式。两侧的延拓由此一致。
+
+\subsection{还原为普通第一外腿}
+在该开集把 $R$ 展开成中心微分和各腿荷替换之和。
+第一腿和第三腿上所有额外替换按区域稿第 9.3 节代入壳值，
+因为此处没有附加因子时仍有上述收敛余量。
+普通微分可直接提出符号。故只需对第一端使用原 $X_1$，
+在另两个盘上允许固定手征替换。所有系数在两岸取同一解析表达式。
+
+
+\newpage
+\section{把两个第四端包在有限区域}
+令 $r'$ 为第四端双盘的相对坐标，组心在原点。
+先对 $r'$ 用任意紧支测试，在 $x_1,x_3$ 上作变换。
+在搬出两个分割 $S,U$ 的多项式时，$r'$ 微分留在测试上。
+两个第四端的单腿因子同样处理，因为
+\[
+      \nabla_2=-(\nabla_1+\nabla_3)/2+\nabla_{r'},\qquad
+      \nabla_4=-(\nabla_1+\nabla_3)/2-\nabla_{r'} .
+\]
+令 $J$ 表示包住两个第四端的测试，包括它们相互的截断。
+这样留下
+\[
+ (\Delta_1-1)(\Delta_3-1)L_c(\Delta_{13})\,G_J(x_1,x_3),
+\]
+其中 $G_J$ 仍含跨盘的全部截断，所有微分仍在截断之外。
+对有界 $r'$，这组微分已足够。具体地，按区域稿第 4 节把两第四端合组，
+不再需要拆开这组的间隙。若还有一条第一腿也并入同组，余下为一条孤立第一腿，
+仍由其单腿因子控制。长时间相对积分的另一边是一个有界区域的物理向量。
+因此局部谱公式仍成立，且允许两条第一腿在小邻域独立离壳。
+各次分部积分可先在 $x_1,x_3$ 的指数都小的区域验证，
+沿严格收敛区的直线缩放传递。
+
+在新坐标中写
+\[
+ q_1=(E_1,-\ii p_1),\quad q_3=(\lambda,-\ii p_3),\qquad
+ E_i=\sqrt{1+p_i^2},\quad \alpha_i=\operatorname{arsinh}p_i .
+\]
+取 $p_1,p_3$ 在零附近互相分离的实紧段，波包测度为 $\dd\alpha_i/(2\pi)$。
+先取 $\lambda$ 实、略小于一，使 $E_1+\lambda<2$，
+后在两岸取 $\lambda\to E_3\pm\ii0$。
+在整个计算中，固定位置的 $J$ 不作复旋转就可用原时间轴。
+若不用小旋转平均，在群心空间方向直接用总动量波包反演即可。
+下节对该点另给说明。
+
+
+\newpage
+\subsection{实总动量的反演和取边界}
+详细说明所用的极限。以总空间动量 $p=p_1+p_3$ 和
+$\omega=\alpha_3-\alpha_1$ 为坐标，Jacobi 行列式非零。
+在实动量小带内，$E_1+E_3=\sqrt{p^2+4\cosh^2(\omega/2)}$。
+在固定小的 $p,\omega$ 紧段、$\omega\ne0$ 时，此式对 $\omega$ 的导数不为零。
+作空间反演后，联合谱中的动量变量代替 $p$，
+长时间分母为
+\[
+                    H-E_1-\lambda .
+\]
+分子包括测试、相对位置指数及固定阶多项式。
+在 $\lambda=E_3\pm\ii\epsilon$，将
+$E_1+E_3$ 当作一维变量。对每个谱能量，
+Cauchy 核的两个分布边界对该变量的紧支 $C^2$ 测试一致有界，
+直接减去奇点处的常数并对称积分即知。
+在有界能量上可先积这一个变量，外面的谱测度是两向量的有限配对，
+对 $p$ 不需逐点赋值。高能处直接用绝对界。
+若相对位置外还乘了动量测试，测试的两次导数只引入固定多项式损失。
+因此实动量反演、紧支 $r'$ 的分部积分以及上述取边界均可用分布来作。
+分子在边界取值，$O(\epsilon)$ 的改动不影响结果。
+
+对于完整的 $r'$ 变换，在 $|f|$ 充分小、相对动量允许小复微扰时，
+第 2 节的严格余量也适用于实总动量的反演。
+故可先取边界再去掉 $r'$ 测试中的大截断，
+尾部按分布半范数指数趋零。为此在有大截断时保留第 2 节的全部微分，
+只在识别每一个紧支测试的边界时才按第 3 节将其移向测试。
+小复旋转版本与这里的反演在共同收敛域相等。
+将 $\lambda$ 作为独立复变量，两表达式配实波包后在同一岸唯一延拓。
+在靠近实壳的局部比较中亦可用
+$\sqrt{(E_1+\lambda)^2-p^2}$ 代替总能量，
+它对 $\lambda$ 的实导数为正。
+两种边界相同，可逐个 Cauchy 核作实变量光滑换元验证。
+
+\newpage
+\section{先取一条第一质量腿}
+对固定 $x_3$，先积第一点。按四点稿第 6 节的单端分部积分，
+将第一时间截断于 $[-n,n]$，$\Delta_1-1$ 移到测试上，
+只有 $+n$ 端的第一壳投影留下。其系数为
+$(-2E_1)f_1/E_1=-2f_1$，快度归一化同 \texttt{f3\_match.tex} 第 3 节。
+这给出第三点上的分布 $U(x_3)$，约定已除掉 $-2f_1$。
+其余两次操作在该分布上成为
+\[
+  (\Delta_3-1)\,
+  L_c\big((\nabla_3-q_1)^2\big).
+\]
+对有界的第三点测试，原第一点移向正无穷时所有涉及第一点的截断均为一。
+两个第四端的分离后裔和第三点可放在同一固定区域，
+反射平方范数有界，故第一壳投影极限按物理范数配对成立。
+导数同理。对第三点趋向负无穷，$U$ 在固定阶空间波包下有界，
+或有任意小的指数增长界，已足够。
+例如将第一端投影截面放在 $J$ 的上方固定距离，
+在另一侧用反射平方范数，分离的三个插入的固定阶矩逼近一致；
+将分离后裔以任意小指数代价有界化，再用高阶误差吸收。
+在紧时间区和负端，这个描述只用于定义分布，
+不把第三点和 $J$ 强行作未截断的乘积。
+
+在第三点时间 $T$ 充分大时，它与 $J$ 之间的截断也为一。
+对第三点空间动量测试，$U$ 的形式为
+\begin{equation}\label{outer}
+          \la J_0,\ e^{-(T-T_0)H}\, X_1(p_3)|A,\alpha_1\ra\,
+                       e^{T E_1}.
+\end{equation}
+这里 $J_0$ 是距组心 $T_0$ 的截面向量，$T_0$ 固定且足够大。
+$X_1(p_3)$ 记 Euclidean 平滑插入的空间 Fourier 分量，
+含内盘宽度的阻尼可从 $T-T_0$ 中扣下。
+
+
+\newpage
+\noindent 式 \eqref{outer} 可先在固定能窗使用。
+按因果稿第 2 节的外取壳逼近，在正时间阻尼下，普通磁化场作用于第一壳波包
+有物理范数极限。紧能量上，用未平滑场 $X$ 表示时，
+$X_1(p_3)$ 比 $X(p_3)$ 多一个光滑乘子
+\[
+              b_1((H-E_1)^2-p_3^2),\qquad b_1(1)=f_1/f_X .
+\]
+$f_X$ 为未平滑第一壳系数。这由盘内时空位移的指数和中心微分直接得到。
+对高能保留固定内盘宽度的余量。
+
+\section{第三腿的两个边界}
+把 $L_c$ 保持在 $U$ 上，先将 $\Delta_3-1$ 移向测试。
+这是因为大正时间上 $L_c$ 在式 \eqref{outer} 中给
+$L_c(H^2-\PP^2)$，故消去质量二以下的全部谱，包含真空。
+于是当 $E_1+\lambda<2$ 且 $\lambda$ 正时，
+可先在第三时间作大截断再撤去，分部积分得到因子
+$\lambda^2-E_3^2$。先前对第一点的计算也在此区域对全变换有效，
+因为全施因子的积分绝对收敛。只取第三时间小于固定大数 $T_1$ 的部分
+在 $\lambda=E_3$ 附近全纯，乘上该因子后给零边界。
+较大时间给出
+\[
+  (\lambda^2-E_3^2)
+   \left\langle J_0,
+    e^{T_0 H}L_c(\M^2)
+    \frac{e^{-T_1(H-E_1-\lambda)}}{H-E_1-\lambda}
+                   X_1(p_3)|A,\alpha_1\right\rangle .
+\]
+公式按空间波包解释，指数只作合并后的谱乘子。
+在所求边界附近只需保留 $H-E_1-E_3$ 充分小的紧能量段，
+其它部分全纯。响应这一小段的能量动量转移紧靠第一壳，
+故可在 $X$ 上插入散射稿第 2 节的能量动量平滑 $h$，
+其乘子在该小段为一。
+
+\newpage
+\subsection{用 Abel 极限取出散射态}
+在 $\lambda=E_3+\ii\epsilon$，写 $x=H-E_1-E_3$。有
+\[
+  \frac{2\ii E_3\epsilon-\epsilon^2}{x-\ii\epsilon}
+    =(-2E_3-\ii\epsilon)\epsilon\int_0^\infty e^{-\epsilon T}e^{-\ii T x}\dd T .
+\]
+在负侧用共轭的标量等式。光滑乘子在 $x=0$ 取值即可，
+并可把小能量截断换成在此处为一的光滑截断。
+说明这种替换对于未积分的两个外动量为何合法。
+将光滑差写作 $x$ 乘紧支光滑函数，$x$ 与分母约掉后只留
+$O(\epsilon)$ 及 $O(\epsilon^2)/(x\mp\ii\epsilon)$。
+对紧支光滑系数在输出能量动量、两个波包变量上分别作 Fourier 展开，
+系数快速下降，固定阶测试的代价可求和。
+对最后一项用上式以及散射稿引理 1 的一致产生算子界，
+故在波包中误差为 $O(\epsilon)$。对约掉分母的项用同一估计的 $T=0$ 情形。
+由此也可移去不影响壳值的额外截断。
+
+对分离的两个波包，$\dd\alpha_3=\dd p_3/E_3$，
+故 $-2E_3$ 恰好消去相应的分母。余下的时间相位正是
+\[
+  C_{-T}(g_3)|A,g_1\ra\quad\text{及}\quad C_{T}(g_3)|A,g_1\ra ,
+\]
+前者对应正侧。
+第三点的系数是 $-2f_X b_1(1)=-2f_1$。
+于是两侧分别得到入射、出射的二粒子态，
+乘相同的两个外系数和 $L_c$、$J_0$ 的相同平移乘子。
+这是强极限的 Abel 平均，先对速度分离的张量积，
+再用上述一致界推广到一般光滑紧支测试。
+在所取弹性区间，散射稿给 $I_{\rm in}=I_{\rm out}\Sc(|\alpha_3-\alpha_1|)$。
+这里散射态在第二槽，故乘子无共轭。
+
+
+\newpage
+\section{从波包到两侧的解析拼接}
+以上分布等式可对两个第四端的任意紧支测试使用。
+先在其上恢复第 3 节提出的全部微分，再按第 3.1 节去掉大截断，
+取 $f$ 接近零的相对变换。上述微分在两侧给同一取值。
+额外荷在第四端上只改变 $J$，第一端的额外荷已在第 2 节按符号取值。
+因此在实快度的小开段内，上侧总能量边界等于下侧乘
+$\Sc(|\omega|)$，其中 $\omega=\alpha_3-\alpha_1\ne0$。
+融合稿的亚纯延拓和幺正性给 $\Sc$ 在实轴上光滑非零，
+故这里可直接乘分布。
+
+解释如何取回组心静止系。先在实共同快度
+$\beta=(\alpha_1+\alpha_3)/2$ 和 $\omega$ 的小矩形比较。
+两侧的全纯表达式以相同的复旋转将总动量化到静止系，
+旋转的自旋因子也相同。
+在边界上可以同时将第四端相对动量旋回到静止系的固定参数，
+因为其余变量全纯且分布阶数一致。
+具体地，先在该相对动量的小圆盘作幂级数，在较小盘代入随快度平滑变化的值。
+各阶实快度导数只有阶数的固定幂损失。离壳旋转与边界旋转的
+$O(\epsilon)$ 差由第 3.1 节的同一分布界消失。
+取积分一的共同快度测试即可。静止系下
+\[
+ q_1=(\cosh(\omega/2),\ii\sinh(\omega/2)),\qquad
+ q_3=(\cosh(\omega/2),-\ii\sinh(\omega/2))
+\]
+按新坐标写出，故 $\sigma=\omega$。
+$\im\sigma>0$ 对应 $\re a>0$。当 $\omega>0$ 它对应总能量上侧，
+$\omega<0$ 时对应总能量下侧。由 $\Sc(-\omega)=1/\Sc(\omega)$，
+两种情形都给出
+\begin{equation}\label{ratio}
+                W_R^+=\Sc(\sigma) W_R^-
+\end{equation}
+的分布边界等式。上标在此表示 $\re a$ 的正负。
+
+\newpage
+\subsection{移动另一个动量}
+先从 $f=0$ 的邻域移到 $0\le f<B$ 上任一紧段。
+第 2 节给出一致的两岸谱表达和局部有限阶边界，
+故式 \eqref{ratio} 对任意非零小实 $\sigma$ 的紧支测试由全纯唯一性传递。
+可先固定一个 $f_0<B$ 充分靠近 $B$，取覆盖 $[0,f_0]$ 的紧邻域，
+最后才选共同的小快度段。
+在 $f_0$ 附近，取 $a$ 足够小，用第 2 节的相容性，
+再将式 \eqref{ratio} 乘以 $K_1K_B$。
+极面稿定理 1 给出在 $f=B$ 的整个小圆盘上一致的多项式边界界限。
+因此有分布边界且对 $f$ 全纯。
+例如可在小半矩形内对快度取足够多次原函数，
+沿法向积分把多项式界依次降为对数界和连续界，
+再作分布微分。于是 $N_+=\Sc(\sigma)N_-$ 的边界等式延拓至该圆盘。
+
+在每个非零小实快度附近，由相同的分布边界拼接得到全纯函数。
+一维证明可将两侧取相同次数的原函数，两个连续边值相差多项式，
+调整该多项式后用 Morera 定理，再微分。
+多项式系数可用有限个光滑测试确定，因而关于 $f$ 全纯。
+所得函数在去掉 $a=0$ 的小圆盘与 $f$ 圆盘的乘积上联合全纯，
+记为 $N$。这里使用 $\Sc$ 在零附近正则。
+
+\section{负侧交叉壳}
+现在只取实 $-\epsilon<a<0,\ f=B+a$。
+由 $k<1$ 和 $k+f<1+B$，第 2 节两个不等式同时严格成立。
+短时间余量也成立，因该点靠近 $a=0,f=B$。
+所以负侧 $W_R^-$ 在这条线的每个实点都有整个邻域的普通全纯值。
+其中 $R$ 的荷替换可以全部展开成普通积分。
+$K_B$ 在该线上为零，所以 $N(a,B+a)=0$。
+该等式在穿孔圆盘上延拓，故 $N$ 在每个 $a\ne0$ 的相邻开集
+均可除以 $f-B-a$。
+
+\newpage
+因为
+\[
+ K_B=k^2(f-B-a)(f-B+a)\big((f+B)^2-a^2\big)
+\]
+且 $K_1$ 在此近区非零，在 $a\ne0,f=B+a$ 处其它因子均不为零。
+所以 $N/(K_1K_B)$ 在这条线上有全纯限制。
+它在负侧是 $\Sc(\sigma)$ 乘普通的交叉壳值，在正侧等于 $W_R^+$。
+这证明定理 \ref{jump}。没有在两个极面交点 $a=0,f=B$ 先取单变量极限。
+
+\subsection{在正侧继续}
+结合极面稿的结论，沿 $f=B+a$ 向 $a=\cos(8\gamma)$
+可在 $\im m>0$ 一侧继续该限制。具体地，先继续
+$K_1 K_B W_R$ 在该线为零的恒等式。在 $K_1\ne0$ 处局部除以简单因子，
+$K_1=0$ 留作孤立的可能极点。
+在终点邻域，选择极面稿的局部谱项 $J_R$ 使 $L_b(u)$ 取外变量，
+故在 $f=B+a$ 上恒零。于是
+\[
+             K_1 K_B(W_R-J_R)
+\]
+过实 $m$ 全纯，并在这条线上为零。
+$K_1$ 在终点非零，$K_B$ 只有这个简单零点。
+以 $m=f+a,d_0=f-a$ 作变量，得到
+\begin{equation}\label{split}
+        W_R=\mathcal A(m,d_0)+J_R,\qquad
+        \mathcal A\text{ 在 }(F,B)\text{ 的整个邻域全纯}.
+\end{equation}
+因此可比较交叉壳与四条外腿同时取壳的曲线。
+交叉壳本身的取值需要另算负侧分割的投影和三点耦合。
+式 \eqref{split} 也没有给出第五质量在单盘磁化场中的权重。
+\end{document}
+

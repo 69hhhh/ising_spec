@@ -1,0 +1,323 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={磁性 Ising 标度极限的八个质量原子}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}磁性 Ising 标度极限的八个质量原子}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 总证明 \quad / \quad 计算机辅助研究稿，依赖所引各篇，待独立审阅 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}磁性 Ising 标度极限的八个质量原子}\par
+\vspace{4pt}{\large 从截断二点函数的正谱测度到八个指定位置的严格正权重}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\section{定理与范围}
+在 $a\mathbb Z^2$ 上取最近邻正方格 Ising 模型，
+$\beta_c=\tfrac12\log(1+\sqrt2)$，格点外场为 $h a^{15/8}$，$h\ne0$。
+令 $\Phi^h$ 为 $a^{15/8}\sum_x\sigma_x\delta_x$ 的平面标度极限。
+以 $H_h$ 为它的截断二点核，记
+\[
+ K_h(t)=\int_{\R} H_h(t,y)\dd y
+       =\int_0^\infty e^{-m|t|}\rho_h(\dd m),\qquad
+                 m_1(h)=\inf\supp\rho_h .
+\]
+\begin{thm}\label{all}
+在本系列各篇所列的平面与圆柱构造、谱分解、解析延拓及计算输入下，
+取 $\gamma=\pi/30$，有
+\[
+                    \boxed{\rho_h(\{r_j m_1(h)\})>0\qquad(1\le j\le8).}
+\]
+\end{thm}
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}cclrl@{}}
+\toprule
+$j$ &简称&$r_j$&近似值&结论所在篇\\\midrule
+1&$A$&$1$&1.000000&\file{ising_mass}\\
+2&$B$&$2\cos(6\gamma)$&1.618034&\file{m2_plane}, \file{golden}\\
+3&$C$&$2\cos\gamma$&1.989044&\file{third_pole}\\
+4&$D$&$2B\cos7\gamma$&2.404867&\file{visible4}\\
+5&$F$&$2B\cos4\gamma$&2.956295&\file{visible5}\\
+6&$G$&$BC$&3.218340&\file{visible6}\\
+7&$H$&$BD$&3.891157&\file{visible7}\\
+8&$J$&$BF$&4.783386&\file{visible8}\\\bottomrule
+\end{tabular}
+\end{center}
+下文把各篇的结论接在一起，给出每步使用的判据和矛盾。
+完整推导见同名分篇。前三个位置低于双粒子阈值，
+后五个结论允许原子嵌在连续谱中。没有断言正质量原子只有八个。
+
+\newpage
+\section{为什么要证磁化权重}
+在正时间重建的物理空间中，令 $\PH,\PP$ 为能量、动量，
+$\M=(\PH^2-\PP^2)^{1/2}$，$E_m=\mathbf1_{\{m\}}(\M)$。
+令 $\Omega$ 为真空，$X$ 为中心化的磁化场。
+若 $\rho_h(\{m\})>0$，在质量 $m$ 的双曲线上选傅里叶变换非零的
+平滑测试 $f$，则 $E_mX(f)\Omega\ne0$。
+反之若 $\rho_h(\{m\})=0$，每个这种向量都为零。
+这从二点函数按质量分解后的平方范数直接得到，
+其中双曲线上的测度是严格正密度乘 $\rho_h(\{m\})$。
+所以定理也给八个非零物理谱投影。单独构造 $E_m v\ne0$
+不能保证磁化场在该处可见。
+
+\subsection{场强与质量单位}
+按照 \file{ising_e8} 第 1 节的缩放关系，取 $h_*=9/(2\pi)$，
+$\lambda=(|h|/h_*)^{8/15}>0$，则
+\[
+ \rho_h=\lambda^{-3/4}(m\mapsto\lambda m)_*\rho_{h_*},
+ \qquad m_1(h)=\lambda m_1(h_*) .
+\]
+这也可由 $H_h(t,y)=\lambda^{1/4}H_{h_*}(\lambda t,\lambda y)$
+积分后用 Laplace 变换唯一性得到。场强变号用自旋翻转。
+因此以下只证 $\nu=\rho_{h_*}$ 的结论。写 $a_*=m_1(h_*)$。
+表中各字母均为比值，涉及实际质量时乘 $a_*$；
+较早各篇中的 $A,B$ 有时直接表示有量纲的质量。
+
+\subsection{所引材料}
+\file{ising_mass}, \file{ising_currents}, \file{ising_e8} 在
+\file{ising_spec}。第二质量及黄金分割所用的前稿在 \file{ising_spec1}。
+其余分篇在 \file{ising_spec2}。
+早期分篇末尾的待证事项记录当时的进度。全文采用
+\file{ising_e8} 的目标及缩放约定，不把该稿讨论的预设散射方案、
+八个候选质量的存在或八个形状因子预测值作为假设。
+下面出现的十进制比较界均按有理数理解。
+
+\newpage
+\section{前四个位置}
+\subsection{第一、第二质量}
+由 \file{ising_mass} 定理 1，$a_*>0$ 且在每个
+$[a_*,b]$、$b<2a_*$ 上支撑有限。支撑最小点于是孤立，
+取仅含该点的支撑邻域即得 $\nu(\{a_*\})>0$。
+由 \file{m2_plane} 定理 1，$\nu((a_*,2a_*))>0$。
+其证明用圆柱与平面协方差的绝对误差和四时刻的正二次型。
+再次用局部有限，第二小支撑点存在且是正权重原子。
+
+记该点与 $a_*$ 的比为 $u$。由 \file{golden} 第 3--8 节，
+第一、二壳的混合三点函数在零相对快度的值大于 $.082$。
+若缺第一极点，其模小于 $.0417$；若第二与第四候选极点皆缺，
+其模小于 $.0712$。故第一极点存在，后两者至少其一存在。
+将真实极点的荷守恒代入该稿的精确消元，得 $u^4-3u^2+1=0$。
+由 $u>1$，得 $u=(1+\sqrt5)/2=B$。
+
+\subsection{第三、第四质量}
+沿用 \file{spectrum} 第 13--16 节的 $AB$ 混合函数 $\LL$。
+在该稿与 \file{third_pole} 的归一化下，
+$\LL(a_*^2(B-1)^2)>.144$。
+若 $a_*^2 C^2$ 无极点，正谱矩阵不等式给同一数的模小于 $.14019$。
+故该极点存在，由 \file{third_pole} 定理 1 即得第三个原子。
+该上界允许第四个极点存在。
+
+对第四个位置，\file{energy} 的能量型不等式和
+\file{visible4} 的两项正权平均给 $I_{24,18}>.620$ 和 $I_{5,35}<.298$。
+若 $a_*^2 D^2$ 无极点，按 \file{visible4} 定理 1 的证明，
+某个实数 $N_0$ 若不超过 $.566$ 则第一平均小于 $.592$，
+若超过 $.566$ 则第二平均大于 $.320$。
+两种情形均矛盾。由同稿极点判据得 $\nu(\{a_*D\})>0$。
+这一步使用了嵌入质量的磁化判据。
+
+\newpage
+\section{第五、第六质量}
+设 $s$ 为总质量平方除以 $a_*^2$。
+用第七阶等守恒荷剔除低连续通道后，选第四壳方向 $v_+/\|v_+\|$
+作 $AD$ 混合函数的一条外腿，磁化作输出。先不假定第四壳单重。
+\file{ad_window}, \file{ad_plane}, \file{ad_disks}, \file{ad_edge}
+及 \file{visible5} 第 3--4 节给两种取向的亚纯表示，
+阈值为 $(1+D)^2$，可能的简单极点为
+\[
+                 B^2,\ C^2,\ D^2,\ 1+D^2,\ F^2,\ G^2 .
+\]
+在 $F^2,G^2$ 的任何一个真正极点，都给出对应的非零磁化壳投影。
+这里用两端的消去多项式、斜截面余量和输出谱投影，
+不能由极点位置与质量恒等式直接推出。
+到 $(D-1)^2$ 的二重分支须按反射分开，奇部分的系数范数小于 $.001$。
+
+\subsection{允许第六极点，排除第五权重为零}
+若 $\nu(\{a_*F\})=0$，可在 $AD$ 的两个取向中去掉 $F^2$ 这一因子。
+按 \file{ab_adc} 的低端留数界以及 \file{visible5} 第 8 节，
+圆盘函数在 $B^2,C^2$ 对应两点的差大于 $.04245$。
+另一方面，两个求值核之差的范数小于 $.04065$，
+奇部分的误差小于 $.000374$。于是同一个差至多为
+$.04065+.000374=.041024$，矛盾。
+
+\subsection{保留第五极点，排除第六权重为零}
+若 $\nu(\{a_*G\})=0$，改去掉 $G^2$ 的极性。
+\file{visible6} 用 $AA,AB,AD$ 的四个圆盘泛函，各自模长不超过一。
+由 \file{c_direction}, \file{add} 的等式，这些泛函只剩两个共同的
+高壳未知数及低端的受控数据。在参数区间的两段上取不同的凸组合，
+消去两个未知数，所得下界分别为 $1.0137$ 与 $1.0252$，都大于一。
+故 $G^2$ 至少有一个取向有极点，给出第六个磁化原子。
+
+\newpage
+\section{第七质量}
+记 $s_{ab}(\theta)=a^2+b^2+2ab\cos\theta$。
+从 \file{acf} 的 $AC$ 融合得到第五壳的偶单位方向 $v_F$。
+在 $AF$ 取这一外方向，记其磁化函数为 $T_{AF}$。
+分圆恒等式给
+\[
+                     s_{AF}(4\gamma)=(BD)^2=H^2 .
+\]
+按 \file{af_seven} 定理 1，若 $\nu(\{a_*H\})=0$，
+此处的至多简单极点可去。这里需要独立变动输入腿。
+仅凭总荷分开原子与连续通道可能失败，因为一个未知的双粒子道
+在该点也可能具有同样的七个荷值。
+
+按 \file{aac_angles, af_strip, af_global} 的结论，\par\noindent
+此时 $AF$ 只需保留 $28,22,20,18,14,12,10$ 七个一次因子，
+标号 $j$ 表示角 $j\gamma$。取 $AA,AB,AC,AF$ 四通道。
+\file{phase} 将未知散射相位写成主参数 $0\le\lambda<.04$ 对应的项
+及收敛的余项。有限快度段上用一维 Cauchy 积分的指数除去跳跃，
+在新的割面上用 Blaschke 因子除去所列极性。
+散射投影的正谱不等式给每个新盘上的 Hardy 范数界。
+
+令 $D_*=675\cdot81/8$，
+$P_i^2=D_*\nu(\{a_*i\})/(a_*i)^3$，$P_i>0$ 对 $i=A,B$。
+按 \file{visible7} 第 3--6 节的留数关系和二十一个求值，
+将四组圆盘数据的系数分别乘 $1,\sqrt{15},\sqrt{52},\sqrt{32}$
+再除以十。四个乘数的平方和归一后等于一。
+其余六个未知数线性消去，得到
+\[
+                  P_A<.9717\quad\Longrightarrow\quad P_B<.192759 .
+\]
+然而 \file{ab_adc} 给 $P_A<.9717$ 且 $P_B>.19360$，矛盾。
+于是第七个磁化权重为正。此处的有限计算由 \file{ad7_hardy.py}
+覆盖，上一节相应为 \file{ad5_hardy.py} 与 \file{ad6_hardy.py}。
+
+\newpage
+\section{第八质量的两个解析问题}
+用 \file{bb_g} 的 $BB$ 融合方向 $v_G$。
+有 $G=2B\cos\gamma$，并且
+\[
+              s_{BG}(3\gamma)=s_{DD}(2\gamma)=J^2 .
+\]
+特别是 $J<B+G$，仍可利用 $BG$ 的阈下求值。
+设 $\nu(\{a_*J\})=0$。
+
+\subsection{指定的极点为什么可去}
+取输出盘 $O$ 为变换 $\phi(J^2)\ne0$ 的径向磁化平滑。
+由第 2 节它的第八壳投影为零。记 $d_O,b_O$ 为两腿商
+$DD,BG$ 在上式相应角的留数。
+\file{dd_eight} 定理 1 给 $d_O=0$。将 $A_{-6},B_2,D_1$
+的同一三输入商分别沿两个相交极面取系数，\file{bg_dd} 定理 1 给
+\[
+       a\, b_O=\kappa K(\ii\gamma)d_O,\qquad
+       b_O=\phi(J^2)\operatorname{Res}_{\theta=3\gamma}T_{BG}(\theta),
+       \qquad a\ne0 .
+\]
+这里 $a,\kappa,K$ 是该篇定理的融合系数与换序函数。
+故 $BG$ 的留数为零。该处至多简单，因而正则。
+这一步说明如何在有连续谱时使用原子投影条件。
+
+\subsection{为什么只需十三个因子}
+\file{below5} 描述质量严格小于五的紧窗上的散射道与荷作用。
+\file{bb_phase} 证明 \file{bycount} 定理 1 第二项所需的 $BB$ 散射公式，
+把前四个单重原子的计数用到原单位 $12.905$。
+由此 \file{bg_angles} 给实角表，\file{bg_global} 给割面与实轴两岸。
+在该割面上，光有实角表不足以做插值。经 \file{bg_known} 至
+\file{bg_rectangle} 对低通道、非实曲线和离壳延拓的处理，
+\file{bg_strip} 定理 1 排除非实极点。
+删去 $3$ 以后，极点多重集至多为
+\[
+                   (29,25,23,21,19,19,17,15,13,13,11,9,7).
+\]
+
+\newpage
+\section{第八质量的矛盾及总证明的结束}
+\file{bg_anchors} 在 $29,25,23,21$ 取角留数，
+在 $19,13$ 取 $(\theta-j\gamma)^{-2}$ 的系数。
+后两处的三条极面以 $r,p,q=p+r$ 表示。
+商为 $\mathcal U$ 时，取 $rpq\,\mathcal U$ 的交点值，
+一边用 $r=0$ 时的 $p=q$，另一边用 $q=0$ 时的 $p=-r$。
+这使第八质量的论证能够利用 $AF$ 上第七质量处的未知留数，
+而无需算出其数值。
+
+\subsection{有限维矛盾}
+\file{visible8} 把上述六项与 $AA,AB,AC,AF$ 的二十五个系数合并。
+写 $x$ 为十三维未知列，$x_0=1$ 对应 $AA$ 原点的已知值
+$-8/135$。各盘求值核依次正交化后，得到
+\[
+              \xi=L_*D x,\qquad \|\xi\|_2\le1 .
+\]
+$D$ 是加权求值矩阵，$L_*$ 是各盘三角矩阵的逆的直和。
+若 $U L_*D$ 可逆，则
+\[
+  1=e_0^{\mathsf t}(U L_*D)^{-1}U\xi,\qquad
+               1\le \|e_0^{\mathsf t}(U L_*D)^{-1}U\|_2 .
+\]
+取检验矩阵 $U$ 使左逆的首行小，区间运算对实际相位恢复全部误差。
+按同稿第 6 节用单位下三角矩阵作换基不改变此首行。
+\[
+\begin{array}{c|c|r|c}
+ \lambda& D\ \text{大小}&\text{闭格数}&\text{该行范数严格小于}\\\hline
+ {}[0,.014]&31\times13&350&.780\\
+ {}[.014,.022]&15\times7&200&.776\\
+ {}[.022,.04]&15\times7&450&.822
+\end{array}
+\]
+后两段可只取前三盘的前五个值及前七个未知数。
+每段都与下界 $1$ 矛盾。故 $\nu(\{a_*J\})>0$。
+连同前七项，按第 2 节恢复场强即得定理 \ref{all}。\hfill$\square$
+
+\newpage
+\section{核查次序和适用限度}
+\textbf{本篇是一份依赖分篇的研究证明。}
+从格点模型到结论的效力取决于所引分篇及相邻两目录中的输入。
+各篇包含自有的研究推导，尚未获得独立审定。
+严格的数值分离不能替代对算子和极限的证明。
+以下列出会直接影响结论的核查点。
+
+\begin{enumerate}[itemsep=.8em]
+\item 对第一、二质量，核查大圆周极限、圆柱到平面的误差、
+临界径向场、闭荷与 Virasoro 截断的余项。
+特别是前稿对浮点矩阵使用的误差模型，与后面采用有理数或球算术的部分不同。
+\item 对第三至第六质量，核查混合双壳函数的投影、能量型界的高动量极限、
+输出带荷多项式的除法以及反射奇偶分支的范数。需辨别磁化场所在的方向
+与一般联合荷方向。
+\item 对第七、八质量，核查 \file{below4, below5} 的完备性论证、
+嵌入壳上的两岸识别、消去面与目标面相交时的可除性。
+第八质量可先从 \file{visible8} 反查 \file{bg_anchors}、
+\file{bg_strip} 以及 \file{bg_dd} 和 \file{dd_eight}。
+\item 有限计算可从 \file{reproduce.ps1} 进入。第八质量可运行
+\file{bg_anchors.py} 和 \file{bg8_hardy.py}。后者使用整数表、
+既存的 Gram 矩阵和 Arb/Acb 包络，数值优化只用于选取检验矩阵。
+脚本不检查物理谱分解或亚纯延拓。
+\end{enumerate}
+
+\subsection{审阅合订本}
+本篇之后按本目录的分篇次序收录各稿，再附相邻目录的黄金分割审阅本。
+每篇保留本地页码与公式号。分篇书签和 \file{eight_review_index.md}
+给出合订本页序。第一节的结论表可用作逆向查阅入口，
+无需把中途的较弱结论继续当作额外前提。
+\end{document}
+
+
+

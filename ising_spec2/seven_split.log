@@ -1,0 +1,5 @@
+AABB common x roots: x*(x - 1)*(x - 3/2 + sqrt(5)/2)**2*(x - 1/2 + sqrt(5)/10)
+x 1 positive-degree restriction y - 3/2 - sqrt(5)/2 Jacobian coprime
+x 2 - b positive-degree restriction y - 1 Jacobian coprime
+x 3/5 - b/5 positive-degree restriction y - 1/2 - sqrt(5)/10 Jacobian coprime
+pairs, triples, Galois exchange PASS

@@ -1,0 +1,443 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第一、第四质量的两个低端留数}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第一、第四质量的两个低端留数}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Del}{\delta}
+\newcommand{\qv}{\boldsymbol q}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用前稿分析输入，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第一、第四质量的两个低端留数}\par
+\vspace{4pt}{\large 含第三质量的四边形、荷消元与指定取向的三点常数}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结论}
+以物理第一质量 $a_*$ 为单位，置
+\[
+ A=1,\quad \gamma=\pi/30,\quad B=2\cos(6\gamma),\quad
+ C=2\cos\gamma,\quad D=2B\cos(7\gamma),\quad s_j=\sin(j\gamma).
+\]
+写 $n_j=(\cos(j\gamma),s_j)$。采用 \texttt{abd.tex}（取向稿）的
+$N,v_\pm$，以 $A,B$ 两盘的欧氏动量 $n_5,B n_{-3}$ 选 $v_+$。
+本篇的第四腿用 $v_+/N$。对混合三点函数取 $D$ 腿的动量为 $(D,0)$，
+$A$ 腿动量的空间分量取负。保持磁化场原归一化。
+两外腿取壳后，输出磁化场的质量平方变量记为 $s$，
+按第 2 节定义 $\ell_{AD,+}(s)$。正负号同时反转给相同的结论。
+\begin{thm}\label{main}
+在下节输入下，该函数在 $[B^2,C^2]$ 的邻域亚纯，且
+\begin{align}
+ \res_{s=B^2}\ell_{AD,+}
+    &=\frac{f_B\sqrt D\,s_5}{\pi a_*}
+                       \frac{\la v_-,v_+\ra}{N},\label{B}\\
+ \res_{s=C^2}\ell_{AD,+}
+    &=\sqrt{\frac D B}\frac{s_9}{s_{14}}\frac{h_{ABB}}N
+                             \res_{s=C^2}\ell_{AB} .\label{C}
+\end{align}
+\end{thm}
+$\ell_{AB}(s)=\LL(a_*^2s)$ 是第三极点稿的混合函数。
+式 \eqref{C} 不需要第三质量单重。式 \eqref{B} 中若只将 $A$ 腿空间分量改为正，
+则内积换成 $N^2$。本篇尚未将式 \eqref{C} 分成反射奇偶两项。
+
+\newpage
+\section{三点值的归一化}
+引用本目录的 \texttt{ad4\_region.tex}（区域稿）、\texttt{ad4\_remove.tex}（极面稿）、
+\texttt{physical6.tex}（第六壳稿）、取向稿及其分析输入；
+另用 \texttt{third\_pole.tex}（第三极点稿）和 \texttt{ad\_plane.tex}（斜截面稿）
+的三点变换。快度态按 $2\pi\delta$ 归一化。
+给定正质量 $i$ 的局部标量盘，称它的壳系数为
+去阻尼后 $\dd p/(2\pi\sqrt{i^2+p^2})$ 标架下的波函数。
+$A,B$ 单重，取原场 $X$ 的 $f_A,f_B>0$。
+
+\par 对 $A,B,C$ 各选标量盘，除目标壳外去掉 $d=2.753$ 以下全部点谱。
+其中 $A,B$ 壳系数取一，第三质量先取原磁化场在该壳的整个向量 $f_C$。
+通过质量多项式及除去径向小平滑的壳值做到这一点。
+有时要在 $C$ 上选定七个归一化静止荷为 $\sigma_j(C)$ 的投影；
+此时用交换稿的标量插值在有限联合谱上操作，并保持原来的质量因子。
+对第四质量的向量 $v$，限定在第六壳稿第 2 节给出的两盘子空间，
+只用该稿能选出局部代表的方向。代表的系数为 $v$，在 $c=2.618$ 以下无其它谱。
+$AB$ 取壳向量 $v_\pm$ 属于其中，因相对变换是该稿的分离盘对的范数极限，
+在 $D$ 的内部空间中张成的子空间已闭。其余三个代表的壳外间隙为 $b=2$。
+
+\subsection{三点取壳}
+记 $\RR(i,j,k)$ 为代表三端的三点值，即对分离截断后的期望在外面
+分别施 $\Delta_i-M_i^2$，再与实动量指数积分。
+这里用字母代表质量及上述指定系数，$D$ 腿则写明系数。
+初始三角形的收敛及代表的独立性见下节。
+令 $\Del_{ijk}$ 是质量三角形面积的两倍。
+本篇所用的四个数为
+\[
+       \Del_{ABD}=B s_8=D s_5,\quad \Del_{ADC}=D s_9,\quad
+       \Del_{ABC}=B s_{14},\quad \Del_{ABB}=B s_{18}.
+\]
+
+\newpage
+对 $ABC$ 与 $ABB$ 两个三角形写
+\[
+      \RR(A,B,C)=8\Del_{ABC} H_C,\qquad
+      \RR(A,B,B)=8\Del_{ABB} h_{ABB}.
+\]
+$H_C$ 已包含磁化系数 $f_C$，即已对它作了线性配对；
+第二式与 \texttt{abb.tex} 的约定一致，因三端系数均已归一为一。
+对 $M=B,C$ 写
+\[
+   \RR(D(v),A,M)=8\Del_{ADM}\,H_M(v),
+\]
+其中 $D$ 腿动量为 $(D,0)$，$A$ 腿动量分别为 $n_{-25}$ 和 $n_{-21}$。
+$B$ 腿取单位系数，$C$ 腿仍取 $f_C$。
+
+\par 采用斜截面稿第 2 节的 $N_{J_0}(m)/P_0(m^2)$，$m=\sqrt s$。
+把 $b$ 提至二，分离截断半径随代表加大，
+第一及第四外腿的系数取一及 $v$，第一腿按前页约定选负的空间分量。
+输出腿去掉径向平滑因子 $\phi(s)$。定义
+\[
+     \ell_{AD,v}(s)
+       =\frac{N_{J_0}(\sqrt s)}
+              {4\cdot 2\pi a_*\sqrt D\,\phi(s)P_0(s)},
+               \qquad \ell_{AD,+}=\ell_{AD,v_+/N}.
+\]
+$\phi$ 在所考察实段非零。分母的四对应两个外壳各 $-2$，
+其余因子对应混合矩阵元转成零动量归一化，见 \texttt{ad\_edge.tex} 第 2 节
+及第三极点稿。第 3 节给出分子收敛。取 $P_0$ 在 $M^2$ 的一次零点，
+$P_0(s)/(s-M^2)$ 在该腿恰给选择 $M$ 壳的盘，故
+\begin{align}
+   \res_{B^2}\ell_{AD,v}&=\Del_{ABD} f_B H_B(v)/(\pi a_*\sqrt D),
+         \label{normB}\\
+   \res_{C^2}\ell_{AD,v}&=\Del_{ADC} H_C(v)/(\pi a_*\sqrt D),&
+   \res_{C^2}\ell_{AB}&=\Del_{ABC} H_C/(\pi a_*\sqrt B).\label{normC}
+\end{align}
+最后一式的 $H_C$ 无自变量。若最初盘的质量多项式未去掉二以上的点谱，
+取壳值仍然相同，因该腿的壳外间隙二已足够。
+
+\newpage
+\section{实三角形与投影}
+在 $D$ 静止系，$AD$ 的输出质量 $m$ 从 $B$ 到 $C$。
+将三个动量同时反向，变成
+\[
+        (-D,0),\qquad (a,k),\qquad (D-a,-k),\qquad
+      a=\frac{D^2+1-m^2}{2D},\quad k=\sqrt{1-a^2}.
+\]
+后两端的周长边权为 $2-c/2=.691$，其余两边为 $c/2=1.309$。
+后两端之间分配向量 $(a-D/2,k-.501)$，其余两边分得
+$(D/2,\pm .501)$。这三者模长分别小于 $.689,1.305,1.305$，
+由 $a$ 从 $\cos(5\gamma)$ 降至 $\cos(9\gamma)$、
+$k$ 从 $.5$ 增至 $s_9$ 即知。于是按斜截面稿引理 1 有严格复余量。
+对 $ABC$，$C^2>1+B^2$，以最长边为直径的闭圆盘包含整个动量三角形，
+半径 $C/2<1$；对 $ABB$ 外接圆半径也小于一。
+这给出三端间隙为二时的严格余量。
+\par 改变截断时，差中至少两盘的相对距离有界。
+对这两个盘中的一个移去单端因子，固定另一个作原点，
+剩下的一腿有严格余量，故分部积分给零。
+更换同一壳系数的代表亦可先移去该端的单端因子，因差仍有同一间隙。
+含荷替换的余项照此处理。
+
+\subsection{可在第三质量上取指定七荷}
+把磁化向量按联合静止荷分解。在 $ABC$ 的三点值中，
+第 $j$ 阶荷之和为零，$A,B$ 两端分别给壳上符号；
+第三端于是只有静止荷 $\sigma_j(C)$ 的分量能贡献。
+确实三动量的和式在第六十分圆域中取第 $j$ 个共轭，
+就是该关系。对 $D(v_+),A,C$ 的三点值也相同。
+因而下面的四点变换可以从开始就在第三质量上只保留该投影。
+即使该投影未必对空间反射不变，所需两处三点值都等于取原磁化系数的值。
+
+
+\newpage
+\section{一个四边形的全纯邻域}
+取四个实动量
+\[
+         (q_1,q_2,q_3,q_4)=(n_5,Bn_{-3},n_{-21},C n_{26}).
+\]
+它们的和为零。只在以下四点计算中，用 $s,t,u$ 表示三个二二分割
+$S=12,T=13,U=14$ 的动量平方。交点上
+\[
+     q_1+q_2=(D,0),\qquad s=D^2,\qquad u=B^2,\qquad
+                  .415<\sqrt t<.417.
+\]
+对四盘 $A,B,A,C$ 的分离截断期望施
+\begin{equation}\label{base}
+      \prod_{i=1}^4(\Delta_i-M_i^2)
+       L_d(\Delta_S)R_7(\Delta_S,Z_S)L_b(\Delta_T)L_b(\Delta_U).
+\end{equation}
+$L_h$ 取真空及所有低于 $h$ 的点谱各一次。$R_7$ 按第六壳稿第 2 节，
+消去 $S$ 的 $AA$，在指定的 $D$ 方向有非零值 $R_D$。
+在原点附近作积分，变换记为 $W$。允许另加任意固定次手征荷替换。
+\par 按区域稿第 3、4 节，基础间隙为 $(b,b,b,b,c,b,b)$。
+再给各单腿或组增加消去因子。以下是
+\texttt{adc\_geometry.py} 用区域稿第 5 节的有理证书所得各行的上界，
+末列为对六种对边和次序取最大再向上取整。
+\[
+\begin{array}{c|cccc|ccc|r}
+ &1&2&3&4&S&T&U&\sum_i q_i\cdot x_i/\Lambda_g\\\hline
+0&b&b&b&c&c&b&b&.91859\\
+1&c&b&c&b&c&b&b&.99893\\
+2&b&d&c&b&c&b&b&.99910\\
+3&c&b&b&b&d&b&b&.99864\\
+4&b&d&b&b&d&b&b&.99850\\
+5&b&b&d&b&d&b&b&.99849\\
+6&c&b&b&b&c&b&c&.99745\\
+7&b&c&b&b&c&b&c&.99782\\
+8&b&b&c&b&c&b&c&.99557\\
+9&b&b&b&b&d&b&c&.99453
+\end{array}
+\]
+
+\newpage
+\section{去掉附加条件}
+令 $a_i$ 表示消去第 $i$ 腿 $AA$ 的理想，$d_i$ 为同时消去
+$AA,AB$ 的两个理想之积，$\rho$ 表示消去 $S$ 的 $AB$，
+$\tau$ 表示消去 $U$ 的 $AA$。
+只用第七、十一阶两个荷并令四端各阶之和为零。
+各理想定义如极面稿第 2 节，使用两组光锥坐标。
+表格各行给出下列和理想中所有多项式乘 $W$ 所指的变换：
+\begin{equation}\label{ideal}
+ a_4+a_1a_3+d_2a_3+\rho(a_1+d_2+d_3)
+                 +\tau(a_1+a_2+a_3)+\rho\tau .
+\end{equation}
+这里多项式的荷变量代表替换操作。为说明消去时允许的系数，
+若某腿分解为 $A$ 和质量 $N=1,B$，以 $x,Ny$ 为负光锥分量，则
+\[
+ q^-=x+Ny,\qquad q^+=1/x+N/y,\qquad
+           Z_j=x^j+\sigma_j(N)y^j .
+\]
+仅在有关动量平方非零处操作。$AA$ 的符号单值。
+对 $AB$，将两取向的任意一个固定线性组合的荷差相乘，
+清去光锥幂即为合法多项式。也可先把两阶补到相同自旋。
+两根重合时此法仍可用。
+
+\subsection{单位理想的局部表示}
+固定动量，若一组 $Z$ 不等于两个可能值中的任一个，
+必有一个线性组合在这两点处都把它分开。
+故上述多项式的共同零点恰为两个符号的并。
+更明确地，在线性根的有限覆盖上对每个取向先用仿射一次式，
+按极面稿第 2 节的乘积包含关系消元。
+若各个选择都不相容，每个选择均以常数系数给出一个非零的动量函数。
+重根处也可在该点附近得到全纯系数，如下所述。
+
+\newpage
+取 \eqref{ideal} 中每个加法项各选一个因子，考虑选出因子的和。
+若该和的仿射约束不相容，对每组取向都有一条固定的线性关系矛盾。
+为同时处理所有取向，取约束矩阵左核中的一般向量，
+它在各个取向的常数项上都非零。
+每个选出因子因此只须用一个固定线性组合。
+对这些一元组合，把所有取向上这条矛盾的常数项相乘。
+所得对各组根对称，且在邻域非零。
+具体地，在多项式环中引入每组的一个形式根，与各自的一次或二次首一方程取商，
+得到有限自由模。在这个模中，左核给出的常数项乘法矩阵的行列式
+就是上述乘积，故该元可逆。令形式根等于相应的实际形式荷组合，
+左核关系使常数项变成零，故这些一元方程生成单位理想。
+这说明所选因子的和在小邻域即为单位理想。
+对全部选择乘回即得 \eqref{ideal} 的同一结论。
+若 $d_i$ 出现则把它先拆成两个乘积因子即可。
+
+\subsection{共同零点的投影}
+以下写某理想为零表示在该点它的所有元素为零。
+四个动量和为零，动量空间复维六。
+\begin{lem}\label{codim}
+在有关平方非零时，式 \eqref{ideal} 共同零点的动量投影维数至多四。
+\end{lem}
+\begin{proof}
+若 $\rho$ 不为零，强制 $a_1,d_2,d_3,a_4$ 全零。
+若 $\tau$ 不为零，强制四个 $a_i$ 全零。
+这两种情形都给八个分量，质量为 $1$ 或 $B$，满足极面稿式 (3.1)
+的两个动量及两个荷和式。按该稿秩引理，秩四处维数为四，
+秩不足四处维数至多三。该证明仅用到质量种类，无数量限制。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{codim} 的证明续。}
+若 $\rho,\tau$ 都为零，则 $a_4=0$。
+先设 $a_3=0$。把 $q_3,q_4$ 各分成两个 $A$，
+而 $-q_3-q_4$ 分成 $A,B$。
+六分量满足同样四个和式。
+按极面稿的秩引理，三维分支只能是各质量分别两两相反的配对；
+该证明用的是 $B$ 无理性，对五个 $A$ 和一个 $B$ 同样成立。
+这里仅有一个 $B$，所以维数至多二，另有 $q_1$ 的两个自由度。
+\par 若 $a_3$ 不为零，则 $a_1=d_2=0$。
+考虑 $(q_1,q_2)$ 和 $(q_1,q_4)$ 两个投影，
+前者以 $\rho=0$ 补成六分量，后者以 $\tau=0$ 补成六分量。
+两者各至多三维。任何一边至多二维时结论已得。
+两边都在三维分支上时，各自必须两两反向。
+每一组内的总动量平方非零，故不可能在组内配对。
+因此三个组之间两两各有一对。固定 $q_1$ 后它的分解只有有限种，
+$q_2$ 的一分量必须与其一分量相反，另一分量只有一个自由度。
+同理 $q_4$ 也至多一个自由度。合计至多四维。\hfill$\square$
+
+\subsection{恢复四点变换}
+故在十个积分的共同凸收敛域中，避开动量平方为零及上述余维二的投影，
+可全纯恢复 $W$ 及任意固定次替换。不同表达式交叉相乘的恒等式
+在原点附近的一般位置先成立，再按解析唯一性成立。
+所有代数零集可取闭包，投影维数界不变。
+按 Hartogs 定理补上余维二的部分。
+在任一单腿壳上可把该端的额外替换换为壳值，
+因为已知的十种变换中可对荷余项撤去该端单腿因子，
+仍有同一间隙。局部表示中令任意被乘多项式再乘这条荷余项，
+故对恢复的变换同样成立。先在单壳一般点使用，全纯延拓后逐腿取壳。
+
+
+\newpage
+\section{固定两个不同的质量壳}
+在 $s=D^2$ 和 $u=B^2$ 上，分别从两对的相对动量均为零的初值开始，
+将相对动量同步放大到第 4 节的构形。
+初值绝对收敛，因沿总动量方向的任一投影排序，所有前缀的动量和
+均小于相应间隙；可能超过二的只有第一种初值的 $S$ 分割，它的间隙为 $c>D$。
+按第六壳稿第 4 节可留严格余量。初值也适用于十个增强变换。
+沿线段用凸性，必要时在固定分割壳上作任意小复绕行以避开无关的零平方。
+
+\subsection{规范化的中间配对}
+按第六壳稿第 5 节，固定相对位置，以组间的时间分部积分得到
+\[
+       -4\pi L'(M^2)\la V_{\rm right},\eta(\PP)H V_{\rm left}\ra ,
+\]
+$M=D,B$ 分别用 $L_d,L_b$。取小动量权 $\int\eta(p)\dd p=1$。
+在本篇的快度归一化下，若两端内部系数分别是 $v,w$，
+右边就是 $-2 L'(M^2)\la w,v\ra$。
+同理将右端换成一个单位标量盘，且取 $L(x)=x-M^2$，
+其三点值是对应的左端内部系数乘 $-2$。
+于是插入正交基时，四点配对等于两侧三点值收缩后乘
+$-L'(M^2)/2$。在左侧取盘对的正时间向量，
+右侧按反射共轭取第一槽。实变量上这恰是把左侧得到的内部向量
+用作右侧三点函数中正时间的单盘系数。复化时第一槽取共轭变量。
+
+\subsection{第一种限制}
+$S$ 的左侧是 $AB$。终点的两盘向量满足
+$(2-\cos(5\gamma))(2-B\cos(3\gamma))>1/4$，
+故从初值至此范数收敛。取向稿式 (2.1) 去掉两腿壳系数后，
+它的内部系数为 $-4\Del_{ABD} v_+$。
+
+\newpage
+对右侧，先在初值处按第六壳稿的有限维空间配对。
+$R_7$ 在 $S$ 分割上先消去 $AA$，
+在 $D$ 的内部空间是对角算子，零方向不计。
+其它方向均可用该稿的标量盘实现。
+这是因为只须 $R_7$ 在所选方向非零，便可先用质量多项式、
+联合荷插值及这个因子选出该方向。右侧三点积分在初值处用共线余量，
+在终点用第 3 节的三边分配，中间由凸性。故其系数能逐个延拓，
+无需在终点对 $AC$ 两盘本身使用向量收敛。
+\par 写
+\[
+        W|_{s=D^2}=L_b(t)L_b(u)\mathcal B_S .
+\]
+在交点只有左侧指定的七荷方向，$R_7$ 取值 $R_D$，
+右侧三点动量为 $(D,0),n_{-21},Cn_{26}$。
+由上一页的归一化，
+\begin{equation}\label{S}
+  \mathcal B_S=-32 L_d'(D^2) R_D
+               \Del_{ABD}\Del_{ADC} H_C(v_+).
+\end{equation}
+同一规则给出低端 $B$ 的值。取 $D$ 正向为 $(D,0)$，
+右侧 $A,B$ 动量为 $n_{-25},Bn_{27}$，时间反射后为
+$n_{-5},Bn_3$。所以右侧内部系数为 $-4\Del_{ABD}v_-$，
+因而
+\[
+                   H_B(v_+)=\la v_-,v_+\ra .
+\]
+若右侧横向换号，所得就是 $\|v_+\|^2$。这里右侧 $AB$ 向量绝对收敛，
+也可直接对第 3 节的三角形作时间分部积分得到该式。
+于是式 \eqref{normB} 给出式 \eqref{B}。
+
+\newpage
+\subsection{第二种限制}
+在 $u=B^2$ 上，中间壳单重。两端三点积分分别为 $ABC,ABB$，
+从共线初值至终点均有余量。将 $R_7$ 展为各腿的替换，
+终点可逐个用壳值。
+由 $n_5+B n_{-3}=(D,0)$ 的分圆共轭，
+取值仍为 $R_D$。两个三点值均可用原标量磁化场计算，
+故旋转及空间反射都不影响它们。写
+\[
+       W|_{u=B^2}=L_d(s)L_b(t)\mathcal B_U .
+\]
+由第 6.1 节，在交点有
+\begin{equation}\label{U}
+  \mathcal B_U=-32L_b'(B^2) R_D
+                        \Del_{ABC}\Del_{ABB} H_C h_{ABB}.
+\end{equation}
+
+\section{两个一阶项}
+在保持四条单腿质量的解析曲线上，以 $m=\sqrt s$ 为参数。取
+\[
+   e_1=\frac{m^2+1-B^2}{2m},\quad e_3=\frac{m^2+1-C^2}{2m},
+   \quad k_i=\sqrt{1-e_i^2}\quad(i=1,3)
+\]
+及四个动量
+\[
+       (e_1,k_1),\quad (m-e_1,-k_1),\quad
+                  (-e_3,-k_3),\quad (-m+e_3,k_3).
+\]
+这里两个 $k_i$ 在 $m=D$ 均取正。脚本 \texttt{adc\_values.py} 用
+分圆域运算及实球检验
+\begin{align*}
+     -5.092&<u'(D)<-5.090,\\
+       20&<\left|\left.\frac{\dd}{\dd m}
+            \sum_i \sigma_7(M_i)(q_i^-/M_i)^7\right|_{m=D}\right|,\\
+  u'(D)\Del_{ABD}\Del_{ADC}
+        &=-2D\Del_{ABC}\Del_{ABB}.
+\end{align*}
+最后一行是精确等式。脚本计算正光锥分量，其导数与上式互为共轭。
+
+\newpage
+由第 5 节的壳上替换及总荷为零，$W$ 在曲线上恒零，
+因为第七阶的系数不恒零。
+在四点离壳邻域内，$s,u$ 是独立坐标，
+因固定 $q_1$ 可分别改变 $q_2,q_4$。
+两个限制式使 $W$ 在交点处的一阶项仅含 $\dd u,\dd s$。
+代入曲线导数得到
+\[
+    L_b(t)\left[
+       L_b'(B^2)u'(D)\mathcal B_S
+                 +2D L_d'(D^2)\mathcal B_U\right]=0 .
+\]
+此处 $0<t<1$，故 $L_b(t)\ne0$。两导数因子均非零。
+将式 \eqref{S}、\eqref{U} 代入，再用面积恒等式，
+得到
+\[
+                \boxed{H_C(v_+)=h_{ABB} H_C}.
+\]
+结合式 \eqref{normC} 即为式 \eqref{C}。定理 \ref{main} 得证。\hfill$\square$
+
+\subsection{哪些数据可以直接使用}
+取向稿给出 $\la v_-,v_+\ra=R_2 S_{14}$，
+$N^2=\sqrt{R_{20}R_{12}S_6}$，混合留数稿给出
+$h_{ABB}=\sqrt{R_{12} S_6}$。所以指定取向的两个低端留数可以由
+第一粒子散射、$f_B$ 和 $\ell_{AB}$ 的第三个留数表示。
+\par 对反射偶向量 $(v_++v_-)/(2N)$，第一式取两种内积的平均即可。
+第二式还需要估计反射奇向量的三点值。只有向量范数小，
+还须控制取留数这个线性泛函的范数，才能估计其贡献。
+本篇没有利用第五、第六质量处留数的非零性。
+\par 复算运行 \texttt{python -B adc\_geometry.py} 和
+\texttt{python -B adc\_values.py}。第一个脚本读入的 60 个证书
+是有理数检验，重新寻找证书才需要数值优化。
+独立复核宜先看第 5 节的消元、第 6 节两种限制的共同延拓和反射取向。
+\end{document}
+

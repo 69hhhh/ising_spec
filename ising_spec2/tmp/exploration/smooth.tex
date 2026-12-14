@@ -1,0 +1,288 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用孤立波包稿及三倍阈值下的算子分解，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}透射矩阵在阈值处的光滑性}\par
+\vspace{4pt}{\large 有限阶预解式展开与两种速度次序的接合}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\X}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\VVV}{\mathcal V}
+\newcommand{\BB}{\mathcal B}
+\section{结论}
+单位 $A=1$。采用 \texttt{isolated.tex}（波包稿）的两个定理。
+固定物理原子 $1<Y<2$，允许重数。
+记 $\theta=\theta_A-\theta_Y$，$m(\theta)=\sqrt{1+Y^2+2Y\cosh\theta}$，
+在 $m(\theta)<3$ 内的物理散射乘子为 $S_Y(\theta)$，
+即从入射到出射的矩阵。以同一静止标架表示两种次序。
+\begin{thm}\label{main}
+下列矩阵有一个光滑的酉矩阵版本，包括在 $\theta=0$ 处。
+\begin{equation}\label{phase}
+        s_Y(\theta)=
+         \begin{cases}
+           S_Y(\theta)^*,&\theta>0,\\
+           S_Y(\theta),&\theta<0 .
+         \end{cases}
+\end{equation}
+它在每个相同静止荷的子空间内分别作用。
+\end{thm}
+这正是从按时间方向选取的波算子改到按空间次序选取的两粒子表示
+所需的相位约定。定理不要求 $S_Y(0)$ 已有与次序无关的定义。
+$AA$ 的相应乘子按 \texttt{pairframe.tex}（两粒子稿）已知，
+本文只需补上不同质量的情形。
+\par 证明使用一维相对动量下的光滑扰动。局部核只知道 $C^\infty$；
+下文取复变量的形式展开，所有阶数的断言都经有限阶余项得到，
+并不使用这些核在复邻域的解析延拓。
+
+\newpage
+\section{固定总动量的模型}
+取一个充分靠近三的内带，按 \texttt{below3.tex}（分解稿）第 4--6 节，
+使用某个通常的、充分小的总动量 $p$。相对能量取在严格的内区间，
+所有窗上方均留正余量。由波包稿的共同快度平移，一次计算即可确定所用
+质量内带的 $S_Y$，不要求各个总动量上独立作出的 Fredholm 分解连续。
+更具体地，在能量动量表示中，各固定总动量截面以相应质量变量参数化，
+波包稿的等式按 Fubini 对几乎处处的 $p$ 在几乎处处的质量上成立。
+在可数个内带上分别选这样的 $p$ 即可。
+\par 该稿的模型是在若干个有限闭区间和高能补空间上
+\begin{equation}\label{model}
+           H=H_0+V,\qquad H_0=\bigoplus_{\alpha}
+                    (\tau_\alpha+x^2)\oplus B_+ .
+\end{equation}
+每个区间关于零对称，$x$ 是该稿第 5 节的坐标，取符号与
+$\theta_A-\theta_Y$ 一致，测度为 $\dd x$。
+$\tau_\alpha=\sqrt{(1+Y_\alpha)^2+p^2}$，包含 $Y_\alpha=1$，
+其中 $AA$ 段只取偶空间。
+高能算子 $B_+$ 有界自伴，谱在所用能量窗上方。
+每段的上端亦在该窗上方。$V$ 自伴，
+各两段间有光滑核，段到高能块有光滑向量核，高能块内为有限秩。
+分解稿中为正交化所加的有限维直和放在窗上方。
+\par 单独的物理双列与式 \eqref{model} 的等同列在模型的
+绝对连续自由空间上有相同的波算子。
+事实上分解稿用 $S_0(1+K+P_N)^{-1/2}$，与 $S_0$ 的差是紧算子。
+其作用在自由时间演化的波包上趋零，因为绝对连续演化弱趋零。
+同时限制到能量窗内的单端已为纯壳，在非零相对速度下正是波包稿的计算。
+因此我们可以由 \eqref{model} 计算同一散射矩阵。
+坐标和测度变换在同一 $Y$ 各内部方向相同，不改变透射矩阵。
+
+\newpage
+\section{自由预解式的两种展开}\label{free}
+设 $E_0$ 是所用内带的一点。写
+\[
+ R_0(z)=(H_0-z)^{-1},\qquad R(z)=(H-z)^{-1},\qquad \im z>0.
+\]
+在各有限段取 $H^N$，和高能 Hilbert 块作直和记 $\X_N$，
+对偶按原 Hilbert 配对嵌入。$V:\X_N^*\to\X_N$ 紧，
+例如将光滑核在更高阶 Sobolev 范数用有限和逼近。
+以下每次规定有限展开阶数和导数阶数后，$N$ 都可充分大。
+\begin{lem}\label{expand}
+作为 $\X_N\to\X_N^*$ 的算子，$R_0$ 在以下参数从上半平面取值时
+有任意有限阶展开，到实边上亦成立。
+若 $E_0$ 不是阈值，参数取 $z-E_0$，只有非负次幂。
+若是阈值，令 $\kappa=\sqrt{z-E_0}$ 在第一象限，
+用 $\kappa$ 展开，只有至多一项负幂 $\kappa^{-1}$，系数有限秩。
+每次对参数求导，余项阶数至多下降一。
+\end{lem}
+\begin{proof}
+高能块为通常的全纯预解式。已开放且未遇阈值的段，
+在各简单根附近以 $u=\tau+x^2$ 换元，
+用光滑截断局部化。矩阵元为光滑密度的 Cauchy 积分。
+在上闭半平面内任意给定阶的导数连续有界，
+只需对密度取充分高阶导数。例如将分母写成半轴 Fourier 积分，
+对紧支密度分部积分两次以上以取得所需权重。
+对两个 $\X_N$ 单位球由一维 Sobolev 嵌入一致控制。
+故在闭半平面内沿线段可作有限 Taylor 展开。
+未开放且不触阈值的部分分母有正距离。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{expand} 的证明续。}
+正在开放的一组段在零附近用偶截断后，以 $g$ 表示被积密度，计算
+\[
+          \int\frac{g(x)}{x^2-\kappa^2}\dd x
+      =\frac1{2\kappa}\left(\int\frac{g(x)}{x-\kappa}\dd x
+                        -\int\frac{g(x)}{x+\kappa}\dd x\right).
+\]
+第一项取上半平面，第二项取下半平面。
+按上页的 Cauchy 积分证明分别展开，除以 $2\kappa$ 得结论。
+实轴跳跃的符号按 $R_0=(H_0-z)^{-1}$，
+首项为 $\pi\ii g(0)/\kappa$。
+导数余项用再多一阶或若干阶的展开即可。\hfill$\square$
+\subsection{关于阈值参数取负号}
+若 $E_0=\sqrt{(1+Y)^2+p^2}$，$Y>1$，
+正在开放的全体为同一质量的全部内部方向，没有偶空间限制。
+写 $\Gamma_\kappa u=(u(\kappa),u(-\kappa))$
+为这些段上的两次取值，按内部方向成向量。
+以下对于 $\kappa$ 形式变量，$\Gamma_\kappa$ 与其伴随均取实参数在零处的 Taylor 展开，
+不对形式变量作复共轭。
+由刚才两侧的 Cauchy 积分，按各阶系数有
+\begin{equation}\label{jump}
+       R_0[\kappa]-R_0[-\kappa]
+                        =\frac{\pi\ii}{\kappa}\Gamma_\kappa^*\Gamma_\kappa .
+\end{equation}
+方括号表示展开。确实两个边界在每个实 $x$ 的差为 $2\pi\ii g(x)$，
+把 $x=\kappa,-\kappa$ 两处相加再除以 $2\kappa$。
+其它段都只用 $z-E_0=\kappa^2$，
+故早已开放的通道也在差中消失。
+这个公式是同一上边界的系数比较，并没有让所有已开放段改用下边界。
+
+\newpage
+\section{自伴性排除无限阶退化}\label{inverse}
+写
+\[
+          A(z)=1+V R_0(z),\qquad L(z)=A(z)^{-1}V=V-V R(z)V .
+\]
+只在 $\im z>0$ 先定义。高阶光滑扰动允许把 $L$ 当作
+$\X_N^*\to\X_N$ 的算子。
+\begin{lem}\label{inv}
+在第 \ref{free} 节的各点，$L$ 也有该节意义的任意有限阶 Laurent 展开。
+若用 $\kappa$，负幂至多从 $-2$ 起；若用 $z-E_0$，至多从 $-1$ 起。
+在充分小的穿孔实邻域上，上边界可取任意给定阶的连续导数。
+\end{lem}
+\begin{proof}
+下面用 $\xi$ 统称两种参数，记 $r=2$ 或 $1$。在 $\X_N$ 上有
+\[
+                A^{-1}=1-VR,\qquad
+       \|A^{-1}\|_{\X_N\to\X_N}\le 1+C_N/(\im z).
+\]
+沿 $z=E_0+\ii t,\ t>0$ 为 $O(|\xi|^{-r})$。
+需把这条射线上所得信息传到整个闭扇形。
+\par 先固定一个足以有二阶余项的 $N$。
+$A$ 的常数项在单位算子外为紧算子，负一次项为有限秩。
+可以取一个光滑有限秩正交或斜投影 $P$，
+其像包含负一次项的像且使
+\[
+         D=(1-P)A(1-P)\big|_{\ker P}
+\]
+的常数项可逆。例如在 $\X_N$ 上取足够大的有限维正交投影逼近紧算子，
+其像用光滑向量构成，另加入负次项的像。
+对光滑性只要求投影像光滑，线性泛函在这个 $N$ 上连续即可。
+所以 $D^{-1}$ 在整个邻域有非负次幂的展开。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+
+\newpage
+\noindent\textbf{引理 \ref{inv} 的证明续。}
+增大 $N$ 时仍用原来固定的 $P$。原空间中 $D$ 的常数项是单位加一个
+值域在每个高阶空间中的算子，故其逆限制到高阶空间仍可逆有界。
+具体地，若 $u+Ku=f$ 且 $f$ 在高阶空间，由 $u=f-Ku$ 即有结论。
+所以 $D^{-1}$ 可以在固定分块下展开到任意阶。
+\par 在 $P$ 的像上用 Schur 补
+\[
+       M=PAP-PA(1-P)D^{-1}(1-P)AP .
+\]
+因 $(1-P)A$ 没有负次项，$M$ 至多有一次极部。在上半平面
+$M^{-1}=PA^{-1}P$。若 $n=\operatorname{rank}P$，
+沿上述射线 $\|M^{-1}\|\le C|\xi|^{-r}$，故
+\[
+                    |\det M|\ge c|\xi|^{rn}.
+\]
+有限维的范数选定后与所用的 $N$ 无关。
+各阶系数由同一函数在射线上的渐近式唯一确定。
+因此展开到 $rn$ 阶必有首个非零系数，幂次可为负。
+\par 首项在整个闭扇形中一致支配余项，在充分小的穿孔邻域内
+$\det M$ 有相应的幂下界，伴随矩阵除以行列式给出 $M^{-1}$ 的展开。
+用分块求逆，得到 $A^{-1}$ 的有限极部和任意指定的余阶。
+逆及乘积的求导只损失相应阶数，因为各处都可先多取有限阶。
+特别地 $L=A^{-1}V$ 的所有系数从 $\X_N^*$ 到 $\X_N$ 有界。
+在射线上由 $1-VR$ 的界，低于 $-r$ 的负次项全为零。
+这就证明了引理。\hfill$\square$
+\par 后文等式只取到指定有限幂，出现有限个 Laurent 级数乘积时，
+先多取覆盖其它因子全部极部的余阶，再用共同的 $N$。
+在更高阶空间上配对光滑数据所得系数一致。
+
+\newpage
+\section{在壳求值公式}\label{stationary}
+在内带内避开阈值，令 $G_\lambda$ 为各开放段在两根
+$\pm\sqrt{\lambda-\tau_\alpha}$ 的求值，分别除以
+$\sqrt{2\sqrt{\lambda-\tau_\alpha}}$。在偶段取两个值的对称子空间。
+这样自由范数化为 $\int\|G_\lambda u\|^2\dd\lambda$。
+在引理 \ref{inv} 给出的穿孔小区间内有
+\begin{equation}\label{S}
+                \Sc(\lambda)=1-2\pi\ii G_\lambda L(\lambda+\ii0)
+                                                           G_\lambda^* .
+\end{equation}
+式中求值及其伴随均按第 \ref{free} 节的空间使用。
+\par 先说明时间极限。对能量支撑在上述区间的光滑自由波包，
+$\|V e^{-\ii t H_0}u\|$ 任意幂下降，因为相对动量速度非零且核光滑。
+故 Cook 积分绝对收敛。第 2 节拉回时使用了有界截断的物理能量。
+它给同一低能极限，因原波算子已给出能量支撑在截断恒等段的极限向量，
+将该向量按原物理演化或按截断演化送回时完全相同。
+\par 由
+\[
+       W^+=1+\ii\int_0^\infty e^{\ii t H}V e^{-\ii t H_0}\dd t
+\]
+在积分中加 $e^{-\eta t}$，取自由谱分解并取伴随，
+得到对固定的 Hilbert 向量 $v$
+\[
+     G_\lambda(W^+)^*Vv
+       =\lim_{\eta\downarrow0}G_\lambda(V-VR(\lambda+\ii\eta)V)v
+       =G_\lambda L(\lambda+\ii0)v .
+\]
+第一等号按测试波包取弱极限，第二等号在小区间的紧子段上由上述展开
+一致成立。因而这里也可取关于 $v$ 的同一个有界求值算子版本。
+
+\newpage
+再用
+\[
+       W^--W^+=-\ii\int_{\R} e^{\ii t H}V e^{-\ii t H_0}\dd t ,
+\]
+左乘 $(W^+)^*$，按交织关系作自由 Fourier 反演即得 \eqref{S}。
+明确地，在输出 $\lambda$ 处，被积函数等于
+\[
+  -\ii\int e^{\ii t(\lambda-\mu)}
+       G_\lambda L(\lambda+\ii0)G_\mu^*(G_\mu u)\dd\mu .
+\]
+取足够大的 $N$ 即能对 $\mu$ 有两阶以上导数，在所用紧子段上一致。
+故整个时间积分合法，给出 $2\pi$ 因子。
+\subsection{在已开放的通道上经过其它阈值}
+取正在研究的某个 $Y$ 和一个严格高于其阈值的点 $E_0$。
+若这里没有别的阈值，由 \eqref{S} 得到两种次序各自的 Laurent 展开，
+有界性使所有负幂消失。在零测例外集外等于酉矩阵的连续版本
+在小区间上处处酉。各阶导数余项保证整个接合光滑。
+\par 若其它通道在此开放，固定本通道一个次序的对角块
+有公共的 $\kappa$ 展开 $F[\kappa]$。从右方是正实轴，
+从左方是正虚轴，因本通道的两根及归一化因子在此为能量的光滑函数。
+有界性仍使极部消失。用 $F^\dagger$ 表示仅对系数取共轭转置，
+由右方和左方的酉性分别有
+\[
+            F^\dagger[\kappa]F[\kappa]=1,\qquad
+            F^\dagger[-\kappa]F[\kappa]=1 .
+\]
+第二式用的是 $\bar\kappa=-\kappa$。故所有奇次项为零。
+左右两边作为 $\lambda-E_0$ 的函数有相同的展开。
+对 $\lambda$ 再求 $j$ 阶只损失至多 $2j$ 次 $\kappa$ 幂，
+由任意阶余项可得光滑接合。
+
+
+\newpage
+\section{本通道的两个次序}
+取 $E_0=\sqrt{(1+Y)^2+p^2}$。由 \eqref{jump} 及
+$L=(1+V R_0)^{-1}V$ 的差分恒等式，在形式参数下有
+\[
+ L[\kappa]-L[-\kappa]=
+       -\frac{\pi\ii}{\kappa} L[\kappa]\Gamma_\kappa^*\Gamma_\kappa L[-\kappa].
+\]
+写 $T_\pm=\Gamma_\kappa L[\pm\kappa]\Gamma_\kappa^*$，
+$J$ 交换两个次序，$\Gamma_{-\kappa}=J\Gamma_\kappa$。
+于是
+\[
+ \left(1-\frac{\pi\ii}{\kappa}T_+\right)
+ \left(1+\frac{\pi\ii}{\kappa}T_-\right)=1 .
+\]
+由式 \eqref{S}，第一因子就是从右方求得的本组散射矩阵展开
+$U[\kappa]$，第二因子是 $JU[-\kappa]J$。
+因波包稿的透射定理，$U$ 块对角，两个对角块
+$U_+,U_-$ 分别代表正、负快度差。所有负次幂及非对角块由实正轴的值消去。
+酉性给出
+\[
+                         U_+^\dagger[\kappa]=U_-[-\kappa].
+\]
+\par 在本通道取带符号参数
+\[
+       x(\theta)=\frac{2\sqrt{Y}\sinh(\theta/2)}
+               {\sqrt{\sqrt{m(\theta)^2+p^2}+E_0}} .
+\]
+它是光滑奇函数，平方为 $\lambda-E_0$，在原点一阶导数为正。
+式 \eqref{phase} 用此参数，从右侧有展开 $U_+^\dagger[x]$，
+从左侧有展开 $U_-[-x]$，各阶一致。配合导数余项，得到跨零的光滑版本。
+各紧内带上的版本因几乎处处一致而处处一致。
+这证明定理 \ref{main}。\hfill$\square$
+\end{document}

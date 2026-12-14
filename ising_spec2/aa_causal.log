@@ -1,0 +1,4 @@
+spin 7 shell quotient -14*u**2*(u**4 + 2*u**2 + 3)/((u - 1)*(u + 1))
+spin 11 shell quotient -22*u**2*(u**8 + 2*u**6 + 3*u**4 + 4*u**2 + 5)/((u - 1)*(u + 1))
+remainder 4*z + 5 gcd 1
+remainder -4*z - 8 gcd 1

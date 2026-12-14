@@ -1,0 +1,495 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第二质量的三重自耦合}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第二质量的三重自耦合}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\RR}{\mathcal R}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Shift}{\mathcal T}
+\newcommand{\GS}{\mathcal G}
+\newcommand{\sig}{\gamma}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 四点函数的局部论证，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第二质量的三重自耦合}\par
+\vspace{4pt}{\large 四点函数的七个分割、一条反射对称曲线与两个中间质量壳}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{一个由第三极点推出的顶点}
+沿用本目录 \texttt{third\_pole.tex}（第三极点稿）和 \texttt{channel.tex}（单通道稿）
+的结论及研究输入。单位取第一质量 $A=1$，下文记
+\[
+ \sig=\pi/30,\quad B=2\cos(6\sig),\qquad C=2\cos\sig,\qquad b=1.996 .
+\]
+以 $X$ 为中心化磁化场的非负非零径向小盘平滑，支撑半径小于 $1/20$。
+$\RR_{IJK}$ 表示三个 $X$ 在质量 $I,J,K$ 处的三重留数，即三个动量平方壳因子的
+系数。除去平滑因子也只相差非零常数。采用相邻目录 \texttt{ising\_spec1}
+中的 \texttt{mixed\_poles.tex}（半周长稿）的欧氏约定。
+\begin{thm}\label{main}
+在上述研究稿输入下，
+\[
+                 \RR_{ABC}\ne0\qquad\Longrightarrow\qquad \RR_{BBB}\ne0 .
+\]
+第三极点稿已经给出左端。允许 $C$ 的内部重数大于一。
+\end{thm}
+证明只需 $2$ 以下物理谱的离散性、第一及第二壳的单重性、分离插入的局部估计及第七阶荷。
+$BBB$ 三角形的外接圆半径为 $B/\sqrt3<b/2$，可用半周长稿的积分定义留数。
+本稿不用四粒子散射的极点公理。
+
+\subsection{思路}
+四条腿依次为 $A,B,A,B$。在一个实欧氏动量四边形上，分割 $12|34$ 恰取 $C$，
+$13|24$ 恰取 $B$。将两个可能的壳因子都乘回后，在保持四个外壳的一条曲线上，
+第七阶 Ward 恒等式使所得解析函数恒零。第一分割的一阶项是范数平方乘非零常数，
+第二分割的一阶项含 $BBB$ 顶点。沿该曲线的一阶零条件将两项联系起来。
+\par\noindent\textbf{\color{rust}尚未跨过第一双粒子阈值。}
+这里确定一个三点耦合，未由此检出第四个指定质量。
+
+\newpage
+\section{四点与七个分割}
+对四个中心 $x_i\in\R^2$，写 $G=\la X(x_1)\cdots X(x_4)\ra$。不必先取连通部分。
+以 $\nabla_J=\sum_{i\in J}\nabla_{x_i}$，$\Delta_J=\nabla_J\cdot\nabla_J$，
+平移不变的函数满足 $\Delta_J=\Delta_{J^c}$。取
+\[
+ P(t)=t\prod_{0<m<b}(t-m^2),\qquad
+ \mathcal P=\prod_{J\in\mathcal J}P(\Delta_J),\quad
+ \mathcal J=\{1,2,3,4,12,13,14\}.
+\]
+质量取完整平面物理空间中不同的值，按单通道稿为有限集。
+零因子去掉真空。若 $b$ 本身是质量，保留它不影响以下估计。
+$\mathcal P$ 适用于任一时间排序。三条相邻间隔各自的传递有一个对应因子。
+
+\subsection{一次荷替换的延展}
+设 $G_i$ 表示在第 $i$ 个盘上以 $X^{[7]}$ 换掉 $X$ 的配对，先只在该盘与其它盘
+相距大于 $1$ 时定义。其余盘可以重合。四盘分离时有 $\sum_i G_i=0$。
+以下选取平移不变的光滑延展，使该式处处成立，且当盘 $i$ 到其余盘距离均大于 $2$ 时
+$G_i$ 保持原值。
+
+具体地，对六条边逐个用一对光滑权 $a(r),1-a(r)$，
+$0\le a\le1$，$r\le1$ 时为一，$r\ge2$ 时为零。按乘积展开单位分割，
+将用 $a$ 的边称作近边。对一个图，在孤立点上保留原替换。
+若图中有近边，把所有孤立点的替换和取负，均分给全部非孤立点。
+没有近边时原式成立。权及有限阶导数一致有界。
+特别地，任何一项都只含普通盘，或一个与其余盘分离的荷插入及三个普通盘。
+对任一相距趋于无穷的两组，所有非零权只依赖各组内部相对位置。
+因此两组共同相对平移的微分不会打到这些权上。
+\[
+                       W=\mathcal P G,\qquad W_i=\mathcal P G_i .
+\]
+下一节说明它们有同一指数衰减估计。
+
+\newpage
+\section{四个中心的衰减}
+对实数列 $a$ 记 $\operatorname{sp}(a)=\max_i a_i-\min_i a_i$。
+给定单位向量 $e$，写 $t_i=e\cdot x_i$。允许实数列 $v$ 满足
+\[
+ |v_i-v_j|\le |x_i-x_j|\quad(1\le i,j\le4).
+\]
+设 $D=\max |x_i-x_j|$，定义
+\begin{equation}\label{rate}
+ L(x)=\tfrac12\sup_{e,v}
+       \big\{\operatorname{sp}(t+v)+\operatorname{sp}(t-v)\big\}.
+\end{equation}
+有 $D\le L\le2D$，且 $L$ 连续。后一点可将最优 $v$ 用
+$\min_i(v_i+|y-x_i|)$ 延拓为平面上的 $1$-Lipschitz 函数再移动各点。
+\begin{lem}\label{decay}
+对 $W$ 和 $W_i$，任意 $\eps>0$ 均有
+\[
+                   |W(x)|,\ |W_i(x)|\le C_\eps e^{-bL(x)+\eps D}.
+\]
+\end{lem}
+\begin{proof}
+以下沿任意 $D\to\infty$ 的序列，平移后取 $x_i/D\to y_i$。
+将相同 $y_i$ 的点合为一组，各组直径为 $o(D)$。
+在极限形状上选接近上确界的 $e,v$，同组 $v$ 相等。不同组之间
+将 Lipschitz 不等式取严，并使 $t_i^0\pm v_i$ 在不同组间不相同，
+其中 $t_i^0=e\cdot y_i$。还可使各 $t_i^0$ 不同（组间），
+且任意时刻 $u\in\R$ 至多有一对不同组满足
+\[
+             (t_i^0-t_j^0)\cosh u+(v_i-v_j)\sinh u=0 .
+\]
+这是先微扰 $e$，再缩小并微扰各组 $v$，避开有限个超平面。
+取各组一个参考中心，原形状中其时间除以 $D$ 记为 $t_i^D$，对同组沿用该数。
+令 $z=u+\ii\phi$，保持组内所有相对位置和组间的空间坐标不变，参考时间改为
+\[
+                     D(t_i^D\cosh z+v_i\sinh z).
+\]
+原构形对应 $z=0$。在下文两条竖边上采用原时间轴，
+在中间只需允许为跨越相邻排序而稍作倾斜。
+
+
+\newpage
+\subsection*{有界逼近和组的共同导数}
+在每个实构形先固定近边图及一项。
+组内的普通盘乘积有一致固定阶矩。若有荷盘，用前稿
+\texttt{ising\_currents.tex} 第 15 节的径向近似。
+对任意有限阶所用导数，均可将中心微分移到盘内的平滑测试上。
+给定 $\delta>0$ 和任意大 $K$，可取局部有界近似，乘积上确界不超过 $e^{\delta D}$，
+而原构形的实配对误差小于 $e^{-KD}$。
+具体地，取逼近级 $j=\lceil c\delta D\rceil$，$c$ 充分小，
+以径向误差 $O(2^{-(N-d_0)j})$ 对一个荷盘、以 $O(2^{d_0 j})$ 的固定矩代价对其余盘，
+增加固定 $N$ 再截断高阶矩。这里 $d_0$ 为量纲上界。
+逼近物可取为中心光滑的有界盘：先对较小盘的局部多项式作有界截断，再与最后的中心测试卷积，
+导数只作用在卷积核。普通 $X$ 可先用一个额外的径向光滑卷积，故从一开始选择两次平滑即可。
+卷积前的多项式只需在任意固定阶矩下有界，盘的总支撑留有余量。
+由于所有阶数事先固定，可将有限个上确界代价并入 $\delta D$。
+这保证同一组有界近似可先作共同中心微分，也可先将微分分到各因子。
+
+$\mathcal P$ 中把对应于整组并集的分割因子保留为组的共同微分，其余因子展开成
+固定数量的局部导数及权的导数。不同组间的权恒定。实构形的有界近似误差按所有微分展开后估计。
+每个组可放入半径 $o(D)$ 的盘。在复平移后，近边图的组内权始终取原来的值。
+这只给有界近似物造一个在原点取对值的全纯函数，并不需要延拓非解析的截断权。
+
+\subsection*{跨越排序}
+在 $|u|\le N_1,\ |\phi|\le\pi/2-\eta$ 的固定矩形内，
+若各组实时间不同，极限形状上按原时间轴可作转移。
+若恰一对相等，其参考中心虚时间差除以 $D$ 的极限为
+$\sqrt{(v_i-v_j)^2-(t_i^0-t_j^0)^2}\,|\sin\phi|$（取绝对值），
+由严格 Lipschitz 条件，小于该对的空间间距极限。
+因此轻微倾斜时间轴后，实时间差严格大于虚空间差的绝对值。
+其余间隔仍有严格余量。
+
+\newpage
+由紧性可用有限个这样的开集，每段余量至少为某个正数乘 $D$，足够容纳 $o(D)$ 的组盘。
+各实时间排序对应的复中心管域是凸的，交集内可把虚部缩至零，
+故依半周长稿的拼接论证，所得是同一全纯函数。
+以有界插入的两截面估计及谱锥控制传递。共同微分的代价可用小复邻域的 Cauchy 界控制，
+在整个矩形上绝对值至多 $e^{\delta D+o(D)}$。
+
+\subsection*{两竖边上的七个因子}
+令 $N_1$ 充分大，$u=\pm N_1$ 时各组在原轴上有严格排序，实时间间隔为正数乘 $D$，
+虚空间差为零。对每个相邻间隔，把排序中此前所有组的并记为 $J$。
+$P(\Delta_J)$ 或其补集因子恰在该段传播上给
+$P(H^2-\PP^2)$，这是共同平移微分，不是对某一个端点单独微分。
+不同间隔给不同分割。其余共同微分也可在固定排序下展开为各段能量、动量的多项式。
+真空及质量 $<b$ 的成分已全消失，故每段都可取出 $e^{-bT}$，其中 $T$ 是段的实时间长度，
+扣除组盘半径及固定的微分余量。由谱锥，任意固定次幂的能量和动量可由这段余量吸收。
+这一步在有界近似物上精确成立，使用的是完整物理谱。特别地，两个点一起远离另外两个点时，
+只对四个单盘作消去将缺少中间的分割因子。
+
+记 $U=\operatorname{sp}(t^0+v)/2,\ V=\operatorname{sp}(t^0-v)/2$。
+在两条竖边上，各段长度之和至少为
+\[
+ D\re(U e^z+V e^{-z})-O(D e^{-N_1})-o(D).
+\]
+水平边上 $\re(Ue^z+Ve^{-z})\le4e^{N_1}\sin\eta$。
+将全纯函数乘 $e^{bD(Ue^z+Ve^{-z})}$，取最大模回到 $z=0$。
+先使 $N_1$ 足够大，再使 $\eta,\delta$ 足够小，取 $K>3b+1$。
+因 $U+V$ 可任意逼近极限形状的 $L$，得所需指数上界。
+若常数不一致，可从违反该界的序列取上述子列，用一半的 $\eps$ 即矛盾。
+有界直径用平滑盘与分离荷插入的局部矩估计。
+\end{proof}
+
+
+\newpage
+\section{一个严格在收敛域内的四边形}
+令
+\[
+ S=\tfrac12(x_1+x_2-x_3-x_4),\quad T=\tfrac12(x_1+x_3-x_2-x_4),\quad
+ U=\tfrac12(x_1+x_4-x_2-x_3).
+\]
+写 $F(X,Y)=(|X+Y|+|X-Y|)/2$。
+\begin{lem}
+有
+\begin{equation}\label{geom}
+ L\ge |S|+\min\{F(T,U),\max(F(S,T),F(S,U))\}
+\end{equation}
+以及 $S,T,U$ 置换后的两式。
+\end{lem}
+\begin{proof}
+在式 \eqref{rate} 的两个跨度中分别取 $13,24$ 位置的有向差，
+时间轴沿 $S$。时间部分为 $|S|$，另一部分为
+$\sup(v_1+v_4-v_2-v_3)/2$。
+该上确界是 $\min(F(S,U),F(T,U))$。
+事实上两种一一配对给出上界。反向可令 $v_2=0,\ v_3=t$，
+$v_i=\min(|x_i-x_2|,t+|x_i-x_3|)$，$i=1,4$。
+两个折点均在 $[-|x_2-x_3|,|x_2-x_3|]$ 中，取其间的 $t$ 即达到较小的配对和，
+且这是两个距离函数的下包络，满足 Lipschitz 约束。再改取 $14,23$ 即得式 \eqref{geom}。
+\end{proof}
+取 $\alpha=9\gamma,\ \beta=5\gamma$。
+记 $a=\cos\alpha,\ f=B\cos\beta,\ k=\sin\alpha=B\sin\beta=B/2$。考虑
+\begin{equation}\label{point}
+ q_1=(a,k),\quad q_2=(f,-k),\quad q_3=(-a,k),\quad q_4=(-f,-k).
+\end{equation}
+有 $a+f=C$，$d=f-a\in(.813,.814)$。写 $\mathbf e_t,\mathbf e_x$ 为两个坐标轴。
+则
+\[
+        \sum q_i\cdot x_i=C S_t+B T_x-d U_t \le 1.990 L .
+\]
+若 $F(T,U)$ 并非严格最大，则 $L\ge |S|+F(T,U)$，
+用 $\sqrt{B^2+d^2}<1.812$。若严格最大，则 $L$ 同时大于等于
+$|S|+F(S,T)$ 和 $|U|+F(S,T)$。
+取二者分别乘 $1.07,.82$ 相加，因为
+$\sqrt{(C-1.07)^2+B^2}<1.89$，得到更强的界。
+这里用到 $a_0 X_t+b_0Y_x\le\sqrt{a_0^2+b_0^2}\,F(X,Y)$。
+
+\newpage
+\section{四个外壳上的零}
+取复动量 $p_i\in\mathbb C^2$，$\sum p_i=0$，写
+\[
+ s=(p_1+p_2)^2,\qquad t=(p_1+p_3)^2,\qquad u=(p_1+p_4)^2 .
+\]
+平方均为双线性平方。固定一个中心为零，对其余三点用核 $\exp(\sum p_i\cdot x_i)$
+取 Laplace 变换，记 $\widehat W,\widehat W_i$。结果与固定哪一点无关。
+由上页和引理 \ref{decay}，它们在 $q$ 的复邻域内绝对收敛且全纯。
+对实旋转不变的 $W$，其变换局部也在小的复旋转下不变。
+
+在此取实曲线
+\begin{align}
+ a(s)&=(s+1-B^2)/(2\sqrt{s}),& f(s)&=\sqrt{s}-a(s),&
+ k(s)&=\sqrt{1-a(s)^2}.\label{curve}
+\end{align}
+将这三个数代入式 \eqref{point}，$s=C^2$ 时回到 $q$。各外壳保持，
+$t=4k(s)^2$，$u=(a(s)-f(s))^2$。特别地
+\[
+             t(C^2)=B^2,\quad t'(C^2)=-1+(B^2-1)^2/C^4\ne0,
+             \qquad P(u(C^2))\ne0.
+\]
+末式因 $0<d<1$。以下约定 $m_i=1,B,1,B$ 依次取值。
+\begin{prop}\label{zero}
+沿式 \eqref{curve}，$\widehat W$ 在 $s=C^2$ 附近恒为零。
+\end{prop}
+\begin{proof}
+令 $R_i=q_{7,m_i}/m_i^7$，其中 $q_{7,m_i}$ 指相应质量的静止荷。
+在实曲线上
+\[
+         \widehat W_i=R_i(p_{i,t}-\ii p_{i,x})^7\widehat W .
+\]
+将 $G_i$ 减去 $R_i(-2\partial_i)^7G$。当第 $i$ 点远离其余固定三点时，
+差中该腿的 $m_i$ 分量消失。按相邻目录 \texttt{shell\_pairing.tex} 第 4 节的论证，
+荷插入和微分插入同自旋，故沿任一实方向都成立。
+即使其余三点有重合，按第 2 节的构造，远点上的原替换仍然保留。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{命题 \ref{zero} 的证明续。}
+在 $\mathcal P$ 内暂不施 $\Delta_i-m_i^2$，其余微分全部施下。
+固定其余三点后，沿远点方向的端部能隙为 $b$，故差及所需导数按
+$O_\epsilon(e^{-(b-\epsilon)|x_i|})$ 衰减。
+具体可按半周长稿的有界化把单端低谱泄漏压小到任意指数，
+也可直接沿分离截面使用真盘向量。对相对平移余下因子分部积分，因 $p_i^2=m_i^2$
+得零。全施因子后的积分绝对收敛，允许先积此点。普通微分项可先在 $W$ 上按分布作，
+再以大截断分部积分；引理 \ref{decay} 也适用于它的固定次导数。
+
+由 $\sum G_i=0$，曲线上 $\widehat W$ 乘以下式为零：
+\[
+    2\ii\big[q_{7,B}\sin(7\beta(s))-q_{7,1}\sin(7\alpha(s))\big],
+    \qquad \sin\alpha(s)=k(s),\quad\sin\beta(s)=k(s)/B .
+\]
+由 $\sin(7x)=7\sin x-56\sin^3x+112\sin^5x-64\sin^7x$，
+因 $B>1,\ q_{7,1}\ne0$，该多项式不可能恒零。又 $k'(C^2)\ne0$，
+故由连续性得到命题。\hfill$\square$
+
+\section{沿一条中间壳取值}
+\subsection{坐标和符号}
+对分割 $ij|kl$，把总动量用实旋转转到 $(\mu,0)$，固定其平方 $\mu^2$。
+左边两点的中心取 $(T_0,X_0)$，相对位置取 $r$，右边两点中心为零，相对位置为 $r'$。
+固定一个原始点的积分换到这些坐标，Jacobi 行列式绝对值为一。
+记半差动量为 $l,l'$。用
+\[
+    z=\sqrt{\mu^2+p^2},\quad
+    S_p=\mu^{-1}\begin{pmatrix}z&\ii p\\-\ii p&z\end{pmatrix},
+    \qquad l_p=S_p l,\quad l'_p=S_p l'
+\]
+作接近恒等的复旋转。总动量变为 $(z,-\ii p)$。
+取非负光滑权 $\chi(p)$，支撑充分靠近零，积分一。对 $\widehat W$ 作这些旋转后的平均
+不改变其值。以下只处理实 $l,l'$ 在原取值附近的变化。
+
+
+\newpage
+\subsection{一个一维分部积分公式}
+先令 $Y=P(\Delta)X$。取两个 $Y$ 构成左盘对，右盘对反射到正时间，
+在质量 $\mu$ 及小动量带投影并去掉各自中心到截面的平移。所得向量记为
+$U_\mu(r)$ 与 $U_\mu(\theta r')$，其中 $\theta(\tau,x)=(-\tau,x)$。
+取去阻尼的参考时间为 $|r_t|/2+1$ 即可。普通盘对允许重合。
+以 $E(\dd p)$ 为该壳上的动量谱投影，定义
+\begin{equation}\label{kernel}
+ K_\mu(p;r,r')\dd p
+       =-4\pi z P'(\mu^2)
+            \la U_\mu(\theta r'),E(\dd p)U_\mu(r)\ra .
+\end{equation}
+质量壳上有动量密度，来自单通道稿的双曲线谱输运。
+若右边只有一个盘 $Y$，改用其向量。下文也会用未施 $P$ 的单盘 $X$ 作为中间壳的探针。
+
+说明该核所对应的微分因子。固定 $r,r'$，暂时只施四个外腿的 $P$ 与中间分割的 $P$。
+对 $T_0$ 积分，以 $e^{zT_0-\ii pX_0}$ 为核，并以小动量光滑测试作空间 Fourier 反演。
+把 $P(\partial_{T_0}^2-p^2)$ 的全部微分移向核，体积项消失。
+可以先取光滑截断 $\zeta(T_0/N)$，在 $[-1,1]$ 等于一，支撑在 $[-2,2]$。
+负端由 $z>0$ 消失，正端在两对分离后有谱表示
+\[
+      2\pi\int e^{-T_0 E}\la U(\theta r'),\mathsf E(\dd E,\dd p)U(r)\ra .
+\]
+在全谱上这个写法只表示保留原参考时间阻尼的转移公式。
+若有低于 $\mu$ 的谱，先对它单独分出有限个质量壳，包括真空。
+对每个小质量 $\lambda$ 的正端积分，置 $e_\lambda=\sqrt{\lambda^2+p^2}$。
+分部积分后其系数含
+\[
+ \int e^{(z-e_\lambda)T_0}
+ \sum_{j\ge1}\frac{f_p^{(j)}(z)}{j!}\,\partial_{T_0}^j\zeta(T_0/N)\dd T_0,
+ \qquad f_p(x)=P(x^2-p^2).
+\]
+此式只取正端。不能用绝对值去估计较小质量的各项。
+
+\newpage
+将 $j-1$ 次导数移到指数上，留下同一个一阶截断导数积分。
+其系数为 $(f_p(z)-f_p(e_\lambda))/(z-e_\lambda)=0$。
+对 $\lambda=\mu$ 系数为 $2zP'(\mu^2)$，一阶截断导数积分为 $-1$。
+其余高能谱有正余量，由固定参考时间的范数控制，故得式 \eqref{kernel}。
+在有限的 $T_0$ 区间先作动量测试，空间反演作用于温和函数；
+在两端可让任意固定次的 $r,r'$ 导数同样通过，因为参考时间可在紧集上取为同一数。
+
+对其余两个分割，其共同平移导数在新变量下是中心与相对变量的常系数线性组合。
+也可先把含中心微分的部分留在上述计算中。每个正端谱项多出在
+$(-e_\lambda,\ii p)$ 处的多项式，低质量的零系数不变。
+在 $\mu$ 上只须取 $(-z,\ii p)$，相对导数仍作用于核。
+这证明对紧支的 $r,r'$ 测试，全施因子所得的中心积分是式 \eqref{kernel} 再施其余两因子。
+推导中固定了旋转后的 $p$ 及相对变量的 Fourier 符号，
+没有用零动量的点谱投影。
+
+\subsection{把两个剩余因子移到指数上}
+若式 \eqref{kernel} 乘 $\chi(p)e^{l_p\cdot r+l'_p\cdot r'}$ 在所取的
+$l,l'$ 邻域绝对可积，则
+\begin{equation}\label{factor}
+     \widehat W=P(\xi)P(\eta)\,I_\mu(l,l'),\qquad
+ I_\mu=\int \chi(p)e^{l_p\cdot r+l'_p\cdot r'}K_\mu(p;r,r')\dd p\dd^2r\dd^2r' ,
+\end{equation}
+其中 $\xi,\eta$ 为其余两个分割的动量平方。
+确实，先将相对变量也乘大截断，按上面的紧支公式计算。
+移相对微分后，微分全落在指数上的项正给旋转不变的 $P(\xi)P(\eta)$，
+其余项由可积性趋零。左端全施因子的积分用第 4 节的严格余量去掉截断。
+只需证明 $I_\mu$ 连续。两种分割的可积性以下分别处理。
+
+\newpage
+\section{反射分割的严格非零}
+取 $ij|kl=12|34,\ \mu=C$，无需初始的实旋转。
+有 $l=((a-f)/2,k),\ l'=\theta l$。
+用延拓稿 \texttt{continuation.tex} 的两盘估计，
+或本目录 \texttt{annulus.tex} 引理 2 的 $b_1=b_2=b$ 情形，
+对任意足够小的固定动量带 $|p|\le p_0$ 有
+\[
+ \|U_C(r)\|\le C_\epsilon
+       \exp\big[-(b-\sqrt{C^2+p_0^2}/2-\epsilon)|r|\big].
+\]
+重合近区的界用普通测试的固定阶矩。
+由于 $C/2+|l|\le\sqrt{1+B^2}<1.91<b$，可由 Cauchy 不等式对谱配对的
+全变差作估计，得到式 \eqref{factor} 所需的绝对可积性，且允许相对动量小变动。
+
+在原取值有 $l'_p=\theta\overline{l_p}$，故作 $r'\mapsto\theta r'$ 后
+\[
+ I_C(l,\theta l)=-4\pi P'(C^2)
+       \left\|\sqrt{z(\PP)\chi(\PP)}
+           \int e^{l_{\PP}\cdot r}U_C(r)\dd^2r\right\|^2 .
+\]
+这里 $X,Y$ 为实的标量插入，时间反射的复共轭已在物理内积中。
+不需要作空间反射，也不需要对不同内部方向的宇称作假设。
+
+此范数非零。为见此，考虑三个 $X$ 全施三个 $P$ 的积分，
+同样取 $12$ 两盘及相对变量 $r$，第三点为单盘。用第 6 节的中心积分，
+两盘端仍为 $U_C(r)$，另一端用未施 $P$ 的 $X$ 的去阻尼向量 $w_C$，
+因为第三个 $P$ 正是中心微分。故其值为
+\[
+       -4\pi P'(C^2)
+       \left\la w_C,z(\PP)\chi(\PP)\int e^{l_{\PP}\cdot r} U_C(r)\dd^2r\right\ra .
+\]
+三点原积分的绝对收敛用半周长稿。按该稿三重留数公式，这等于
+$P'(1)P'(B^2)P'(C^2)\RR_{ABC}$，严格非零。
+这证明 $I_C(l,\theta l)\ne0$。特别地，在 $s=C^2$ 的整个邻域片上，
+\[
+            \widehat W=P(t)P(u) I_C ,
+\]
+而系数 $I_C$ 在原点 $q$ 不为零。
+
+
+\newpage
+\section{交叉分割与第二壳的单重性}
+取 $ij|kl=13|24,\ \mu=B$，先将 $q_1+q_3$ 旋至 $(B,0)$。
+这一方向的两对分别为 $AA,BB$。对 $BB$ 不能照搬上一页的向量范数界：
+$B/2+\sqrt{3}B/2>2$。这里要用第二壳的单重性。
+
+令 $w_B$ 为单个 $X$ 在该壳的去阻尼向量，记
+\[
+ h(p)\dd p=\la w_B,E(\dd p)w_B\ra,\qquad
+ a(p,r)\dd p=-4\pi zP'(B^2)\la w_B,E(\dd p)U_B(r)\ra .
+\]
+$h(p)$ 为正常数乘 $1/z$，在所用小动量带有正下界。
+完整物理空间在该质量上单重，见单通道稿第 2 节的两条曲线计数和主稿的局部秩下界。
+因而式 \eqref{kernel} 中
+\begin{equation}\label{rank}
+        K_B(p;r,r')=
+       \frac{a(p,r)\overline{a(p,\theta r')}}{-4\pi zP'(B^2)h(p)} .
+\end{equation}
+密度的等式在乘积测度下几乎处处成立。可在壳的直积分中选取可测版本，
+因两个盘的向量对相对变量连续。
+
+\subsection{三点函数给出的标量界}
+令 $W_3(T_0,X_0,r)$ 为两盘和原点单盘的三点函数，三条腿各施 $P$。
+第 6 节的中心积分给出
+\[
+     a(p,r)=\int e^{zT_0-\ii pX_0} W_3(T_0,X_0,r)\dd T_0\dd X_0 .
+\]
+这是小动量带中的分布等式，右侧因半周长衰减而为普通函数。
+考虑任一相对动量，使得两外腿与第三腿在静止系为 $AAB$ 或 $BBB$。
+两种动量三角形均可放在半径严格小于 $b/2$ 的圆盘内。
+前者为钝角三角形，可用半径 $B/2$，后者用 $B/\sqrt3$。
+所以对充分小 $p$，给定相对动量及其邻域，有一致界
+\[
+             |e^{l_p\cdot r}a(p,r)|\le C_0 e^{-c|r|},\qquad c>0 .
+\]
+事实上，三个实部动量的指数由半周长的 $b-\epsilon$ 倍控制，
+半周长同时不小于 $|r|$ 与 $|(T_0,X_0)|$，故能留出所需余量。
+反射和复共轭后的另一对有同样的估计。
+
+\newpage
+\subsection{若三重自耦合消失}
+由式 \eqref{rank} 得 $I_B$ 的绝对可积性和连续性。
+在原点 $q$，右对的相对变量积分中出现
+\[
+      \int e^{l'_p\cdot r'}\overline{a(p,\theta r')}\dd^2r'
+      =\overline{\int e^{(\theta\overline{l'_p})\cdot v}a(p,v)\dd^2v}.
+\]
+因为 $\theta\overline{S_p}=S_p\theta$，该量是三个全施 $P$ 的 $BBB$ 积分的共轭。
+实旋转、反射及充分小的复旋转都保留这个标量三点变换的值。
+故若 $\RR_{BBB}=0$，就有 $I_B(q)=0$。
+在 $t=B^2$ 的实邻域片上于是得到
+\[
+          \widehat W=P(s)P(u) I_B,\qquad I_B(q)=0 .
+\]
+这里允许实总动量方向有小变化。只须先作连续选取的实旋转，
+然后按第 6 节对固定的小带进行计算。第 7 节的 $s=C^2$ 邻域片同理。
+
+\section{两个一阶项的矛盾}
+在实动量和为零的空间中，$s,t$ 可以同时作为局部坐标的一部分。
+事实上 $p_1+p_2,p_1+p_3,p_1+p_4$ 是可逆线性坐标，
+前两项在 $q$ 均非零。沿 $s=C^2$ 的切空间，第 7 节给出
+\[
+             \dd\widehat W=P'(B^2)P(d^2) I_C(q)\dd t ,
+\]
+右侧系数非零。若 $\RR_{BBB}=0$，沿 $t=B^2$ 的切空间又有
+$\dd\widehat W=0$。这两种切空间张成全空间，因此第一式在全空间成立。
+沿式 \eqref{curve} 取导数，由 $t'(C^2)\ne0$ 得 $\widehat W$ 的导数非零，
+与命题 \ref{zero} 矛盾。这完成定理 \ref{main} 的证明。
+
+\noindent\textbf{审阅重点。}
+本稿新步骤为引理 \ref{decay} 对同尺度多点及合组后的处理、第 6 节低质量指数项的抵消，
+以及第 8 节以单重性代替向量范数估计。延拓只需原构形的局部邻域。
+若尝试把 $C$ 换成 $D=2B\cos(7\gamma)$，则 $D>2$，
+中间连续谱不能由这里的有限质量多项式消去。即使一个四点函数在更高质量有中间极点，
+还需证明该极点方向与单个磁化场有非零配对。
+\end{document}

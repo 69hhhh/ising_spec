@@ -1,0 +1,404 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第七质量的磁化谱权重}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第七质量的磁化谱权重}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿的解析结论及球算术证书，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第七质量的磁化谱权重}\par
+\vspace{4pt}{\large 用四个混合函数的留数和四个正则值排除零权重}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\bl}{\mathfrak b}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\xv}{\mathbf v}
+\section{结论}
+取 $w=2\pi,\ h=9/w$，以 $a_*$ 为原单位的第一质量。
+按本目录主稿，$\nu$ 是截断磁化二点函数的零动量谱测度。
+以下以 $a_*$ 为单位，置
+\[
+ \gamma=\pi/30,\quad s_k=\sin k\gamma,\quad A=1,\quad B=2\cos6\gamma,\quad
+ C=2\cos\gamma,\quad F=1+2\cos2\gamma .
+\]
+\begin{thm}\label{goal}
+在第 2 节列出的研究输入及本文的计算条件下，
+\[
+            \boxed{\nu(\{a_* r_7\})>0,\qquad r_7=2B^2\cos7\gamma .}
+\]
+\end{thm}
+证明采用反证法。若指定谱权重为零，则 $AF$ 有一处候选极点可去。
+把另外七个候选极点都保留。对 $AA,AB,AC,AF$ 的两岸分别消去
+一段已知的散射相位，映到四个圆盘。
+用 $21$ 个求值和一个线性消元，可将第二壳权重的归一化平方根
+$P_B$ 压至 $.192759$ 以下。与由低壳得到的 $P_B>.19360$ 矛盾。
+此处的 $P_B$ 无须接近任何理论预测值。
+\par 关键是把某通道的普通函数值当作另一个通道的留数来使用。
+保留它们的符号，可以在消元中把未知的第三、第四壳信息也同时消去。
+第八质量的磁化权重不在这个论证的结论之内。
+
+\newpage
+\section{四个通道的输入}
+置 $b=1,B,C,F$，$T=(1+b)^2$，用
+\[
+ u_b(k)=1+b^2+2b\cos(k\gamma),\quad
+ \LL_b=\ell_{Ab}/a_*,\quad \rho_{b,k}=\res_{s=u_b(k)}\LL_b(s).
+\]
+实际快度磁化矩阵元为 $2\pi a_*^2\sqrt b\,\LL_b$。
+$C,F$ 的外方向分别取 \texttt{ac\_local, acf} 给出的 $v_C,v_F$，
+均为单位反射偶向量。
+\begin{enumerate}
+\item 采用 \texttt{visible6.tex}（六壳稿）、\texttt{ab\_adc.tex}、
+\texttt{phase.tex}（相位稿）的低壳信息和相位界。记
+\[
+ D_*=\frac{675\cdot81}{8},\quad K=\frac{\sqrt{2\pi/D_*}}\pi,\qquad
+         P_i=\sqrt{\frac{D_*\nu(\{a_*i\})}{(a_*i)^3}}\quad(i=A,B).
+\]
+有 $5.32729=l<a_*<L=5.33617$，$P_A<.9717,\ P_B>.19360$。
+\item 采用 \texttt{ac\_strip, ac\_global, ac\_res} 对 $AC$ 的割面、
+全轴散射、五个系数，及 \texttt{heavy, af\_strip, af\_global, aac\_angles}
+对 $AF$ 的相应结论。各割面以 $[T,\infty)$ 为割线，
+原点 $\LL_A(0)=-8/135$，其余三个为零。
+\item 采用 \texttt{af\_seven.tex} 的第七壳判据。
+若磁化投影为零，$AF$ 在 $u_F(4)=r_7^2$ 正则。
+因此反设下，各通道全部可能极点至多简单，表中用角标号。
+\end{enumerate}
+\[
+\begin{array}{c|l|l}
+ &\text{极点标号集合 }\mathcal P_b&\text{求值标号，按计算次序}\\\hline
+ AA&20,12,2&20,12,2,0,8\\
+ AB&24,18,14,8&24,18,14,8,4,2\\
+ AC&29,21,19,13,11,3&29,21,19,13,11,7\\
+ AF&28,22,20,18,14,12,10&28,22,20,18
+\end{array}
+\]
+特殊标号 $0$ 在本文始终指 $s=0$。
+
+\newpage
+\section{符号和正则值}
+记 $S_j=S(\ii j\gamma)$（正则点），
+$R_j=-\ii\res_{\zeta=\ii j\gamma}S(\zeta)$（极点），置
+\[
+ g=\sqrt{R_{20}},\quad m=\sqrt{R_{12}},\quad k=\sqrt{R_2},\quad
+ H=\sqrt{R_{12} S_6},\quad N=k\sqrt{S_4}.
+\]
+以下未知数不要求是实数，除已定相位的 $P_A,P_B$ 外。
+令 $x=-\rho_{B,14},\ y=\rho_{B,8}$，另置
+\[
+      a=\LL_A(u_A(8)),\quad c=\LL_B(u_B(4)),\quad
+      d=\LL_B(u_B(2)),\quad e=\LL_C(u_C(7)).
+\]
+在上表求值点，极点取 $\rho$，正则点取值，得四个行向量 $V_b$。
+六壳稿式 (4.1)、(4.2) 给
+\begin{align*}
+ V_A&=\left(K s_{20}g P_A,\;-K s_{12}m B^2P_B,\;
+       \frac{s_2 m}{\sqrt B s_{14}S_8 g}x,\;-\frac8{135},\;a\right),\\
+ V_B&=\left(-K\sqrt B s_{24}m P_A,\;K\sqrt B s_{18}B^2 H P_B,\;-x,\;y,\;c,\;d\right).
+\end{align*}
+按第三系数稿依次有
+\begin{align*}
+ V_C=\Big(&K\sqrt C s_{29} kP_A,\;
+     \frac gk\sqrt C\frac{s_{21}}{s_{12}}\rho_{A,12},\;
+      -2\sqrt C s_{19}g k a,\\
+       &-\frac mk\sqrt{C/B}\frac{s_{13}}{s_8}y,\;
+               2\sqrt{CB}s_{11}m k c,\;e\Big).
+\end{align*}
+第五方向稿及实角稿给
+\begin{align*}
+ V_F=\Big(&\sqrt{F S_4}\rho_{A,2},\;
+       \frac gN\sqrt{F/C}\frac{s_{22}}{s_{13}}\rho_{C,13},\\
+       &2\sqrt{FB}s_{20}g m\sqrt{S_4}\,d,\;
+                     -2\sqrt{FC}s_{18}g N e\Big).
+\end{align*}
+后两项的符号来自 $\rho_{b,j}=-\sqrt b\,s_j b_{b,j}/(\pi a_*^2)$，
+$b_{b,j}$ 为实际矩阵元对弧度角的留数。全部求值因而对列
+\[
+                 \xv=(1,P_A,P_B,x,y,a,c,d,e)^{\mathsf t}
+\]
+线性。未指定的留数不会出现在这些式子里。
+
+\newpage
+\section{相位及新的割线}
+令 $h_0=2.6$，$u(t)=1+b^2+2b\cosh t,\ T'=u(h_0)$。
+由所列全轴关系，对于 $t>0$ 几乎处处
+\[
+       \LL_b(u(t)+\ii0)=e^{2\ii\delta_b(t)}\LL_b(u(t)-\ii0).
+\]
+在 $0\le t\le h_0$，参考相位的块集合依次为
+\[
+\begin{array}{c|l|r}
+ b&\mathcal K_b &m_b\\\hline
+ 1&2,10,12&1\\
+ B&6,8,12,14&2\\
+ C&1,3,9,11,11,13&2\\
+ F&2,4,8,10,10,12,12,14&3
+\end{array}
+\]
+$m_b$ 为内因子的移位项数。记 $\sigma_n(b)$ 用 $n\gamma$ 代替
+$b$ 公式中的 $\gamma$ 所得的实数，未要求 $n$ 与 $60$ 互素。
+由相位稿第 2 节，存在 $0\le\lambda<.04$，
+$r=\lambda/(8s_{10}),\ r e^{h_0}<1$，使
+\begin{align}
+ -\delta_b(t)&=L_0(t)+\lambda L_1(t)+
+                      \sum_{n\ge5,\ n\ \mathrm{odd}}d_nL_n(t),\notag\\
+ L_0(t)&=\mathbf1_{b=1}\pi/2+\sum_{j\in\mathcal K_b}
+                             \arctan(\sinh t/s_j),\label{delta}\\
+ L_n(t)&=-\sigma_n(b)\sinh(nt)/2,\qquad |d_n|\le\lambda r^{n-1}
+                   \quad(n\ge5).\notag
+\end{align}
+$L_n$ 的定义也用于 $n=1$。注意 $F$ 的移位为 $0,\pm2\gamma$。
+用于第 3 节的 $R_j,S_j$ 则按各自参考值乘
+\[
+          \exp(-\lambda s_j+E_j),\qquad
+                     |E_j|\le\lambda r^4/(1-r^2).
+\]
+参考散射函数为 $[2][10][12]$，块定义见相位稿。
+
+\newpage
+置
+\[
+ \Omega_b(s)=\exp\left\{\frac1\pi\int_T^{T'}
+                       \frac{\delta_b(t(q))}{q-s}\dd q\right\},
+ \quad u(t(q))=q,\quad t(q)\ge0 .
+\]
+由相位稿第 3 节，$\LL_b/\Omega_b$ 在新割面
+$\CC\setminus[T',\infty)$ 上亚纯，旧端点 $T$ 可去。
+这里对两个新通道，所需的旧 $H^2$ 界由第三割面稿和重壳稿给出，
+可用只含空词的严格正权。具体地，
+$\Omega_b=(T-s)^{\mathbf1_{b=1}/2}$ 乘 $\sqrt{T-s}$ 的非零解析函数。
+在旧端点两岸有局部面积平方可积性，乘 $s-T$ 后的商也有此性质，
+故商至多简单极点。若有极点，旧权的积分在该端点发散。
+这也解释了式 \eqref{delta} 的常数项选择。
+
+\subsection{正谱下界}
+用六壳稿第 5 节的两组共 $49,71$ 个词，内积上界矩阵 $A_i$、
+第一壳静止荷乘积的中心向量 $c_*$ 及误差矩阵 $\Sigma$。
+对每个 $b$ 用 \texttt{data/ad7\_rows.json} 中的一对整数矩阵除以
+$10^{82}$ 得 $V_i'$，取
+\[
+ Q_i=\frac{(V_i')^{\mathsf t}V_i'}
+           {\sum_{a=0}^1\Tr((V_a')^{\mathsf t}V_a' A_a)} .
+\]
+这是按迹限制归一的正半定矩阵。设
+\[
+ \begin{aligned}
+ P_\omega(X)&=\prod_{k\in\omega}\left(X^k+\frac{\sigma_k(b)}{b^k}(1-X)^k\right),
+ & D_i(X)&=\operatorname{diag}(P_\omega(X))_{\omega\in\WW_i},\\
+ X_++X_-&=1+(1-b^2)v/T,& X_+X_-&=v/T,\\
+ h_0'(v)&=1-28v/(l^2T),& h_1'(v)&=v/(L^2T).
+ \end{aligned}
+\]
+两组标号 $i=0,1$。对 $Z$ 取相应主块 $Z_i$，令
+\[
+   Y_Z(v)=\frac12\sum_\pm\sum_{i=0}^1 h_i'(v)
+                   \Tr\big(D_i(X_\pm) Q_i D_i(X_\pm) Z_i\big).
+\]
+
+\newpage
+记 $Y=Y_{c_*c_*^{\mathsf t}},\ E=Y_\Sigma,\ \alpha=T/T',\ \beta=(1-b)^2/T'$。
+在 $0\le v\le\alpha$ 核验 $Y>0,\ E\le\epsilon_b^2 Y$，
+固定 $\epsilon_b<1$ 取程序的上界。
+由六壳稿的反三角不等式，实际正谱权重中的这一部分至少
+$(1-\epsilon_b)^2 Y$。因外方向反射偶，两个速度次序取算术平均；
+在 $b=1$ 还需乘 $1/2$。每个通道单独用一个正谱界，
+无需假定各通道的波包像彼此正交。
+
+\subsection{新圆盘}
+令
+\[
+ z(s)=\frac{1-\sqrt{1-s/T'}}{1+\sqrt{1-s/T'}},\quad
+ s(z)=\frac{4T'z}{(1+z)^2},\qquad
+                   v=\cos^2(\phi/2)\quad (z=e^{\ii\phi}).
+\]
+记 $\kappa_1=1/2$，其余 $\kappa_b=1$。丢掉已接合段上的正贡献，
+按相位稿的 Jacobian 变换得
+\[
+ \int|\ell_{Ab}(s(z))|^2 W_b(v)\frac{\dd\phi}{2\pi}\le1,\quad
+ W_b(v)=(1-\epsilon_b)^2\sqrt{v(1-v)}\,e^{f(v)},
+ \; e^{f(v)}=\frac{D_*\,2\pi\kappa_b b\,Y(\alpha v)}
+           {T'\sqrt{(1-\alpha v)(1-\beta v)}} .
+\]
+取圆盘上实径为正的外函数 $O_b$，其边界模平方为
+$W_b|\Omega_b|^2$。对表中任一求值位置 $q<T,\ p=z(q)$，有
+\begin{align}
+ \frac{O_b(p)}{\Omega_b(q)}
+  &=(1-\epsilon_b)\sqrt{\frac{1-p^2}{4}}\,
+       \exp\left(\frac12\int_0^\pi
+         \frac{(1-p^2)f(v)}{1+p^2-2p\cos\phi}\frac{\dd\phi}{\pi}
+                    +\mathcal D_q(-\delta_b)\right),\label{out}\\
+ \mathcal D_q(J)&=\int_T^{T'}\frac{\sqrt{T'-q}\,J(t(x))}
+                    {\pi\sqrt{T'-x}(x-q)}\dd x .\notag
+\end{align}
+这是相位稿第 3 节 的 Poisson 积分，适用于极点和正则点。
+
+
+\newpage
+\section{圆盘求值与消元}
+记 $\bl_p(z)=(z-p)/(1-pz)$，$p_{b,j}=z(u_b(j))$，
+$\BB_b(z)=\prod_{j\in\mathcal P_b}\bl_{p_{b,j}}(z)$，
+$\eta_b=\mathbf1_{b\ne1}$。置
+\[
+  H_b(z)=l\,O_b(z)\BB_b(z)\frac{\LL_b(s(z))}{z^{\eta_b}\Omega_b(s(z))}.
+\]
+由反设和原点值，此函数在圆盘全纯。
+因 $l/a_*<1$，边界平方积分至多一。
+相位稿第 4 节的端点论证给 $\|H_b\|_{H^2}\le1$。
+具体地，旧圆盘的 $H^2$ 界在 $T'$ 两侧给局部面积平方可积；
+乘足够高次的 $s-T'$ 后，可吸收 $\Omega_b^{\pm1}$ 的幂增长。
+面积均值给新端点的多项式增长。无穷端与旧盘的边界距离可比，
+外函数的边界对数只出现对数型奇性。分布边界与平方可积代表可能的差
+支撑在两个端点，负频平方可和即排除此差。
+
+在第 2 节求值表中，位置 $q$ 对应的 $H_b(p)$ 是第 3 节相应数值
+乘以下列实系数：
+\[
+  \frac{l\,O_b(p)}{p^{\eta_b}\Omega_b(q)}
+   \begin{cases}
+     \displaystyle\frac{\prod_{j\ne i}\bl_{p_{b,j}}(p)}
+                          {(1-p^2)s'(p)},&q=u_b(i),\ i\in\mathcal P_b,\\[6pt]
+     \displaystyle\prod_{j\in\mathcal P_b}\bl_{p_{b,j}}(p),&\text{正则点}.
+   \end{cases}
+\]
+第一行乘积也只取 $\mathcal P_b$。$AA$ 的 $0$ 点不除以 $p$。
+对四组依次再乘 $\sqrt{a_b}/10$，其中 $a_b=1,15,52,32$。
+由此定义实 $21\times9$ 矩阵 $U$，使加权求值列恰等于 $U\xv$。
+每行只有一个非零系数。
+
+\newpage
+在每组求值点 $p_1,\ldots,p_n$，取下三角矩阵
+\[
+       \mathcal C_{ij}=\frac{\sqrt{1-p_j^2}}{1-p_jp_i}
+                             \prod_{k<j}\bl_{p_k}(p_i)\quad(i\ge j).
+\]
+这是按求值点次序，将各个归一化求值核乘上之前的 Blaschke 积再取值。
+这些函数正交归一，因为乘内函数等距，较晚的函数除共同内因子后
+在较早点取值为零。任一 $H^2$ 函数减去在这些函数上的投影，
+在所有这些点为零，由逐点正交及逐次除内因子可见。
+令 $L_*$ 为四个 $\mathcal C$ 组成的分块对角矩阵，得到
+\[
+                \xi=L_*^{-1}U\xv,\qquad \|\xi\|_2\le1 .
+\]
+这里 $a_b$ 之和为 $100$。病态的求值矩阵仅在固定的几何位置求逆。
+
+对任意实 $7\times21$ 矩阵 $D$，写
+\[
+           D L_*^{-1} U=(E_0\ E_1\ J),\qquad J\in\R^{7\times7}.
+\]
+若 $J$ 可逆，令 $z$ 为 $J^{-1}$ 的第一行，$u_i=-z E_i$。
+由未知数的顺序，恰有
+\[
+             P_B=u_0+u_1P_A+z D\xi .
+\]
+取实部及 Cauchy 不等式。只要 $u_1>0$ 就有
+\begin{equation}\label{final}
+       P_B\le -z(E_0+.9717E_1)+\|zD\|_2 .
+\end{equation}
+这一步精确解出 $P_B$，没有把另外六个未知数当作小量。
+$D$ 的选择可以依赖相位的已知区间，
+因为上式对每个满足可逆性和符号条件的 $D$ 都成立。
+
+\newpage
+\section{球算术核验}
+运行 \texttt{python -B ad7\_hardy.py}，使用本目录的正矩阵数据及
+\texttt{ad5\_hardy.py} 的内积、误差矩阵和对称多项式平均。
+权重矩阵只是证书的有理输入，无须复现选择它们的优化。
+下列核验使用 Arb 及 Acb 的包络运算和解析积分。
+
+\subsection{式 \eqref{out} 的第一项积分}
+以 $832$ 比特计算多项式及其 $128$ 个平移展开。
+取 $180$ 比特将 $[0,\pi]$ 等分成 $1024$ 格。
+在每一格按 $v$ 的中点近似选一个平移展开，
+该选择只影响计算宽度，全多项式在任何中心都恒等。
+用整格的球核验 $Y>0$，四组 $\epsilon_b$ 的上界依次为
+\[
+                  .003220,\quad .002686,\quad .002721,\quad .000021 .
+\]
+实际使用程序计算的上端点。对 Poisson 核乘 $f$ 作 Taylor 积分。
+令半格长为 $\Delta$，中点系数为 $a_j$，整格的十二阶导数除以
+$12!$ 的包络为 $I_{12}$。格平均的包络为
+\[
+          \sum_{j=0}^5\frac{a_{2j}\Delta^{2j}}{2j+1}
+            +[-1,1]\frac{\sup|I_{12}|\Delta^{12}}{13}.
+\]
+由截断到十二阶的球幂级数计算这些系数。
+此处的 Taylor 余项估计也作用于对数和平方根的复合，
+因为在整个实格上参数都严格为正。
+
+\subsection{相位积分}
+在 $\mathcal D_q$ 取 $x=T+(T'-T)\sin^2 v$，
+$v\in[0,\pi/2]$。令 $d'=\sqrt{T'-T}$，$a'=\sqrt{T'-q}$，
+$X=d'\sin v/(2\sqrt b)$，则
+\[
+   \sinh t=2X\sqrt{1+X^2},\qquad
+   \mathcal D_q(J)=\int_0^{\pi/2}
+      \frac{2a'd'\sin v}{\pi(a'^2-d'^2\cos^2v)}J(t)\dd v .
+\]
+
+\newpage
+分别积 $L_0,L_1,L_5,L_7$ 和 $m_b e^{9t}/4$。
+用解析分支检查的复球积分，核验虚部包含零，实部半径小于
+$10^{-18}$ 乘一加实部模长。对式 \eqref{delta} 中除前两项外的误差取
+\[
+  \lambda r^4\left(
+     |\mathcal D_q(L_5)|+r^2|\mathcal D_q(L_7)|
+      +\frac{r^4\mathcal D_q(m_b e^{9t}/4)}{1-r^2e^{2h_0}}\right).
+\]
+这是因为 $d_5,d_7$ 各是常数，余下用
+$|\sigma_n(b)|\le m_b$ 作几何级数估计。
+
+\subsection{参数覆盖与结论}
+取 $210$ 比特。将 $[0,.04]$ 等分为 $200$ 段。
+在每段中心取忽略余项的 $U$，令 $A_0$ 为 $L_*^{-1}U$ 最后七列的中点矩阵。
+取 $D$ 为 $(A_0^{\mathsf t}A_0)^{-1}A_0^{\mathsf t}$ 的球计算中点。
+以上仅选择实测试矩阵。再将每段等分为 $128$ 个闭格，每格均恢复全部误差，
+核验 $J$ 可逆、$u_1>0$ 和式 \eqref{final} 的上界。
+\[
+ \begin{array}{c|c|c}
+ \toprule
+ \lambda&\text{格数}&\text{式 \eqref{final} 右侧的严格上界}\\\midrule
+ {}[0,.01]&6400&.192759\\
+ {}[.01,.02]&6400&.192192\\
+ {}[.02,.03]&6400&.191602\\
+ {}[.03,.04]&6400&.190995\\\bottomrule
+ \end{array}
+\]
+由此 $P_B<.192759$，与独立下界 $.19360<P_B$ 矛盾。
+故 $b_{F,4}\ne0$，按第七壳判据即得定理 \ref{goal}。
+\par 复核重点为第 3 节从角留数到质量平方留数的符号、
+重壳稿和第五方向全轴稿的两岸识别、以及第七壳判据中允许低通道
+与指定静止荷重合的步骤。代码本身只证明输入这些关系后的不等式。
+\end{document}
+
+
+

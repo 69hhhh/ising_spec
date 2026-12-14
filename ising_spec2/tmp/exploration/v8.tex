@@ -1,0 +1,438 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿的分析输入与区间算术证书，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第八质量的磁化谱权重}\par
+\vspace{4pt}{\large 五个通道的联合插值与零权重假设下的矛盾}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\bl}{\mathfrak b}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\xv}{\mathbf x}
+\newcommand{\fc}{\widehat f}
+\section{结论}
+采用 \texttt{spectrum} 的截断磁化场及其零动量谱测度 $\nu$，
+$w=2\pi,\ h=9/w$。设 $a_*$ 是第一质量，$\gamma=\pi/30$，
+按第一质量为一记
+\[
+ A=1,\quad B=2\cos6\gamma,\quad C=2\cos\gamma,\quad
+ D=2B\cos7\gamma,\quad F=2B\cos4\gamma,\quad G=BC .
+\]
+\begin{thm}\label{goal}
+在第 2 节列出的研究输入及第 7 节的计算条件下，
+\[
+       \boxed{\nu(\{a_*J\})>0,\qquad J=BF=4.783386\ldots .}
+\]
+\end{thm}
+设 $\nu(\{a_*J\})=0$。由 \texttt{bg\_dd} 定理 1 及其磁化推论，
+$BG$ 在欧氏角 $3\gamma$ 处的留数为零。由 \texttt{bg\_strip}
+它在该点正则，且割面上其余可能极点按重数至多十三个。
+保留这十三个因子，取其中六处的最高阶系数。
+另外使用 $AA,AB,AC,AF$ 的二十五个数值。
+
+\par 我们将得到一个有限维向量 $\xi$，一方面 $\|\xi\|_2\le1$，
+另一方面存在行向量 $d$ 使
+\[
+                       1=d\xi,\qquad \|d\|_2<.822 .
+\]
+常数一来自 $AA$ 在质量平方零处的已知值。所有未知的形状因子系数
+一并消去，无需设它们为正或给定大小。
+
+\newpage
+\section{通道与研究输入}
+用 $a,b$ 表示有序质量对，$s$ 是以 $a_*^2$ 为单位的质量平方。令
+\[
+ T=(a+b)^2,\quad s_0=(a-b)^2,\quad u(t)=a^2+b^2+2ab\cosh t,\quad
+ q_j=u(\ii j\gamma).
+\]
+令 $T_{ab}(\theta)$ 为实际磁化矩阵元，$f_i$ 为实际单壳系数。定义
+\[
+ \TT_{ab}(\theta)=\frac{T_{ab}(\theta)}{2\pi a_*^2}
+             =\sqrt{ab}\,\LL_{ab}(u(\ii\theta)),\qquad
+ \fc_i=\frac{f_i}{2\pi a_*^2}.
+\]
+$A,B$ 的壳方向取磁化系数为正，$C,F,G$ 取
+\texttt{ac\_local, acf, bb\_g} 的单位方向，均反射偶。
+使用下列各稿的结果及其前提。
+\begin{enumerate}
+\item \texttt{visible6, phase, visible7} 给前四通道的割面、散射、
+原点值、正谱不等式及相位参数界。第七质量可能有极点的因子这次必须保留。
+$a_*$ 满足 $l=5.32729<a_*<5.33617=l'$。
+\item \texttt{bg\_global, bg\_strip, bg\_dd} 给第五通道的对应输入及上节所用推论。
+$\LL_{ab}$ 在 $\CC\setminus[T,\infty)$ 亚纯，
+$\LL_{AA}(0)=-8/135$，其余四个在原点为零。
+\item \texttt{aac\_angles, ac\_res, acf, bg\_anchors} 给各个角系数。
+用 \texttt{visible5} 第 6--7 节的两组词及误差矩阵。
+\end{enumerate}
+以下是反设下的极点标号多重集 $\mathcal P$ 和实际求值顺序。
+星号表示 $s=0$；标号 $0$ 表示 $q_0=T$。
+\[
+\begin{array}{c|l|l}
+ &\mathcal P&\text{求值点}\\\hline
+ AA&20,12,2&20,12,2,*,8\\
+ AB&24,18,14,8&24,18,14,8,4,2,10,0\\
+ AC&29,21,19,13,11,3&29,21,19,13,11,7,3\\
+ AF&28,22,20,18,14,12,10,4&28,22,20,18,4\\
+ BG&29,25,23,21,19,19,17,15,13,13,11,9,7&29,25,23,21,19,13
+\end{array}
+\]
+
+\newpage
+\section{全部线性数据}
+用 \texttt{bg\_anchors} 的 $g,m,k,H,X,L,N,t,z$，其中
+\[
+ \begin{aligned}
+ &R_j=-\ii\res_{\ii j\gamma} S,\quad S_j=S(\ii j\gamma),\qquad
+ g=\sqrt{R_{20}},\quad m=\sqrt{R_{12}},\quad k=\sqrt{R_2},\\
+ &H=m\sqrt{S_6},\quad X=S_8 g k/m,\quad L=k\sqrt{S_4},\quad
+ N=k^2\sqrt{S_{14}}/g,\quad t=Xg/k,\quad z=-LXS_8/(mS_4).
+ \end{aligned}
+\]
+另取 $P=k\sqrt{S_{14}}$，$D_*=675\cdot81/8$，
+$K=\sqrt{2\pi/D_*}/(2\pi)$。令 $P_i^2=D_*\nu(\{a_*i\})/(a_* i)^3$
+对 $i=A,B$，则 $\fc_A=K P_A,\ \fc_B=K B^2P_B$。
+写 $t_{ij}(h)=\TT_{ij}(h\gamma)$ 表示正则值，
+$c_{ij}(h)$ 在本文专指 $\TT_{ij}$ 的弧度留数。
+置
+\[
+ \xv=\big(1,P_A,P_B,\fc_C,-c_{AB}(8)/P,\ t_{AA}(8),t_{AB}(4),
+ t_{AB}(2),t_{AC}(7),c_{AF}(4),\fc_F,t_{AB}(10),t_{AB}(0)\big)^{\mathsf t}.
+\]
+从零开始编号为 $x_0,\ldots,x_{12}$。这里只用 $P$ 重新标定一个未知数。
+
+在每个求值位置，取 $\TT$ 的角 Laurent 展开中幂次为负的容许阶数
+之相反数的系数，即阶数上界为 $d$ 时取 $(\theta-j\gamma)^{-d}$ 的系数。
+正则点直接取值，星号取 $\LL_{AA}(0)$。依次得
+\begin{align*}
+ V_{AA}&=(-g\fc_A,\ m\fc_B,\ -k x_3,\ -8x_0/135,\ x_5),\\
+ V_{AB}&=(m\fc_A,\ -H\fc_B,\ X x_3,\ -P x_4,\ x_6,\ x_7,\ x_{11},\ x_{12}),\\
+ V_{AC}&=(-k\fc_A,\ gm\fc_B/k,\ gk x_5,\ mP x_4/k,\ -mk x_6,\ x_8,\ -L x_{10}),\\
+ V_{AF}&=(-L x_3,\ gmP x_4/(kL),\ -gmL x_7/k,\ gL x_8,\ x_9),\\
+ V_{BG}&=(-N\fc_B,\ HX x_3/N,\ HN x_{11},\ t H m x_{12}/N,\
+                     -N t z x_{10},\ NX z x_9/k).
+\end{align*}
+最后两项来自两个二阶极点的最高允许项。前四行也可直接从
+\texttt{visible7} 第 3 节用
+$\res_{q_j}\LL_{ab}=-2\sqrt{ab}\sin(j\gamma)c_{ab}(j)$ 变换，
+再补上 $AC(3)$ 及新取值。此后 $z$ 用作圆盘坐标。
+
+\newpage
+\section{消去有限区间的散射相位}
+取 $h_0>0$，$T'=u(h_0)$，$s_j=\sin(j\gamma)$。
+由整轴等式，几乎处处 $t>0$ 有
+\[
+ \LL_{ab}(u(t)+\ii0)=e^{2\ii\delta(t)}\LL_{ab}(u(t)-\ii0).
+\]
+由 \texttt{phase} 第 2 节，
+$r=\lambda/(8s_{10})$，$0\le\lambda<.04$。
+在 $r e^{h_0}<1$ 时，相位可取
+\begin{align}
+ -\delta(t)&=J_0(t)+\lambda J_1(t)+
+               \sum_{\substack{n\ge5\\ n\ {\rm odd}}}d_n J_n(t),&
+ |d_n|&\le\lambda r^{n-1},\label{exp}\\
+ J_0(t)&=\mathbf1_{a=b}\pi/2+\sum_{j\in\mathcal K}\arctan(\sinh t/s_j),&
+ J_n(t)&=-\sigma_n(a)\sigma_n(b)\sinh(nt)/2\quad(n>0).\notag
+\end{align}
+这里 $\sigma_n$ 在质量的三角式中将 $\gamma$ 换为 $n\gamma$，
+即使用 $B=2\cos6\gamma,C=2\cos\gamma,F=1+2\cos2\gamma,G=BC$；
+对一般奇数这只是移位求和，并非域自同构。
+\[
+\begin{array}{c|l|c}
+ ab&\mathcal K&M_{ab}\\\hline
+ AA&2,10,12&1\\
+ AB&6,8,12,14&2\\
+ AC&1,3,9,11,11,13&2\\
+ AF&2,4,8,10,10,12,12,14&3\\
+ BG&1,3,5,7,7,9,9,11,11,11,13,13,13,15&8
+\end{array}
+\]
+$M_{ab}$ 是 $|\sigma_n(a)\sigma_n(b)|$ 的上界。
+最后一行用 $S_{BB}(t\pm\ii\gamma)$ 的乘积，两个 $B$ 的移位各为
+$\pm6\ii\gamma$，另有 $\pm\ii\gamma$，共八项。
+所有通道的 $\lambda,d_n$ 相同。$R_j,S_j$ 均为参考值乘
+\[
+                  \exp\left(-\lambda s_j-\sum_n d_n\sin(nj\gamma)\right).
+\]
+参考值由 $\prod_{k=2,10,12}(\sinh t+\ii s_k)/(\sinh t-\ii s_k)$ 给出。
+在极点 $j$，去掉相应因子并乘 $2\tan(j\gamma)$。
+
+\newpage
+\subsection{新割面}
+令 $t(x)$ 为 $u$ 的非负反函数，定义
+\[
+ \Omega(s)=\exp\left(\frac1\pi\int_T^{T'}
+                         \frac{\delta(t(x))}{x-s}\dd x\right).
+\]
+按 \texttt{phase} 第 3 节和 \texttt{visible7} 第 4 节，
+$\LL_{ab}/\Omega$ 在 $\CC\setminus[T',\infty)$ 亚纯，
+旧端点 $T$ 可去。
+在 $BG$ 上用 \texttt{bg\_global} 第 8 节旧盘的 $H^2$ 界，
+取只有空词的严格正权即可。具体地，两岸跳跃相消，
+$\Omega$ 等于 $(T-s)^{\mathbf1_{a=b}/2}$ 乘 $\sqrt{T-s}$ 的解析单位。
+旧端点的局部面积平方可积性给 $(s-T)\LL_{ab}/\Omega$ 面积平方可积，
+余下可能的一阶极点由旧边界正权积分排除。
+特别对 $AB$，商与 $\Omega$ 的乘积在 $s=T$ 有确定的极限。
+
+\subsection{正谱权重}
+对每个 $(ab,h_0)$，从 \texttt{data/bg8\_rows.json} 取两张整数表除以
+$10^{82}$，得到 $V'_0,V'_1$。取 \texttt{visible5} 的 $49,71$ 个词
+$\WW_i$、内积上界 $A_i$、中心列 $c_*$ 和误差矩阵 $\Sigma$，置
+\[
+ Q_i=\frac{(V'_i)^{\mathsf t}V'_i}
+  {\sum_k\Tr((V'_k)^{\mathsf t}V'_k A_k)},\qquad
+ P_\omega(X)=\prod_{k\in\omega}
+ \left(\frac{\sigma_k(a)}{a^k}X^k+\frac{\sigma_k(b)}{b^k}(1-X)^k\right).
+\]
+分母在 $(.999,1.001)$ 内。以 $v=T/s$ 为变量，令
+\[
+ \begin{aligned}
+  X_++X_-&=1+(a^2-b^2)v/T,\qquad X_+X_-=a^2v/T,\\
+  D_i(X)&=\operatorname{diag}(P_\omega(X))_{\omega\in\WW_i},\qquad
+  h_0'(v)=1-28v/(l^2T),\quad h_1'(v)=v/((l')^2 T),\\
+  Y_Z(v)&=\tfrac12\sum_{\pm}\sum_{i=0}^1 h_i'(v)
+                 \Tr(D_i(X_\pm)Q_iD_i(X_\pm)Z_i).
+ \end{aligned}
+\]
+$Z_i$ 取相应主块。$X_\pm$ 是第一条输入占总负分量的比例。
+
+
+\newpage
+\section{从正谱到求值列}
+记 $Y=Y_{c_*c_*^{\mathsf t}},\ E=Y_\Sigma,\ \alpha=T/T',\ \beta=s_0/T'$。
+在 $[0,\alpha]$ 上核验 $Y>0,\ E\le\epsilon^2Y$。
+用 \texttt{visible5} 第 7 节的直和反三角不等式，
+正谱权重里对应的部分至少为 $(1-\epsilon)^2Y$。
+所有方向反射偶，两个速度次序用算术平均。
+令 $\kappa_{AA}=1/2$，其余为一。
+
+\subsection{检查 $a_*$ 的次数}
+对 $BG$，这里用到的界比 \texttt{bg\_global} 第 8 节所写的
+$\LL$ 界强一个因子 $a_*^2$，直接保留该节投影计算中的全部因子。
+每个速度序、每岸的质量测度为
+$|T_{ab}|^2\dd u_0/(4\pi^2 a_*\sqrt s)$ 的推前，$u_0$ 为相对快度。
+对第零组，代入归一化即
+\[
+ \frac{|2\pi a_*^2\sqrt{ab}\,\LL_{ab}|^2}{4\pi^2a_*\sqrt s}
+ \frac{D_*(a_*^2s-28)}{(a_*\sqrt s)^3}
+ =\frac{D_*ab}{s}|a_*\LL_{ab}|^2\left(1-\frac{28}{a_*^2s}\right).
+\]
+第一组把括号换为 $1/(a_*^2s)$。因而五通道统一使用
+$a_*\LL_{ab}$。各通道分开用单位预算，随后作凸组合，
+并不需要不同通道的散射像相互正交。
+
+置
+\[
+ z(s)=\frac{1-\sqrt{1-s/T'}}{1+\sqrt{1-s/T'}},\quad
+ s(z)=4T'z/(1+z)^2,\qquad v=\cos^2(\phi/2),\quad z=e^{\ii\phi}.
+\]
+此处 $v=T'/s$。丢掉 $[T,T']$ 上的正贡献，
+$|\dd u_0/\dd\phi|=\sqrt{(1-v)/(v(1-\alpha v)(1-\beta v))}$。
+合并两个速度序并平均两岸，得
+\[
+ \int_{-\pi}^\pi |a_*\LL_{ab}(s(e^{\ii\phi}))|^2 W(v)\frac{\dd\phi}{2\pi}\le1,
+ \quad W(v)=(1-\epsilon)^2\sqrt{v(1-v)}
+ \frac{2\pi D_*\kappa_{ab}ab\,Y(\alpha v)}{T'\sqrt{(1-\alpha v)(1-\beta v)}} .
+\]
+
+\newpage
+\subsection{求值的实系数}
+记 $f(v)$ 为上式末分式的对数。取实径为正、边界模平方为
+$W|\Omega|^2$ 的外函数 $O$。令 $\bl_p(z)=(z-p)/(1-pz),\
+ p_j=z(q_j),\ \eta=\mathbf1_{a\ne b}$。置
+\[
+ H_{ab}(z)=l\,O(z)\frac{\LL_{ab}(s(z))}{z^\eta\Omega(s(z))}
+                         \prod_{j\in\mathcal P}\bl_{p_j}(z).
+\]
+由反设、原点值和 $l<a_*$，这是边界平方积分至多一的全纯函数。
+按 \texttt{phase} 第 4 节的端点证明有 $\|H_{ab}\|_{H^2}\le1$。
+具体地，旧盘 $H^2$ 界给 $T'$ 两侧的局部面积平方可积，
+乘足够多次 $s-T'$ 吸收 $\Omega$ 的幂增长。
+由面积均值得到新端点的分布边界，另一个端点无穷远用旧盘幂界。
+外函数的边界对数只有对数型奇性。分布边界与 $L^2$ 值的差
+支撑在两个端点，由负频平方可和性排除。
+
+在 $p=z(q)$ 上，由同稿第 3 节的 Poisson 积分有
+\begin{align}
+ \frac{l\,O(p)}{\Omega(q)}
+ &=l(1-\epsilon)\sqrt{\frac{1-p^2}4}
+   \exp\left(\frac12\int_0^\pi\frac{(1-p^2)f(v)}{1+p^2-2p\cos\phi}
+            \frac{\dd\phi}\pi+\D_q(-\delta)\right),\label{om}\\
+ \D_q(J)&=\int_T^{T'}\frac{\sqrt{T'-q}\,J(t(x))}
+                  {\pi\sqrt{T'-x}(x-q)}\dd x .\notag
+\end{align}
+$AB$ 的 $q=T$ 情形由 $J=O(\sqrt{x-T})$ 及控制收敛得到。
+第 3 节相应值乘下式即 $H_{ab}(p)$：
+\[
+ \frac{l\,O(p)}{\Omega(q)\sqrt{ab}\,p^\eta}
+   \prod_{j\in\mathcal P:\,q_j\ne q}\bl_{p_j}(p)
+   \left(\frac{-2ab\sin(i\gamma)}{(1-p^2)s'(p)}\right)^d .
+\]
+$d$ 为 $q=q_i$ 的重数。正则值省去最后一项，$AA$ 原点不除 $p$。
+二阶时取平方，是因为两个 Blaschke 零都要用一次导数。
+
+\newpage
+\subsection{插值矩阵}
+按每通道的求值次序，用 $p_1,\ldots,p_n$ 重新编号，定义下三角矩阵
+\[
+        C_{ij}=\frac{\sqrt{1-p_j^2}}{1-p_jp_i}
+                   \prod_{k<j}\bl_{p_k}(p_i)\qquad(i\ge j).
+\]
+它是依次用归一化求值核乘前面各 Blaschke 因子得到的函数族的求值矩阵。
+乘内函数等距，除去共同因子后后面的函数在前点为零，
+故该族正交归一。减去正交投影后的余项依次在这些点为零，
+因为每得到一个零点就可等距除以相应内因子继续。
+故求值列乘 $C^{-1}$ 的范数至多一。
+
+各通道乘 $\sqrt{R_{ab}}$，权重和为一。
+记 $L_*$ 为各 $C^{-1}$ 的分块对角矩阵，$D$ 为上述加权求值相对于
+$\xv$ 的实矩阵，每行一个非零元。于是
+\begin{equation}\label{ball}
+               \xi=L_*D\xv,\qquad\|\xi\|_2\le1,\qquad x_0=1 .
+\end{equation}
+对 $\lambda$ 的三段分别选取
+\[
+\begin{array}{c|c|c|c}
+ \lambda& h_0\ \text{按通道}&100R_{ab}\ \text{按通道}&D\ \text{大小}\\\hline
+ [0,.014]&4.3,4.3,4.3,4.3,3.0 &23,9,7,6,55&31\times13\\
+ [.014,.022]&3.8,3.8,3.8&25,39,36&15\times7\\
+ [.022,.04]&3.5,3.5,3.5&25,39,36&15\times7
+\end{array}
+\]
+后两段只用前三个通道，每个只取前五个求值，所需未知数恰为
+$x_0,\ldots,x_6$。每个保留通道仍使用其完整极点表。
+后两段的排除本身不依赖第八质量的反设。
+
+\newpage
+\section{把未知相位保留到最后}
+在一小格 $\lambda\in[\lambda_-,\lambda_+]$，以
+$\lambda_c=(\lambda_-+\lambda_+)/2,\ d_n=0$ 算得 $D_0$。
+写 $D=\operatorname{diag}(e^{\eta_i})D_0$。第 $i$ 行
+由第 3 节常数引入的内因子幂记为 $\prod_j I(\ii j\gamma)^{e_{ij}}$，
+$I$ 为 $S$ 除以三块参考值。根号按半次幂计算。
+因此
+\[
+ b_{in}=\D_{q_i}(J_n)-\sum_j e_{ij}\sin(nj\gamma),\qquad
+ \eta_i=b_{i1}(\lambda-\lambda_c)+\sum_{n\ge5,\ n\ \mathrm{odd}} b_{in}d_n .
+\]
+此处 $q_i$ 是该行实际的质量平方。
+取 $\bar r=\lambda_+/(8s_{10}),\ u=\bar r^2 e^{2h_0}<1$，
+$\mathcal N=\{1,5,7,9,11,13\}$。控制余项用
+\begin{align}
+ T_i&=\lambda_+\bar r^{14}
+ \left(\D_{q_i}\big(M_{ab}\sinh(15t)/2\big)
+                \frac{1+u}{(1-u)^2}
+             +\frac{\sum_j|e_{ij}|}{1-\bar r^2}\right),\label{tail}\\
+ w_1&=(\lambda_+-\lambda_-)/2,\qquad
+ w_n=\lambda_+\bar r^{n-1}\quad(n\ge5),\qquad
+ h_i=T_i+\sum_{n\in\mathcal N}|b_{in}|w_n .\notag
+\end{align}
+确实，对 $t\ge0,n\ge15$，
+$\sinh(nt)\le(n/15)e^{(n-15)t}\sinh(15t)$，
+由 $(1-e^{-x})/x$ 递减得出。对 $n=15+2k$ 可用 $1+2k$ 代替
+$n/15$，求和即为式 \eqref{tail}。于是存在共同实数 $|u_n|\le1$
+和逐行误差 $\Delta_i$ 使
+\[
+ e^{\eta_i}=1+\sum_{n\in\mathcal N}u_n w_n b_{in}+\Delta_i,\qquad
+ |\Delta_i|\le T_i+h_i^2 e^{h_i}/2 .
+\]
+
+\newpage
+\subsection{求第一行}
+记 $m$ 为 $D$ 的列数。取任意实 $W_0$，大小为 $m$ 乘求值数，
+以及首行为 $(1,0,\ldots,0)$ 的单位下三角实矩阵 $S_0$。置
+\[
+      U=S_0 W_0,\qquad Z=U L_*,\qquad Y_0=D_0 S_0^{-1},\qquad
+      C_*=Z\operatorname{diag}(e^{\eta_i})Y_0 .
+\]
+若 $C_*$ 可逆，式 \eqref{ball} 立即给
+\begin{equation}\label{ineq}
+  U\xi=C_* S_0\xv,\qquad
+  1=e_0^{\mathsf t}C_*^{-1}U\xi,\qquad
+  1\le\|e_0^{\mathsf t}C_*^{-1}U\|_2 ,
+\end{equation}
+$e_0$ 为首个坐标向量。即使其余 $x_i$ 为复数也成立。
+计算中包络
+\[
+ C_*\ \in\ ZY_0+
+  \sum_{n\in\mathcal N}[-1,1]\left(Z\operatorname{diag}(w_n b_{in})Y_0\right)
+       + Z\operatorname{diag}([-d_i,d_i])Y_0,\qquad
+ d_i=T_i+h_i^2e^{h_i}/2 .
+\]
+括号内的矩阵乘积先完成，再乘对称球。这样在各行间保留了相位
+线性项的抵消，并允许各个高阶误差分别变化。
+
+\subsection{选择检验矩阵}
+取 $A_0$ 为 $L_*D_0$ 球计算的中点，
+$W_0$ 为 $(A_0^{\mathsf t}A_0)^{-1}A_0^{\mathsf t}$ 计算结果的中点。
+$S_0$ 从恒等开始，对 $k=0,1,2$ 依次算
+$Q=(S_0W_0)(S_0W_0)^{\mathsf t}$，对每个 $j>k$，
+以第 $j$ 行减第 $k$ 行乘 $Q_{jk}/Q_{kk}$，结果取中点。
+这些中点只是选取实矩阵。实际做式 \eqref{ineq} 的区间逆时
+使用完整的 $C_*$ 包络，未把 $W_0$ 当作精确左逆。
+
+
+\newpage
+\section{区间算术与结论}
+使用 \texttt{bg8\_hardy.py} 及 \texttt{ad5\_hardy.py} 的两组内积矩阵
+和静止荷误差。以 \texttt{data/bg8\_rows.json} 为整数输入，
+不需要证明所取的行达到了任何优化问题的极值。
+
+\subsection{式 \eqref{om} 的实积分}
+以 $832$ 比特将词对应的多项式乘开，并用两根之和与积递推
+$(X_+^j+X_-^j)/2$。对 $Y,E$ 保留 $128$ 组平移展开，任选一组
+都是全多项式。用 $240$ 比特把 $[0,\pi]$ 等分为 $1024$ 格，
+在每格按中点选平移中心。整格球代入证明 $Y>0$ 并取
+$\sqrt{E/Y}$ 的上界。各组 $\epsilon$ 按计算出的上端点使用，均小于
+$.00351$。对 Poisson 核乘 $f$ 作中点 Taylor 积分。
+半格长为 $\Delta$，中点 Taylor 系数 $c_j$，整格十六阶导数除以
+$16!$ 的包络为 $I_{16}$，则格平均在
+\[
+       \sum_{j=0}^{7}\frac{c_{2j}\Delta^{2j}}{2j+1}
+              +[-1,1]\frac{\sup|I_{16}|\Delta^{16}}{17}
+\]
+内。用整格实球作常数项的截断幂级数取导数界。
+
+\subsection{相位积分与阈值}
+取 $d=\sqrt{T'-T},\ a'=\sqrt{T'-q},\ v=\sin\psi$，
+$X=dv/(2\sqrt{ab})$。在 $x=T+d^2v^2$ 下
+\[
+ \D_q(J)=\int_0^{\pi/2}\frac{2a'd v}{\pi(T-q+d^2v^2)}J(t)\dd\psi,
+ \qquad \sinh t=2X\sqrt{1+X^2}.
+\]
+分别积 $J_0$、$J_n$ 对 $n\in\mathcal N$ 以及式 \eqref{tail}
+中的十五次项。用 $196$ 比特 Acb 复球积分，平方根和对数检查解析分支。
+检验虚部包含零，实部半径小于 $10^{-20}$ 乘一加实部模长。
+
+\newpage
+$AB$ 在 $q=T$ 时核为 $2/(\pi v)$，需先把零约去。
+对 $n\ge1$ 使用
+\[
+ \sinh(nt)/v=(\sinh t/v)\,U_{n-1}(1+2X^2),
+ \qquad \sinh t/v=\frac d{\sqrt{ab}}\sqrt{1+X^2},
+\]
+其中 $U_j$ 为第二类 Chebyshev 多项式。
+对反正切用 $z=\sinh t/s_j$，先把 $z/v$ 提出。
+当 $|z|<1/4$，取 $\arctan z/z$ 的前五十项，
+余项模至多 $4^{-100}/(1-4^{-2})<2^{-198}$，
+扩大到实虚两轴的对称球。其余用两个对数之差除以 $2\ii z$；
+含零而不能判定的宽球由积分细分。
+
+\subsection{参数覆盖}
+矩阵部分精度为 $440$ 比特，小格宽 $4\cdot10^{-5}$，
+所有格都包括两端。对每格按第 6 节恢复相位不确定性，
+验证区间逆及式 \eqref{ineq} 所需行的范数上界。
+\[
+\begin{array}{c|r|r|c}
+ \toprule
+ \lambda&\text{格数}&\text{最大上端点的近似值}&\text{逐格严格上界}\\\midrule
+ [0,.014]&350&.779208624&.780\\
+ [.014,.022]&200&.775814833&.776\\
+ [.022,.04]&450&.821759811&.822\\\bottomrule
+\end{array}
+\]
+由此式 \eqref{ineq} 给出 $1<.822$，矛盾。
+所以 $T_{BG}$ 在 $3\gamma$ 的留数非零，按 \texttt{bg\_dd}
+转到 $DD$，由 \texttt{dd\_eight} 定理 1 知磁化投影非零。
+这就得到定理 \ref{goal}。\hfill$\square$
+
+\par 本文的数值不等式以第 2 节输入为前提。优先独立复核的部分为
+\texttt{bg\_strip} 的非实极点排除，\texttt{bg\_anchors} 的平行面与二阶项，
+和 \texttt{bg\_global} 中两岸投影及其归一化。程序没有验证这些解析步骤。
+\end{document}

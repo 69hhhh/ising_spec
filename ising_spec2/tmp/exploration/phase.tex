@@ -1,0 +1,276 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 含区间计算，前稿分析输入待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}用两条实轴相位限制散射振幅}\par
+\vspace{4pt}{\large 在有限快度段上消去跳跃，再取圆盘的负一次 Fourier 系数}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\bl}{\mathfrak b}
+\newcommand{\wt}{\mathcal W}
+\section{结果与所用输入}
+沿用 \texttt{visible6.tex}（六壳稿）第 1--5 节的归一化。
+质量单位为第一质量 $a_*$，$A=1,\ B=2\cos(6\gamma),\
+C=2\cos\gamma,\ D=2B\cos(7\gamma),\ \gamma=\pi/30,\ s_j=\sin(j\gamma)$。
+记 $[k](t)=(\sinh t+\ii s_k)/(\sinh t-\ii s_k)$。
+\begin{thm}\label{main}
+在六壳稿、\texttt{abd.tex}（取向稿）、
+\texttt{ab\_global.tex}（全轴稿）及下列前稿的输入下，写
+\[
+ S(t)=[2](t)[10](t)[12](t)\, I(t),\qquad
+ \lambda=a+4\sum_{x,y}e^{-x}\sin y ,
+\]
+其中 $a$ 和第一象限的零点 $x+\ii y$ 按取向稿第 5 节。则
+\[
+       \boxed{0\le\lambda<.04.}
+\]
+特别地，$I$ 在 $|\re t|\le 5.15$ 无零极点，对一切实 $v$，
+\[
+      |\log I(\ii v)+\lambda\sin v|<4.45\cdot10^{-11}.
+\]
+\end{thm}
+本文不使用第六磁化极点非零，只用六壳稿中前两个通道的输入。
+参数界仍允许未知的纯相位及远离虚轴的零点。
+
+\newpage
+\section{两种散射相位}
+取 $j=0,1$，对应 $b=1,B$。令
+\[
+ T=(1+b)^2,\quad u(t)=1+b^2+2b\cosh t,\quad
+ \ell=\ell_{Ab},\quad S_0=S,\quad
+ S_1(t)=S(t+6\ii\gamma)S(t-6\ii\gamma).
+\]
+由全轴稿及 \texttt{aa\_fusion.tex} 引理 1 的边界识别，有
+\begin{equation}\label{wat}
+ \ell(u(t)+\ii0)=S_j(t)\ell(u(t)-\ii0)
+                      \quad\text{几乎处处 }t>0.
+\end{equation}
+对于 $AA$，六壳稿第 3 节把该引理的两个壳极限推广到任意有限正快度段，
+\texttt{aa\_scat.tex} 的散射内积在全实轴都是收缩乘子。
+自融合稿的实性和幺正性给 $|S|=1$。将一个等距投影到另一个等距的像，
+范数取等即给原来的等距关系。取磁化真空矩阵元就是式 \eqref{wat}。
+\par 由取向稿及定量稿 \texttt{ab\_adc.tex}，起初有 $0\le\lambda<.348$。
+置 $r=\lambda/(8s_{10})$。每组同一横坐标的零点对 $\sum\sin y$
+的贡献至少 $2s_{10}$，故 $e^{-x}\le r$。在 $r e^{|\re t|}<1$ 上有
+\begin{align}
+ I(t)&=\exp\left\{\ii\lambda\sinh t+
+        \ii\sum_{\substack{n\ge5\\ n\ {\rm odd}}}d_n\sinh(nt)\right\},
+   & |d_n|&\le\lambda r^{n-1}. \label{series}
+\end{align}
+确实，由取向稿的虚轴正项式，
+$d_n=4\sum_{x,y}e^{-nx}\sin(ny)/n$，第三次为零。
+用 $|\sin(ny)|\le n\sin y$ 得正规收敛，再用亚纯唯一性。
+这也说明可固定虚轴上的实对数。若 $r=0$ 公式对所有 $t$ 成立。
+
+\newpage
+令 $\mathcal K_0=(2,10,12),\ \mathcal K_1=(6,8,12,14)$。
+因 $[k](t+\ii q\gamma)[k](t-\ii q\gamma)=[k+q](t)[k-q](t)$，
+有 $[30-k]=[k]$、$[-k]=1/[k]$，故第二通道的参考块正好是
+$\mathcal K_1$。取 $h>0$ 满足 $r e^h<1$，在 $0\le t\le h$ 选相位
+$S_j(t)=e^{2\ii\delta(t)}$，
+\begin{align}
+ -\delta(t)&=L_0(t)+\lambda L_1(t)+\eta(t),\notag\\
+ L_0(t)&=(1-j)\pi/2+\sum_{k\in\mathcal K_j}\arctan(\sinh t/s_k),
+       &L_1(t)&=-b\sinh t/2,\label{d}\\
+ |\eta(t)|&\le e_h L_2(t),\qquad e_h=\frac{\lambda r^4}{1-r^2 e^{2h}},
+       &L_2(t)&=(1+j)e^{5t}/4.\notag
+\end{align}
+每个块从 $-1$ 出发给负的反正切。将式 \eqref{series} 用于第二通道时，
+第 $n$ 项乘 $2\cos(6n\gamma)$。用 $\sinh(nt)\le e^{nt}/2$ 得误差界。
+
+\section{改变割线端点}
+令 $T'=u(h)$，置
+\[
+ \Omega(s)=\exp\left\{\frac1\pi
+       \int_T^{T'}\frac{\delta(t(x))}{x-s}\dd x\right\},\qquad u(t(x))=x,\quad t(x)\ge0 .
+\]
+由 Cauchy 跳跃公式，两岸比值为 $S_j$。
+于是 $\ell/\Omega$ 在 $T<x<T'$ 解析接合。
+具体地，在每一内段上两岸均有分布边界，$\Omega$ 在两侧可分别作
+非零全纯延拓，式 \eqref{wat} 给出的分布差为零。可用分布边缘接合，
+也可局部取足够多次原函数，将连续边界的多项式差减去后用 Morera 定理。
+
+\newpage
+\subsection{原端点是可去点}
+在 $T$ 附近，$\delta(t(x))-\delta(0)$ 是 $\sqrt{x-T}$ 的奇解析函数。
+分离常数项后，换 $x=T+v^2$ 并作幂级数除法，积分余项在
+$\sqrt{T-s}$ 中正则。因此
+\[
+ \Omega(s)=(T-s)^{(1-j)/2} U(\sqrt{T-s}),\qquad U(0)\ne0 .
+\]
+为排除接合后孤立本性奇点，可以先在旧圆盘用六壳稿的 $H^2$ 界。
+其旧外函数在 $z=1$ 附近模有正下界，Blaschke 因子也有此性质。
+故在 $\xi=\sqrt{T-s}$ 的右半小圆盘上 $\ell(T-\xi^2)$ 面积平方可积。
+于是 $\ell$ 在 $s$ 平面的割开小圆盘上亦面积平方可积。
+接合后的 $(s-T)\ell/\Omega$ 仍面积平方可积，Laurent 展开说明至多
+$\ell/\Omega$ 有一阶极点。若真有极点，旧边界平方积分在 $T$ 附近
+至少含常数乘
+\[
+           \int_T^{T+\eps} (x-T)^{1-j-2}\frac{\dd x}{\sqrt{x-T}},
+\]
+与六壳稿矛盾。这里旧权在阈值的严格正性可用该稿第 5 节已有的一组行，
+无须对下面的新行作此假设。
+
+\subsection{新圆盘的外函数}
+置
+\[
+ z=z(s)=\frac{1-\sqrt{1-s/T'}}{1+\sqrt{1-s/T'}},\quad
+ s(z)=\frac{4T'z}{(1+z)^2},\quad \alpha=T/T',\quad l_b=(1-b)^2/T'.
+\]
+沿 $z=e^{\ii\phi}$ 有 $s=T'/v,\ v=\cos^2(\phi/2)$。
+在新割线上的旧圆盘角度 $\psi$ 满足 $\cos^2(\psi/2)=\alpha v$，
+从而 $|\dd\psi/\dd\phi|=\sqrt{\alpha(1-v)/(1-\alpha v)}$。
+
+\newpage
+对每一 $h,b$ 单独取六壳稿第 5 节的两个矩阵 $Q_i$，见
+\texttt{data/ad\_phase.json}。沿用该节多项式 $Y,E$ 和
+$D_*=675\cdot81/8,\ w=2\pi,\ \kappa_b=(1+j)/2$。
+只需 $0\le v\le1$ 上 $Y(\alpha v)>0,\ E(\alpha v)\le d^2 Y(\alpha v)$，
+$d<1$。由六壳稿正谱不等式，丢掉旧割线上 $T<x<T'$ 的贡献，
+对新角度以 $\dd\phi/(2\pi)$ 积分有
+\begin{equation}\label{w}
+ \int |\ell|^2 W\frac{\dd\phi}{2\pi}\le1,\qquad
+ W=(1-d)^2\sqrt{v(1-v)}\,e^{f(v)},\quad
+ e^{f(v)}=\frac{D_*w\kappa_b b\,Y(\alpha v)}
+              {T'\sqrt{(1-l_bv)(1-\alpha v)}} .
+\end{equation}
+令 $O$ 是圆盘上实径为正、边界模平方为 $W|\Omega|^2$ 的外函数。
+在 $T'$ 附近 $\log\Omega$ 是解析函数加解析函数乘 $\log(T'-s)$。
+因此边界对数可积，$O$ 至多有幂增长。后一断言也可直接从
+$|\log|\Omega||\le c_1+c_2|\log|1-z||$ 的 Poisson 积分得到。
+\par 在 $p=z(y)$、$0\le y<T$，写 $J_p=(1-p^2)/(1+p^2-2p\cos\phi)$，
+\begin{equation}\label{oe}
+ \frac{O(p)}{\Omega(y)}=(1-d)\sqrt{\frac{1-p^2}4}\,
+   \exp\left\{\frac12\int_0^\pi J_p f(v)\frac{\dd\phi}\pi
+                    +\mathcal D_y(-\delta)\right\},
+\qquad
+ \mathcal D_y(L)=\int_T^{T'}\frac{\sqrt{T'-y}\,L(t(x))}
+                  {\pi\sqrt{T'-x}(x-y)}\dd x .
+\end{equation}
+
+\newpage
+验证式 \eqref{oe}。因 $v(1-v)=|1-z^2|^2/16$，第一项的平方根如式。
+对 $T<x<T'$ 固定，函数
+\[
+     -\frac{1}{\sqrt{T'-x}\,(\sqrt{T'-x}+\sqrt{T'-s(z)})}
+\]
+在新圆盘中有界全纯，边界实部为 $1/(x-s(z))$。
+它在 $p$ 处的实部给出该边界值的 Poisson 积分。
+减去 $1/(x-y)$，得到 $-\sqrt{T'-y}/(\sqrt{T'-x}(x-y))$。
+由于核在割线上符号一定且结果在 $x=T'$ 可积，交换积分合法。
+
+\section{负一次系数}
+令 $p_i=z(i^2)$。$AA$ 取 $U(z)=1$，
+$AB$ 取 $U(z)=(p_D-z)/(1-p_D z)$ 消去第四壳。
+考虑
+\[
+        H(z)=\frac{O(z)U(z)}{z}\frac{\ell(s(z))}{\Omega(s(z))}.
+\]
+由上文及六壳稿，它的可能极点只有 $p_A,p_B,p_C$，以及在
+$AA$ 通道的 $0$。$AB$ 在 $0$ 用 $\ell(0)=0$。
+各极点至多一阶。式 \eqref{w} 给物理边界的平方范数至多一。
+\par 从 $H$ 减去各主部 $c_i/(z-p_i)$ 后得到 $H^2$ 函数。
+说明端点问题如下。在新割线两条开弧，所有乘子有局部解析边界值；
+$W|\Omega|^2$ 在这些弧上正且实解析。旧圆盘的多项式增长界可移到
+新圆盘的 $1,-1$ 附近。在 $1$ 附近写 $q=(1-z)/(1+z)$，
+则 $s=T'(1-q^2)$。若 $\im q$ 很小且 $s$ 接近原割线的已接合段，
+还需跨过该段估计，不能直接用旧圆盘的边界距离。
+
+\newpage
+具体地，在 $s=T'$ 的小圆盘内，乘以足够高次的 $s-T'$，
+可使 $\ell/\Omega$ 面积平方可积，因为旧割线两岸的局部换元无分歧，
+$\ell$ 由旧 $H^2$ 界在两侧面积平方可积。接合段本身是零面积集。
+用面积均值不等式，得至多是到新割线距离的逆幂。在 $q$ 右半面，
+$q^2$ 到非正实轴的距离至少为 $(\re q)^2$。
+在 $-1$ 附近，旧平方根为
+$\sqrt{(q^2-1+\alpha)/\alpha}$，其模与 $|q|$ 可比，实部与
+$\re q$ 可比。后一句在 $|\im q|\ge|q|/2$ 用平方后的虚部比较，
+其余部分直接取主支。故旧边界距离至少是新边界距离的常数倍。
+$\Omega$ 在无穷远趋于一。结合外函数的幂增长，即有分布边界。
+\par 按六壳稿所用的负频论证，与物理 $L^2$ 边界的差至多为
+$1,-1$ 两点支持的分布。其负频序列为两列多项式分别乘 $1,(-1)^n$ 的和，
+又平方可和，故为零。于是去主部的函数属于 $H^2$。
+因 $1/(z-p_i)$ 的负一次系数为一，得到
+\begin{equation}\label{neg}
+                   \left|\sum_i c_i\right|\le1.
+\end{equation}
+
+\section{消去共同未知数}
+令 $l=5.32729$。在 $i=A,B,C$ 处，定义正数
+\[
+   k_i=l\,\frac{O(p_i)}{\Omega(i^2)}
+      \frac{U(p_i)}{p_i s'(p_i)},\qquad
+  s'(p)=4T'\frac{1-p}{(1+p)^3},\qquad k_0^{AA}=l\,O(0)/\Omega(0).
+\]
+以通道上标区分。将式 \eqref{neg} 乘 $l/a_*<1$，得到
+$|\sum_i k_i\rho_i|\le1$，其中 $\rho_i$ 为六壳稿式 (4.1)--(4.2)
+的带符号留数，$\rho_0^{AA}=-8/135$。
+
+\newpage
+记 $m=\sqrt{R_{12}},\ g=\sqrt{R_{20}},\ H_B=\sqrt{R_{12}S_6}$，
+$S_k=S(\ii k\gamma)$ 用于正则点，$R_k=-\ii\res_{\ii k\gamma}S$ 用于极点，
+$K=\sqrt{w/D_*}/\pi$。
+按 $i=A,B,C,0$ 的次序，向量为
+\begin{align*}
+ \rho^{AA}&=\left(Ks_{20}gP_A,\ -Ks_{12}m B^2 P_B,\
+       \frac{s_2m}{\sqrt B\,s_{14} S_8 g} x,\ -\frac8{135}\right),\\
+ \rho^{AB}&=\left(-K\sqrt B\,s_{24}mP_A,\
+           K\sqrt B\,s_{18}B^2 H_B P_B,\ -x\right).
+\end{align*}
+$P_A<.9717,\ P_B>.19360$ 来自定量稿，$x$ 未知。
+各自除以本通道的 $k_C$，写
+\[
+  U_j=\sum_i (k_i/k_C)\rho_i,\quad V_j=1/k_C,\qquad
+  \beta=\frac{\sqrt B\,s_{14} S_8 g}{s_2 m}>0.
+\]
+则
+\begin{equation}\label{end}
+   a_1 P_A+a_2 P_B+a_0:=-\frac{U_1+\beta U_0}{V_1+\beta V_0}\le 1.
+\end{equation}
+分子中 $x$ 的总系数严格为零。
+
+\subsection{相位误差的相关性}
+对 $y=i^2$，记 $e_i=\mathcal D_y(L_2)$。在 $y<T$ 上，
+$\sqrt{T'-y}/(x-y)$ 随 $y$ 严格递增。因此对 $i=A,B,0$，
+\[
+       |(\mathcal D_{C^2}-\mathcal D_{i^2})(\eta)|
+                   \le (e_C-e_i)e_h.
+\]
+在 $k_i/k_C$ 的对数里使用这个界，在 $V_j$ 的对数里则用 $e_C e_h$。
+对 $S_k,R_k$ 的正参考值，按式 \eqref{series} 乘
+$\exp(-\lambda s_k+\eps_k)$，$|\eps_k|\le\lambda r^4/(1-r^2)$。
+
+\newpage
+\section{可复算的不等式}
+运行 \texttt{python -B phase.py}。每段取各自的 $h$，
+用 $24000$ 等分的闭区间覆盖该段，先验算 $r e^h<1$。
+表列每段式 \eqref{end} 左端的严格下界，均与一矛盾。
+\[
+ \begin{array}{cccc}
+ \toprule
+    \lambda\text{ 所在段}&h&\max_j d\text{ 的上界}&
+               .9717 a_1+.19360 a_2+a_0\text{ 的下界}\\
+ \midrule
+ [.08,.348]&1.5&.00329&1.219\\
+ [.05,.08]&2.5&.00336&1.632\\
+ [.04,.05]&3.5&.00300&1.796\\
+ \bottomrule
+ \end{array}
+\]
+在每格均有 $a_1<0,\ a_2>0$。检验要点如下。
+\begin{enumerate}
+ \item 用六壳稿脚本 \texttt{ad6\_hardy.py} 的矩阵与平移多项式，
+ 在 $8192$ 个等长角段包住 $Y,E$。取各段 $\sqrt{E/Y}$ 界的最大值为 $d$。
+ 对 $J_p f$ 作中点积分，误差为二阶导数绝对上界乘格长平方除以 $24$
+ （每段平均）。二阶导数使用整个格的实球。
+ \item 对 $\mathcal D_y(L_k)$ 取 $x=T+(T'-T)\sin^2 v$，
+ $v\in[0,\pi/2]$。令 $a=\sqrt{T'-y},\ d'=\sqrt{T'-T},\
+      q=d'\sin v/(2\sqrt b)$，则积分核为
+ \[
+          \frac{2ad'\sin v}{\pi(a^2-d'^2\cos^2 v)},\qquad
+          \sinh(t(x))=2q\sqrt{1+q^2}.
+ \]
+ 用 Arb 的复球积分，平方根及表示反正切的两个对数均作解析分支检查。
+ \item 用球值乘除作式 \eqref{end}，保留误差区间。
+ 所给整数行只用于构成半正定检验，不依赖搜索它们时的精度。
+\end{enumerate}
+最后 $r<.04/(8s_{10})<e^{-5.15}$，代回式 \eqref{series} 得定理
+\ref{main}。\hfill$\square$
+\end{document}

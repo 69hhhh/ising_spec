@@ -1,0 +1,378 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={不等外快度与三粒子矩阵元}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}不等外快度与三粒子矩阵元}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用第一质量前向因果稿，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}不等外快度与三粒子矩阵元}\par
+\vspace{4pt}{\large 在两条第一质量外腿之间取一个磁化场的壳极限}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{所用的快度}
+取第一质量 $A=1$，$P_a=(\cosh a,\sinh a)$，$a$ 是实快度，
+$\la a'|a\ra=2\pi\delta(a'-a)$。右、左外态依次为 $|a\ra,|b\ra$，
+假定
+\begin{equation}\label{diff}
+           a\ne b,\qquad 2\cosh((a-b)/2)<1+B,\qquad B=r_2.
+\end{equation}
+第三个变量为复快度 $\zeta$。以 $k=(\lambda,p)$ 表示在 $(-t_0,-x_0)$
+处插入的转移，动量变换用 $e^{\ii\lambda t_0-\ii px_0}$。
+记 $t=k^2,\ s_+=(P_a+k)^2,\ s_-=(P_b-k)^2$。
+令 $R_{ba}$ 为
+\[
+     \ii\la b|[X(0),X(-t_0,-x_0)]|a\ra
+\]
+的推迟变换，$X$ 为未平滑的中心化磁化场。因外快度不同，不含因果稿的真空减项。
+采用本目录 \texttt{aa\_causal.tex}（因果稿）、\texttt{aa\_scat.tex}（散射稿）、
+\texttt{aa\_poles.tex}（阈下稿）及其全部输入。
+\begin{thm}\label{main}
+下列壳值按第 2--3 节的延拓定义，在 $0<\im\zeta<\pi$ 亚纯，
+\[
+    F(\zeta;a,b)=-\frac{1}{2 f}
+       \left[(t-1)R_{ba}(k)\right]_{k=P_\zeta},\qquad
+       f=\la A,0|X(0)|\Omega\ra .
+\]
+可能极点只有 $s_\pm=m^2$，$m$ 为实际阈下原子，均至多一阶。
+第 4--5 节给出两个实边的物理解释，第 6 节计算 $|a-b|$ 足够小时的融合留数。
+\end{thm}
+这一定理一次只改变一个快度，未断言三个复快度上的联合亚纯性。
+
+\newpage
+\section{两种不同的参考系}
+固定满足式 \eqref{diff} 的快度对，取
+$2\cosh((a-b)/2)<d_0<1+B$。按因果稿第 5 节，以 $d_0$ 确定多项式
+$L$，$W=L(s_+)L(s_-)$。令 $R_j$ 为在第二位置替换一次第 $j=7$ 阶荷的函数，
+以 $q_{j,A}$ 归一。写
+\[
+       c=e^{-a},\quad d=e^{-b},\quad x=\lambda-p,\quad y=\lambda+p.
+\]
+采用因果稿的 $P_j$，令
+\[
+ \begin{aligned}
+   h_+&=(c+x)^jP_j(1/s_+),& h_-&=(d-x)^jP_j(1/s_-),\\
+   U_+&=W(R_j-(h_+-c^j)R_{ba}),&
+   U_-&=W(R_j-(d^j-h_-)R_{ba}).
+ \end{aligned}
+\]
+这正是因果稿引理 4 证明中取等外动量之前的式子。
+第一个消去第一排序中至 $d_0$ 的谱，第二个消去第二排序中至 $d_0$ 的谱。
+两式中的另一排序都有质量间隙 $2$。
+
+\subsection{第一式取左端静止系}
+在此系中，令 $\delta=a-b,\ E=\cosh\delta,\ p_a=\sinh\delta$，
+$k$ 暂记此系坐标。
+跳跃在下列开集为零，
+\[
+        1-\sqrt{4+p^2}<\lambda<\sqrt{d_0^2+(p+p_a)^2}-E.
+\]
+上边在 $p=0$ 处大于一，因为 $d_0^2>2+2E$。
+又 $d_0>E$，因 $E<(1+B)^2/2-1<2.43$，
+且 $\sqrt{2+2E}>E$ 在此区间。
+故可取充分小 $\epsilon_0>0$，中心 $\lambda_0=\epsilon_0$，
+对称开隙的半宽为
+\[
+   r(p)=\min\{\sqrt{4+p^2}-1+\epsilon_0,\
+              \sqrt{d_0^2+(p+p_a)^2}-E-\epsilon_0\}>0,\quad
+              r(0)=1+\epsilon_0 .
+\]
+第二式取右端静止系，按 $k\mapsto-k$ 同时交换两端，
+取 $\lambda_0=-\epsilon_0$，有同样的 $r(0)$。
+
+
+\newpage
+\subsection{同一条延拓路径}
+两个参考系都以原坐标中的
+\[
+                  k=\tau P_\zeta,\qquad 0\le\tau\le1
+\]
+为路径。在各系中只需对 $\zeta$ 分别减去 $b,a$。
+按因果稿第 6 节，辅助资料有
+\[
+ (q-v)^2+\rho^2\ge r(q)^2\quad(q\in\R).
+\]
+取 $q=0$ 得 $v^2+\rho^2\ge (1+\epsilon_0)^2$。
+取 $q=v$ 得 $\rho$ 有严格正下界，另由 $|q|\to\infty$ 得 $|v|$ 有界。
+写各系中快度为 $u+\ii\eta$。当 $\tau>0$ 而核分母虚部为零时，
+$v=\lambda_0\tanh u$，实部至少为
+\[
+         1-\tau^2+2\epsilon_0(1-\tau|\cos\eta|/\cosh u)>0 .
+\]
+同样得到有限次减除后的幂界，对式 \eqref{diff} 内的外快度紧集一致。
+两个参考系的使用无须假设荷的所有高能矩阵元有简单 boost 律。
+对每个固定外快度对，只把给定因果分布的变量作线性 Lorentz 变换，
+谱开隙及因果锥相应变换。两种表示在起点附近的管域中
+用原来同一对 $R_j,R_{ba}$ 分解比较，故接触项相容。
+
+\section{一次消去}
+由
+\[
+ U_--U_+=W(h_++h_--c^7-d^7)R_{ba}
+\]
+恢复壳值。两外快度相等时，因果稿的括号有二阶零点。
+当 $c\ne d$ 时，在 $xy=1$ 上，
+\begin{align*}
+ J(c,d,x)&=\left.\frac{h_++h_--c^7-d^7}{xy-1}\right|_{y=1/x}\\
+ &=7x(c^2-d^2)
+      \left(x^4+(c^2+d^2)x^2+c^4+c^2d^2+d^4\right).
+\end{align*}
+多项式恒等式在 \texttt{f3\_divide.py} 中核对。
+具体地，$h_+$ 是和为 $c+x$、积为 $c(c+x)/(1+cy)$ 的两根的七次幂和，
+$h_-$ 换 $c$ 为 $d$，$x,y$ 同时反号。壳上根为 $c,x$ 和 $d,-x$，
+故分子为零。对 $y$ 求导并除以 $x$ 得上式。
+
+\newpage
+\noindent 作为 $x^2$ 的二次式，括号内的判别式严格负，
+两复根的模均为 $\sqrt{c^4+c^2d^2+d^4}>cd$。
+用反射手征时 $(x,c,d)$ 同时变为 $(1/x,1/c,1/d)$，
+故两种手征不可能同时给零。按因果稿的交叉相乘方法，
+$W(t-1)R_{ba}$ 在整条壳的内点有相容的全纯取值。
+\par 在壳上
+\[
+      s_+=2+2\cosh(\zeta-a),\qquad
+      s_-=2-2\cosh(\zeta-b).
+\]
+$W$ 的零点在带内分别要求 $\re\zeta=a$ 和 $\re\zeta=b$，
+只有一个条件能成立。此时相应的实 $s_\pm$ 严格在 $0,4$ 之间，
+导数也不为零。因此只可能有定理所列的简单极点。
+在开实边外的紧子条带上，去掉有限个极点后所得界对 $\re\zeta$ 至多指数增长。
+这些结论对以式 \eqref{diff} 中外快度为光滑参数的分布也成立。
+在紧参数邻域选固定 $d_0,\epsilon_0$，则因果稿引理 2 的有限半范数界、
+两种中心的波动方程构造和固定阶减除都可在求导后使用。
+若有需要先选随外快度光滑变化的原点延展。
+接触项在最终乘回 $t-1$ 后无贡献。
+
+
+\section{两个实边}
+以 $\alpha$ 为实变量，暂取 $\alpha\ne a,b$ 并避开壳上 $W$ 的有限个零点。
+矩阵元按快度波包的局部分布理解，两个快度按大小排序。
+则
+\begin{align}
+  F(\alpha+\ii0;a,b)&=
+     \begin{cases}
+       \la b|X(0)|a,\alpha;\mathrm{in}\ra,&\alpha>a,\\
+       \la b|X(0)|a,\alpha;\mathrm{out}\ra,&\alpha<a ,
+     \end{cases}\label{bottom}\\
+  F(\alpha+\ii\pi-\ii0;a,b)&=
+     \begin{cases}
+       \la b,\alpha;\mathrm{in}|X(0)|a\ra,&\alpha>b,\\
+       \la b,\alpha;\mathrm{out}|X(0)|a\ra,&\alpha<b .
+     \end{cases}\label{top}
+\end{align}
+这两个公式都把被变换的 $X$ 放在 $(-t_0,-x_0)$，
+因此用推迟变换时，产生额外粒子的时刻为负。
+
+\newpage
+\subsection{两个参考系中切向的相容性}
+先取 $\alpha>\max(a,b)$。在下边界给 $k=P_\alpha$ 的能量加
+$\ii\epsilon$，并在壳切向按 $\alpha\mapsto\alpha+\ii h$ 移动。
+在各系中 $p>0$，$\lambda=V>0$。若 $v\le v_0=\lambda_0 p/V$，
+实边的核分母至少为 $2\epsilon_0+2\lambda_0/V>0$。
+在可能为零的紧部，沿 $h$ 的虚部导数 $2V(v_0-v)$ 严格负。
+对能量正虚偏移，因逆 boost 后方向仍为未来类时，
+而 $(\lambda-\lambda_0,p-v)$ 在零点未来类时，分母虚部导数也严格负。
+\par 上边界取 $k=-P_\alpha$，给能量同样加 $\ii\epsilon$，
+取 $\zeta=\alpha+\ii\pi-\ii h$。
+此时在各系中 $p<0,\lambda=-V$，
+$v_0=\lambda_0 p/\lambda$。若 $v\ge v_0$，
+分母至少为 $2\epsilon_0-2\lambda_0/V>0$。
+可能为零的部分，沿 $h$ 的虚部导数 $2V(v_0-v)$ 严格正，
+能量偏移给相同符号，因分母零点对应过去类时向量。
+当 $\alpha<\min(a,b)$ 时，两个边界均改为能量负虚偏移，取超前分解。
+空间反号或直接代入给相反的两导数符号。
+
+\subsection{第三快度在两者之间}
+若 $\min(a,b)<\alpha<\max(a,b)$，在下边界用 $U_-$ 的右端静止系
+决定推迟或超前，即按 $\alpha-a$ 的符号取值。
+另一项 $U_+$ 此时在实际开隙内。
+事实上沿 $k=\tau P_\alpha$，$0\le\tau\le1$，
+\[
+     (P_a+k)^2\le 2+2\cosh(\alpha-a)< d_0^2 ,
+     \qquad (P_b-k)^2\le(1-\tau)^2.
+\]
+所以沿整条实路径都有开隙。由局部边缘楔拼接及路径唯一性，
+第 2 节的表示在路径终点接到该开隙的同一解析值。
+上边界用 $U_+$ 的左端静止系决定方向，即按 $\alpha-b$ 的符号，
+$U_-$ 此时在实际开隙内，证明相同。
+
+
+\newpage
+\section{壳因子和一只产生算子}
+第 4 节给出了因果稿第 7 节所需的切向偏移。
+沿边界 $J(c,d,x)$ 在允许的实段非零，
+故按同一几乎解析延拓证明，在下边界 $\alpha>a$ 时有
+\[
+ \lim_{\epsilon\downarrow0}(k_\epsilon^2-1)R_{ba}(k_\epsilon)
+         =-2f F(\alpha+\ii0;a,b),\qquad
+         k_\epsilon=(\cosh\alpha+\ii\epsilon,\sinh\alpha).
+\]
+在上边界 $\alpha>b$ 时，实部改为 $-P_\alpha$，
+右端相应改为上边界。其余处按第 4 节用超前变换。
+\par 下边界的第一排序中，只保留在 $P_\alpha$ 转移附近为一、
+在其他真空质量上为零的时空乘子。第二排序不贡献，
+因为 $P_b-P_\alpha$ 严格类空。
+对上边界则只保留第二排序中相应的伴随平滑，
+第一排序不贡献，因为 $P_a-P_\alpha$ 严格类空。
+远离所选频率处用散射稿第 5 节的 $\chi$ 核，只有一次壳因子亦有 $O(\epsilon)$。
+\par 先取支撑于小矩形的波包 $g(\alpha),l(a),u(b)$。
+可给 $X(0)$ 加测试 $H_0$，使其 Fourier 乘子在所需总转移附近为一。
+这在频率局部不改变原值，因为此转移由外动量和 $k$ 确定，
+从而只需使用紧能量波包之间的能量型界。
+下边界的 $\alpha$ 测试取 $g(\alpha)\dd\alpha/(2\pi)$，
+上边界取其共轭。用散射稿的 $C_r$ 写主要项，
+下、上两次推迟取值分别给
+\begin{align*}
+ -2 f\epsilon\int_0^\infty \chi(T)e^{-\epsilon T}
+     \la A,u|X(H_0)\,C_{-T}(g)|A,l\ra \dd T+o(1),\\
+ -2 f\epsilon\int_0^\infty \chi(T)e^{-\epsilon T}
+     \la C_{-T}(g) |A,u\ra,\ X(H_0)|A,l\ra\ra \dd T+o(1).
+\end{align*}
+第二行的内积以 $C_{-T}(g)|A,u\ra$ 为左向量。
+系数来自正频的 $\ii(2\ii\epsilon\cosh\alpha)$
+和负频的 $-\ii(-2\ii\epsilon\cosh\alpha)$，均再除以 $\cosh\alpha$。
+二次误差由散射稿引理 2 控制。
+
+\newpage
+\noindent 由强极限及 Abel 平均得到式 \eqref{bottom}、\eqref{top}
+中的入射公式。用超前分解时，两个壳因子的一阶符号和交换子前的因子同时变号，
+时间换为 $+T$，得到两条出射公式。
+紧支波包的乘积测试稠密，且所得矩阵元只用紧能量之间的型。
+对局部 $X(0)$ 的解释就是上述总转移乘子恒为一的取值。
+\par 若 $\alpha$ 与 $a$ 之差处于弹性区间，
+还可用散射稿的乘子把式 \eqref{bottom} 中入、出矩阵元相互换算；
+上边界对 $\alpha$ 与 $b$ 也有相应等式。
+为避免光滑性问题，这种换算只在 Hilbert 空间波包中进行，
+即先将波函数乘有界散射乘子，再作配对。
+这里不在任意分布上乘可测函数。
+
+
+\section{邻近外快度时的融合留数}
+采用阈下稿的 $M_m,g_m,u_m$。在 $|a-b|$ 足够小而非零时，
+下式在 $s_\pm$ 作局部坐标成立，
+\begin{align}
+ \operatorname{Res}_{s_+=m^2}F
+   &= f^{-1}\la M_m(b-a+\ii u_m/2),g_m\ra ,
+       &&\zeta=a+\ii u_m,\label{plus}\\
+ \operatorname{Res}_{s_-=m^2}F
+   &= f^{-1}\la g_m,M_m(a-b+\ii u_m/2)\ra ,
+       &&\zeta=b+\ii(\pi-u_m).\label{minus}
+\end{align}
+第一项共轭线性。这里的 $u_m$ 满足 $m=2\cos(u_m/2)$。
+\begin{proof}
+对第一式选右端静止系，在 $s_+=m^2$ 上使用中间态快度 $\eta$，
+\[
+       k=(m\cosh\eta-1,m\sinh\eta),\qquad
+       t=1+m^2-2m\cosh\eta .
+\]
+初始 $\eta$ 取实且靠近零。实际两外态的快度是 $0,b-a$。
+先取固定小非零实 $\eta$ 和一个小开段，再令 $|b-a|$ 充分小，
+保证另一排序的中间动量平方严格小于一且不为零，
+同阈下稿第 4 节。两个外端的矩阵元均在该稿第 3 节的正则实段。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{留数公式的证明续。}
+因此按同一谱分解，$R_{ba}$ 对 $s_+$ 的留数为
+\[
+         -2\la M_m(b-a-\eta),M_m(-\eta)\ra .
+\]
+在带乘子 $W$ 的等式中，左边用
+$\left[(t-1)W R_{ba}\right]_{s_+=m^2}$，
+右边须再乘 $L'(m^2)L(s_-)(t-1)$。沿复路径把左向量改为
+$M_m(b-a-\bar\eta)$。
+\par 为检查延拓，先在 $a=b$ 比较两个 $U$ 核的分母。
+对 $\eta$ 从零到 $\ii u_m/2$，$p$ 纯虚，$\lambda$ 实，
+沿 $k$ 从零至本身的实倍数段有 $t\le1,\ |\lambda|\le1$。
+两中心的核分母实部由
+\[
+      1-t+2\epsilon_0(1-|\lambda|)
+\]
+控制为严格正，因 $t=1$ 只在末点，此处 $|\lambda|<1$。
+对固定 $m$ 由紧性保有余量，可连到上述初始实开段。
+故外快度稍微分开时，两个参考系仍有同一全纯邻域，
+沿 $\eta$ 所得的函数与第 2 节沿等比路径所得的函数一致。
+清分母后的商恒等式给亚纯延拓。
+在 $s_+=m^2$ 上作限制时还要排除整条曲线都落在商的零分母中。
+因终点处 $c\ne d$，第 3 节至少一套手征的商分母非零，
+故总可用该套作亚纯限制。
+\par 右边两个单壳矩阵元可按阈下稿的路径延拓，
+末点附近各只需去掉一个简单因子。外快度不同，
+左向量在末点不取极点，右向量乘 $t-1$ 后趋于 $g_m$。
+此时 $s_-$ 非实，约去非零因子，得到式 \eqref{plus}。
+对第二式在左端静止系取 $P_b-k=mP_\eta$，
+$\eta$ 到达 $-\ii u_m/2$。起始第二排序的符号来自
+$-1/(\lambda'-\lambda)$，$\lambda'=1-\sqrt{m^2+p^2}$，
+乘 $s_--m^2$ 后仍是 $-2$ 乘两矩阵元内积。
+左向量乘 $\bar t-1$ 后趋于 $g_m$，右向量给出式 \eqref{minus}。
+\hfill$\square$
+
+
+\section{两外快度重合的系数}
+由因果稿的二阶消去和这里的一阶消去，还能比较 $F$ 与实际散射振幅。
+取 $a=0$，$b\to0$，则在带内局部亚纯意义下有
+\begin{equation}\label{kin}
+             \lim_{b\to0} b F(\zeta;0,b)=\ii f\,(S(\zeta)-1) .
+\end{equation}
+即在避开有限个壳位置的每个紧集上一致收敛，
+在极点附近也可先乘相应消去因子再取一致极限。
+\begin{proof}
+在两个外快度上始终使用因果稿的减项核，
+在 $b\ne0$ 的开集上它就是本稿的核。
+由该稿引理 2，减项后分别光滑，故 $U_\pm$ 及其壳值可取极限。
+更具体地，可固定 $d_0=5/2$ 和充分小的 $\epsilon_0$，
+两个参考系都趋于原静止系，因果资料以分布方式连续变化。
+在非实壳的紧子集有共同的分母余量及远端减除界，
+极限恰用同一中心。由开隙中的唯一性也不依赖中心的具体选择。
+\par 写 $x=e^{-\zeta}$。第 3 节的商分母满足
+\[
+ \lim_{b\to0} J(1,e^{-b},x)/b=14 x(x^4+2x^2+3).
+\]
+而因果稿式 (6.1) 的二阶商是
+$-14x^2(x^4+2x^2+3)/(x^2-1)$。
+两式之比为 $1/(2\sinh\zeta)$，这里用二阶商除以一阶商的极限。
+在多项式的零点处用另一手征，其商与第一套在重叠处相同。
+因此由 $F$ 的定义，
+\[
+      \lim_{b\to0} b F(\zeta;0,b)
+          =-\frac{\mathcal T(\cosh\zeta)}{4 f\sinh\zeta}
+          =\ii f(S(\zeta)-1).
+\]
+这还核对了两种壳极限中产生算子的常数。
+\end{proof}
+\par 本文并未把式 \eqref{kin} 当作多个变量复延拓的已知递推式。
+尚缺在不同外腿选择间进行联合延拓并比较多次留数的论证，
+也没有从单变量公式推出完整散射融合关系或更高磁化原子。
+\end{document}
+
+

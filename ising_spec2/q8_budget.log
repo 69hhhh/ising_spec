@@ -1,0 +1,5 @@
+pressure constant [13.86263000 +/- 1.44e-9]
+Gram tail, coefficient and summed error [1.400520202e-5 +/- 4.20e-15] [4.110400000e-11 +/- 3e-25] [2.628744715e-5 +/- 1.81e-15]
+coercivity [0.10310926880 +/- 1.11e-12]
+linear bound [0.02116002777 +/- 4.41e-12]
+uniform cylinder bound [0.01149490196 +/- 7.85e-13]

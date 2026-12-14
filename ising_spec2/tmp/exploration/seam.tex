@@ -1,0 +1,631 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖局部逼近稿及早前的圆柱结果，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}圆柱低能曲线与平面质量重数}\par
+\vspace{4pt}{\large 交换两份圆柱上的一段接边，比较同一配分函数的两个传播方向}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+\newcommand{\SSS}{\mathcal S}
+\section{两个计数}
+恢复有量纲单位，$A$ 为第一质量，$L=2^j w$，$w=2\pi$。
+记 $c_i$ 为 \texttt{spectrum.tex}（主稿）第 6 节的完整圆柱低能曲线的质量，
+按重数计。记 $m_i$ 为平面物理空间中小于 $2A$ 的全部质量原子，
+按内部空间维数计。后者采用 \texttt{below3.tex}（分解稿），
+也可只用该文所引用的单通道结论。
+\begin{thm}\label{main}
+在上述稿件及本文所用输入下，在开区间 $(0,2A)$ 内按重数有
+\[
+                            \{c_i\}=\{m_i\}.
+\]
+\end{thm}
+从已有结果容易得到从右到左的计数不等式。
+反向需要排除在热迹中出现、却与每个固定局部测试渐近正交的额外曲线。
+本稿用 \texttt{noise.tex}（局部稿）处理这个问题。
+所比的是全部局部磁化乘积生成的 Hilbert 空间，
+没有断言单个磁化场对每个 $m_i$ 的投影均非零。
+\par 具体地，记 $e_m(p)=\sqrt{m^2+p^2}$，对 $f\in C_c^\infty((0,2A))$ 写
+\[
+         I_c(f)=\sum_i\int_\R f(e_{c_i}(p))\frac{\dd p}{2\pi},
+    \qquad I_m(f)=\sum_i\int_\R f(e_{m_i}(p))\frac{\dd p}{2\pi}.
+\]
+将证明 $I_c=I_m$。局部有限性下，逐次在最小的不同质量上方取非负小窗
+即能区分这两种计数，因而这就足够。
+
+\newpage
+\subsection{输入与极限顺序}
+用相邻目录 \texttt{ising\_spec/ising\_mass.tex}（格点稿）的有场正方格模型，
+$h>0$ 固定，格距 $a$。沿用主稿及 \texttt{trace3.tex}（计数稿）的下列结论。
+\begin{enumerate}
+\item 格点稿的缓冲比较及分歧簇一臂概率上界。
+后者在格距充分小时对半径 $1$ 到 $d$ 给 $C(1+d)e^{-cd}$，
+两种颜色都成立。
+\item 固定圆周的完整真空归零热迹与真空压力的格距极限，
+及局部有界光滑源的收敛。将圆周按格点取整；
+以下用到的长宽在取格距极限时一律固定。
+\item 设 $H_L$ 真空归零，$R_L(t)=\tr e^{-tH_L}$，
+$F(L)$ 是真空对数配分函数每单位传播长度扣去体项后的值。
+对一切充分大的实数 $L,t$，有
+\[
+           |F(L)|\le C e^{-cL},\quad 0\le\log R_L(t)\le C L e^{-ct},
+\]
+且完整谱隙对充分大的圆周有一致正下界，极限下界至少是 $A$。
+主稿的逐动量公式给
+$\tr f(H_L)=L I_c(f)+O_f(L^{-\infty})$，此处 $L$ 为二倍序列。
+\item 在平面正能量小于 $2A$ 的带中，平移表示为相应的单粒子直和。
+各紧子带上可用分解稿第 2 节的有界盘及光滑能动量乘子构造第 \ref{basis} 节的列。
+\end{enumerate}
+下文对格点上的若干新矩阵不要求已有连续极限。
+先固定可数的几何参数及测试，用共同子列取极限。
+格点论证中的一致常数在各固定参数上只须对充分小的格距成立。
+带任意幂下降的界记成 $O(L^{-\infty})$，其含义为每个固定 $k$
+都可用 $C_k L^{-k}$ 控制。
+
+\newpage
+\section{两份之间的接边和两个端点}\label{twist}
+在同一格图上放两份独立系统，每条边 $e$ 指定 $\varepsilon_e=\pm1$。
+正号按原图接，负号表示该边两端交叉接到另一副本。所有格点场保持原值。
+在任一点交换两份自旋使该点每条边变号，配分函数不变。
+\begin{lem}\label{flux}
+新旧配分函数之比等于旧模型两份中以下事件的概率：
+每个差异开边闭路上的 $\varepsilon$ 乘积为正。
+\end{lem}
+\begin{proof}
+按局部稿第 4 节，给定两份不同号的点集 $D$。
+一致点系统不变，跨界边上两份相消，$D$ 内零场，
+其边因子为
+\[
+ e^{2\beta_c\varepsilon_e d_xd_y}
+    =e^{2\beta_c}\big[1-p+p\,{\bf1}_{d_x=\varepsilon_e d_y}\big],
+ \qquad p=1-e^{-4\beta_c}.
+\]
+将选了指标的边称为开边。对差异自旋求和，
+每个连通分量贡献二或零，取决于沿路的赋值能否相容。
+原来全部贡献二。再对 $D$ 求和即得结论。
+\end{proof}
+把一个小方格四边之积为负的面称作端点。
+只在同一行与下一行之间，对一段连续的竖边交叉接线，
+则有两个端点。交叉接在补段上也有相同的端点。
+在环面上这两种选择可有不同的绕行号，引理 \ref{flux} 对两者都成立。
+\par 下文将用单端点的一个格距因子。取充分大的固定整数 $d$，
+在平面上令
+\[
+  z_a=\Prob(\text{以给定面为中心，半径 $d$ 的方框内无围住该面的简单差异开回路}).
+\]
+中心取面心，转动及格平移不改变此数。只需 $z_a>0$，无须估计其消失阶。
+
+\newpage
+\subsection{一致上界}
+若 $k$ 个端点两两至少相隔 $10d$，两个周期也大于 $10d$，
+则引理 \ref{flux} 的配分函数比至多为
+\begin{equation}\label{upper}
+                              (C z_a)^k .
+\end{equation}
+因为每个上述局部回路都会带一个负号，故必须同时没有这些回路。
+对每个方框在半径 $2d$ 作缓冲比较，
+给定其它框内自旋及辅助随机数后，该框事件的条件概率仍至多为 $C z_a$。
+逐个计算即可。允许另有任意全局绕行号。
+\subsection{一段长接边的下界}
+在平面上沿长度 $R>10d$ 的一条直段交叉接边，用 $D_{a,R}$
+表示被改边的 Boltzmann 因子之比的乘积。则
+\begin{equation}\label{lower}
+                     c z_a^2\le \E D_{a,R}\le C z_a^2 .
+\end{equation}
+上界同前。为证下界，差异开边在两份相同正场的系统中仍有正关联。
+确实局部稿第 5 节的点集权重改为
+$Z_0(D)Z_{2h_a}(D^c)$，$h_a$ 是每格的正场。
+场非负时 Griffiths 两不等式给出同一格条件，补集上的诱导子图
+可在全图上以同样的场补孤立点。再用 $D$ 上的条件自由 FK。
+\par 给定一个端点，围住它但伸出 $B_d$ 的简单开回路，
+若其最大半径在 $[j,2j]$，直径至少为 $j$。
+用 $O(j^2)$ 个单位框覆盖 $B_{2j}$，格点稿的一臂界使概率至多
+$C(1+j)^3e^{-c'j}$。取 $j=2^l d$ 求和，
+固定 $d$ 使两个端点处这类事件的并的概率小于 $1/2$。
+没有这种大回路和两个小框中均无回路都是递减事件，
+交集概率至少为 $z_a^2/2$。此时没有负号闭路，因任一负号闭路
+分解后有一条简单回路分开两个端点。
+引理 \ref{flux} 可由自由大框取极限，固定格距的无穷路径已被一臂界排除。
+
+\newpage
+\section{竖向传递和一致算子界}
+取空间周长 $L\ge 8R$，$R>10d$。所有长度先以最近格点实现，
+整数倍关系在格点上取成精确关系。用 $H=H_{a,L}$ 表示格点单份真空
+归零 Hamiltonian，$\Omega$ 为单位真空。记
+\[
+       H_2=H\otimes1+1\otimes H,\qquad
+       P(\xi\otimes\eta)=\eta\otimes\xi .
+\]
+令 $W_R$ 是对长 $R$ 的一段竖边作交换的一步时间传递，
+沿用普通一步传递中两端各一半行内权重，并除以两份真空一步因子。
+它自伴且与 $P$ 对易。记
+\[
+                 S_R=z_a^{-2}e^{aH_2/2} W_R e^{aH_2/2},
+       \qquad C_{L,R}=\la\Omega\otimes\Omega,S_R\Omega\otimes\Omega\ra .
+\]
+$S_R$ 只在格点上定义，矩阵元把交换位置放到该步的中点。
+由式 \eqref{lower} 和整段外的固定比例缓冲比较，
+\begin{equation}\label{cbd}
+                    0<c\le C_{L,R}\le C.
+\end{equation}
+确实 $C_{L,R}=z_a^{-2}\E_{L}^{\otimes2}D_{a,R}$，
+期望在两条无限长圆柱上取。比较的常数与 $R$ 无关。
+\begin{lem}\label{op}
+取固定 $u>10d$，有
+\[
+               \|e^{-uH_2} S_R e^{-uH_2}\|\le C .
+\]
+\end{lem}
+\begin{proof}
+先把 $u$ 调到格点，使 $2u$ 为步长的整数倍。
+自伴矩阵的 $2n$ 次幂取迹，在竖周期 $4nu$ 上出现 $2n$ 条交换段，
+端点数为 $4n$。由式 \eqref{upper}，
+该迹至多 $C^{4n}(\tr e^{-4nuH})^2$。
+取 $2n$ 次方根再令 $n\to\infty$ 即得。
+任意稍大的热时间仍有此界，故向下取整即可。
+\end{proof}
+
+\newpage
+\subsection{要取的谱分布}
+在两份的共同时间上定义实符号测度
+\[
+            \mu_{L,R}(g)=\tr\big[g(H_2)P S_R\big].
+\]
+取迹只需对角元。若 $H$ 的本征向量为 $v_i$，本征值 $E_i$，
+可用 $v_i\otimes v_j$ 作基。引理 \ref{op} 给出
+\begin{equation}\label{tv}
+     \int e^{-tE}|\mu_{L,R}|(\dd E)
+                      \le C(\tr e^{-(t-2u)H})^2,\qquad t>2u.
+\end{equation}
+定义从一份到另一份的矩阵
+\[
+       \la v,B_{L,R} w\ra=
+             \la v\otimes\Omega,S_R(\Omega\otimes w)\ra,\qquad
+       b_{L,R}(f)=\tr f(H)B_{L,R}.
+\]
+$B_{L,R}$ 自伴，$e^{-uH}B_{L,R}e^{-uH}$ 的范数亦有一致上界。
+若 $f$ 紧支于 $(0,2A)$，在充分大的 $L$ 上取格距充分小，
+\begin{equation}\label{twice}
+                  \mu_{L,R}(f)=2 b_{L,R}(f).
+\end{equation}
+这是因为两份同时非真空已超出支撑。两种单侧真空的项相同，
+真空项为 $C_{L,R}$ 乘 $f(0)=0$。
+\par 对可数几何族，在 $a\to0$ 时把各 $\mu_{L,R}$ 及 $C_{L,R}$
+按子列取极限。对测度先在固定紧盒上用式 \eqref{tv} 及热迹收敛，
+再用略短时间的同一界取得所有 $t>2u$ 的 Laplace 值收敛。
+仍沿用原符号，算子本身不需要取极限。单份的完整计数测度记作 $Z_L$，
+$Z_L^{[2]}$ 是 $E\mapsto 2E$ 下的推前。
+因此 $\int e^{-tE} Z_L(\dd E)=R_L(t)$。
+
+\newpage
+\section{横向传递}\label{hor}
+现在取 $t$ 为竖向周期，记
+\[
+          U_{L,R}(t)=\int e^{-tE}\mu_{L,R}(\dd E).
+\]
+格点上 $P$ 把整行再换一次，故实际是长 $L-R$ 的补段交换。
+横向看，在 $R$ 段上每一列由两个独立的 $t$ 圆周组成，
+在 $L-R$ 段上每一列由一个 $2t$ 圆周组成。
+先给出常数也正确的横向分解。
+\subsection{换列处的矩阵}
+在共用的 $2t/a$ 个自旋上，令 $D_i$ 为两种列内权重对角阵，
+$i=0$ 对应两个圆周，$i=1$ 对应长圆周。
+列间权重 $K$ 在两类中相同且正定。
+在配分函数的循环乘积中用
+\[
+                          T_i=K^{1/2} D_i K^{1/2}.
+\]
+因此恰有 $\tr(T_0^{R/a}T_1^{(L-R)/a})$，
+没有额外的接缝常数。每个 $T_i$ 与该种列的标准传递
+$D_i^{1/2} K D_i^{1/2}$ 有相同谱。将两者的真空值分别提出，
+用两正交本征基间的内积平方展开剩下的迹，得
+\begin{align}
+  U_{L,R}(t)
+     &=e^{\,2R F(t)+(L-R)F(2t)-2t F(L)}J_{R,L-R}(t),\label{x}\\
+  J_{r,l}(t)&=z_a^{-2}\sum_{i,j}
+       e^{-r\lambda_i-l\nu_j}
+       |\la u_i,v_j\ra|^2 .\label{J}
+\end{align}
+这里在格点上 $F$ 取相应未取极限的每长真空对数扣体项，
+$\lambda_i,\nu_j$ 是两种列的归零能量。体项在式 \eqref{x} 中相消。
+式 \eqref{J} 的极限由左端定义；同一个 $t$ 的本征基与 $r,l$ 无关。
+$t$ 可按所需取整，指数中的 $t$ 同步取整。
+
+\newpage
+\subsection{只保留横向两个真空}
+设比较尺度为 $D$，$r,l$ 介于 $c_0D$ 与 $C_0D$ 之间，
+且 $\eta\sqrt D\le t\le 2\sqrt D$，其中 $\eta>0$ 固定。
+格点的横向真空项记 $j_0(t)=z_a^{-2}|\la u_0,v_0\ra|^2$。
+两种横向非真空能量的统一下界给
+\begin{equation}\label{err}
+       0\le J_{r,l}-j_0(t)\le e^{-cD}J_{r/2,l/2}.
+\end{equation}
+半长可以分别向下取整。
+用式 \eqref{upper} 控制右侧，因半长几何仍是两个端点。
+其未除 $z_a^2$ 的配分函数比至多为 $C z_a^2$，
+所比的普通两份环面在竖向真空归零后给 $R_{(r+l)/2}(t)^2$。
+由热迹及压力界，这在格距极限中有一致界，
+式 \eqref{x} 的指数因子及其倒数也一致有界。
+故在极限中，不同长度所用的 $J$ 均相差 $O(e^{-cD})$，
+这里是绝对误差。无须先证明 $j_0(t)$ 的下界。
+\par 对固定 $R$ 比 $L$ 和 $2L$，$L\ge8R$，
+只保留长圆周一侧的真空。只需把式 \eqref{err} 改为
+\[
+ 0\le J_{R,l}-z_a^{-2}\sum_i e^{-R\lambda_i}|\la u_i,v_0\ra|^2
+                    \le e^{-cL}J_{R,l/2},\qquad l=L-R,\ 2L-R .
+\]
+此时 $\eta\sqrt L\le t\le 2\sqrt L$，
+仍有同一上界，因为 $R>10d$。
+\subsection{两个热迹比较}
+用单份换轴
+$R_M(t)=e^{M F(t)-t F(M)}R_t(M)$。
+第一种比较，固定 $L=16R$，$D=R$，得到
+\begin{equation}\label{first}
+         U_{L,2R}(t)R_R(2t)
+                = U_{L,R}(t) R_R(t)^2+O(e^{-cR}).
+\end{equation}
+两边的体项完全相同，$R_{2t}(R)$ 及 $R_t(R)$ 离一仅有指数误差。
+
+\newpage
+第二种比较，固定 $R$ 而 $L\ge8R$，$D=L$，得到
+\begin{equation}\label{second}
+    U_{2L,R}(t) R_L(2t)= U_{L,R}(t)R_{2L}(2t)+O(e^{-cL}).
+\end{equation}
+这里额外乘的两个迹恰补齐 $(L-R)F(2t)$ 及竖向真空项的差。
+式 \eqref{second} 的常数对 $10d<R\le L/8$ 一致。
+\section{还原能量区间}\label{recover}
+以上等式均是关于能量测度卷积的等式。
+\begin{lem}\label{test}
+用 $*$ 表示卷积。对任意固定紧支光滑能量测试，式
+\begin{align*}
+       \mu_{L,2R}* Z_R^{[2]} &\simeq \mu_{L,R}*Z_R*Z_R,&&L=16R,\\
+       \mu_{2L,R}* Z_L^{[2]} &\simeq \mu_{L,R}* Z_{2L}^{[2]},&&L\ge8R
+\end{align*}
+的测试误差分别为 $O(R^{-\infty})$ 与 $O(L^{-\infty})$。
+\end{lem}
+\begin{proof}
+按计数稿第 4 节的 Bernstein 逼近，这里给出所需的增长界。
+以 $D$ 记对应的大尺度，$\tau$ 是两边之差。
+用式 \eqref{tv} 及热迹界，取 $t=C_0\log D$，$C_0$ 足够大，
+得 $\int e^{-tE}|\tau|(\dd E)\le C$。
+故在每个固定盒 $[0,K]$ 上总变差至多为 $C D^{C_0K}$。
+\par 写 $x=e^{-E}$，测试为 $g(x)$，在零附近恒零。
+取 $n=\lfloor\sqrt D\rfloor$，以
+$I-(I-\mathcal B_n)^k$ 逼近，$\mathcal B_n$ 为次数 $n$ 的 Bernstein 算子。
+固定 $k$ 时误差 $O_{g,k}(n^{-k})$，
+使用 $\|(I-\mathcal B_n)g\|_{C^j}\le C_j n^{-1}\|g\|_{C^{j+2}}$
+的逐次应用。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{test} 的证明续。}
+再乘 $\Prob({\rm Bin}(n,x)\ge\lceil 2\eta n\rceil)$，
+其中 $\eta$ 充分小使支撑在 $x>4\eta$。
+乘积的误差阶不变，且只含次数 $\eta\sqrt D$ 到 $2\sqrt D$ 的幂，
+系数绝对和至多 $C_k 3^{2n}$。
+于是在整个半轴测试多项式的误差至多 $C_k3^{2n}e^{-cD}$。
+高于 $K$ 的部分若需去掉，另用
+\[
+             C C_k3^{2n} e^{-(\eta\sqrt D-C_0\log D)K}.
+\]
+先固定足够大的 $K$，再提高 $k$ 来吸收盒上变差，得证。\hfill$\square$
+\subsection{单侧真空系数}
+取一个只在真空非零且在那里为一的低能测试，以及最初的
+$f\in C_c^\infty((0,2A))$。在全部充分大圆周上，两个正能量相加
+或正能量加倍均已高于这两个支撑。因此第一式给
+\begin{align}
+ C_{16R,2R}&=C_{16R,R}+O(R^{-\infty}),\notag\\
+ b_{16R,2R}(f)&=b_{16R,R}(f)+C_{16R,R}\tr f(H_R)
+                                    +O(R^{-\infty}).\label{diff}
+\end{align}
+第二式给
+\[
+       C_{2L,R}=C_{L,R}+O(L^{-\infty}),\qquad
+       b_{2L,R}(f)=b_{L,R}(f)+O(L^{-\infty}).
+\]
+按二倍序列取 $L\to\infty$，得到 $C_R,b_R(f)$，
+且代换回式 \eqref{diff} 仍有任意幂下降误差。
+由于 $C_R$ 在两个固定正数之间，$C_{2R}-C_R=O(R^{-\infty})$，
+故 $C_R\to C_\infty>0$ 也有任意幂精度。
+将主稿的曲线计数代入，沿 $R=2^j w$ 求和即得
+\begin{equation}\label{half}
+                        \lim_{R\to\infty}\frac{b_R(f)}{R C_R}= I_c(f).
+\end{equation}
+到此尚未用到局部稿的有限表定理。
+
+\newpage
+\section{固定段长时的迹}\label{trace}
+现在依次固定 $R$，让 $a\to0$ 再 $L\to\infty$。
+本节的界可以任意依赖 $R$，从而各大框都能放入圆柱。
+设 $T=T_R$ 是比 $R$ 大得多的固定长度，例如 $100R+10u$。
+考虑
+\begin{equation}\label{BT}
+                      B_{L,R}^{T}=e^{-T H}B_{L,R}e^{-T H}.
+\end{equation}
+格点两侧截面均按交换步中点量时间，取到最近的行，
+即 $T$ 可作 $O(a)$ 调整。
+\begin{lem}\label{nuclear}
+对每个固定 $R$，在上述迭代极限中矩阵 \eqref{BT} 有一致迹范数界。
+给定任意精度，可以在迹范数中用有限个局部有界磁化测试所给向量的
+秩一算子之和逼近它。所用测试可先固定，系数绝对和有仅依赖 $R$ 的界。
+\end{lem}
+\begin{proof}
+把单份格点行空间写成平稳分布的 $L^2$，真空是常函数一。
+用独立两份、未换边的无限长圆柱概率。令 $I$ 包含所有被改边的端点，
+长度 $R$ 的段中点移到原点，$I\subset B_R$。
+以 $\alpha,\beta$ 表示两份各自限制到 $I$ 的构形。
+$d(\alpha,\beta)>0$ 为上文 $D_{a,R}$ 的值。
+由传递定义，对任意格点行函数 $v,w$，
+\begin{equation}\label{bil}
+  \la v,B_{L,R}^{T} w\ra
+    =z_a^{-2}\E\big[d(\alpha,\beta)\overline{v(\sigma_{+T})}w(\tau_{-T})\big].
+\end{equation}
+$\sigma,\tau$ 是两份，独立性只在未乘 $d$ 的概率下使用。
+正因两端各有一份真空，此式才是普通概率下的配对。
+令 $u_\alpha^+$ 为条件于 $\alpha$ 的 $+T$ 行分布对平稳分布的密度，
+$u_\beta^-$ 类似。于是
+\[
+            B_{L,R}^{T}=\sum_{\alpha,\beta}
+             z_a^{-2}d(\alpha,\beta)\Prob(\alpha)\Prob(\beta)
+                         |u_\alpha^+\ra\la u_\beta^-|.
+\]
+系数非负且和为 $C_{L,R}$。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{nuclear} 的证明续。}
+在 $B_{3R}$ 的边界一层记自旋为 $b$。令
+\[
+        G_\alpha(b)=\Prob(\sigma_I=\alpha\mid b)/\Prob(\sigma_I=\alpha).
+\]
+缓冲比较给 $0\le G_\alpha\le C$，对一切 $\alpha$ 同时成立。
+由给定边界后的条件独立性，
+$u_\alpha^+$ 恰是 $G_\alpha$ 对 $+T$ 行的条件期望。
+这也解释了为什么原来的正比值虽可很大，两个向量仍有固定的范数界。
+故迹范数至多 $C^2 C_{L,R}$。
+\par 用局部稿定理 1，在 $B_{4R},B_{6R},B_{8R}$ 上给这些 $G_\alpha$
+取同一有限表，令 $G_\alpha-J_\alpha=E_\alpha$。
+在 $+T$ 行作时间反射 $\theta$，由上下两半的条件独立性，
+\[
+       \|\E[E_\alpha\mid\sigma_{+T}]\|_2^2
+                       =\E[\overline{\theta E_\alpha}E_\alpha].
+\]
+右端另一因子有界且支撑在 $B_{8R}$ 外，故可任意一致小。
+另一行的密度也如此。有限表的行向量均由测试与截面间的真空传递给出。
+用 $\||v\ra\la w|\|_1=\|v\|\|w\|$，即得引理。\hfill$\square$
+\par 要点是逼近在展开秩一项以前只需对一个条件密度作。
+若直接把 $d(\alpha,\beta)$ 在两个盘上作弱逼近，
+通常并不能从逐个矩阵元逼近推出迹的逼近。
+
+\subsection{取到平面上的算子}
+记平面 Hamiltonian 为 $\PH$。
+把表中测试在平面按同一截面取向量。
+每两个这样的向量在恒等算子下及在任意光滑紧支能量函数下的配对，
+都有从圆柱趋于平面的极限。
+确实它们与行截面有正距离，固定的额外正时间只用真空的欧氏源收敛。
+用 $e^{-E}$ 的多项式一致逼近紧支函数，再用向量范数界即可。
+对应空间平移也可保留。格点极限在每个固定圆周按计数稿的有界源重建。
+
+\newpage
+取一列精度降到零，将各有限表中相同的秩一项合并。
+对所有系数先沿共同格距子列、再沿共同周长子列取极限。
+所得有限秩算子在平面上是迹范数 Cauchy 列。
+事实上两个逼近之差的迹范数只依赖各有限个向量的 Gram 矩阵和系数，
+可把两个合成映射分别写成部分等距乘 Gram 正平方根，
+在有限维中连续取极限。因此极限记作 $B_R^T$，且
+\begin{equation}\label{traceinf}
+                   b_R(f)=\tr\big[(e^{2T E}f(E))(\PH) B_R^T\big] .
+\end{equation}
+这里 $e^{2T E}f(E)$ 虽可很大，却是固定的有界紧支函数。
+$T$ 的格点调整不影响取极限，且左端按第 5 节已固定。
+同一论证允许在固定的有界局部向量上取矩阵元。
+
+\section{固定阻尼及离端点的估计}\label{fixed}
+为使 $R$ 继续增大，需把光滑能量乘子移回固定阻尼处。
+由引理 \ref{op}，$e^{-uH} B_{L,R}e^{-uH}$ 有一致算子界。
+在任一可数稠密族的有界盘向量上逐项取极限，
+再由界延拓，得到平面有界算子 $K_R$，$\|K_R\|\le C$。
+盘向量指在截面一侧留有正距离的欧氏真空向量，
+也允许盘的反射共轭和固定平移。
+额外的非负热时间可取一套稠密参数，再由正时间的范数连续性补齐。
+故第 \ref{trace} 节的算子满足
+\begin{equation}\label{K}
+                    B_R^T=e^{-(T-u)\PH} K_R e^{-(T-u)\PH}.
+\end{equation}
+验证时只须在两端取有界盘再各传播 $T-u$，
+由上一页的矩阵元极限及原格点恒等式，左右两边在稠密族配对相同。
+这一步不声称 $K_R$ 自身有与 $R$ 无关的迹范数界。
+
+\newpage
+\subsection{有场平面中的局部比较}
+若一方框 $B_{2D}$ 内模型与普通有场正方格相同，
+框外可任意连接，则在 $B_{D/2}$ 内观测模至多一的函数，
+其与平面期望之差至多为 $C e^{-c D}$，$D$ 充分大。
+允许两张互不相交的这样方框，所比较的是两份独立平面。
+\par 事实上，取 $B_D$ 的边界层，外部条件改变它的边缘律，
+相对平面的密度 $g$ 由缓冲比较有统一上界。
+两框情形相对积律的密度也如此，逐框比较即可。
+给定边界层，内部条件律相同，故差为平面上该观测与 $g$ 的协方差。
+由格点稿的翻簇公式，只需估计差异簇从 $B_{D/2}$ 走到边界层的概率。
+用 $O(D^2)$ 个单位框和该稿的一臂估计，连同颜色互换，得到所需界。
+在积律上也可同时复制两框，分别翻号，概率上界相加。
+\par 这里的外部可包含交换接边。
+若一方框内只出现完整的交换横线，则在横线一侧重新标号，
+便得到两张普通方框。若不出现交换，保持原标号。
+这些重新标号只改变所测试的观测在哪一份上，背景场不变。
+\subsection{两个局部向量}
+把交换区间置于空间坐标 $[0,R]$。
+$v_x,w_x$ 是中心在位置 $x$ 的有界盘在各自截面给出的平面向量，
+正时间间隙及盘大小均固定，盘的上确界有界。
+记 $d_x=\dist(x,\{0,R\})$。当 $d_x$ 充分大，
+允许两中心作不超过 $d_x/16$ 的位移，下式中 $v,w$ 代表包括位移后的向量。
+对 $0\le t,t'\le d_x/16$ 有
+\begin{align}
+ &C_R^{-1}\la v,e^{-t\PH}K_R e^{-t'\PH}w\ra\notag\\
+ &\qquad =
+ \begin{cases}
+       \la v,e^{-(2u+t+t')\PH} w\ra,&0<x<R,\\
+       \la v,\Omega\ra\la\Omega,w\ra,&x\notin[0,R]
+ \end{cases}
+                         +O(e^{-c d_x}).\label{localmat}
+\end{align}
+
+\newpage
+\noindent\textbf{式 \eqref{localmat} 的说明。}
+在格点矩阵元中，上方第一份有反射的盘，下方第二份有普通盘。
+其余外端全为真空。除以 $C_{L,R}$ 后正好是按 $D_{a,R}$ 改过接边的期望，
+上方盘与下方盘的额外总时间为 $2u+t+t'$。
+在横向距两端点 $d_x$ 的位置，取以交换时刻为中心、半边长 $d_x/2$ 的方框。
+对大 $d_x$，盘都在其四分之一范围内。
+如果位置在区间内部，沿线换号后两盘属于同一张普通平面，
+因而给出第一种两盘期望；外部则属于两张平面。
+用上页的局部比较，对 $L$ 充分大时一致，
+再依次取极限就得到式 \eqref{localmat}。
+在每个固定位置、时间和位移上先取极限，右端误差界不变。
+只用可数多个格平移和时间参数时，可在构造 $K_R$ 时一并选入。
+\par 一个细节是 $B_{D/2}$ 与 $B_{2D}$ 的比例。
+在上面取 $D=d_x/4$ 时，容许内框半边长 $d_x/8$，
+所以 $d_x/16$ 的时间和位移加上各固定长度仍能放下。
+\section{平面的一粒子列}\label{basis}
+固定常数 $v<2A$ 使 $\supp f\subset(0,v)$。
+取小格距 $\ell>0$，使 $\pi/\ell>2A$。
+令 $\alpha$ 遍历低于 $v$ 的物理原子的正交内部方向，质量为 $m_\alpha$。
+在 $\dd\mu(p)=\ell\dd p/(2\pi)$ 下选列 $Y^\alpha_j$，$j\in\Z$，
+只在指定方向有值
+\[
+                 \chi_\alpha(p)e^{\ii j\ell p},\qquad
+      \chi_\alpha\in C_c^\infty((-\pi/\ell,\pi/\ell)).
+\]
+$\chi_\alpha$ 在 $e_{m_\alpha}\in\supp f$ 时为一，且只支撑在能量低于 $v$ 处。
+由 Fourier 级数的 Parseval 公式，
+$\sum_{\alpha,j}|Y^\alpha_j\ra\la Y^\alpha_j|$
+强收敛为有界算子，乘 $f(\PH)$ 后给 $f(\PH)$。
+
+\newpage
+\subsection{用盘表示和改变乘子}
+具体采用分解稿第 2 节的标架构造。
+在紧快度带上，可先把任一有界盘按盘心旋转分解成定自旋盘，
+再向前平移留出正时间。提出平移及自旋的非零因子后，
+在各孤立壳上其内部方向不随快度变动。
+这些方向张成整个原子空间，否则由 Fejér 平均及真空列稠密性得到矛盾。
+有限维下可选有限个盘作基，按相应的光滑非零因子逐点改系数。
+以质量截断分开各壳，能量与动量均在无折叠带上。
+故 $Y^\alpha_j$ 可写成有限和
+\begin{equation}\label{form}
+                       G(\PH,\PP)\,v_{j\ell},
+\end{equation}
+其中 $G$ 对能量光滑紧支，对动量按 $2\pi/\ell$ 光滑周期延拓。
+$\PP$ 是平面动量。定自旋盘的旋转平均在 \eqref{localmat} 中可原样使用，
+因平均前支撑和上界一致。
+\par 对任意两个式 \eqref{form} 的列 $V_j,W_j$，令 $x=j\ell$，
+式 \eqref{localmat} 传为
+\begin{equation}\label{smoothed}
+ \frac{\la V_j,K_R W_j\ra}{C_R}
+     =\begin{cases}
+          \la V_j,e^{-2u\PH} W_j\ra,&0<x<R,\\
+          \la V_j,\Omega\ra\la\Omega,W_j\ra,&x\notin[0,R]
+       \end{cases}
+                 + O_k((1+d_x)^{-k})
+\end{equation}
+对每个 $k$ 均成立，常数不随 $R,j$ 改变。
+确实，先作格平移的 Fourier 截断，保留 $|\ell n|\le\sqrt{d_x}$；
+以 $y=e^{-E}$ 为变量，截断后的每个系数在 $[0,1]$ 光滑，
+在每个固定阶的导数范数中对 $n$ 可任意幂求和。
+以第 5 节的迭代 Bernstein 多项式逼近，
+这次无需最低幂，最高次取 $\lfloor\sqrt{d_x}\rfloor$。
+一致误差任意幂小，系数绝对和至多 $C_k e^{C\sqrt{d_x}}$。
+
+\newpage
+所以每个保留项均满足式 \eqref{localmat} 的位置和时间要求，
+将系数代价吸收入指数误差。
+去掉截断只用 $K_R$ 的一致算子界和 $C_R$ 的正下界。
+有界的 $d_x$ 和两个端点上亦可直接按算子界处理，
+端点任选一侧归入主项。
+\section{第二次计算同一个迹}
+现在用式 \eqref{traceinf} 及 Parseval 在迹中插入各列，得
+\begin{align}
+ b_R(f)
+   &=\sum_{\alpha,j}\la Y^\alpha_j,
+                  e^{2T\PH} f(\PH) B_R^T Y^\alpha_j\ra \notag\\
+   &=\sum_{\alpha,j}\la Y^\alpha_j,
+                 e^{(T+u)\PH} f(\PH) K_R e^{-(T-u)\PH}Y^\alpha_j\ra .
+                  \label{firsttrace}
+\end{align}
+第一行按迹类与有界合成算子成立，绝对收敛。
+第二行使用式 \eqref{K}。这里不能将两个不同的能量因子
+在单个矩阵元中直接合并。以下证明对 $j$ 求和后可以把 $T$ 换成 $u$。
+\par 在每一方向的紧动量带内压缩 $K_R$。
+该压缩是迹类，因为可用带内有界的 $e^{(T-u)\PH}$
+从 $B_R^T$ 的压缩恢复。在这条带上
+$\sum_j|Y^\alpha_j\ra\la Y^\alpha_j|$ 是 $|\chi_\alpha|^2$ 乘子，
+与全部能量乘子对易。由迹的循环性，式 \eqref{firsttrace} 等于
+\begin{equation}\label{finaltrace}
+       b_R(f)=\sum_{\alpha,j}\la Y^\alpha_j,
+                          e^{2u\PH} f(\PH) K_R Y^\alpha_j\ra .
+\end{equation}
+此处只在固定 $R$ 使用迹范数，因子合并后才研究一致的主项和误差。
+\par 取 $V_j=\overline f(\PH)e^{2u\PH}Y^\alpha_j$，
+$W_j=Y^\alpha_j$，两者都有式 \eqref{form} 的形式。
+
+\newpage
+对式 \eqref{finaltrace} 使用式 \eqref{smoothed}。
+若 $j\ell$ 在交换区间外，真空项为零。
+在内部，除以 $C_R$ 后每一列的主项为
+\[
+              \la Y^\alpha_j,f(\PH)Y^\alpha_j\ra
+        =\ell\int_\R f(e_{m_\alpha}(p))\,\frac{\dd p}{2\pi}.
+\]
+内部位置共有 $R/\ell+O(1)$ 个，
+全部位置的误差用 $k=2$ 即可求和并且是 $O_f(1)$。
+所以
+\[
+                         b_R(f)/C_R= R I_m(f)+O_f(1).
+\]
+与式 \eqref{half} 比较，得到 $I_c(f)=I_m(f)$，定理 \ref{main} 得证。
+\section{应用于产生列计数的部分}
+在 \texttt{colors.tex}（双种稿）第 2、3 节的计数中，
+现可任取 $B<c<2A$，将 $A,B$ 两标号扩为所有质量 $\le c$ 的物理内部方向。
+这里 $B$ 是第二质量，恢复有量纲单位。
+对 $b<2c$ 取 $\epsilon$ 使
+\[
+        b<2c-6\epsilon,\qquad c+2\epsilon<2(A-\epsilon),
+        \qquad b<4(A-\epsilon).
+\]
+依第 \ref{basis} 节选单端系数，能量平台在 $e_{m_\alpha}\le c$ 为一，
+支撑在 $e_{m_\alpha}<c+\epsilon$。
+各产生列的最小升能仍为 $A-\epsilon$。
+在双种稿记号中令
+\[
+ R=1-T_1+\tfrac12T_2-\tfrac16T_3 .
+\]
+此处 $R$ 只在本节改为算子。对圆柱计数和几乎处处的总格动量纤维，
+\texttt{detector.tex} 定理 1 的结论在 $b$ 以下仍成立。
+此处说明所用的范围，避免把计数误解为全部谱的分类。
+
+\newpage
+确实，有限个内部标号在该文的卷积对数中只增加有限求和。
+在能量 $<c-\epsilon/2$ 段，一次降低后只能是真空，
+其真空配对按方向正交。两边各一次的平方项仍是
+$\sum_\alpha\chi_\alpha^4$ 的分方向积分。
+无插入的对数由本稿定理 \ref{main} 与主稿逐动量比较，
+也恰是这些方向的完整积分，误差任意幂下降。
+故仍有 $1-1-1+1=0$ 的消去，余下两次卷积的能量超过 $b$。
+于是对支撑于 $(0,b)$ 的非负光滑测试 $g$ 有
+\[
+                         \tr g(H_L) R_L^2= O_g(L).
+\]
+平面上两次降低后能量 $<b-2(A-\epsilon)<c$，
+包括所有可能的低壳标号，故正能量部分可精确用单次真空列重建。
+三次降低后若为正能量则至少是 $A$，与 $b<4(A-\epsilon)$ 矛盾。
+所以双种稿第 4 节的恒等式及分解到纤维的估计都仍成立。
+在任意紧能量带的投影 $\Pi$ 上，几乎处处有 $\Pi R\Pi$ 为 Hilbert--Schmidt，
+且 $\Pi\le\Pi R\Pi+\Pi T_1\Pi$。
+\par 这里尚未把一次降低后的输入全部换成与散射表示配合的局部列。
+例如 $b>2A+B$ 时已有 $AAB$，要处理 $AB$ 波包在相同速度处的正则性。
+故上述推论只把计数范围扩大至每个 $b<4A$，没有据此声称
+$4A$ 以下所有连续谱都已经确定。
+\end{document}
+

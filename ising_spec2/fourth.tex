@@ -1,0 +1,389 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第四个指定质量的物理谱投影}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第四个指定质量的物理谱投影}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\RR}{\mathcal R}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sig}{\gamma}
+\newcommand{\Vv}{\mathcal V}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿的平面及三点函数结论，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第四个指定质量的物理谱投影}\par
+\vspace{4pt}{\large 四点变换的两条延拓曲线及连续谱中的原子提取}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结果与范围}
+取第一质量 $A=1$，写
+\[
+ \sig=\pi/30,\qquad B=2\cos(6\sig),\quad D=2B\cos(7\sig)=2.40486\ldots .
+\]
+令 $H,\PP$ 为完整物理空间的能量与动量，$\M=\sqrt{H^2-\PP^2}$。
+采用本目录 \texttt{four.tex}（四点稿）第 1--6、8 节的构造及输入，
+相邻目录 \texttt{ising\_spec1/continuation.tex}（延拓稿）引理 1，
+以及本目录 \texttt{annulus.tex}（圆环稿）第 3--4 节。
+令 $X$ 为四点稿的实中心化径向小盘磁化测试。三重留数沿用 \texttt{aaa.tex} 约定。
+\begin{thm}\label{main}
+若 $\RR_{AAA}\RR_{ABB}\ne0$，则
+\[
+                 \boxed{\mathbf 1_{\M=D}\ne0.}
+\]
+而且在此壳有一个非零两盘向量 $v_D$，对
+$s=7,11,13,17,19,23,29$ 都满足
+\[
+ Q_s v_D=q_{s,1}\,4\cos(6s\sig)\cos(7s\sig)
+       \left(\frac{H-\PP}{D}\right)^s v_D .
+\]
+\end{thm}
+\texttt{third\_pole.tex} 第 12 页给出 $\RR_{AAB}<0,\ \RR_{ABB}>0$，
+前一项与 \texttt{aaa.tex} 给出 $\RR_{AAA}>0$。故在这些研究稿输入下假设成立。
+证明不用 $C$ 壳单重，也不需要 $\RR_{BBB}$ 的非消失。
+\par\noindent\textbf{\color{rust}与磁化谱问题的距离。}
+定理在完整物理空间内检出一个质量，证明的是两次磁化插入产生的向量有非零投影。
+还需要证明单个磁化场在此壳投影非零，才能得到 $\nu(\{D\})>0$。
+单通道稿的有限重数结果也不能直接完成这一步。
+
+\newpage
+\section{两个运动学条件}
+令 $b=1.996$，按四点稿取
+\[
+ P(\lambda)=\lambda\prod_{0<M<b}(\lambda-M^2),\qquad
+ W=\prod_{J=1,2,3,4,12,13,14}P(\Delta_J)\,\la X(x_1)X(x_2)X(x_3)X(x_4)\ra .
+\]
+乘积取完整物理空间的不同质量，$\Delta_J=(\sum_{i\in J}\nabla_i)^2$。
+单通道稿给有限性。取三个独立参数 $m,k,d$，设
+\[
+ a=(m-d)/2,\qquad f=(m+d)/2,\quad
+ q_1=(a,k),\quad q_2=(f,-k),\quad q_3=(-a,k),\quad q_4=(-f,-k).
+\]
+三个分割的动量平方为 $s=m^2,\ t=4k^2,\ u=d^2$。令 $m_0=1.990$。
+考虑 $m_0\le m\le D$ 上两条曲线
+\begin{align}
+ \text{外壳曲线}\quad &d=d(m)=(B^2-1)/m,\qquad
+ k=k(m)=\sqrt{1-(m-d(m))^2/4}, \label{ext}\\
+ \text{交叉壳曲线}\quad &d=d_*=d(D),\qquad k=k_*=\tfrac12 . \label{cross}
+\end{align}
+式 \eqref{ext} 的外腿质量依次为 $1,B,1,B$。在 $D$ 处，
+\[
+ a=\cos(5\sig),\quad f=B\cos(3\sig),\qquad k=\sin(5\sig)=B\sin(3\sig).
+\]
+由和差化积及 $B=2\cos(6\sig)$ 可验 $a+f=D$。故两曲线终点相同，且
+\begin{equation}\label{slope}
+ \dot t(D)=\left.\frac{\dd}{\dd m}(4k(m)^2)\right|_{m=D}
+       =-2D+2(B^2-1)^2/D^3<0,\qquad 0<d_*<1 .
+\end{equation}
+在起点附近，第一曲线上的 $\widehat W$ 由第七阶荷恒为零。
+第二曲线上用中间 $A$ 壳作投影，能延拓到终点并取非零值。
+以下证明两极限之差恰是 $\M=D$ 的投影项。
+
+\newpage
+\section{先切出一个时间方向}
+以 $S,T,U$ 为四点稿第 4 节坐标，具体为
+\[
+ S=(x_1+x_2-x_3-x_4)/2=(T_0,X_0),\quad
+ r=x_1-x_2=T+U,\qquad r'=x_3-x_4=T-U .
+\]
+记 $R=|r|,\ R'=|r'|,\ F(J,K)=(|J+K|+|J-K|)/2$，
+$F_0=F(T,U)=(R+R')/2$，$T_*=F_0+4$。变换的指数为
+\[
+ mT_0+l\cdot r+l'\cdot r'=mT_0+2k T_x-d U_t,\qquad
+ l=(-d/2,k),\quad l'=(d/2,k).
+\]
+用 $\dd^2 S\dd^2 r\dd^2 r'$ 积分，相当于固定一原始点，换元行列式绝对值为一。
+以下 $L$ 为四点稿式 (3.1) 定义的衰减长度，其值介于构形直径和直径的两倍之间。
+\begin{lem}\label{short}
+在两曲线的复邻域内，$T_0\le T_*$ 部分的 Laplace 积分绝对收敛且全纯。
+在两起点附近整积分也有这一性质。上述结论对足够小的复旋转一致成立。
+\end{lem}
+\begin{proof}
+取 $b'=1.994$，只需对实参数将指数控制在 $b'L+O(1)$ 以下。
+复微扰由 $b-b'$ 的严格余量及四点稿引理 2 吸收。
+若 $F_0$ 不是三种 $F$ 中严格最大的，则四点稿引理 3 给 $L\ge |S|+F_0$。
+记 $c=\sqrt{4k^2+d^2}$，则 $2kT_x-dU_t\le cF_0$。
+在两曲线上 $c<b'$ 且
+\[
+                m+c\le 2\sqrt{1+B^2}<3.805 .
+\]
+在第一条上用 $m^2+c^2=2(1+B^2)$，第二条上取终点即可。
+在短时间区，以 $m\min(|S|,F_0)+4m$ 控制第一项，得所需估计。
+在起点 $m<b'$，可直接用 $m|S|$。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{short} 的证明续。}
+若 $F_0$ 严格最大，则
+\[
+       L\ge |S|+F(S,T),\qquad L\ge |U|+F(S,T).
+\]
+分别乘 $b'-d,d$ 后相加。因 $m+d>b'$，只须检验
+\[
+             (m+d-b')^2+4k^2<(b')^2 .
+\]
+在式 \eqref{ext} 上这等价于 $2B^2/(m+d)<b'$，
+由 $m+d$ 递增及起点的 $2B^2/(m_0+d(m_0))<1.87$ 可知。
+在式 \eqref{cross} 上只需验终点。此论证无时间限制。\hfill$\square$
+
+\subsection{外壳曲线的初值}
+四点稿第 5 节的 Ward 论证只要求 $W$ 和一次荷替换的同一收敛余量，
+以及逐条外腿有单重的指定壳。引理 \ref{short} 在第一起点附近提供该余量。
+用其余因子消去低谱后可对每一端分部积分，从而
+\[
+ \big[q_{7,B}\sin(7\beta)-q_{7,1}\sin(7\alpha)\big]\widehat W=0,\qquad
+ \sin\alpha=k(m),\quad\sin\beta=k(m)/B.
+\]
+括号是 $k(m)$ 的非零多项式，$k(m)$ 非常数，故在起点的复邻域上有
+\begin{equation}\label{Wzero}
+                      \widehat W(m,k(m),d(m))=0 .
+\end{equation}
+\subsection{统一作小旋转}
+取非负光滑函数 $\chi$，支撑于 $|p|<p_0$，积分为一。写
+\[
+ z=\sqrt{m^2+p^2},\qquad S_p(m)=m^{-1}
+  \begin{pmatrix}z&\ii p\\-\ii p&z\end{pmatrix},\quad
+ l_p=S_p(m)l,\qquad l'_p=S_p(m)l' .
+\]
+取正根的延拓。将指数改成 $zT_0-\ii pX_0+l_p\cdot r+l'_p\cdot r'$，
+用 $\chi(p)\dd p$ 平均。$p_0$ 充分小，由实旋转不变和解析性，
+在两起点附近总积分不变。短时间部分则始终用旋转后的平均。
+
+
+\newpage
+\section{长时间部分的谱积分}
+令 $Y=P(\Delta)X$，$\theta(\tau,x)=(-\tau,x)$，
+\[
+ v_\lambda(r)=[Y(\lambda+r_t/2,r_x/2)Y(\lambda-r_t/2,-r_x/2)]_{\rm ph}.
+\]
+左对用 $\lambda=R/2+2$，反射后的右对用 $\lambda'=R'/2+2$，
+故 $\lambda+\lambda'=T_*$。对 $r,r'$ 的导数均在固定 $\lambda,\lambda'$ 时取，
+记此规则为 $[\ ]_{\rm fix}$。令
+\[
+ \mathcal D=P((\nabla_r+\nabla_{r'})^2)\,P((\nabla_r-\nabla_{r'})^2).
+\]
+事实上 $\nabla_{13},\nabla_{14}$ 均不改变 $S$，分别为上述和、差。
+用 $\E(\dd h,\dd p)$ 表示 $(H,\PP)$ 的联合谱，$\mu=\sqrt{h^2-p^2}$。设
+\[
+ \dd K_{r,r'}(h,p)=
+  \left[ \mathcal D\la v_{\lambda'}(\theta r'),\E(\dd h,\dd p)v_\lambda(r)\ra
+  \right]_{\rm fix}.
+\]
+在 $T_0>T_*$ 两对分离，四个外腿的因子已经用在 $Y$ 上。
+$P(\Delta_{12})$ 在中心传播上给出 $P(\mu^2)$。因此长时间部分为
+\begin{equation}\label{long}
+ 2\pi\int\dd^2r\dd^2r'\int
+ \frac{\chi(p)P(\mu^2)}{h-z}
+  e^{zT_*+l_p\cdot r+l'_p\cdot r'}\dd K_{r,r'}(h,p).
+\end{equation}
+这里先在起点附近等式成立。固定相对变量和 $T_0$，空间反演只对
+$\chi(p)$ 乘光滑指数作测试。再用
+\[
+ \int_{T_*}^\infty e^{zT_0-h(T_0-T_*)}\dd T_0=e^{zT_*}/(h-z).
+\]
+所有 $\mu<b$ 的谱均被 $P(\mu^2)$ 消掉，故在起点保留的谱满足 $h>\re z$，
+有一致余量。以上没有对时间截断函数求导，尤其 $\mathcal D$ 不作用于切分面。
+
+\newpage
+\subsection{绝对可积的界}
+延拓稿引理 1 的全能量估计给出
+\[
+ \|H^j\partial_r^\alpha v_\lambda(r)\|\le C_{\eps,j,\alpha}
+                                  e^{-(b-\eps)R}
+\]
+对每个固定阶成立，因 $\lambda$ 另留一个单位时间吸收 $H^j$。
+重合近区用普通测试乘积的矩界。将 $\mathcal D$ 展开，谱测度的 Cauchy 不等式给出
+\[
+   \int (1+h)^j|\dd K_{r,r'}(h,p)|
+          \le C_{\eps,j}e^{-(b-\eps)(R+R')}.
+\]
+两曲线上 $m/2+|l|=m/2+|l'|<1.903$。所以在充分小的复邻域及动量带，
+\[
+        \re z/2+\max(|\re l_p|,|\re l'_p|)<1.92<b .
+\]
+这给出上述交换次序需要的界。对 $\im m>0$，有 $\im z>0$，
+在每个紧子集上分母有正余量，因而式 \eqref{long} 与短时间部分之和定义
+沿两条曲线上侧的全纯延拓。可取一个连通的细上半带，
+外壳曲线上由式 \eqref{Wzero} 恒为零。
+\subsection{在终点附近分离分母}
+只须在 $(D,k_*,d_*)$ 附近比较两条曲线。
+以 $\Pi=\mathbf1_{\M\in I,\,|\PP|\le p_0}$，
+$I=[D-\delta,D+\delta]$ 为小闭区间。离开 $I$ 的式 \eqref{long} 全纯到终点。
+在 $I$ 内写
+\[
+ \frac1{h-z}=\frac{h+z}{\mu+m}\,\frac1{\mu-m}.
+\]
+保持 $k,d$ 独立，把分子
+\[
+ N(m;k,d)=\frac{h+z}{\mu+m}\exp(zT_*+l_p\cdot r+l'_p\cdot r')
+\]
+换为 $N(\mu;k,d)$。差除以 $\mu-m$ 后的积分在终点复邻域全纯，
+因为同一指数余量也控制一阶 $m$ 导数。将所有全纯部分合并记为 $\mathcal A(m,k,d)$，
+包括引理 \ref{short} 的短时间项。它是三变量的同一个函数。
+
+\newpage
+\section{在谱窗内移动相对导数}
+在 $\Pi$ 内置
+\[
+ U(r)=\Pi e^{\lambda H}v_\lambda(r),\qquad
+ L_p=S_p(\mu)l,\quad L'_p=S_p(\mu)l'.
+\]
+因 $U$ 与允许的 $\lambda$ 无关，$e^{hT_*}\dd K_{r,r'}$ 在此窗中恰为
+\[
+             \mathcal D\la U(\theta r'),\E(\dd h,\dd p)U(r)\ra.
+\]
+这也说明为什么前面要在固定参考时间取导数。在任何一个小邻域内
+可将两参考时间同时提高到固定值。延拓稿引理 1 还给
+\[
+ \|\partial^\alpha U(r)\|\le C_\eps
+ \exp[-(b-h_0/2-\eps)R],\qquad h_0=\sqrt{(D+\delta)^2+p_0^2}.
+\]
+取 $\delta,p_0$ 足够小，$h_0/2+\max(|\re L_p|,|\re L'_p|)<1.92$。
+故可将 $\mathcal D$ 从核移到指数上。对任一固定的 $\im m>0$，
+先在 $r,r'$ 上加紧截断，谱乘子有界，去截断的边项按上述指数界消失。
+因为 $S_p(\mu)$ 复正交，所得因子为
+\[
+             P((L_p+L'_p)^2)P((L_p-L'_p)^2)=P(4k^2)P(d^2).
+\]
+定义以谱演算取值的向量函数
+\[
+ V(k,d)=\int e^{L_{\PP}\cdot r} U(r)\dd^2r
+\]
+（此处 $\mu=\M$），它在终点参数附近范数全纯。
+由于 $\theta\overline{S_p(\mu)}=S_p(\mu)\theta$，
+第一槽取 $r'\mapsto\theta r'$ 后对应 $V(\bar k,\bar d)$。
+因 $N(\mu;k,d)$ 的首因子为 $h/\mu$，在上侧得到
+\begin{align}
+ \widehat W(m,k,d)&=\mathcal A(m,k,d)+2\pi P(4k^2)P(d^2)\mathcal B(m,k,d),\label{split}\\
+ \mathcal B(m,k,d)&=\left\la V(\bar k,\bar d),
+        \chi(\PP)\frac{H}{\M}\frac{P(\M^2)}{\M-m}V(k,d)\right\ra .\label{B}
+\end{align}
+第一槽共轭线性。左端记号指第 4 节的延拓。
+这一分解没有对 $\M$ 的谱型作限制。
+
+\newpage
+\section{交叉壳上的值}
+在式 \eqref{cross} 上 $P(4k_*^2)=P(1)=0$，故由式 \eqref{split}，
+上侧极限恰为 $\mathcal A(D,k_*,d_*)$。
+另一方面在该曲线起点附近，可按四点稿第 6、8 节对 $13|24$ 应用第一质量的壳公式。
+这一分割的总动量固定为 $(0,1)$，两对的相对动量分别为 $(a,0),(f,0)$。
+先用实旋转将总动量旋至 $(1,0)$。中间壳为单重，以 $w_1$ 表示单盘 $X$ 去阻尼的壳向量，
+\[
+         \la w_1,\E_1(\dd p)w_1\ra=h_1(p)\dd p,\qquad
+         h_1(p)=c_1/\sqrt{1+p^2},\qquad c_1>0 .
+\]
+令 $J(x)$ 为三点函数三条腿全施 $P$ 后，在边长 $x,x,1$ 的实动量三角形上
+取 Laplace 变换。取 $x_a=\sqrt{a^2+1/4},\ x_f=\sqrt{f^2+1/4}$，有
+\begin{equation}\label{prod}
+ \widehat W(m,k_*,d_*)=
+ -\frac{ P(m^2)P(d_*^2)}{4\pi P'(1)c_1}\,J(x_a)J(x_f).
+\end{equation}
+确实，单重性给出两个投影核的乘积，除以
+$-4\pi\sqrt{1+p^2}P'(1)h_1(p)$。两相对积分由三点公式给出 $J$，
+小复旋转及反射保持其值，实参数下 $J$ 为实数。动量平均的权积分为一。
+\subsection{三点公式的范围}
+在整段上 $.82<x_a\le1$，$1<x_f\le B$。这两类三角形的外接圆半径均有界于
+\[
+          \frac{x^2}{\sqrt{4x^2-1}}\le \frac{B^2}{\sqrt{4B^2-1}}<.852<b/2.
+\]
+半周长稿的估计保证三点全施因子后的积分绝对收敛，并可小幅改变实部。
+与四点稿第 8 节相同，先积中心变量，留给相对变量的指数余量仍为正。
+这既验证了起点的投影公式，也使右端沿全段有全纯延拓。
+
+
+\newpage
+因而从初值出发，式 \eqref{prod} 的右端与交叉壳曲线在上侧的延拓一致。
+终点处
+\[
+  J(1)=P'(1)^3\RR_{AAA},\qquad
+  J(B)=P'(B^2)^2P'(1)\RR_{ABB}
+\]
+来自半周长稿的三重留数公式。$P(D^2)P(d_*^2)\ne0$，
+故得到
+\begin{equation}\label{nonzero}
+   \mathcal A(D,k_*,d_*)=
+  -\frac{P(D^2)P(d_*^2)}{4\pi c_1}
+      P'(1)^3P'(B^2)^2\RR_{AAA}\RR_{ABB}\ne0 .
+\end{equation}
+
+\section{从上半平面直接提取原子}
+取 $m=D+\ii y$，$y\downarrow0$，令 $E_D=\mathbf1_{\M=D}$。
+谱定理给强极限
+\[
+            \frac{\ii y}{\M-D-\ii y}\ \longrightarrow\ -E_D .
+\]
+确实每个乘子的模至多一，在 $\mu\ne D$ 时逐点趋零，在 $\mu=D$ 为 $-1$。
+式 \eqref{B} 中两个向量沿外壳曲线均范数趋于 $V_*=V(k_*,d_*)$。
+故
+\[
+ \lim_{y\downarrow0}\ii y\mathcal B(m,k(m),d(m))=
+       -P(D^2)\left\|\sqrt{\chi(\PP)H/D}\,E_D V_*\right\|^2.
+\]
+该限式容许同一质量附近任意连续谱，甚至容许其余原子向这里积聚。
+式 \eqref{Wzero} 沿上侧恒为零。以
+$P(4k(m)^2)/(\ii y)\to P'(1)\dot t(D)$ 代入式 \eqref{split}，得
+\begin{equation}\label{identity}
+ \mathcal A(D,k_*,d_*)=
+     2\pi P'(1)\dot t(D)P(d_*^2)P(D^2)
+      \left\|\sqrt{\chi(\PP)H/D}\, E_D V_*\right\|^2 .
+\end{equation}
+结合式 \eqref{nonzero} 得 $E_D V_*\ne0$。该结论来自曲线上一个可消去零点与
+预解式的乘积，不要求在交点的整个复邻域对四点变换进行亚纯延拓。
+
+\newpage
+\section{荷与归一化}
+由式 \eqref{nonzero}、\eqref{identity}，消去非零因子并设
+\[
+              v_D=\frac{E_D V_*}{P'(1)P'(B^2)}
+\]
+即得与消去多项式无关的范数公式
+\begin{equation}\label{norm}
+ \boxed{\displaystyle
+     \left\|\sqrt{\chi(\PP)H/D}\,v_D\right\|^2
+        =-\frac{\RR_{AAA}\RR_{ABB}}{8\pi^2 c_1\dot t(D)} >0 .}
+\end{equation}
+符号也与式 \eqref{slope} 及三重留数约定相符。
+取圆环稿第 3 节的两个代表为
+\[
+       X_M=\frac{P_M(\Delta)X}{P'(M^2)},\qquad
+       P_M(u)=P(u)/(u-M^2),\qquad M=1,B .
+\]
+此时 $(\Delta-M^2)X_M=Y/P'(M^2)$。
+两个盘都是普通测试，故可将圆环公式的微分全部移回，再去掉截断。
+在 $\M=D$ 上，半差动量是 $S_p(D)(-d_*/2,k_*)^\mathsf t$，
+圆环极限正是 $v_D$。两端壳外谱隙均为 $b$，检验条件为
+$D/2+|l|<b$。圆环稿式 (4.2) 给荷特征值，除去共同的快度因子及 $q_{s,1}$ 后为
+\[
+    e^{-5\ii s\sig}+2\cos(6s\sig)e^{3\ii s\sig}
+         =4\cos(6s\sig)\cos(7s\sig).
+\]
+这是 $s=1$ 的向量和恒等式在 $60$ 次分圆域的共轭。
+因而定理 \ref{main} 得证。
+
+\noindent\textbf{尚缺的投影。}
+设 $w_D$ 是单个 $X$ 在同一带上去阻尼的 $D$ 壳向量，允许为零。
+式 \eqref{norm} 确定 $v_D$ 的范数，混合三点函数的第四留数还含
+$\la w_D,\chi(\PP)H v_D\ra$。Cauchy 不等式仅给其绝对值的上界。
+若能给这一配对非零的独立论证，便同时得到第四个指定磁化原子及其荷方向。
+独立审阅宜先核查四点稿的衰减及固定壳公式，再检查本稿式 \eqref{long} 到 \eqref{split}
+中参考时间与微分的次序。
+\end{document}
+
+

@@ -1,0 +1,200 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 使用全角及混合割面稿，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第三质量混合函数的五个系数}\par
+\vspace{4pt}{\large 三个直接道与两处由换序极点产生的留数}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\res}{\operatorname{Res}}
+
+\section{结论}
+沿用 \texttt{f3\_all.tex}（全角稿）、\texttt{ac\_strip.tex}（割面续稿）
+及 \texttt{visible6.tex}（六壳稿）的输入。
+$\gamma=\pi/30,\ s_j=\sin(j\gamma)$，$A=1,B=r_2,C=r_3,D=r_4,F=r_5$，
+\[
+     u_Y(h)=1+Y^2+2Y\cos(h\gamma),\qquad
+     \LL_Y(s)=\ell_{AY}(s)/a_*,\qquad
+     \rho_{Y,h}=\res_{s=u_Y(h)}\LL_Y(s).
+\]
+$C$ 方向固定为 $v_C=g_C/\|g_C\|$。置
+\[
+     R_j=-\ii\res_{\zeta=\ii j\gamma} S(\zeta),\qquad
+            g=\sqrt{R_{20}},\quad m=\sqrt{R_{12}},\quad k=\sqrt{R_2}.
+\]
+\begin{thm}\label{main}
+割面续稿六个候选极点中，有五个系数可由低壳函数表示。
+\begin{align}
+ \rho_{C,29}&=\frac{f_A}{\pi a_*^2}\sqrt C\,s_{29}k,\label{a}\\
+ \rho_{C,21}&=\frac gk\sqrt C\,\frac{s_{21}}{s_{12}}\rho_{A,12},\label{b}\\
+ \rho_{C,13}&=-\frac mk\sqrt{C/B}\,\frac{s_{13}}{s_8}\rho_{B,8},\label{d}\\
+ \rho_{C,19}&=-2\sqrt C\,s_{19}g k\,\LL_A(u_A(8)),\label{an1}\\
+ \rho_{C,11}&= 2\sqrt{CB}\,s_{11}m k\,\LL_B(u_B(4)).\label{an2}
+\end{align}
+\end{thm}
+前三式的直接道质量按 \eqref{a}--\eqref{d} 的次序读为 $A,B,D$。
+式 \eqref{an1}--\eqref{an2} 取的是普通正则值，未设为非零。
+
+\newpage
+\section{共同归一化和两种取值}
+设 $\G$ 为全角稿的磁化四点商，$s_{ij}=2+2\cosh(w_i-w_j)$。
+三条第一腿中有两条之差为 $2\ii l\gamma$，
+融合到 $Y=2\cos(l\gamma)$，$l=10,6,1$ 时 $Y=A,B,C$。
+把这两条平移到 $\ii l\gamma,-\ii l\gamma$，
+记余下一条相对于其中心的快度为 $w$。令
+\[
+       a_A=g,\quad a_B=-m,\quad a_C=k,\qquad
+       F_Y(w)=2\pi a_*^2\sqrt Y\,\LL_Y(1+Y^2+2Y\cosh w).
+\]
+在长弧上即 $l\gamma<\im w<2\pi-l\gamma$ 的虚轴段邻域，
+融合留数为
+\begin{equation}\label{out}
+             \res_{s_{ij}=Y^2}\G=2s_{2l} a_Y F_Y(w).
+\end{equation}
+上式在另一方向取值也成立，按快度的 $2\pi\ii$ 周期理解。
+\par 确实，\texttt{aa\_fusion.tex}、\texttt{ab\_fusion.tex}
+和全角稿从普通起点分别给出 $f_A^{-1}\overline{g_Y}$ 或
+$f_A^{-1}\|g_C\|$ 乘相应矩阵元。
+因 $A,B$ 为单重，阈下稿 \texttt{aa\_poles.tex} 定理 1 给出这两个
+标量系数的绝对值为 $2s_{2l}\sqrt{R_{2l}}$。
+符号按六壳稿第 4 节，
+$h_{AAA}=g,\ h_{AAB}=-m$。
+等价地，在 $AA$ 磁化矩阵元上
+$\res F_A=\langle f_Y,g_Y\rangle/f_A$，
+$A,B$ 的 $f_Y$ 均正，留数分别为正、负。
+第三方向由选定的单位向量固定正号。
+用全角稿的联合延拓，等式从一般起点传遍长弧，
+其中 $F_Y$ 在角度超过 $\pi$ 时按同一质量平方取值。
+这里使用 $A,B,C$ 三种选定方向的反射偶性。
+
+\newpage
+\subsection{短弧上的公式}
+对于 $-l\gamma<\im w<0$ 的内侧，留数为
+\begin{equation}\label{in}
+       \res_{s_{ij}=Y^2}\G
+            =2s_{2l}a_Y S(w+\ii l\gamma)F_Y(-w).
+\end{equation}
+事实上，从低角度的外弧越过 $w=-\ii l\gamma$ 时，
+旁观腿减去所越过的腿的快度差为 $w+\ii l\gamma$。
+全角稿的上岸等于下岸乘 $S$。
+下岸在长弧按 \eqref{out} 计算，矩阵元可以用 $-w$ 表示，
+从而得到 \eqref{in}。这是欧氏分支的取值。
+若沿外弧将矩阵元本身继续，须将换序因子除掉。
+等式首先在平行点旁的小开集成立，再沿短弧作亚纯延拓，
+包括经过 $S$ 的极点时的 Laurent 系数。
+\par 下面用角度三元组
+\[
+                        (1,h,-1),\qquad h>1
+\]
+表示 $(w_1,w_2,w_3)=(\ii\gamma,\ii h\gamma,-\ii\gamma)$。
+记
+\[
+           r=s_{13},\qquad p=s_{12},\qquad q=s_{23},\qquad
+           U=(q_1+q_2+q_3)^2=r+p+q-3 ,
+\]
+右边 $q_i$ 是全角稿的三条欧氏动量。
+在 $r=C^2$，有 $U=u_C(h)$。两个其余分割的可能极面如下。
+\[
+ \begin{array}{c|cc|c}
+   h & \sqrt p\in\{A,B,C\}&\sqrt q\in\{A,B,C\}&\sqrt U\\ \hline
+   3&C&-&F\\
+   11&-&B&\sqrt{u_B(4)}\\
+   13&B&-&D\\
+   19&-&A&\sqrt{u_A(8)}\\
+   21&A&-&B
+ \end{array}
+\]
+这些点无相反对，$U\ne0$。表中涉及的两个分割质量平方为局部坐标，
+因为两快度差独立且相应正弦非零。
+全角稿定理 1 保证清去这两条简单因子就全纯，
+因此下文两种次序计算的是同一个二重系数。
+
+\newpage
+\section{第一、第二和第四质量}
+先看 $h=29$。
+$u_C(29)=1$，在阈下稿式 (3.2) 的路径终点，
+$\res F_C=\|g_C\|=2 f_A s_2 k$。
+除以 $2\pi a_*^2\sqrt C$ 并用 $C s_{29}=s_2$ 即为 \eqref{a}。
+该点存在相反对，所以没有用全角稿的普通除子表。
+\par 对 $h=13,21$ 置 $l=(h-1)/2$，
+取 $Y=B,A$。在 $p=Y^2$，融合 $1,2$ 后中心角为 $l+1$，
+旁观腿在中心的负侧，夹角为 $l+2$，仍在长弧。
+先按 $r=C^2$ 融合时，$p$ 的变化来自 $h$，故
+\[
+           \left.\frac{\partial U}{\partial p}\right|_{r}
+                         =\frac{C s_h}{s_{2l}} .
+\]
+反过来保持 $p$ 不变，使旁观腿与第一腿的夹角由 $2$ 作变化，
+得
+\[
+           \left.\frac{\partial U}{\partial r}\right|_{p}
+                         =\frac{Y s_{l+2}}{s_2}.
+\]
+取逆导数将 $U$ 的留数转成对应坐标的留数。
+因此 $(r-C^2)(p-Y^2)\G$ 在交点的值，除以 $2\pi a_*^2$ 后，是
+\[
+  2s_2 k\sqrt C\,\rho_{C,h}\frac{s_{2l}}{C s_h}
+          =2s_{2l} a_Y\sqrt Y\,\rho_{Y,l+2}\frac{s_2}{Y s_{l+2}} .
+\]
+化简得
+\[
+             \rho_{C,h}=\frac{a_Y}{k}\sqrt{C/Y}\,
+                                 \frac{s_h}{s_{l+2}}\rho_{Y,l+2} .
+\]
+这给式 \eqref{b} 和式 \eqref{d}，没有用到 $D$ 的重数。
+特别地，$\rho_{B,8}$ 正是六壳稿的 $y$，
+$\rho_{A,12}$ 是该稿的 $-k_0s_{12}mB^2P_B$。
+
+\newpage
+\section{两个用到正则值的系数}
+令 $h=11,19$，这次置 $l=(h+1)/2$，$Y=B,A$。
+保持 $r=C^2$，按 $q$ 变化，则
+\[
+              \left.\frac{\partial U}{\partial q}\right|_r
+                                 =\frac{C s_h}{s_{2l}}.
+\]
+反过来保持 $q=Y^2$。融合第二和第三腿后，中心角为 $l-1$。
+第一腿的角度为 $1$，相对于该中心有
+$w=-\ii(l-2)\gamma$，在短弧内。
+据式 \eqref{in}，此时有
+\[
+       \res_{q=Y^2}\G=2s_{2l}a_Y S(\sigma) F_Y(-w),\qquad
+         \sigma=w+\ii l\gamma=w_1-w_3 .
+\]
+在交点 $\sigma=2\ii\gamma$，$r=2+2\cosh\sigma$。
+所以作为 $r$ 的函数
+\[
+             \res_{r=C^2}S(\sigma)
+                     =2\ii s_2\cdot\ii R_2=-2s_2 k^2.
+\]
+两个 $F_Y$ 在相应点均正则，因 $u_B(4)>D^2$ 仍低于 $AB$ 阈值，
+$u_A(8)$ 严格在 $B^2,C^2$ 之间。
+\par 按两个次序计算 $(r-C^2)(q-Y^2)\G$ 在交点的值，
+同样除以 $2\pi a_*^2$，得
+\[
+        2s_2 k\sqrt C\,\rho_{C,h}\frac{s_{2l}}{C s_h}
+           =-2s_{2l}a_Y\cdot 2s_2 k^2\sqrt Y\,\LL_Y(u_Y(l-2)).
+\]
+故
+\[
+           \rho_{C,h}=-2\sqrt{CY}\,s_h\,a_Y k\,\LL_Y(u_Y(l-2)).
+\]
+这给出 \eqref{an1} 和 \eqref{an2}。定理 \ref{main} 得证。
+其中相反的两个符号来自 $h_{AAA}$ 和 $h_{AAB}$。
+特别要保留从快度到质量平方时的负号。
+
+\newpage
+\section{余下的一处及检验范围}
+在 $h=3$ 时 $p=C^2$。按 $r$ 与 $p$ 先后融合，
+两种次序都在长弧上取 $F_C$ 的同一个系数。
+第 3 节的计算此时 $l=1,\ Y=C,\ a_Y=k$，
+结果为 $\rho_{C,3}=\rho_{C,3}$。因此这里没有得到
+$F^2$ 的留数与已有 $AD$ 通道同一质量处留数的关系。
+\par 如果对于这个系数再给定一条约束，
+应用割面续稿的 Hardy 范数时，另外两处需要保留为正则值泛函。
+例如 $\LL_A(u_A(8))$ 可直接由去极点后解析函数在相应内点的值恢复，
+其中含该函数的非负 Fourier 模。它没有被前三个极点的系数单独确定。
+这也是使用多通道约束时要保留的自由度。
+\subsection{复算}
+\texttt{python -B ac\_res.py} 在第六十分圆域中检验各交点的质量、
+两个分割的标识、角度与导数关系，见 \texttt{ac\_res.log}。
+公式 \eqref{an1} 和 \eqref{an2} 的推导只用全角稿的换序和两曲线的交点，
+未假设全部散射数据已由指定质量系统确定。
+\end{document}

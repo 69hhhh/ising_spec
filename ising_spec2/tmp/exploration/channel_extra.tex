@@ -1,0 +1,48 @@
+
+\newpage
+\section{小总动量带上整个连续子空间的荷}
+还能在一个固定的总动量带上去掉第 8.1 节对手征词的限制。
+在第 \ref{smooth} 节选定的 $b,p_0$ 下，取
+\[
+ \Pi_b=\mathbf1_{\{2A\le\M\le b,\ |\PP|<p_0\}},\qquad
+ \Pi_b^{\,c}=\Pi_b\mathbf1_{\{\M\notin\mathcal A_b\}} .
+\]
+此处上标 $c$ 指去原子。则在主稿式 (9.2) 的前提下，
+\begin{equation}\label{charge-strong}
+ \operatorname{ran}\Pi_b^{\,c}\subset\operatorname{Dom}Q_7,\qquad
+ Q_7\Pi_b^{\,c}=R_A(\PH-\PP)^7 P_7(A^2/\M^2)\Pi_b^{\,c}.
+\end{equation}
+这里 $P_7(x)=1-7x+14x^2-7x^3$。右侧为有界算子。这个结论不需要
+假设荷在整个物理空间自伴。
+
+\begin{proof}
+令 $a$ 为上一页用的实截断，支撑在 $(0,d)$。取正质量紧窗和有限动量带的联合投影
+$\Pi'$，使 $\Pi'a(\PH)$ 在 $|p|<p_0$ 的纤维上等于 $a(H_p)$，
+并在带外为零。可用第一质量隙与无折叠性。
+对任一 $n\ge d_0$，用主稿式 (9.2) 取
+\[
+         b_n=\Pi'\mathcal D_*\psi_{0n},\qquad
+         \sum_{n\ge d_0}\|b_n\|^2<\infty .
+\]
+按格平移分解后，以 $b_n(p)$ 为列（补相同的相位并将缺少的列置零），
+可得几乎处处 Hilbert--Schmidt 的算子 $B_p:\K\to\Hp$，
+且 $\int\|B_p\|_{\rm HS}^2\dd\mu(p)<\infty$。
+由闭图及联合谱投影对易，对任意具有本质有界纤维范数的波包 $u$，有
+\[
+ \mathcal D_*\Pi' a(\PH) S u
+             =\int^\oplus a(H_p) B_p u(p)\dd\mu(p) .
+\]
+先在有限列上对有界动量乘子使用图对易性，再将余弦展开截断。
+右侧以 $\|B_p\|_{\rm HS}\|u(p)\|$ 支配，在 $L^2$ 中收敛。左侧在紧窗中
+用 $Q_7$ 的闭性，因分母及其倒数均有界。
+
+取上一页的包，在每一纤维上把 $u(p)$ 换为 $e^{-\ii th_p}u(p)$ 并在左侧作共同实时间平移。
+这些参照包由变量替换和 Riemann--Lebesgue 引理弱趋零。
+故 $B_p$ 作用后的范数逐点趋零，支配收敛给出 $\mathcal D_* W_tu\to0$。
+另一方面，$W_tu$ 在直积分空间按范数收敛，由闭性得极限被 $\mathcal D_*$ 消去。
+可用可数个平台函数和光滑偶波包，允许乘任意有界的总动量函数。
+上一页的满射性保证这些极限张成所需的连续子空间，具体地，与所有这类极限正交
+就等价于几乎处处与相应可数族正交。再投到 $\Pi_b^{\,c}$，右侧乘子有界，
+取闭包即得 \eqref{charge-strong}。
+\end{proof}
+

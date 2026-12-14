@@ -1,0 +1,490 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={固定输出谱窗中的两复变量除法}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}固定输出谱窗中的两复变量除法}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿的谱分解及局部荷构造，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}固定输出谱窗中的两复变量除法}\par
+\vspace{4pt}{\large 第二与第六端的相对变换，有限纤维和退化参数附近的统一界}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\ps}{\mathsf p}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\ch}{\cosh}
+\newcommand{\sh}{\sinh}
+\section{目的与输入}
+在 \texttt{bg\_aab} 的三点变换中，两个输入余项已有间隙 $2,3.9562$。
+若只提高第一端至 $2.61$，或只提高另一端至 $4.4$，
+相对变换各有较大的收敛域。这里证明在二者的交集中，
+固定输出谱窗后可把原相对变换也延拓过去，代价是给输出加一个
+在待检验的非实壳值不消失的乘子。这个结论只用于中间能量积分。
+\par 采用 \texttt{point, annulus, ad\_plane, below5, bg\_reverse, bg\_aab}
+及所引研究输入，包括小盘逼近、两个时间排序的圆环估计、
+五以下联合谱、正手征有序替换与动量平均。
+保持第一质量为一和下列记号：
+\[
+ \gamma=\pi/30,\quad \zeta=e^{\ii\gamma},\quad
+ B=2\cos6\gamma,\quad C=2\cos\gamma,\quad D=2B\cos7\gamma,
+\]
+\[
+ F=2B\cos4\gamma,\quad G=BC,\quad N=BF-B,\quad d=B+G .
+\]
+$N$ 只是一个代数数，不预设相应粒子存在。对上述质量静止荷取
+$\xi_{M,l}=\sigma_l(M)$，$\sigma_l$ 把 $\zeta$ 换成 $\zeta^l$。
+记 $\jj=\{7,11,13,17,19,23,29\}$。
+
+\newpage
+对质量组 $T$，置
+\[
+  F_M(z)=(z,M^2/z,(e_{M,l}z^l)_{l\in\jj}),\qquad e_{M,l}=\xi_{M,l}/M^l,
+ \quad
+ V_T=\overline{\left\{\sum_{M\in T} F_M(z_M)\right\}}^{\,\rm Zar}.
+\]
+每一项独立取非零复分量。所有变量均含两个动量和七个正手征荷。
+给定 $w=x+\ii\theta,\ x\ne0,\ 0<\theta<\pi$，目标为
+\[
+ b=F_B(B),\quad q_0=F_G(Ge^w),\qquad
+               s=(b+q_0)^-(b+q_0)^+\notin\R .
+\]
+下文假定它对应于一个尚未排除的磁化极点。
+因而可用 \texttt{bg\_aab} 第 2 节在输出上选取 $W_0$，
+它在 $b+q_0$ 非零，且有间隙 $j=4.418$。
+我们要在以下谱窗中工作：
+\[
+          j\le H\le h_*=4.99,\qquad |\PP|\le p_0 ,
+\]
+$p_0$ 足够小。可另限制不变质量 $\M\ge j$，因为输出只在这里有支撑。
+在联合谱上记 $\lambda=(P^-,P^+,(\mathsf Q_l)_{l\in\jj})$，
+$P^\mp=H\mp\PP$；$\mathsf Q_l$ 是按第一壳单位归一的静止系外的荷值。
+写
+\[
+         b_0=2,\quad c_0=3.9562,\quad b_1=2.61,\quad c_1=4.4 .
+\]
+\par 令第一输入为除去第二壳的分离盘余项，第二输入为
+\texttt{bg\_aab} 中带任意 $U\in I_B I_T$ 的第六端点插入。
+以下的能量间隙是指单盘在真空上的间隙，均先平滑并留出截面距离。
+
+\newpage
+\section{两个提高间隙的理想}
+第一输入的原子先消去至 $b_1$，保留第二壳再以壳微分消去。
+第六端原子也先消去至 $c_1$，保留指定第六方向。
+这些选择可在定义推迟变换以前完成。第二壳处的归一无损失。
+第六端在 \texttt{bg\_aab} 第 2 节已有的乘子之外，
+再消去下文所有不含目标方向的双支。全篇用同一个这样的输入。
+\begin{lem}\label{raise}
+以 $I(V)$ 表示消失理想，取
+\[
+     L_1=I(V_{AA}),\qquad
+     L_2=I(V_{AAAA}\cup V_{ABB}\cup V_{AN}).
+\]
+第一盘上再作用任意 $L_1$ 中的多项式，间隙至少为 $b_1$。
+第二盘上再作用任意 $L_2$ 中的多项式，间隙至少为 $c_1$。
+\end{lem}
+\begin{proof}
+第一项因 $b_1<1+B$。第二项原有间隙 $c_0$。
+$[c_0,c_1)$ 中只需补下列各类。双支若一腿 $Y>2.4184$
+未定，则另一腿只能为 $A,B$，因为 $C+2.4184>4.4$。
+在 $G$ 处均为严格三角形，使用 \texttt{ward\_pairs} 的 $16,26$ 行。
+\begin{itemize}
+ \item $AY$ 留 $Y=F,N$ 的可能。
+ \item $BY$ 留 $Y=B+1$ 的可能。
+\end{itemize}
+确实 $Y<c_1-A$ 或 $Y<c_1-B$；
+两根若配平 $G$，则在 $Y$ 静止系把另一腿移到 $G$ 的一侧，
+由实性判别得到该表。七个荷值也必须逐一为相应分圆共轭，
+因为角度为 $\gamma$ 的整数倍且 $G$ 的静止值已知。
+其它有限多种选择用正手征二根消去式杀掉整个代数像，
+在 $q_0$ 可取非零值。原子消去及额外乘子都可按定自旋处理。
+
+\newpage
+$F=1+\zeta^2+\zeta^{-2}$，故 $AF$ 包含在四条 $A$ 的像内；
+$B+1$ 可用共同快度的 $B,A$ 拆开。已知的双支还要补
+$CC,BD$，前者拆为四条 $A$，后者用 $D=\zeta^5+B\zeta^{-3}$
+拆为 $ABB$。三、四支还要补 $AAC,ABB,AAAA$。
+因 $2+D>4.4$，没有 $AAD$ 或含未知腿的三支。
+$AAC$ 仍在 $V_{AAAA}$。所有拆分同时保持两动量和七荷。
+由低能带的联合谱及荷加法，可在这些理想上任意增乘正手征有序词。
+\end{proof}
+
+\section{输出端需要避开的集合}
+在 $V_{AAAA}$ 中忘去第 $29$ 次坐标，取像闭包并再任意补上该坐标，
+记为 $\widehat V_{AAAA}$。令
+\[
+ \ZZ=\widehat V_{AAAA}\cup V_{AAA}\cup V_{AAB}\cup V_{ABB}
+       \cup V_{AA}\cup V_{AB}\cup V_{BB}\cup V_{AN}.
+\]
+\begin{lem}\label{sep}
+存在一个配平的实多项式 $W(\lambda)$，在 $\ZZ$ 上为零，
+且 $W(b+q_0)\ne0$。
+\end{lem}
+\begin{proof}
+除 $AN$ 及加帽一项外，由 \texttt{bg\_known} 直接给出。
+该稿四条 $A$ 的排除也适用于加帽一项。
+有界提升的必要方程只用到第 $17$ 次及以下。
+无界提升中，三项最高用 $17,19$ 两行；
+两项最高把该稿第 3 节的 $29$ 行换成 $23$ 行，
+两数和仍为 $O(L_0^{23}P_0^{-22})=o(L_0)$。
+故余项仍有界，发散对的 $7,11$ 次贡献趋零，原证明不变。
+对 $AN$，$1+N<j$，而由 \texttt{bg\_ad} 第 2 节，
+在候选极点上全部匹配双支均有阈值大于 $j$。
+
+\newpage
+这里 $N$ 不必实际存在：只要形式上取 $Y=N$ 与实荷，
+\texttt{bg\_cone} 第 5 节的实盒排除及第四腿稿的单调性就适用，
+并用 \texttt{bg\_arc} 已有的 $E_{2.989}(j)\le0$。
+各闭集都在共同伸缩下不变，故可将非零消去式分成齐次分量，
+选在目标非零的一项，乘适当光锥动量的幂配平后取乘积。
+\end{proof}
+
+\section{固定总和的几种分组}
+先把总动量化为 $(h,h)$，$j\le h\le h_*$，高次和任意固定。
+本节的约消要求组内两动量与七荷之和全零。
+\begin{lem}\label{fixed}
+下表中左侧质量组若有非常数曲线保持两动量和七荷固定，
+则总和属于右侧各集之并。
+\[
+\begin{array}{c|l}
+ A^6 & V_{AAAA}, V_{AAA}\\
+ A^3 B^2 & V_{ABB},V_{AAA}, V_{AA},V_{AB},V_{BB}\\
+ A^3 N &V_{AN}
+\end{array}
+\]
+\end{lem}
+\begin{proof}
+沿曲线作光滑射影化。取任一极点，首组尺度 $R$，余项模与一的最大值 $L$。
+至少有一项有界，因倒数和固定且非零。
+先看 $A^3N$。三个首项不能为 $AAN$：
+把 $N$ 腿的分量化为 $-1$，两 $A$ 之和一、积为 $u$，
+其幂和递推 $L_0=2,L_1=1,L_l=L_{l-1}-uL_{l-2}$。
+$L_7-e_{N,7}$ 与 $L_{11}-e_{N,11}$ 互素。
+$AAA$ 最高则由 \texttt{bg\_six}（六腿稿）第 2 节，
+三项和为 $o(L)$，故 $L$ 有界，余项质量为 $h$，不可能。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+两个首项只能是 $AA$，因 $e_{N,7}\ne1$。
+它们的和为 $O(R^{-28}L^{29})=o(L)$，余两项至少一项有界，
+故 $L$ 有界。对三个 $A$ 的三种两项和取积，得到处处无极点且有零点的函数。
+故有一对恒约消，余项属于 $V_{AN}$。
+
+\subsection{三条 $A$、两条 $B$}
+四项最高由六腿稿第 2 节的正次检验，
+一次和趋零，余项质量为 $h$，不可能。
+两项或三项最高且有第二发散尺度时，
+六腿稿第 5 节的吸收估计使两组一次和都趋零。
+余下仍应有一条质量为 $h$ 的腿，矛盾。
+于是仅有两个或三个分量发散。
+\par 三项时，取首组归一比值误差 $\delta$，由 $19,29$ 或 $23,29$ 行
+有 $\delta=O(R^{-19})$，且所有指定行（含倒数）归一后均为 $O(\delta)$。
+余两项极限非零，由 $h>2B$，其一次与倒数行的微分可逆，
+坐标误差 $\eta\le C R\delta$。
+余组极限满足 $7,11$ 行，故首组实际的这两行都是 $O(\eta)$。
+归一后该两行可逆，$\delta\le C R^{-7}\eta$，从而恒约消。
+总和属于相应二粒子像。
+\par 若在每个极点都只发散两项，所有同种二项和之积恒零：
+共四个因子，一项为 $O(R^{-28})$，其余至多为 $O(R)$。
+约去该对后留下 $ABB$ 或 $AAA$。
+
+\subsection{六条 $A$}
+五项最高由 \texttt{bg\_five} 第 4 节的五条 $A$ 检验，
+一次和趋零，排除方式相同。四项最高时必成两对，
+同六腿稿第 2 节，余项有界，配对后两对和均为 $O(R^{1-17/2})$。
+
+
+
+\newpage
+若有两个不同发散尺度，按六腿稿第 5 节，只能是两对，
+两对实际和之积为 $O(R^{-28} L^{-4})$。
+故只要不存在恰三项发散的极点，十五个两项和之积就恒为零。
+确实四项同尺度时总上界为 $O(R^{2-17+13})$，
+异尺度时为 $O(R^{-28+13}L^{-4})$，两项时为 $O(R^{-28+14})$。
+
+\subsection{恰有三项发散}
+与六腿稿第 6--7 节的唯一区别是此时余组三项也是 $AAA$，
+需要只用 $-1,1,7,11$ 四行给出三列满秩。
+当两项趋零时仍用该稿的一次、七次行解积及第三项，因 $h>1$。
+以下三项非零，同种相反对会给 $h=1$，不可能。
+取三个平方为节点，重根按该稿作合流。
+若秩不足三，记节点多项式为 $X^3-tX^2+uX-v$，
+则 $X^4,X^6$ 余式的二次项都为零。即
+\[
+                   u=t^2,\qquad t(t^3-2v)=0 .
+\]
+$t=0$ 时节点模都相等。否则将节点除以 $t$，得到
+$X^3-X^2+X-1/2$ 的根。对 $-X$ 的正系数多项式用
+Eneström--Kakeya 界，根模在 $[1/2,1]$ 内。
+故任意两个原分量的模之比至多 $\sqrt2$。由余组一次及倒数和的积，
+\[
+                           h^2\le9\sqrt2<j^2 .
+\]
+这是一矛盾。
+\par 因此余项误差 $\eta\le C R^{11}\delta$。
+这里首组三项用 $19,29$ 两行控制，$\delta=O(R^{-19})$。
+用比较行 $13,17$ 得
+$\delta\le C'R^{-13}(\eta+\delta/R)$，同六腿稿。
+所以三项恒约消，余组三项给固定总和，证明引理。
+\hfill$\square$
+
+\newpage
+\section{消失理想的纤维}
+给定总和 $\lambda$，以 $z=(z^-,z^+)$ 为第一输入的两个独立复动量。
+在 $z^- z^+\ne0$ 时，唯一的 $V_{AA}$ 截面记为 $Q(z)$，
+两根的和、积是 $z^-,z^-/z^+$，各正次和由对称性决定。
+\begin{lem}\label{fiber}
+设 $\lambda$ 的两动量 $P^\mp>0$，$j^2\le P^-P^+\le h_*^2$，
+且 $W(\lambda)\ne0$。在开集
+\begin{equation}\label{open}
+ z^- z^+\ne0,\quad (P^--z^-)(P^+-z^+)\notin\{0,1\}
+\end{equation}
+中方程
+\[
+              \lambda-Q(z)\in V_{AAAA}\cup V_{ABB}\cup V_{AN}
+\]
+的解至多有限。
+\end{lem}
+\begin{proof}
+实际提升有曲线时，共同伸缩至 $P^-=P^+=h$，
+立刻违反引理 \ref{fixed} 和 \ref{sep}。
+具体地，若解集无限，构造性给一条代数曲线，
+可在原像内切曲线支配它；根及原像的坐标允许取有限扩域。
+对于 $AN$，非零平方保证二根有限且非零，无其余边界。
+\par 看另两个通道在一般点的边界提升。
+若有无界分量，倒数总和非零，故至多三项同阶最高。
+三项最高只能是 $AAAA$ 中的 $AAA$，
+三项实际和趋零，余项使第二输入平方为一，已排除。
+两项最高必同种反向，实际和是 $O(L^{29}R^{-28})$。
+余项有界，因如有两个余项，其中至少一个有界。
+余项也都非零，否则由倒数和迫使两个均趋零，违反第二输入负分量非零。
+故发散对对第 $23$ 次及以下各行的贡献都趋零。
+对 $AAAA$ 加回两条第一输入后，$\lambda\in\widehat V_{AAAA}$。
+对 $ABB$ 发散对只能是 $BB$，又给第二输入平方一。
+
+\newpage
+\subsection{有界但有零分量}
+至少两个分量趋零。剩下至多两条 $A$，或单独一条 $B$。
+所以若这类解有曲线，加回第一输入的两条 $A$，
+就得到 $AAAA,AAA,AAB$ 中一种的曲线，负分量和与七行高次和固定。
+正分量和不要求固定。这里将极限零项删去，对剩余非零部分用构造性作提升。
+\par 简述这种曲线的分组。若全部同时发散，其一次和趋零，
+用六腿稿第 2 节的二、三、四项估计即可，违反 $P^->0$。
+若三项发散而另有一项，余项必有界；
+否则单个较低尺度的发散项不能由首组三项的 $o(L)$ 抵消。
+三项是 $AAA$，余项趋于 $P^-$。
+由 $19,29$ 控制比值误差 $\delta$，
+对余项用一次式得到误差 $O(R\delta)$，再用 $7,11$ 行迫使
+$\delta=0$。若两项最高，另有两个次尺度的发散项，
+如六腿稿第 5 节的吸收，四项一次和趋零，矛盾。
+若都只有两项发散，则同种二项和之积恒零。
+\par 因此必有单独约消，剩下的正次和由至多两条 $A$ 或一条 $B$ 给出。
+任意的倒数和差值 $D_0$ 都可由再添两条 $A$ 实现为极限：
+\[
+                \epsilon,\qquad \epsilon/(D_0\epsilon-1).
+\]
+这对分量趋零而倒数和为 $D_0$。
+于是 $\lambda$ 属于 $V_{AAAA},V_{AAA}$ 或 $V_{AAB}$，
+同样违反引理 \ref{sep}。引理得证。\end{proof}
+
+\section{相对变换的两个域}
+在上述谱窗中用 $p$ 表示总空间动量。先把相对指数
+$l=(l_t,l_x)$ 作为两个独立复变量，指数为 $l_t\tau+l_x u$，
+$r=(\tau,u)$ 是第一个输入位置减第二个输入位置。
+
+\newpage
+以 $\Pi$ 表示该谱窗的投影，记
+\[
+ U_{D_1,D_2}(r)=\Pi e^{T H}
+ [D_1(T+\tau/2,u/2)D_2(T-\tau/2,-u/2)]_{\rm ph}
+\]
+为去传播后的两盘向量，$T$ 足够大，因有限能量窗右侧与 $T$ 无关。
+取相对位置的固定近边截断 $\chi$，原相对变换是
+\[
+       \UU(l)=\int e^{l\cdot r}\chi(r) U_{D_1,D_2}(r)\dd^2r.
+\]
+这里 $D_1,D_2$ 是第 1 节的两个余项。分离盘微分打在截断上的项
+另作整函数。在 $H$ 接近 $h$ 的小谱窗，定义
+\[
+ \mathcal D_{i,c}(h)=\left\{l:
+ \left|\re l-\tfrac12(i-c)(1,0)\right|<\tfrac12(i+c-h)\right\}.
+\]
+原变换在 $\mathcal D_{b_0,c_0}(h)$ 内的紧集上收敛，
+能量窗按余量缩小，见 \texttt{annulus} 引理 1。
+下面的较大区域为
+\[
+                 \mathcal D(h)=\mathcal D_{b_1,c_0}(h)
+                                  \cap \mathcal D_{b_0,c_1}(h).
+\]
+原域包含在其中。提高间隙后的积分在相应域中范数全纯。
+
+\subsection{相对动量坐标}
+使用 \texttt{ad\_plane} 第 6 节的复线性换元。
+在 $p=0$ 处，$z^\mp=h/2+l_t\mp\ii l_x$。
+一般 $p$ 时用总动量分量的一半加上 $l_t\mp\ii l_x$，
+空间分量的符号依该稿的 Fourier 约定选择，使两动量相加为 $P^\mp$。
+等价地，取 $S_p(\M)^{-1}l$ 到总静止系，先用 $\M$ 代 $h$，
+再共同作光锥伸缩恢复 $P^\mp$。两种写法一致，
+是关于 $l$ 的可逆仿射变换；两横向符号可同时反转。
+
+\newpage
+\begin{thm}\label{hol}
+在 $\mathcal D(h)$ 中取连接原域的紧路径及其小邻域，
+要求在 $p=0,H=h$ 时满足式 \eqref{open}。
+在足够小的谱窗上存在整数 $n$，
+使 $W(\lambda)^n\UU(l)$ 作为向量全纯延拓到路径邻域。
+对有限多个这种邻域可统一取 $n$。端点若满足式 \eqref{open}，
+总可以在 $\mathcal D(h)$ 内选取上述路径。
+\end{thm}
+\begin{proof}
+由开凸域去掉复超曲面仍道路连通，末句成立。
+证明中取略大的有界连通开集 $D$，其闭包仍在两个提高域内，
+保持式 \eqref{open}，并含一小块原积分开集。
+能量及总动量带可相应缩小，使以上条件对整片谱参数成立。
+
+\subsection{多项式方程}
+取 $L_2$ 的一组有限生成元 $R_\alpha$。
+将 $R_\alpha(\lambda-Q(z))$ 乘足够高次的 $z^+$ 清分母，
+得到 $A_\alpha(\lambda,l)$。则
+\begin{equation}\label{div}
+                     A_\alpha(\lambda,l)\UU(l)=G_\alpha(l)
+\end{equation}
+的右侧在 $D$ 范数全纯。说明这里的理想操作。
+用第一盘替换的形式变量 $Z$，第二盘则按总 Ward 等式写为 $\lambda-Z$。
+清分母后 $R_\alpha(\lambda-Z)$ 与 $R_\alpha(\lambda-Q(z))$
+之差属于第一盘 $AA$ 理想，因在 $V_{AA}$ 稠密开集上两者相同。
+因此一项用第二盘 $L_2$，余项用第一盘 $L_1$，均有提高的间隙。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+详言之，$\lambda$ 中的各荷是总输出的有界谱乘子。
+在原收敛域中，先把总荷作用于两盘，再按两个盘的和展开。
+多次用时固定正手征词序。交换同一盘的次序引起的差在该盘真空的
+低谱上为零，因低谱上荷为联合乘子。
+因而可将这种差并入相应提高间隙的积分。
+动量微分可以分部积分，除固定环带上的整函数外，
+在第一盘得到 $z$，第二盘得到 $P-z$。
+所有环带项都保留在式 \eqref{div} 的右边。
+这里不要求两个未截断的无界荷能在任意局部插入上交换。
+因 $G_\alpha$ 全纯，
+$A_\alpha G_\beta=A_\beta G_\alpha$ 由原域传到 $D$。
+
+\subsection{逐小谱片除法}
+对固定 $\lambda$ 且 $W(\lambda)\ne0$，由引理 \ref{fiber}，
+$A_\alpha$ 的共同零点在 $D$ 至多有限。
+先在这样的 $\lambda$ 附近取小联合谱片。
+选覆盖路径的有限个复球，略增半径仍包含在 $D$ 中。
+微调各半径使边界球面避开该 $\lambda$ 的全部共同零点；
+此性质在一小谱片上保持，且有共同的严格下界。
+在每个球壳上，取不为零的一式用有界谱逆相除，
+用交叉乘法拼接。得到该谱片上的向量值全纯函数。
+Hartogs 定理填入各球，适用于 Hilbert 空间值，例如用标量配对、
+内部 Cauchy 界与弱全纯性。每个球内各条式 \eqref{div} 仍成立，
+所以重叠处两个解相等：在固定中心参数的有限共零点之外取一小开集，
+再缩谱片即可用一式相除，然后用恒等定理。
+有限覆盖只需有限次缩小。
+从原域出发故得到唯一延拓。在远离 $W=0$ 的紧参数集，
+作有限分片即可得到全谱向量解。
+
+
+\newpage
+\subsection{趋近例外集}
+把谱参数限制在包含实际谱的紧半代数集 $K$ 中。
+可取闭的能量及动量带，加上 $\M\ge j$ 和七个总荷的闭界；
+后者由五以下有限通道的有界快度给出。
+取路径邻域中任一小球 $B(a,\rho)$，使 $\overline{B(a,3\rho)}\subset D$，置
+\[
+ d_a(\lambda)=\max_{\rho\le r\le2\rho}
+       \ \min_{|l-a|=r}\sum_\alpha |A_\alpha(\lambda,l)|^2 .
+\]
+由紧性它连续，由实闭域量词消去定理它是半代数函数。
+若 $W(\lambda)\ne0$，有限共零点只排除有限个半径，故 $d_a(\lambda)>0$。
+从而有整数 $n\ge1$ 及常数 $c>0$ 使得
+\begin{equation}\label{uniform}
+                      d_a(\lambda)\ge c|W(\lambda)|^{2n}.
+\end{equation}
+为见具体推理，对 $t>0$ 在 $|W|\ge t$ 上取 $d_a$ 的最小值 $u(t)$。
+若 $W$ 在 $K$ 恒零，无须估计。否则在小正区间 $u(t)>0$，
+图像半代数且无内点。因此描述图像的有限组非零多项式中，
+在每一点至少有一个为零，取积得 $P(t,u(t))=0$。
+约去 $u$ 的最大公因子后，常数项是非零的 $t$ 多项式，
+其模下界为 $c_1 t^k$。其它各项之和的模至多为 $c_2 u(t)$，
+因 $u$ 有界。取 $2n\ge k$ 再用紧性即得式 \eqref{uniform}。
+不要求共同零点简单，也不要求有连续的选半径函数。
+
+\subsection{向量估计}
+取联合谱直积分。对远离 $W=0$ 的可数个闭环带上的延拓和各 $G_\alpha$，
+可同时选取几乎处处逐纤维全纯的代表。
+例如在可数个稍小多圆盘上用范数收敛的幂级数，
+各项纤维范数之和在较小半径有有限 $L^2$ 范数，
+再在可数稠密集上检查相等关系。故几乎处处式 \eqref{div}
+在所有变量值同时成立。
+
+\newpage
+固定这样一个纤维，在实现 $d_a$ 的球面上用各式取模平方求和。
+再由最大模原理得到
+\[
+ \sup_{|l-a|<\rho}\| W^n \UU(l)_\lambda\|^2
+ \le c^{-1}\sum_\alpha \sup_{|l-a|\le2\rho}\|G_\alpha(l)_\lambda\|^2 .
+\]
+右边对谱参数可积。的确，由次平均不等式它的积分至多为
+\[
+             C_\rho\sum_\alpha\int_{B(a,3\rho)}
+                            \|G_\alpha(l)\|_\HH^2\dd^4l<\infty .
+\]
+故截去 $0<|W|<1/k$ 的解乘 $W^n$ 后在小球内范数一致收敛，
+在 $W=0$ 上定义为零。极限全纯且在原域与原加权解相同。
+用有限多个球覆盖路径，取各指数最大值；$W$ 在窗上有界。
+不同路径所得解也相同，由式 \eqref{div} 在 $W\ne0$ 的各纤维
+唯一及例外集上的零取值可知。定理得证。\hfill$\square$
+
+\section{如何用于三点函数}
+把输出局部代表再乘 $W^n$，原来已有的 $W_0$ 保持。
+配对时按反射的伴随约定放置，实系数且配平保证总符号一致。
+该操作只用输出端一次有限阶的局部替换，环带上的误差照旧另记。
+输出间隙不降，在 $b+q_0$ 仍非零。若中间窗需沿一族紧参数
+取 $l$，以有限覆盖取统一幂次。更具体地，先按中心 $H,p$ 分小片，
+定理给各小片上的向量全纯函数；若 $l$ 本身依赖 $H,p$，
+则在小片上用稍大球的 Cauchy 展开逐项代入有界谱乘子。
+上述次平均界也直接给出可积的支配。因而可在后续变形中
+对能量参数作这种代入，并与输出向量配对。
+\par 本稿只证明中间谱窗的相对变换延拓。高能尾、短时间部分、
+与原三点函数的接合及第八留数的非消失另需论证。
+配套 \texttt{bg\_window.py} 核对阈值、分圆恒等式、$AAN$ 互素性
+及合流秩计算中的余式；依赖前稿的分组检验见各该稿。
+\end{document}
+
+

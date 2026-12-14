@@ -1,0 +1,382 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第二粒子对在第六质量的融合系数}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第二粒子对在第六质量的融合系数}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 相位稿及低谱输入下的论证，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第二粒子对在第六质量的融合系数}\par
+\vspace{4pt}{\large 反向三粒子重合、二阶离壳变量与正向物理投影}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\Del}{\Delta_*}
+\section{目标}
+采用 \texttt{bb\_phase.tex}（相位稿）的记号和归一化，
+$\gamma=\pi/30,\ b=\ii\gamma,\ A=1,\ B=2\cos6\gamma,\ C=2\cos\gamma$，
+$G=BC$。令 $\Del=B^2\sin(2\gamma)=BG\sin\gamma$，
+$S_2=S_{BB}$，$R_j=-\ii\res_{jb}S$。
+取 \texttt{vir8} 末节在 $G$ 处指定的七个荷的联合投影 $E_*$。
+\begin{thm}\label{main}
+在下列研究输入下，令 $X$ 为磁化场，$f_B>0$ 为第二壳的快度系数，
+\[
+ M(\theta)=E_*\langle G,0|X(0)|B,\theta\rangle,\quad
+ t=G^2+B^2-2GB\cosh\theta .
+\]
+从实快度零附近沿虚线段有
+\begin{align*}
+ g_G&=\lim_{\theta\to\pm b}
+            \frac{(t-B^2)M(\theta)}{2\Del f_B},\\
+ N^2=\|g_G\|^2&=-\ii\res_{2b}S_2
+                       =R_2^2 S(14b)/R_{20}>0 .
+\end{align*}
+两个取向相同。$v_G=g_G/N$ 是反射偶的单位向量。
+\end{thm}
+
+\newpage
+对 \texttt{aac\_angles}（实角稿）的任意固定盘 $O$，
+以角度弧度为变量，取同时旋转后的目标位置 $B_1,B_{-1}$，
+下标以 $\gamma$ 为单位。则
+\begin{equation}\label{res}
+        \res_{\theta=2\gamma}\BB_{BB}^O
+                         =-N\BB_{G}^O(G_0),
+\end{equation}
+右边取 $v_G$。极点至多简单。
+\par 本篇还用 \texttt{acf}（第五方向稿）三端投影与前向核两种限制，
+\texttt{aa\_causal, af\_global} 的有序词、波包和因果分解，
+\texttt{vir8, bycount, bb\_phase} 的低壳计数及散射相位，连同所引输入。
+不假定第六壳单重，也不假定磁化在此方向有非零投影。
+
+\subsection{为何需要离壳}
+在 $w=2b$，外态 $B$ 与转移 $B$ 的质量和差平方分别为
+\[
+          s_+=G^2,\qquad s_-=(2B\cos14\gamma)^2<1 .
+\]
+若在负排序用多项式一并消去三个第一粒子，所除的符号会在这里取零。
+确实置 $\zeta=e^{\ii\gamma}$，有
+\[
+          B(\zeta^{14}+\zeta^{-14})=\zeta^8+\zeta^{-8}+\zeta^{30}.
+\]
+取全部分圆共轭即为七个荷的相同表示。右边三个分量的积是 $-1$。
+它虽不是三粒子真实波包，仍在多项式必须消去的复代数像上。
+第 5 节将证明，离开转移壳后，在正排序两粒子图上它只给孤立的共同零点。
+
+\newpage
+\section{三点积分}
+置 $P_\theta=(\cosh\theta,\sinh\theta)$，$e=P_0$，
+$n_a=(\cos(a\gamma),\sin(a\gamma))$。
+按 \texttt{vir8} 末节与第五方向稿第 2 节，取
+$Y_O=WO$，在 $2B$ 以下仅留 $G$ 处 $E_*o$，
+$o$ 为标量盘的壳系数。$W$ 在目标两种取向均取一。
+两个相同输入取 $X_B=\psi_B(\Delta)X$，
+$\psi_B(B^2)=1/f_B$，其余低壳处为零，在 $[(G-B)^2,B^2]$ 无零。
+这里 $\psi_B$ 包含径向平滑变换，$G-B>1$。
+\par 对三盘分离期望施两个 $\Delta-B^2$ 及输出 $\Delta-G^2$，暂不除常数。
+输入动量 $q_1+q_2=Ge$，变换记为 $U_O$。
+沿 $q_2=Bn_{-h},\ 0\le h\le1$ 和反射路径绝对收敛。
+事实上衰减率可取
+\[
+        (2-B)|x-y|+B(|x|+|y|)
+\]
+减去任意小倍的直径。将指数写为
+\[
+        (G/2)e\cdot(x+y)+(q_2-Ge/2)\cdot (y-x).
+\]
+有 $G/2<B$，且半差的模至多 $B\sin\gamma<2-B$。
+所以有联合复邻域。起点允许暂时不施第一因子，因共线三端各有
+$G-B<B,\ B<2,\ G<2B$。
+
+\newpage
+由第五方向稿第 3 节的两端投影，先在实快度近零处
+\[
+             U_O=4(t-B^2)\psi_B(t)\langle o,M(\theta)\rangle .
+\]
+这里 $q_2=B(\cosh\theta,-\ii\sinh\theta)$。两外盘 $B,G$ 各给 $-2$，
+第二次投影的正时间增长由 $G>B$ 吸收。起点与终点的近边项均由
+其余已取壳的单端微分消去。有限维壳系数的张成性来自分离乘积
+的旋转 Fourier 复原。因此向量极限存在。
+在两终点交换两个输入，取截断对称，即得两向量相同，
+且 $U_O=8\Del\langle o,g_G\rangle$。
+反射互换两取向，故 $g_G$ 为偶。因相位稿中 $\BB^O$ 含两个 $-2$ 的归一化，
+在输出用 $(s-G^2)W$，再用 $\partial_\theta s=-2\Del$，
+即得式 \eqref{res} 的未归一形式。
+对一般固定盘，按实角稿第 5 节绕盘心取 Fourier 分量，
+用光锥微分配平，极点附近公共分母及余量对盘的旋转一致，故也成立。
+
+\section{保留负排序的三粒子}
+沿用相位稿第 5 节的 $\RR$，共同因子 $t/B^2$。
+令
+\begin{gather*}
+  k=(\lambda,p),\quad x=(\lambda-p)/B,\quad y=(\lambda+p)/B,
+                \quad t=k^2=B^2xy,\\
+  W_\pm=B(1\pm y),\quad s_\pm=B(1\pm x)W_\pm,\qquad
+    V_{\pm,j}=W_\pm^j(c_j\pm Z_j),\qquad c_j=2\cos(6j\gamma).
+\end{gather*}
+$Z_j$ 是内场荷替换，在实际中间谱为 $\pm(\QQ_j-c_j)$。
+
+\newpage
+取 $d=2B,\ d'=3.28$。
+由相位稿的计数推论，低于 $d'$ 的连续道仅有
+$AA,AB,AC,AAA,BB$。取共同乘子 $V$ 为以下因子的积。
+\begin{enumerate}
+ \item 两侧的 $s_\pm$ 及所有低于 $d'$ 的不同原子的 $s_\pm-m^2$ 各一次。
+ 正侧在质量 $G$ 附加对 $V_{+,j}$ 的插值，在该壳上取 $E_*$。
+ \item 两侧 $AY,\ Y=1,B,C$ 的第七次二根乘积，按相位稿第 2 节。
+ \item 正侧 $AAA$ 的七次、十一次结式，仍按相位稿。
+\end{enumerate}
+令 $\widehat V=V/(s_+-G^2)$，可为清分母增乘 $s_\pm$ 的幂。
+以星号表示在 $k=BP_w,\ Z_j=c_j e^{-jw}$ 上的值。
+有
+\begin{equation}\label{nonzero}
+                       \widehat V_*(2b)\ne0.
+\end{equation}
+证明时在两侧分别转到共同静止系，取 $l=1,14$，
+$m_j=c_j(\zeta^{lj}+\zeta^{-lj})$，$m=m_1$。
+负排序也给此式，因为带负号的一腿等价于加 $\pi$，
+所有次数均奇。所需静止荷正是 $m_j$。
+在模 $61,\ \zeta\mapsto2$ 下，对每个 $Y$ 用
+\begin{gather*}
+ m v^2-(m^2+1-Y^2)v+m,\qquad
+ Y^7(v^7-m_7)+\sigma_7(Y)(m-v)^7.
+\end{gather*}
+两式的结式按 $Y$ 顺序分别为 $15,12,26$ 及 $14,29,59$，
+皆非零。各 $m,Y$ 在模下非零。
+
+\newpage
+对三个第一粒子，以 $v$ 为其静止负分量的积。置
+\[
+ p_0=3,\quad p_1=m,\quad p_2=m^2-2mv,\qquad
+        p_j=mp_{j-1}-mv p_{j-2}+v p_{j-3}.
+\]
+在正侧 $m=49\bmod 61$，$p_7-m_7,p_{11}-m_{11}$ 的
+三次、五次首项非零，结式为一。负侧质量小于一，原子因子没有零。
+正侧总荷为 $G$ 的指定荷，插值因子为一，得式 \eqref{nonzero}。
+
+\section{三种可延拓的核}
+以 $\alpha+\beta=1,\ \alpha\beta=z$ 定义
+$P_j(z)=\alpha^j+\beta^j$。两种排序上 $BB$ 的荷图分别是
+\[
+      Z_j=a_{\pm,j}=\pm c_j(h_{\pm,j}-1),\qquad
+             h_{\pm,j}=(1\pm x)^jP_j(B^2/s_\pm).
+\]
+令 $H_{\pm,j}=Z_j-a_{\pm,j}$。另令 $K$ 取负排序 $AAA$ 的任一消去多项式，
+例如 $p_7-m_7$ 与 $p_{11}-m_{11}$ 的结式；
+此处须按相位稿改用配平变量，保证是 $s_-,V_{-,j}$ 的多项式。
+用 $D_0$ 表示任意附加的动量、荷多项式，选择线性词序规则。
+有下列间隙下界，含真空减项
+\[
+\begin{array}{c|cc}
+      &+&-\\\hline
+ \RR[VH_{+,j}D_0] &d'&3\\
+ \RR[VK H_{+,j}D_0]&d'&d\\
+ \RR[VK H_{-,j}D_0]&d&d'
+\end{array}
+\]
+各式在清分母后使用；在目标点 $s_+s_-\ne0$，可再作局部除法。
+
+\newpage
+后两行是相位稿的双壳延拓。
+由 $j=7$ 的二次接触，它们给出
+\[
+          \TT_{VK}=(t-B^2)^2\RR[VK]
+\]
+在目标点 $k_*=BP_{2b}$ 的离壳邻域全纯。
+这里相位稿的 $J_7(x,1/x)$ 非零，因为 $|x|=1,\ x^2\ne1$，
+而 $z^2+2z+3$ 两根模均为 $\sqrt3$。
+对任一 $K$，即使某个 $K_*$ 恒零，长度极限只乘这个符号，不须除去它。
+同一边界唯一性给
+\begin{equation}\label{shell}
+ \TT_{VK}(BP_w)=-4\ii f_B^2 B^2\sinh w\, V_*(w) K_*(w)
+                                      (S_2(w)-1).
+\end{equation}
+\par 对第一行取中心 $L=(d'-3)/2$，
+零动量半宽 $r_0=(d'+3)/2-B$。沿
+$k=\tau k_*,\ 0\le\tau\le1$，
+辅助分母实部至少
+\[
+        r_0^2-L^2-\tau^2B^2+2\tau L B\cos(2\gamma)>0 .
+\]
+这是凹函数，终点大于 $.1218$。
+所以该行也全纯到目标离壳邻域。
+\par 还须沿 $k=GP_{\ii h}-BP_0,\ 0\le h\le\gamma$ 比较。
+这时 $\lambda=(G^2-B^2-t)/(2B)$，$p$ 纯虚，
+相应下界为 $r_0^2-L^2-t+2L\lambda$。
+对三行分别用各自的间隙 $d_+,d_-$，
+$L=(d_+-d_-)/2,\ r_0=(d_++d_-)/2-B$。
+下界是 $t$ 的仿射函数，在两端均严格正。
+
+\newpage
+三行的 $(d_+,d_-)$ 为 $(3.28,3),(3.28,2B),(2B,3.28)$。
+在 $t=(G-B)^2$，均有 $|G-B-L|<r_0$；
+在 $t=B^2$，后两行可用相位稿的偏心估计，
+最小下界大于 $.00155$。对每条路径上的点，从零作径向缩放仍由凹性可达。
+所以三种表示均从公共实开隙出发，沿这些路径和径向填充区域接合。
+清分母的有理系数只造成亚纯商，沿第二条路径 $s_\pm$ 均严格正。
+
+\section{第二阶变量与孤立性}
+令 $\TT_V=(t-B^2)^2\RR[V]$，起初在推迟管内定义。
+把 $K(Z)-K(a_+)$ 写成 $H_{+,j}$ 的多项式线性组合
+$\sum H_{+,j}D_j$，则
+\begin{equation}\label{divide}
+       K(a_+)\TT_V=\TT_{VK}-
+                (t-B^2)^2\sum_j\RR[V H_{+,j}D_j].
+\end{equation}
+将各单项按同一词序排列，故这是线性恒等式。
+上节已证明右端在 $k_*$ 的联合邻域全纯。
+\begin{lem}\label{isol}
+各 $K(a_+)$ 在 $k_*$ 联合邻域的共同零点仅有 $k_*$。
+\end{lem}
+\begin{proof}
+取局部坐标
+\[
+              m=\sqrt{s_-},\qquad e_0=xy-1,
+                  \qquad m_*=B(\zeta^{14}+\zeta^{-14}).
+\]
+此处 $x\ne y,\ m_*\ne0$，故坐标合法。
+令 $D_0(m)=2,\ D_1(m)=m/B,\ D_j=(m/B)D_{j-1}-D_{j-2}$，
+此处 $D_j$ 临时表示等质量幂和。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+负侧两条 $B$ 的静止荷为 $c_jD_j(m)$。
+而将正侧 $Z=a_+$ 代入负侧，所得为
+\[
+    c_jD_j(m)-e_0^2 c_j(W_-/m)^j J_j,\qquad
+           J_j=(h_{+,j}+h_{-,j}-2)/e_0^2.
+\]
+每个 $J_j$ 正则。在 $y=(1+e_0)/x$，两组根之和分别为 $1\pm x$，
+在 $e_0=0$ 的两根为 $1,\pm x$，乘积为 $(1\pm x)/(1\pm y)$。
+靠近 $\pm x$ 的根一阶导数为 $\pm x/(x^2-1)$；
+由 $j$ 奇，常数项及一次项相消。
+
+因此在拟合 $AAA$ 时要解
+\begin{equation}\label{fit}
+    p_j(m,v)-c_jD_j(m)+e_0^2 c_j(W_-/m)^j J_j=0 .
+\end{equation}
+负侧 $m_*=6\bmod61$。目标点前两式化为
+\[
+       25v^3-v^2-15v+11,\qquad
+       20v^5-22v^4-26v^3-23v^2-5v-27,
+\]
+最大公因子 $v+1$。次数保持，且前述分圆等式给出特征零的解 $-1$。
+故唯一可能的极限为 $v=-1$。
+\par 说明为何取所有 $K$ 时确有共同的 $v$。
+用配平幂和，第一式的最高次系数在该点非零，
+所以在局部可除首项成为首一式。
+等价地，对七次式与其余式任一实线性组合取结式，
+都是允许的 $K$。若没有一个根使其余式全零，可避开有限多个
+真线性子空间选择组合使结式非零。又因首项非零，根在紧集内，
+所以缩小邻域后只须考虑 $v$ 接近 $-1$。
+
+\newpage
+把式 \eqref{fit} 中显式的 $e_0^2$ 换成独立变量 $q$，
+系数中的 $e_0$ 暂作参数。取 $j=7,11,13$ 三式对 $(m,v,q)$ 求导。
+在 $(m_*,-1,0)$ 且 $e_0=0$，模 $61$ 的导数阵为
+\[
+            \begin{pmatrix}24&1&56\\55&29&47\\12&10&22\end{pmatrix},
+               \qquad\det\equiv58.
+\]
+具体地，固定 $x=\zeta^{-2}$，用
+$h_{\pm,0}=2,\ h_{\pm,1}=1\pm x$，递推
+\[
+       h_{\pm,j}=(1\pm x)h_{\pm,j-1}
+                   -\frac{1\pm x}{1\pm y}h_{\pm,j-2}
+\]
+到 $e_0^2$ 项，两个二次系数之和依次为 $44,55,32$。
+$J_j$ 的中心值与所取横向路径无关。
+故由带参数隐函数定理，在每个小 $e_0$ 处，上述三式只可能有
+$(m,v,q)=(m_*,-1,0)$，因为这组常数本身就是解。
+取回 $q=e_0^2$ 得 $e_0=0$。证毕。\hfill$\square$
+\par 由式 \eqref{divide} 对不同 $K$ 交叉相乘，
+各商在重叠域相同。故 $\TT_V$ 在目标的穿孔邻域全纯，
+由 Hartogs 定理在目标也联合全纯。
+这一论证先于取转移壳。若仅在壳上除 $K_*$，目标处没有严格余量。
+
+\newpage
+\section{两个限制的比较}
+在 $k=BP_w$ 上且靠近 $w=2b$，有 $a_{+,j}=c_j e^{-jw}$。
+在式 \eqref{divide} 中右侧的和因双壳因子消失。
+按引理 \ref{isol}，在目标外可选 $K_*\ne0$。
+故由式 \eqref{shell}，除去 $K_*$ 并继续到目标，
+\[
+     \TT_V(BP_{2b})=-8 f_B^2\Del^2\,\widehat V_*(2b)
+                                 \big(-\ii\res_{2b}S_2\big).
+\]
+这里 $s_+'(2b)=2\ii\Del$。由
+$S_2(w)=S(w+12b)S(w)^2/S(12b-w)$，以及 $R_{10}=-R_{20}$，
+括号为 $R_2^2 S(14b)/R_{20}>0$。
+\par 另一限制取 $k=GP_\theta-BP_0$，先在实 $\theta$ 近零处。
+$\RR[\widehat V]$ 在正排序的中间质量 $G$ 附近只留 $E_*$，
+其余中间谱间隙为 $2B>G$。负排序在该处没有贡献，
+真空减项中 $t$ 接近 $(G-B)^2$，严格在 $1$ 和 $B^2$ 之间。
+按第五方向稿第 6 节，在外态波包中取中间谱，目标项有因子
+\[
+ \frac1{\sqrt{G^2+p^2}\left(\sqrt{G^2+p^2}-B-\lambda\right)} .
+\]
+乘 $s_+-G^2$ 后为 $-2$，余项均为零。
+令 $\widehat V_0(\theta)$ 表示代入上述 $k$ 和
+$Z_j=e^{-j\theta}\sigma_j(G)-c_j$，则得到实段恒等式
+\[
+  \TT_V(k)=-2(t/B^2)\widehat V_0(\theta)
+       \langle (t-B^2)M(-\theta),(t-B^2)M(-\theta)\rangle .
+\]
+沿 $\theta=\ii h,\ 0\le h\le\gamma$ 继续，左边用第 4--5 节。
+说明在整段上限制亚纯商的合法性。
+在终点附近，由引理 \ref{isol}，可选某个 $K(a_+)$ 在曲线上不恒为零，
+此式沿曲线本身是有理双曲函数。固定该 $K$ 代入式 \eqref{divide}，
+沿曲线只需作一元亚纯延拓。
+实起点的普通推迟值和第 4 节的表示在公共实开隙内相同，
+因为 $G<2B$，且负侧允许间隙三。
+在终点恢复引理之后的联合全纯值。
+右边第一槽随 $\bar\theta$ 延拓，第二槽随 $\theta$ 延拓；
+第 2 节保证两槽的极限都是 $2\Del f_B g_G$。
+\par 终点有 $GP_b-BP_0=BP_{2b}$，七个荷的分圆等式给
+$\widehat V_0(b)=\widehat V_*(2b)$。故
+\[
+             \TT_V(BP_{2b})=-8 f_B^2\Del^2\widehat V_*(2b)\|g_G\|^2 .
+\]
+由式 \eqref{nonzero} 可以消去共同因子。定理 \ref{main} 和式 \eqref{res} 得证。
+\hfill$\square$
+
+\subsection{计算范围}
+\texttt{bb\_g.py} 复核有限域的结式、共根、二次系数与雅可比，
+并以实球检验路径余量。有限域映射只用于由非零推出特征零的非零；
+目标处三个第一分量的共同表示另外用了分圆恒等式。
+所得 $v_G$ 可用于下一步 $BG$ 计算，尚未检验 $BG$ 的全部极点及目标留数。
+\end{document}
+

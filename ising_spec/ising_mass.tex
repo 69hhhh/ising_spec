@@ -1,0 +1,564 @@
+% !TeX program = xelatex
+% Standalone source. Run XeLaTeX twice. No external figures are needed.
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{183552}
+\definecolor{pine}{HTML}{006C66}
+\usepackage[unicode,colorlinks=true,urlcolor=pine,citecolor=pine,linkcolor=pine,
+pdftitle={二维临界 Ising 模型加磁场时的孤立最低质量},pdfauthor={研究草稿}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=1.2em,afterskip=.55em},
+subsection={format=\normalsize\bfseries\color{pine},beforeskip=.9em,afterskip=.3em}}
+\setlist{nosep,leftmargin=2em}
+\ifdefined\OverlayPDF
+\pagestyle{empty}
+\else
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}二维磁性 Ising 模型}
+\fancyhead[R]{\small\color{ink}近临界质量谱}\fancyfoot[C]{\thepage}
+\fi
+\setlength{\parskip}{.22em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheoremstyle{cjk}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{cjk}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{prop}[theorem]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\la}{\longleftrightarrow}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\begin{document}
+
+{\color{pine}\small\bfseries 数学物理 \quad / \quad 研究草稿 \hfill 2026 年 12 月 13 日}\par
+\vspace{.65em}
+{\LARGE\bfseries\color{ink} 二维临界 Ising 模型加磁场时的孤立最低质量}\par
+\vspace{.3em}
+{\large 从圆柱的低能态数到平面磁化场的欧氏质量谱}\par
+\smallskip\noindent{\color{pine}\rule{\linewidth}{.8pt}}
+
+\noindent\textbf{摘要}\quad
+考虑正方格最近邻铁磁 Ising 模型的磁性近临界标度极限。
+本文给出一个证明，说明磁化场的截断二点函数所见的质量支撑在
+$[m_1,2m_1)$ 内局部有限。核心是证明大圆柱上\emph{全部}非真空态的最低能量在迭代极限中不低于 $m_1$。
+为此先用临界 FK 穿越估计控制转移核，再把有界行函数的相关性归结为两个副本的分歧簇穿越。
+交换环面的两条轴后，低于两倍谱底的能态数至多随圆周线性增长。
+文稿给出各步推导，尚未经独立审阅。
+
+\section{陈述、归一化和已知输入}
+在 $a\Z^2$ 上取自旋 $\sigma_x=\pm1$，Gibbs 权重为
+\[
+ \exp\left(\beta_c\sum_{x\sim y}\sigma_x\sigma_y
+       +H_a\sum_x\sigma_x\right),\qquad
+ \beta_c=\tfrac12\log(1+\sqrt2),\qquad H_a=h a^{15/8}.
+\]
+每条无向边只计一次。固定 $h>0$，令 $a=1/N\downarrow0$。
+自旋翻转给出 $h<0$ 的同一结论。记 $\Phi_a(f)=a^{15/8}\sum_x f(x)\sigma_x$，
+极限为 $\Phi^h$。令 $H(t,y)$ 为其平移不变的截断二点核，定义
+\begin{equation}\label{eq:K}
+ K(t)=\int_\R H(t,y)\dd y=\int e^{-m|t|}\rho(\dd m),
+ \qquad m_1=\inf\supp\rho .
+\end{equation}
+此处 $\rho=\rho_h$ 采用 Camia--Jiang--Newman 的质量变量约定 \cite{CJN1,CJN2}。
+下文只讨论磁化场的质量谱，零能真空项已由中心化去除。
+
+\begin{theorem}\label{thm:main}
+对每个 $m_1<b<2m_1$，集合 $\supp\rho\cap[m_1,b]$ 有限。特别地，存在 $Z_h,\delta_h>0$ 使
+\[
+ \rho_h=Z_h\delta_{m_1}+\rho_h^{\rm rest},
+ \qquad \supp\rho_h^{\rm rest}\subset[m_1+\delta_h,\infty).
+\]
+因而 $0\le K(t)-Z_h e^{-m_1 |t|}\le K(0)e^{-(m_1+\delta_h)|t|}$。
+\end{theorem}
+
+\noindent\textbf{论证来源。}
+低能计数和动量检验借鉴 \cite{pole} 第 6、7 节，点态比较借鉴 \cite{buffer} 第 2 节。
+两者是预印本。为明确本证明的依赖，下面重证所用论证。
+这里的圆柱估计由 Ising 不等式直接给出，既无需另一模型的构造定理，也无须假定最低激发对单自旋有一致的有限体积重叠。
+
+\subsection{平面输入}
+用到以下已知结果 \cite{CGN,CJN0,CJN1}。
+紧支光滑测试函数的平面协方差收敛，见 \cite{CJN0} 式 (31)。
+当 $x\ne y$、$N$ 充分大时，
+\begin{equation}\label{eq:plane}
+ 0\le\Cov_a(\sigma_x,\sigma_y)
+ \le C a^{1/4}|x-y|^{-1/4} e^{-c|x-y|}.
+\end{equation}
+这里及下文允许常数依赖于固定 $h$。
+式 \eqref{eq:K} 中 $\rho$ 为有限非零正测度，$0<m_1<\infty$。
+按 \cite{CJN1} 式 (29)--(33)，令 $E(p,m)=\sqrt{m^2+p^2}$，则 $t\ne0$ 时
+\begin{equation}\label{eq:KL}
+ H(t,y)=\int\rho(\dd m)\int_\R\frac{\dd p}{2\pi}\,
+ e^{ipy}\frac{m}{E(p,m)} e^{-E(p,m)|t|}.
+\end{equation}
+等价地，在 $r=\sqrt{t^2+y^2}>0$ 处
+$H(t,y)=\int (m/\pi)K_0(mr)\rho(\dd m)$，其中
+$K_0(z)=\int_0^\infty e^{-z\cosh v}\dd v$。
+后一公式可先取 $y=0$ 并代入 $p=m\sinh v$，再用旋转不变性。
+因此 $H$ 在非重合点严格为正，并且
+\begin{equation}\label{eq:sharp}
+ H(t,y)\le C e^{-m_1r}\qquad(r\ge1).
+\end{equation}
+事实上 $\cosh v\ge1+v^2/2$ 给出上界
+$C\sqrt{m/r}\,e^{-mr}$ 对应于每个 $m$，
+而 $\sup_{m\ge m_1}\sqrt m\,e^{-(m-m_1)}<\infty$。
+这里没有用到端点原子。
+
+\subsection{临界 FK 输入和记号}
+用 $B_r(z)$ 表示以 $z$ 为中心、按物理距离计的闭 $\ell^\infty$ 球，$B_r=B_r(0)$。
+由临界 $q=2$ FK 模型的 RSW 定理 \cite{DMT}，固定形状的方环内出现原始开回路、或出现对偶开回路的各自概率有统一正下界。
+具体地，可在环内放四个重叠的固定长宽比矩形，用同向单调的穿越事件和 FKG 拼出回路。矩形可留在环内部，外部条件给出的任意边界连线均允许。对偶穿越也可先在最不利的全连线边界下用平面对偶得到。
+这给出两个常用推论。
+\begin{enumerate}[label=(\roman*)]
+\item 若两端点集之间隔着一个固定比例的空方环，即使分别把两端点集各收缩为一点，零场 FK 连接概率仍至多为 $1-c$。经过 $k$ 个互不相交、比例固定的方环时，上界为 $(1-c)^k$。只需逐个条件化并用对偶回路阻断。
+\item 零场全平面临界 Ising 模型中，存在 $C,\alpha>0$ 使
+\begin{equation}\label{eq:onearm}
+ \Prob_0(B_r\stackrel{+}{\la}\partial B_R)\le C(r/R)^\alpha,\qquad R\ge 2r,\ r\ge a.
+\end{equation}
+箭头表示最近邻正自旋路径。取 $\gtrsim\log(R/r)-O(1)$ 个分离的固定比例方环，每个环从内向外放对偶、原始、对偶三道回路。由前述条件下界，每组三道回路同时出现的概率至少为 $c'>0$，给定其余环的边后也成立。
+在 FK 构形中每个成功环选一条中间回路。两侧对偶回路使各条所选回路所在簇彼此不同。按 Edwards--Sokal 着色，它们独立地以概率 $1/2$ 取负色，任一负回路便阻断正路径。若成功组数为 $J$，则所求概率至多为 $\E 2^{-J}\le(1-c'/2)^k$，其中 $k$ 为组数。
+\end{enumerate}
+上述回路均用局部方格嵌入。格距取整时可向内稍缩矩形，或将半径调整 $O(a)$。
+
+\section{从零场 FK 回路到有场圆柱转移核}
+
+\begin{lemma}[有缓冲区域的比较]\label{lem:ratio}
+有限铁磁 Ising 图可带任意实外场。设 $I,J$ 为不交点集，公共固定自旋先删去并把它们对邻点的作用计入外场。
+在剩余图上将 $I,J$ 分别收缩成两点，$q$ 为此图去掉全部外场后的两点 FK 连接概率。
+若 $\mu_b$ 为给定 $\sigma_J=b$ 后 $\sigma_I$ 的分布，则
+\[
+ e^{-8\operatorname{arctanh} q}\le
+ \frac{\mu_b(x)}{\mu_{b'}(x)}
+ \le e^{8\operatorname{arctanh} q}.
+\]
+两边的条件分布均可换成任意混合。特别地，若观测区域与外界之间有一个比例固定的完整方环，比较常数与格距、外场、边界值无关。若中间能放入越来越多的不交同形方环，比较常数趋于 $1$。
+\end{lemma}
+
+\begin{proof}
+记 $f(x,b)=\log\Prob(\sigma_I=x,\sigma_J=b)$。单个 $I$ 自旋从负翻到正时，$f$ 的增量是给定其余端点的条件对数几率。铁磁单调性使它随 $b$ 增大而不减。由逐点翻转，对于 $b\ge b_-$（全负），$f(x,b)-f(x,b_-)$ 随 $x$ 递增。其振幅至多为
+\[
+ L=f(+,+)+f(-,-)-f(+,-)-f(-,+).
+\]
+这里还用到 $f(+,b)-f(-,b)$ 随 $b$ 递增。任意 $b,b'$ 经 $b_-$ 比较后，$f(x,b)-f(x,b')$ 的振幅不超过 $2L$。
+限制每个端点集只能取常值恰为收缩。收缩后两点边缘的权重形如
+$\exp(C+Kst+As+Bt)$，$K=L/4\ge0$。在两点另加外场 $-A,-B$，其余点的外场不变。新协方差为 $\tanh K$。
+Ding--Song--Sun 的任意外场协方差不等式 \cite[推论 1.3]{DSS} 给出 $\tanh K\le q$。
+条件密度比的对数振幅仍不超过 $2L$，密度比在分母分布下均值为 $1$，故得结论。混合情形可直接积分。
+\end{proof}
+
+特别地，在平面和无限长圆柱的一个共同嵌入方框内，可以对内方框上的\emph{整个自旋构形}用引理 \ref{lem:ratio}。
+只需取一层外框自旋为 $J$，对其取值分别混合。独立双副本的比较常数取平方，另用相同分布的独立边变量不会增加常数。
+
+\subsection{行转移}
+圆柱空间圆周记为 $w$，时间轴为 $a\Z$，其中 $Nw$ 是整数。
+行构形 $x$ 的行内对数权重为 $V(x)=\beta_c\sum_i x_i x_{i+1}+H_a\sum_i x_i$，下标周期延拓。
+令
+\[
+ T_w(x,y)=\exp\left(\tfrac12 V(x)+\beta_c\sum_i x_i y_i+\tfrac12 V(y)\right).
+\]
+它是正定对称矩阵，因为中间因子为正定二阶矩阵 $(e^{\beta_c st})_{s,t=\pm1}$ 的张量幂。记最大特征值为 $\lambda_w$，归一化正特征向量为 $\Omega_w$。
+无限长圆柱的行链平稳分布及一步核为
+\[
+ \pi_w(x)=\Omega_w(x)^2,\qquad
+ P_w(x,y)=\frac{T_w(x,y)\Omega_w(y)}{\lambda_w\Omega_w(x)} .
+\]
+这是可逆链。按重数定义能量 $E=-a^{-1}\log(\lambda/\lambda_w)$，
+真空 $E=0$ 单重。写
+\[
+ e_N(w)=\min_{E>0}E,\qquad R_w(s)=\Tr P_w^{Ns}=\sum_E e^{-sE},
+ \quad \Ncal_w(u)=\#\{E\le u\}.
+\]
+这里及以后 $P_w,R_w,\Ncal_w$ 的 $N$ 依赖省略。$Ns$ 须为整数。
+
+\begin{lemma}[固定长宽比下的核界]\label{lem:heat}
+对每个固定 $\eta>0$，若 $s\ge\eta w$，且 $Nw$ 充分大，则
+\[
+ P_w^{Ns}(x,y)\le C_\eta\pi_w(y),\qquad R_w(s)\le C_\eta.
+\]
+若 $P_w F=e^{-aE} F$，$\|F\|_{L^2(\pi_w)}=1$，则
+$\|F\|_\infty\le C_\eta e^{sE}$。
+\end{lemma}
+\begin{proof}
+把时刻 $s$ 的整行依次分成 $O(1+\eta^{-1})$ 段，各段长度至多 $\min(1,\eta)w/50$，必要时调整整数端点。
+按链式法则逐段比较给定时刻 $0$ 的两种整行取值后的条件概率，已指定的前几段作为公共固定点。
+在引理 \ref{lem:ratio} 中取 $I$ 为当前段、$J$ 为初始行。计算 $q$ 时，可将已删除的公共点及其边在零场下恢复，Griffiths 单调性使两点相关只增不减。
+恢复后，在当前段周围可放下半径介于 $\min(1,\eta)w/16$ 与 $\min(1,\eta)w/8$ 之间的方环。它不碰初始行且没有绕圆周，故 $q\le1-c$。
+这一论证可先在时间两端足够远的有限自由圆柱上进行，再取无限长极限。乘起各段比较常数，再对初始行按 $\pi_w$ 平均即得核界。
+取对角求和给出迹界。最后用 $F=e^{sE}P_w^{Ns}F$ 及 $\|F\|_1\le1$。
+\end{proof}
+
+\section{用分歧簇比较行函数和磁化场}
+
+取同一 Gibbs 分布的独立副本 $\sigma,\tau$，令 $S_x=(\sigma_x-\tau_x)/2$，
+$D=\{x:S_x\ne0\}$。给定 $D$ 及 $D^c$ 上的公共自旋，$S|_D$ 是诱导图上耦合 $2\beta_c$、零场、自由边界的 Ising 模型。确实，外场项和横跨 $D,D^c$ 的边项在两副本的对数权重之和中恰好消失。
+
+\subsection{双副本恒等式}
+按 Edwards--Sokal 表示，在 $D$ 内同号相邻点间以概率 $1-e^{-4\beta_c}$ 独立开边。
+给定 $D$、公共自旋和这些无向开边，分歧簇独立取等概率的正负号。
+称取正号的簇为正簇，记相应连接为 $x\la_+ y$，包括 $x=y$ 时要求 $S_x=1$。
+这就是 \cite{CMR} 的双副本表示中所需的部分。直接计算得
+\begin{equation}\label{eq:rep}
+ \Prob(x\la_+ y)=\tfrac12\E S_x S_y=\tfrac14\Cov(\sigma_x,\sigma_y).
+\end{equation}
+记 $\mathcal D(A,B)$ 为某个分歧簇同时接触 $A,B$。
+对各自支撑在 $A,B$ 的实函数 $F,G$，写 $\Delta F=F(\sigma)-F(\tau)$，有
+\begin{equation}\label{eq:FG}
+ \Cov(F,G)=\tfrac12\E[\Delta F\,\Delta G\,\ind_{\mathcal D(A,B)}].
+\end{equation}
+因为无公共簇时两差值在上述条件下独立，各自的条件均值为零。特别地，
+$|\Cov(F,G)|\le 2\|F\|_\infty\|G\|_\infty\Prob(\mathcal D(A,B))$。
+
+在原始坐标 $(\sigma,-\tau,(\omega_e))$ 中，$\omega_e$ 是独立、参数 $1-e^{-4\beta_c}$ 的候选边。正簇边恰是 $\omega_e=1$ 且两端 $\sigma=-\tau=+1$ 的边。因此正簇边过程正关联，且在平面上有全部方格对称性。负簇事件由交换副本得到。
+
+这些论证先在自由有限体积成立。在固定格距的圆柱上，每个时间截面间全部候选边关闭的概率严格正，各截面独立。
+平面上，正簇路径给出 $-\tau$ 的正路径，而 $-\tau$ 的场为 $-H_a$，由单调性其正路径概率受零场控制。负簇同理。
+由 \eqref{eq:onearm}，两种情形的局部观测都可先把连接限制在有限框，再让框趋于全空间。
+具体地，限制连接与真实连接之间的误差由观测集到框边界的路径概率控制，这个路径事件本身是局部的，可先取热力学极限。故 \eqref{eq:rep}、\eqref{eq:FG} 及下面的簇矩估计可用于平面和圆柱。
+
+\subsection{归一化磁化的矩}
+若 $u$ 支撑于固定大小方框内，$|u|\le M$，则在平面上有
+\begin{equation}\label{eq:moment}
+ \E_a\left|a^{15/8}\sum_x u(x)S_x\right|^4\le C M^4.
+\end{equation}
+事实上，在有限自由体积内对 $X=a^{15/8}\sum_xu(x)\sigma_x$ 做任意实指数倾斜。
+$\log\E e^{tX}$ 的二阶导数是倾斜后的方差，按 FKG 和 \cite[推论 1.3]{DSS}，它至多为
+\[
+ M^2 a^{15/4}\sum_{x,y\in\supp u}
+ \langle\sigma_x\sigma_y\rangle_{0,\text{全平面}}\le C M^2.
+\]
+最后一步用临界二点上界 $C(1+|x-y|/a)^{-1/4}$，也可由 \eqref{eq:plane} 对应的 \cite[定理 1]{CJN0} 一致常数令场趋零得到。
+积分两次得中心化次高斯界，进而得到双副本四阶矩界。由引理 \ref{lem:ratio}，\eqref{eq:moment} 对能放下固定比例缓冲区的大圆柱也成立。
+
+\begin{lemma}[一个带有足够多格点的正簇]\label{lem:mass}
+存在与 $N$ 无关的 $L>6$、$\kappa,\gamma>0$，使当 $N$ 充分大时，在平面概率至少为 $\kappa$ 的事件上，
+$B_L$ 内有一个正簇，含一条位于 $B_4\setminus\operatorname{int} B_2$、围住 $B_1$ 的回路，且该簇在 $B_L$ 内至少有 $\gamma a^{-15/8}$ 个点。事件仅使用 $B_L$ 内的边和自旋。
+\end{lemma}
+\begin{proof}
+取 $A=B_{1/2}$、$B=B_{1/2}((6,0))$，先计全平面连接。令
+$Y=\sum_{x\in A,y\in B}\ind_{\{x\la_+ y\}}$。
+由 \eqref{eq:rep}，在两框内部各放一个非负、非零且至多为 $1$ 的光滑测试函数，利用平面协方差收敛和极限核严格正，得到
+$\E Y\ge c a^{-15/4}$。
+另一方面，给定无向分歧簇后，四点符号乘积的条件期望在每个簇所含标记数均为偶数时等于 $1$，否则为零。若两对点分别相连，偶数条件必成立。故
+\[
+ \E Y^2\le \E\left(\sum_{x\in A\cup B}S_x\right)^4\le C a^{-15/2}.
+\]
+重复点按重数计算。Paley--Zygmund 给出
+$\Prob(Y\ge c_1 a^{-15/4})\ge c_2>0$。
+
+取充分大的固定整数 $L$，由 \eqref{eq:onearm} 和对 $-\tau$ 的零场比较，从 $A$ 出发的正路径碰到 $\partial B_L$ 的概率小于 $c_2/2$。
+因此将 $Y$ 中的连接全部限制在 $B_L$ 内得到的 $Y_L$ 仍以概率至少 $c_2/2$ 达到同一阈值。
+这也给出 $[1,3]\times[-L,L]$ 的水平穿越。由平移不变性和 Köhler-Schindler--Tassion 定理 \cite[定理 1]{KST}，在格点单位取 $n=N,\ \rho_{\rm asp}=L$，
+$[-L,L]\times[-1,1]$ 的水平穿越概率有统一正下界。截取子穿越、平移、旋转后，
+$[-4,4]\times[2,4]$ 及其余三边矩形的长向穿越由正关联以统一正概率同时发生。它们在角部相交并给出所需回路。
+再次用正关联，把回路事件与 $Y_L\ge c_1 a^{-15/4}$ 相交。
+每条被计数的路径都穿过回路，因而属于同一个簇。簇的点数至少为 $\sqrt{Y_L}$，证毕。
+\end{proof}
+
+\section{圆柱最低能量的下界}
+
+\begin{lemma}[从局部穿越到精确指数]\label{lem:arm}
+在平面中，令 $A_d(z)$ 表示由 $B_1(z)$ 到 $B_d(z)$ 边界的正簇路径事件，路径限制于 $B_d(z)$。取格点中心和整数 $d$，$d$ 充分大。
+有
+\begin{align}
+ \Prob_a(A_d(z))&\le C(1+d)e^{-cd},\label{eq:rough}\\
+ \limsup_{N\to\infty}\Prob_a(A_d(z))&\le C(1+d)e^{-m_1d}.\label{eq:good}
+\end{align}
+当 $d\le w/8$ 时，无限长圆柱上也满足两式，常数可统一选取。
+\end{lemma}
+\begin{proof}
+先在平面上证明。用至多 $C(1+d)$ 个单位半径方框覆盖 $\partial B_d(z)$，中心 $z'$ 均在边界上。
+对每个 $z'$，把 $B_1(z)$ 与 $B_1(z')$ 有正簇连接的事件记为 $U$。
+在 $z,z'$ 处各要求引理 \ref{lem:mass} 的事件。三个事件均递增，所以交集概率至少为 $\kappa^2\Prob_a(U)$。
+当 $d>2L+4$ 时，连接两框的路径必须碰到两个回路。由此同一正簇提供至少
+$\gamma^2 a^{-15/4}$ 对连接点，各落在一个端点大框中。因此
+\begin{equation}\label{eq:fatten}
+ \Prob_a(U)\le \frac{a^{15/4}}{4\kappa^2\gamma^2}
+ \sum_{x\in B_L(z),\,y\in B_L(z')}\Cov_a(\sigma_x,\sigma_y).
+\end{equation}
+用 \eqref{eq:plane} 并数点即得每一项 $Ce^{-cd}$ 的概率上界。
+要求精确指数时，用在 $B_L$ 上为 $1$、支撑于 $B_{L+1}$ 的非负光滑函数及其平移控制右端。先固定 $d$ 和整数中心的覆盖，令 $N\to\infty$。
+协方差收敛和 \eqref{eq:sharp} 给出上界 $Ce^{-m_1d}$，其中平移损失 $e^{2m_1(L+1)}$ 已吸收进常数。再对覆盖求和。
+在圆柱上只比较局部事件 $A_d(z)$。$B_{2d}(z)$ 可嵌入平面，引理 \ref{lem:ratio} 给出其内框 $B_d(z)$ 上的统一双副本密度比上界。无须比较圆柱与平面上的全局连通事件。
+\end{proof}
+
+\begin{prop}[最低激发能]\label{prop:gap}
+圆周取整数，则
+\begin{equation}\label{eq:gap}
+ \liminf_{w\to\infty}\ \liminf_{N\to\infty} e_N(w)\ \ge m_1 .
+\end{equation}
+\end{prop}
+\begin{proof}
+取 $d=\lfloor w/8\rfloor$，固定 $0<\eta<1/16$，令 $s=\lceil\eta w\rceil$。
+选 $P_w$ 的实特征函数 $F$，对应能量 $e=e_N(w)$，在 $L^2(\pi_w)$ 中归一化且均值为零。由引理 \ref{lem:heat} 与 \eqref{eq:FG}，
+\[
+ e^{-de}
+ =\Cov(F(\sigma_0),F(\sigma_d))
+ \le 2 C_\eta^2 e^{2se}\,
+      \Prob_{a,w}(\mathcal D(\text{行 }0,\text{行 }d)).
+\]
+这里 $\sigma_t$ 表示整行。一条连接两行的分歧簇路径从第零行的某个单位框出发，必先走到以该框中心为心、半径 $d$ 的方框边界。此断言对任意回折、绕行均成立。
+用 $O(w)$ 个框覆盖第零行，交换副本处理负簇，并用 \eqref{eq:good}，得
+\[
+ \limsup_{N\to\infty}e^{-(d+2s)e_N(w)}
+ \le C_\eta w(1+d)e^{-m_1d}.
+\]
+取负对数、除以 $d+2s$ 后令 $w\to\infty$，得到下界 $m_1/(1+16\eta)$。最后令 $\eta\downarrow0$。
+\end{proof}
+
+\noindent
+式 \eqref{eq:gap} 针对整个行转移空间。取 $\eta$ 很小时，$C_\eta$ 可能很大，但它与 $w,N$ 无关。证明中先固定 $\eta$ 才取两个极限，因而无须估计 $C_\eta$ 对 $\eta$ 的增长率。
+
+\section{交换环面两轴和低能计数}
+
+\begin{prop}\label{prop:count}
+对任意固定 $0<u<2m_1$，存在 $C_u<\infty$，使每个充分大的二次幂整数 $w$ 满足
+\begin{equation}\label{eq:count}
+ \limsup_{N\to\infty}\Ncal_w(u)\le C_u w .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+取 $u<u_1<2v<2m_1$。命题 \ref{prop:gap} 意味着存在整数 $W$，使每个固定整数 $q\ge W$ 在 $N$ 充分大时都有 $e_N(q)>v$。下面对一个固定目标宽度用到的 $q$ 只有有限多个，所以可同时使用这些界。所有指数误差中的常数均不依赖于 $N$ 或该有限集合。
+
+\subsection*{第一步\quad 由旋转对称性比较热迹}
+令 $G(q)=N\log\lambda_q$。由于两个方向的耦合相同，$q\times t$ 周期环面配分函数有两个完全相同的表示
+\begin{equation}\label{eq:torus}
+ e^{tG(q)}R_q(t)=e^{qG(t)}R_t(q).
+\end{equation}
+若 $q$ 充分大，$s\ge q/2$ 为整数，则由能隙下界与引理 \ref{lem:heat} 得
+\begin{equation}\label{eq:Rtail}
+ 0\le R_q(s)-1\le e^{-v(s-\lfloor q/4\rfloor)} R_q(\lfloor q/4\rfloor)
+ \le C e^{-vs/2}.
+\end{equation}
+将 \eqref{eq:torus} 先用于 $w\times 2w$，可知
+\[
+ w\,|2G(w)-G(2w)|=|\log R_{2w}(w)-\log R_w(2w)|\le Ce^{-cw}.
+\]
+故对 $W\le t\le w$，
+\begin{align}
+ &\log R_{2w}(t)-2\log R_w(t)\notag\\
+ &\quad=t\big(2G(w)-G(2w)\big)+\log R_t(2w)-2\log R_t(w)
+   =O(e^{-cw}).\label{eq:logdouble}
+\end{align}
+若 $w$ 为二次幂，从 $w$ 一直对半取到 $t\le q<2t$。由 \eqref{eq:Rtail}，
+$\log R_q(t)\le Ce^{-ct}$。将 \eqref{eq:logdouble} 从 $q$ 迭代回 $w$ 得
+\[
+ 0\le\log R_w(t)\le C(w/t)e^{-ct}.
+\]
+事实上每个宽度 $2^j q$ 处的误差至多被放大 $w/(2^j q)$ 倍。取
+$D=\lfloor\sqrt w\rfloor$，$t_0=\lfloor\sqrt D\rfloor$，在整数时间 $t_0\le t\le D$ 上得到
+\begin{equation}\label{eq:double}
+ R_w(t)^2+R_{2w}(t)\le C,\qquad
+ |R_{2w}(t)-R_w(t)^2|\le Ce^{-cw}.
+\end{equation}
+这里所用的最小圆周至少为 $t_0$，可由加大起始宽度使 $t_0\ge W$。
+
+\subsection*{第二步\quad 正多项式逼近能量截断}
+记 $\epsilon_w=D^{-1/8}$。对 $u\le y\le u_1$ 取
+\[
+ j_*=\left\lceil D e^{-(y+\epsilon_w/2)}\right\rceil,\qquad
+ Q_y(x)=\sum_{j=j_*}^{D}\binom Dj x^j(1-x)^{D-j}.
+\]
+$Q_y$ 是二项分布尾概率。在 $[0,1]$ 上它介于 $0$ 和 $1$ 之间。其单项式次数都在 $[t_0,D]$ 内，系数绝对值之和至多为
+$\sum_j\binom Dj2^{D-j}=3^D$。
+对某个 $\xi_w=C e^{-cD^{3/4}}$，一致地有
+\begin{align}
+ Q_y(e^{-E})&\ge1-\xi_w &&(0\le E\le y),\label{eq:qlow}\\
+ Q_y(e^{-E})&\le\xi_w e^{-t_0 E} &&(E\ge y+\epsilon_w).\label{eq:qhigh}
+\end{align}
+确实，$j_*/D$ 与两个阈值 $e^{-y},e^{-(y+\epsilon_w)}$ 各相隔至少 $c\epsilon_w$。二项分布的 Hoeffding 界给出误差 $C e^{-cD\epsilon_w^2}$。
+为了在 \eqref{eq:qhigh} 中保留热迹权重，取固定 $\alpha>0$ 使 $j_*\ge\alpha D$，再取固定 $E_*>4\log 2/\alpha+1$。在 $E\le E_*$ 上，乘上 $e^{t_0E_*}$ 仍可用稍小的 $c$ 吸收。在 $E\ge E_*$ 上直接用
+$Q_y(e^{-E})e^{t_0E}\le 2^D e^{-(j_*-t_0)E}$。
+
+对多项式逐项用 \eqref{eq:double}。代价 $3^D$ 可被 $e^{-cw}$ 吸收。因此
+\[
+ \left|\sum_{E\ {\rm at}\ 2w} Q_y(e^{-E})-
+ \sum_{E,E'\ {\rm at}\ w} Q_y(e^{-(E+E')})\right|\le Ce^{-c'w}.
+\]
+所有能量按重数计。当 $w$ 充分大时 $u_1+\epsilon_w<2v$，
+所以 $E+E'<y+\epsilon_w$ 的每一对中至少一项是真空。
+其余项由 \eqref{eq:qhigh} 控制，总计至多 $\xi_w R_w(t_0)^2\le C\xi_w$。
+结合 \eqref{eq:qlow} 和 $\Ncal_w\ge1$，得到
+\begin{equation}\label{eq:iter}
+ \Ncal_{2w}(y)\le 2(1+C\xi_w)\Ncal_w(y+\epsilon_w).
+\end{equation}
+
+\subsection*{第三步\quad 迭代}
+选二次幂 $w_0$ 足够大，使 $\sum_{j\ge0}\epsilon_{2^jw_0}<u_1-u$。
+从任意固定 $w=2^kw_0$ 和阈值 $u$ 出发，逆向应用 \eqref{eq:iter} 共 $k$ 次。
+阈值始终小于 $u_1$，乘积 $\prod_{j\ge0}(1+C\xi_{2^jw_0})$ 有限。
+在起始宽度用 $\Ncal_{w_0}(u_1)\le e^{w_0u_1}R_{w_0}(w_0)\le C_{w_0,u_1}$。
+总放大倍数至多为常数乘 $2^k=w/w_0$，故得 \eqref{eq:count}。
+这一论证只在固定 $k$ 的有限次比较全部完成后才取 $N$ 的上极限。
+\end{proof}
+
+\section{固定动量检验和质量支撑}
+
+\subsection{圆柱上的谱测度}
+选取两个非负且不恒为零的函数 $g\in C_c^\infty((0,1))$、$k\in C_c^\infty(\R)$，记 $f(t,y)=g(t)k(y)$。
+把 $k$ 周期化到圆柱上。行函数
+\[
+ B(x)=a^{15/8}\sum_{y\in a\Z/w\Z} k(y)(x_y-\E_{a,w}\sigma_{0,y}),
+ \qquad V_f=\sum_{s\in(0,1)\cap a\Z} g(s) P_w^{Ns} B
+\]
+属于复化的 $L^2(\pi_w)$。系数 $a^{15/8}$ 已包含整个二维求和的归一化。
+记 $U_b$ 为空间平移算子，约定 $U_b B$ 的支撑右移 $b$。
+它与 $P_w$ 交换。对
+$p\in(2\pi/w)\Z\cap[-\pi/a,\pi/a)$，
+\[
+ \Pi_p=\frac{a}{w}\sum_{b\in a\Z/w\Z}e^{-ipb}U_b,\qquad
+ \nu_{N,w,p}=w\sum_E\|\mathcal P_E\Pi_p V_f\|_2^2\,\delta_{e^{-E}},
+\]
+其中 $\mathcal P_E$ 是能量投影。$\Pi_p$ 是两两正交的动量投影。
+对整数 $n\ge0$，由可逆性及平稳性，
+\begin{equation}\label{eq:momentFourier}
+ \int x^n\nu_{N,w,p}(\dd x)=
+ a\sum_{-w/2\le b<w/2,\ b\in a\Z} e^{-ipb}\,C_{N,w}(n,b).
+\end{equation}
+这里 $C_{N,w}(n,b)$ 是两个磁化和的协方差。第一个用 $f$ 的时间反射，第二个用 $f$ 平移 $(n,b)$。
+具体地，展开 $w\langle V_f,P_w^{Nn}\Pi_p V_f\rangle$ 后，任取两项 $s,s'$，中间传播时间正是 $s+n+s'$。
+
+\begin{lemma}[一致的动量检验]\label{lem:moment}
+令 $\widehat k(p)=\int e^{-ipy}k(y)\dd y$、$G_f(E)=\int g(s)e^{-sE}\dd s$。
+$\nu_p$ 为下列正测度在 $m\mapsto e^{-E(p,m)}$ 下的像
+\begin{equation}\label{eq:limit}
+ |\widehat k(p)|^2\,G_f(E(p,m))^2\,\frac{m}{E(p,m)}\,\rho(\dd m).
+\end{equation}
+对任一紧区间 $I$ 和 $\Psi\in C(I\times[0,1])$，有
+\begin{equation}\label{eq:weak}
+ \lim_{w\to\infty}\limsup_{N\to\infty}
+ \max_{p\in I\ \text{允许}}
+ \left|\int\Psi(p,x)\,(\nu_{N,w,p}-\nu_p)(\dd x)\right|=0.
+\end{equation}
+$w$ 取二次幂，动量区间取有非空内部者。
+\end{lemma}
+
+\begin{proof}
+先取 $\Psi=x^n$，固定 $n$。
+记平面格点与连续协方差分别为 $C_N(n,b),C(n,b)$。证明分成固定窗口和远尾两部分。
+
+\emph{固定窗口。}
+若 $|b|\le A$，两个支撑都在一个半径 $r=r(n,A,f)$ 的方框内。
+在圆柱与平面上，协方差都可写为 $\frac12\E(\Delta X\,\Delta Y)$，其中 $X,Y$ 是未中心化的两个磁化和。由引理 \ref{lem:ratio}，在 $B_r$ 与 $B_{w/4}$ 间放同形方环，$B_r$ 上两个双副本分布的密度比介于 $e^{-\zeta_w}$ 和 $e^{\zeta_w}$，$\zeta_w\to0$，且与 $N$ 无关。
+由 \eqref{eq:moment}，平面上 $\E|\Delta X\,\Delta Y|$ 一致有界。故在此窗口把 $C_{N,w}$ 换成 $C_N$ 的误差一致趋零。
+平面协方差对每个固定平移收敛，且把连续平移参数 $b$ 换成 $b'$ 的差由 \eqref{eq:moment} 和光滑性控制为 $C_A|b-b'|$。因此在窗口上一致收敛，\eqref{eq:momentFourier} 的相应部分趋于 $\int_{-A}^A e^{-ipb} C(n,b)\dd b$，对 $p\in I$ 一致。
+
+\emph{远尾。}
+对于 $|b|$ 充分大且 $|b|\le w/2$，若有分歧簇接触两个支撑，它必须从第一个支撑的某个单位框走到半径 $d=\lfloor |b|/4\rfloor\le w/8$ 的方框边界。
+用有限个单位框覆盖支撑，按引理 \ref{lem:arm} 的 \eqref{eq:rough} 和副本交换，该事件概率至多为 $Ce^{-c|b|}$。
+由 \eqref{eq:FG} 和 Hölder 不等式，
+\[
+ |C_{N,w}(n,b)|\le
+ \tfrac12\|\Delta X\|_4\|\Delta Y\|_4
+ \Prob_{a,w}(\mathcal D(\supp X,\supp Y))^{1/2}\le C e^{-c'|b|}.
+\]
+四阶矩在每个单独的固定大小支撑上用 \eqref{eq:moment}。因此带因子 $a$ 的尾和一致可忽略。连续尾积分由 \eqref{eq:sharp} 同样可控。
+
+让 $A\to\infty$，得到全平面的空间 Fourier 变换。代入 \eqref{eq:KL}，两个时间测试分别给出 $G_f(E)$，两个空间测试给出 $|\widehat k(p)|^2$，中间传播给出 $e^{-nE}$。反射后时间支撑严格分离，故即使 $n=0$ 也有指数阻尼，Fourier 运算可由绝对可积的谱密度与 Fourier 反演验证。
+这证明所有矩的收敛。零阶矩还给出总质量在迭代极限中的一致上界。
+对一般 $\Psi$，用关于 $x$ 的 Bernstein 多项式在 $I\times[0,1]$ 上一致逼近，系数连续依赖于 $p$，即得 \eqref{eq:weak}。
+\end{proof}
+\subsection{证明定理 \ref{thm:main}}
+固定 $m_1<b<u<2m_1$。由 $\widehat k(0)>0$，可预先选取 $p_0>0$ 使
+\begin{equation}\label{eq:band}
+ I=[-p_0,p_0],\qquad
+ \sqrt{b^2+p_0^2}<u,\qquad
+ \inf_{p\in I}|\widehat k(p)|>0.
+\end{equation}
+这个区间与下面选择的质量个数及其最小间距无关。
+
+任取 $\supp\rho\cap[m_1,b]$ 中 $J$ 个不同点 $m_j$。连续曲线
+$x_j(p)=e^{-\sqrt{p^2+m_j^2}}$ 在紧区间 $I$ 上两两分开，且均严格处于 $(e^{-u},1)$ 中。
+取 $\epsilon>0$ 足够小，使同一 $p$ 处这些曲线的 $\epsilon$ 邻域仍互不相交且留在该开区间中。取连续函数
+\[
+ \Psi_j(p,x)=\max\left\{0,1-\frac{|x-x_j(p)|}{\epsilon}\right\}.
+\]
+由 \eqref{eq:limit}，
+$\inf_{p\in I}\int\Psi_j(p,x)\nu_p(\dd x)>0$。
+事实上，可为 $m_j$ 取一个固定小邻域，使所有 $p\in I$ 上的像均落入 $\Psi_j\ge1/2$ 的区域。
+该邻域有正 $\rho$ 质量，且 \eqref{eq:limit} 的权重在相应紧集有正下界。此处用的只是支撑定义，即便 $m_j$ 本身无原子也成立。
+
+由引理 \ref{lem:moment}，对每个充分大的二次幂 $w$ 和其后充分大的 $N$，所有 $j$ 及所有允许的 $p\in I$ 都有
+$\int\Psi_j(p,x)\nu_{N,w,p}(\dd x)>0$。
+因此每个这样的 $p$ 至少有 $J$ 个不同能量低于 $u$ 的态。
+不同动量的态正交，同一动量的各窗口也正交。于是
+\[
+ J\left(2\left\lfloor\frac{wp_0}{2\pi}\right\rfloor+1\right)
+ \le \Ncal_w(u).
+\]
+先取 $N\to\infty$ 的上极限，用命题 \ref{prop:count}，再除以 $w$ 令 $w\to\infty$，得
+\[
+ J\le \frac{\pi C_u}{p_0}.
+\]
+界与所选有限子集无关，故该区间的支撑有限。
+非零正测度的闭支撑含其下确界 $m_1$。取 $b=3m_1/2$，可在 $m_1$ 右侧选一段无其他支撑点的开区间。由于 $m_1$ 的每个邻域都有正质量而左侧无谱，必有 $\rho(\{m_1\})>0$。式 \eqref{eq:K} 随即给出余项估计。\hfill$\square$
+
+\subsection{磁场缩放和论断范围}
+由 \cite[定理 5]{CJN0}，令 $\lambda=|h|^{8/15}$，则
+$H_h(t,y)=\lambda^{1/4}H_1(\lambda t,\lambda y)$。
+所以
+\[
+ K_h(t)=\lambda^{-3/4}K_1(\lambda t),\qquad
+ \rho_h=\lambda^{-3/4}(m\mapsto\lambda m)_*\rho_1 .
+\]
+可取 $m_1(h)=\lambda m_1(1)$、$\delta_h=\lambda\delta_1$，
+且此处的零动量归一化给出 $Z_h=\lambda^{-3/4}Z_1$。
+若改用 \eqref{eq:KL} 中自由传播子 $e^{-E|t|}/(2E)$ 对应的质量平方测度，
+应把 $2m\rho_h(\dd m)$ 经 $m\mapsto m^2$ 推前，孤立性及原子的正性不变。
+证明没有确定 $[m_1,2m_1)$ 中质量点的总数、质量比或 $2m_1$ 处的谱型。
+
+\section*{核查要点}
+\begin{itemize}[leftmargin=1.5em,itemsep=.25em]
+\item 引理 \ref{lem:ratio} 中，零场 FK 连接概率用于估计有场模型的有效耦合。引理 \ref{lem:mass} 在有场双副本中构造正簇，应用 RSW 时只要求其正边过程在全平面上正关联且具有方格对称性。
+\item 引理 \ref{lem:arm} 的两个指数界用途不同。精确的 $m_1$ 用于固定圆周后取连续极限，格距一致的粗指数用于控制空间 Fourier 和的远尾。
+\item 命题 \ref{prop:gap} 对整个行空间成立。对任意固定 $v<m_1$，在所用的极限顺序下，即使某态与线性磁化正交，也不能有介于 $0$ 与 $v$ 之间的能量。
+\item 式 \eqref{eq:qhigh} 的 $e^{-t_0E}$ 防止高能态数随 $N$ 增大破坏多项式误差估计。式 \eqref{eq:band} 的区间先于有限支撑子集选取，避免 $J$ 增大时动量带缩小。
+\end{itemize}
+
+\subsection*{极限次序}
+对任意固定 $b<2m_1$，先选定 $u,u_1,v$ 与动量带 $I$。取有限个待检验的支撑点后，窗口宽度 $\epsilon$ 可以依赖于这些点。对每个足够大的目标圆周 $w$，所有中间圆周和全部检验函数都已固定，此时才让 $N\to\infty$。最终计数常数 $C_u$ 只来自命题 \ref{prop:count}，与检验函数和 $\epsilon$ 无关。因而最后令 $w\to\infty$ 时，任意窄的固定窗口都能使用相同的计数上界。
+
+\begin{thebibliography}{10}
+\small
+\bibitem{CGN} F. Camia, C. Garban, C. M. Newman.
+\emph{Planar Ising magnetization field II. Properties of the critical and near-critical scaling limits}. \arxiv{1307.3926}.
+\bibitem{CJN0} F. Camia, J. Jiang, C. M. Newman.
+\emph{Exponential decay for the near-critical scaling limit of the planar Ising model}.
+\arxiv{1707.02668}. 定理 1、5，式 (31)。
+\bibitem{CJN1} F. Camia, J. Jiang, C. M. Newman.
+\emph{A Gaussian process related to the mass spectrum of the near-critical Ising model}.
+\arxiv{1910.12742}. 定理 1、2，推论 1，式 (29)--(33)。
+\bibitem{CJN2} F. Camia, J. Jiang, C. M. Newman.
+\emph{The Gaussian process for particle masses in the near-critical Ising model}.
+\arxiv{2111.05134}. 第 1.2 节和命题 1。
+\bibitem{DSS} J. Ding, J. Song, R. Sun.
+\emph{A new correlation inequality for Ising models with external fields}.
+\arxiv{2107.09243}. 推论 1.3。
+\bibitem{DMT} H. Duminil-Copin, I. Manolescu, V. Tassion.
+\emph{Planar random-cluster model: fractal properties of the critical phase}.
+\arxiv{2007.14707}. 定理 1.2。
+\bibitem{KST} L. Köhler-Schindler, V. Tassion.
+\emph{Crossing probabilities for planar percolation}. \arxiv{2011.04618}. 定理 1。
+\bibitem{CMR} L. Chayes, J. Machta, O. Redner.
+\emph{Graphical representations for Ising systems in external fields}. \arxiv{cond-mat/9806312}.
+\bibitem{buffer} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Buffered-comparison-and-stopping-band-resolution-in-critical-Ising-September-23-2026}{\emph{Buffered comparison and stopping-band resolution in critical Ising}}.
+预印本，2026 年 9 月 23 日，引理 2.1、2.2。
+\bibitem{pole} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/An-Isolated-Particle-Pole-for-the-Two-Dimensional-O3-Spin-Field-October-4-2026}{\emph{An isolated particle pole for the two-dimensional $O(3)$ spin field}}.
+预印本，2026 年 10 月 4 日，第 5--7 节。
+\end{thebibliography}
+\end{document}

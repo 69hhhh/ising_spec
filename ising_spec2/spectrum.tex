@@ -1,0 +1,1359 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={磁性 Ising 模型的可见质量与混合极点}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}磁化场生成的质量谱}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+\noindent{\small\color{jade}\bfseries 数学物理研究稿 \quad / \quad 分析部分待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}磁性 Ising 模型的可见质量与混合极点}\par
+\vspace{3pt}{\large 阈下的第三个原子、双粒子连续谱与两个指定候选点}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结论和边界}
+取临界二点振幅为一的磁化场，$w=2\pi,\ h=9/w$。记
+$X=\sigma_h-\langle\sigma_h\rangle$，平面零动量谱由
+\[
+ w^{-1}\int_{\R}\langle X(t,x)X(0,0)\rangle\dd x
+ =\int e^{-tm}\nu(\dd m)\qquad(t>0)
+\]
+定义。取 $\omega(\dd m)=\frac{675\cdot81}{8}m^{-3}\nu(\dd m)$，
+它是概率。记 $A=m_1,\ B=m_2$ 为前两个不同的正支撑点。
+第 \ref{input} 节列明取自相邻目录的输入。本文各定理均以用到的输入成立为前提。
+\begin{thm}\label{third}
+$\nu$ 有第三小的正支撑点 $m_3$，它是孤立原子。更具体地，
+\[
+ \boxed{9.11<m_3<10.62311<10.65458<2A,\qquad
+ \omega((9.11,10.652))>10^{-104}.}
+\]
+最后一式是窗口内的总权重界。没有把它当作一个指定原子的下界。
+\end{thm}
+第 \ref{cyclic} 至 \ref{weight} 节证明该结论。与 \cite{mix} 的第三个变分方向相比，
+这里额外证明了磁化场可见性。要点是在应力张量的守恒荷后裔中作整个变分；
+对磁化场不可见的质量集合自动对这一族不可见。
+
+\begin{thm}\label{four}
+在 $m<13$ 的质量原子上，由磁化场及其守恒荷后裔检出的独立方向至少有四个，按重数计。
+更精确地，在 $(9.11,13)$ 内至少有两个这样的方向。
+若 $(9.11,2A)$ 内这些原子方向的总维数为一，则 $[2A,12.883)$ 中有磁化场可见的原子，见第 \ref{bands} 节。
+\end{thm}
+第二个定理另需第 \ref{low} 至 \ref{joint} 节的分析论证。其中利用斜环面，
+并用分离的两插入向量扣除最轻粒子对占用的态数。若同一质量简并，
+同一个磁化向量经荷作用后可以张成多个方向。
+
+\noindent\textbf{\color{jade}指定质量比。}
+第 \ref{abgoal} 至 \ref{abdisc} 节另用前稿的混合三点函数和黄金分割结论。定理 \ref{abthm} 给出
+\[
+ \nu(\{2A\cos(\pi/30)\})+\nu(\{2B\cos(7\pi/30)\})>0 .
+\]
+\noindent\textbf{\color{rust}八个指定原子的命题仍未证完。}
+本稿没有证明 $m_3/A=2\cos(\pi/30)$，也没有把定理 \ref{four} 的重数下界换成四个不同的质量。
+各质量随场强同乘 $(|h'|/h)^{8/15}$，可见性在正负场交换时保持。
+\newpage
+\section{沿用的输入}\label{input}
+按所需强度分开列出。第一项结论不依赖混合三点函数的割面延拓或第二质量的精确比值。
+\begin{enumerate}
+\item 依 \cite{gap,plane,shell,tw}，平面正时间物理空间有时空平移的联合谱 $(\PH,\PP)$，
+$\PH\ge|\PP|$，$\M=(\PH^2-\PP^2)^{1/2}$。正质量至少为 $A$。
+各固定自旋局部场族的质量谱在 $[A,2A)$ 内局部有限，每点重数有限。
+对本稿所用的场，$9.11$ 以下及端点仅有 $A,B$ 两个方向，各单重。
+取
+\[
+  5.32729<A<5.33658,\qquad 8.583<B<8.63702 .
+\]
+在正质量部分用 $E=m\cosh\theta,\ p=m\sinh\theta$。
+\item \cite{cur,shell,sub} 给出手征场的质量矩。下节沿用它们的临界态场对应 $Y$、
+同心挖孔插入 $W_h$、外场归一化及微分算子。特别是
+\[
+ \pi h\mu\le b_*:=\frac8{15}\left(11.00112+\frac1{24}\right)
+ =\frac{828209}{140625},\qquad\mu=\langle\sigma_h\rangle.
+\]
+\item \cite{cur,ch,fus} 的闭对称荷 $Q_s$ 与平移联合谱投影图对易。
+对纯手征插入，$Q_s W_h=(\D_s W)_h$，其中
+$\D_s W=\mathrm{Res}_{z=0}Y(J_{s+1},z)W$。
+对分离的普通平滑自旋乘积，荷作用为各因子轮流替换后求和。单端的替换可由局部多项式
+在物理范数逼近，逼近阶可任取。$Q_7$ 在第一壳上的乘子为
+$q_Ae^{-7\theta}$，$R_A=q_A/A^7>.7247799$。
+\item 第二个定理额外使用 \cite{gap,plane,ratio,tw} 的圆柱解析输入：
+完整连续热迹及其斜环面恒等式、大圆周谱隙下极限至少 $A$、固定长宽比热迹一致有界，
+以及 \cite{ratio} 第 3 至 5 节使用的正热迹检验。所需的数值见第 \ref{identify} 节。
+\item 平面、圆柱的局部矩和分离估计用 \cite{gap,cur,plane}。特别是一个固定形状的
+缓冲环能给出全构形密度比上界，分歧簇从单位盒到距离 $d$ 的概率为
+$O((1+d)e^{-cd})$，圆柱上限 $d\le L/8$。局部场取固定阶矩和反射配对时
+使用 \cite{cur,ch} 的局部多项式逼近。
+\end{enumerate}
+
+这里没有对前稿的临界极限、局部荷构造和浮点舍入预算作全套复审。
+有限矩阵使用整数和有理数，第 \ref{abdisc} 节另用区间算术。计算脚本不能验证分析推导。
+\newpage
+\section{只在磁化场生成的空间内变分}\label{cyclic}
+取 $\mathcal S=\{7,11,13,17,19,23,29\}$，
+$T=L_{-2}\Omega,\ \mathcal V_s=-2^{-s}\D_s,\ D=L_{-1}$。
+取正偶数 $n$，以 $\mathcal W_n$ 表示 $\mathcal S$ 中的非降词 $a$，包括空词，
+满足 $|a|=\sum_{j\in a}j\le n-2$。定义
+\[
+ W_a^{(n)}=D^{n-2-|a|}\mathcal V_{a_1}\cdots\mathcal V_{a_k}T .
+\]
+保留这一个次序；不假定多个荷在全空间强对易。
+同一词升到更高层只增加全导数。下文将不同层按全导数嵌入作等距识别。
+
+\subsection{质量矩}
+对于同层列 $W_i$，以 $B_r(W)$ 记临界 $\sigma(1)W$ 在左自旋模第 $r$ 层、右最高权的投影。
+按 \cite{shell} 第 2 至 4 节，定义
+\begin{align}
+ G^{\rm raw}_{ij}&=\sum_{l=0}^n\frac{\langle L_1^lW_i,L_1^lW_j\rangle}{(l!)^2},\notag\\
+ C_j&=\sum_{k=0}^n\sum_{r=0}^{n-1}
+ \frac{(-1)^{k+r} D^{n-1-r}}{k!(n-1-r)!}\,B_r(L_1^k W_j),\label{mat}\\
+ H^{\rm raw}_{ij}&=-4(2n-1)\langle B_{n-1}(W_i), C_j\rangle .\notag
+\end{align}
+同时除以 $G^{\rm raw}_{00}$ 得到 $G,H$，零指标为空词。
+有正矩阵值测度 $\Gamma$ 满足
+\begin{equation}\label{mom}
+ \int\Gamma=G,\qquad \int m^2\Gamma=\pi h\mu H,\qquad
+ \Gamma_{00}=\omega.
+\end{equation}
+最后一式来自 $\bar\partial T_h$ 正比于 $\partial X$ 以及应力张量的质量矩。
+在谱量中，正时间阻尼和自旋 $n$ 的共同快度因子剥去后，
+从第 $n$ 层到第 $n+1$ 层所增加的 $-m e^{-\theta}/2$ 被质量归一化抵消。
+例如同一插入的两个质量矩阵在升两层后保持原值，见 \cite{ch,fus}。
+因此可以用向量 $e_a$ 表示词 $a$，使
+$\la e_a,\E(I)e_b\ra=\Gamma_{ab}(I)$，其中 $\E(I)$ 是质量投影。
+这只是质量纤维及其内积的记法，所有闭荷均可先限制在紧质量、紧快度段上。
+\newpage
+\subsection{可见性与荷的对称性}
+\begin{lem}\label{abs}
+若 $\nu(I)=0$，则对任一有限词表有 $\Gamma(I)=0$。
+若 $(s,a)$ 和 $(s,b)$ 在词表中，则
+\[
+ \la e_{(s,a)},\E(I)e_b\ra=\la e_a,\E(I)e_{(s,b)}\ra .
+\]
+在物理谱上，把 $e_a$ 换成 $e_{(s,a)}$ 的相对作用为 $Q_s/(\PH-\PP)^s$。
+\end{lem}
+\begin{proof}
+空词由 \eqref{mom}。在共同的正时间插入上先限制到紧谱段。
+因 $\partial$ 的乘子为 $-(E-p)/2$，把 $s$ 个导数换成 $\mathcal V_s$
+恰乘 $Q_s/(E-p)^s$。具体地可把词尾先升至第 $n-s$ 层，分别作 $\mathcal V_s$
+和 $D^s$，留数与平移微分对易。每一步作用在同心挖孔构造的有限级手征插入上。
+正质量紧快度段内分母有正下界。用图对易性和对称性得到配对式。
+若投影为零，荷作用后仍为零，沿词递推。最后用增长的紧谱段和有限质量矩去掉限制。
+\end{proof}
+
+\subsection{秩的下界}
+设 $n_-(H-rG)=k$，且 $b_*r\le t^2$。则
+\begin{equation}\label{rank}
+ \sum_{M<t}\operatorname{rank}\Gamma(\{M\})\ge k
+ \qquad (t<2A).
+\end{equation}
+否则在一个 $k$ 维负子空间上可选非零向量同时消去所有低原子。
+它的质量平方矩至少为 $t^2$ 倍的总质量，和 \eqref{mom} 矛盾。
+这里 $H$ 半正定，故使用 $b_*$ 作上界方向正确。
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$&词数&$r$&$n_-$&$t$\\\midrule
+32&25&19.23105&3&10.64242\\
+40&49&4.83482&1&5.33617\\
+40&49&12.66316&2&8.63595\\
+40&49&19.16133&3&10.62311\\
+\bottomrule
+\end{tabular}
+\end{center}
+各行均有 $b_*r<t^2$。前两个质量只占两个方向，
+由引理 \ref{abs}，第三个方向所在质量也有 $\nu$ 原子。
+局部有限性给出第三小质量和孤立性。这里不使用预期的第三质量值。
+
+\newpage
+\section{可复核的有限计算}\label{compute}
+\subsection{整数列与自旋场块}
+\texttt{make\_words.py} 复用 \cite{fus} 的 Clifford 坐标和态场递推，生成每个词在最低层的列，
+保存为 \texttt{data/words40.json}。列使用 $4L_{-k}$ 的整数表示，另记分母。
+\texttt{mass\_matrix.py} 把列升到指定层，同时计算 \eqref{mat} 的两个矩阵。
+$G$ 的每个元素均与前稿独立保存的有理矩阵逐项一致。
+质量矩阵的关键额外输入是所有用到的自旋块。
+记 $S_{a,m}$ 是 $B_a$ 在真空模第 $m$ 层上的矩阵。设
+$U_k=4L_{-k}$，上标区分真空模 NS 和自旋模 R。
+有
+\begin{align}
+ S_{a,0}\Omega&=\frac{(U_1^{\rm R})^a}{4^a a!}\sigma,\notag\\
+ 4S_{a,m+k}U_k^{\rm NS}
+ &=4U_k^{\rm R}S_{a-k,m}+
+          \big[-16(a-m)-1+k\big] S_{a,m},\quad k=1,2 .\label{block}
+\end{align}
+负层为零。第一式是平移，第二式把 $L_{-k}$ 移过权 $1/16$ 的初级场，
+对 $z^{a-m}$ 求导。因 $L_{-1},L_{-2}$ 生成全部负模，式 \eqref{block}
+唯一确定相应有限矩阵。
+
+给出程序中候选数据的快速生成法。令 $s,t$ 分别为 NS 的严格递增奇数列和 R 的严格递增偶数列，
+指标为产生模的两倍。NS 只取偶长度，R 在奇长度时基向量的平方范数为 $1/2$。定义
+\[
+ c(v)=\frac{(-1)^{\lfloor\#v/2\rfloor}}{2^{\lfloor\#v/2\rfloor}}
+ \prod_{i\in v}\frac{\binom{2\lfloor i/2\rfloor}{\lfloor i/2\rfloor}}{4^{\lfloor i/2\rfloor}}
+ \prod_{i<j\in v}\frac{j-i}{j+i}.
+\]
+用 $c(s)c(t)\prod_{i\in s,j\in t}(i+j)/(i-j)$ 填候选行列。只把它视作候选公式。
+\texttt{audit\_spin.py 40} 对 $0\le a\le39,\ 0\le m\le40$ 的每一列验证
+\eqref{block} 的所有可用等式，共同整数倍取 $2^{168}$。故校验不依赖此乘积式在无限层上的正确性。
+
+\subsection{分母与符号}
+在 \eqref{mat} 中把 $L_1^k/k!$ 的公共分母取为 $4^n n!$，$D^j/j!$ 的取为
+$4^{n-1}(n-1)!$。自旋模内积先乘二，偶长度行乘二、奇长度行乘一。
+两个自旋块各带 $2^{4n+8}$。空词满足 $H_{00}=45/8$，且 $H$ 精确对称。
+\texttt{certificate.py} 在有理数域以首对角元作逐次 Schur 补，
+每步确认主元非零。所有符号串见 \texttt{certificate.log}。打印的浮点特征值仅供定位。
+\newpage
+\section{阈下磁化权重的显式正下界}\label{weight}
+取第 40 层，$I=(9.11,10.652)$，$p=\omega(I)$。
+取子词表 $\mathcal U$ 为以下十三列
+\[
+ \varnothing,\ 7,\ 11,\ 13,\ 17,\ 19,\ 
+ (7,7),\ (7,11),\ (7,13),\ (7,17),\ (7,19),\ (11,11),\ (11,13).
+\]
+令 $g=G_{\mathcal U,\mathcal U}$，$V=G_{:,\mathcal U}$，
+$N=G-Vg^{-1}V^{\mathsf t}$。记 $P$ 为这些列张成空间的正交投影。
+对 $v=\sum z_a e_a$ 有 $\|(1-P)v\|^2=z^*Nz$。有理数检验给出
+\begin{align}
+ g_{aa}(g^{-1})_{aa}&<10^{16},\qquad a\in\mathcal U,\notag\\
+ G_{bb}G_{(s,a),(s,a)}&<2G_{aa}^2,\qquad a=(s,b)\in\mathcal U,\label{quant}\\
+ n_-(b_*H+40N-113.42G)&=3.\notag
+\end{align}
+第二行所需 $(s,a)$ 均在第四十层词表内。
+
+写 $\delta_a=\|\E(I)e_a\|/\|e_a\|$。
+由引理 \ref{abs}，
+\[
+ \|\E(I)e_a\|^2
+ =\la \E(I)e_b,\E(I)e_{(s,a)}\ra
+ \le\delta_b\sqrt{G_{bb}G_{(s,a),(s,a)}} .
+\]
+于是 $\delta_\varnothing=\sqrt p$，至多迭代两次得 $\delta_a\le2p^{1/8}$。
+由对偶基的范数界，$Pv$ 在第 $a$ 列上的系数绝对值至多
+$\sqrt{(g^{-1})_{aa}}\|v\|$，故
+\[
+             \|\E(I)Pv\|\le26\cdot10^8 p^{1/8}\|v\|.
+\]
+若 $p\le10^{-104}$，在 \eqref{quant} 的三维负空间中选单位向量 $v$，
+消去 $A,B$ 两条单重壳。令 $t=10.652$，$b=9.11$。则
+\begin{align*}
+ \|\E(I)v\|^2 &\le1.25\|(1-P)v\|^2+5(26\cdot10^{-5})^2,\\
+ \la v,\M^2v\ra &\ge t^2-(t^2-b^2)\|\E(I)v\|^2
+ >113.42-40\|(1-P)v\|^2 .
+\end{align*}
+最后一步用 $1.25(t^2-b^2)<40$。这与 \eqref{quant} 的负性矛盾。
+由此完成定理 \ref{third}。这个很小的下界只为给出严格正数，无意估计实际振幅。
+\newpage
+\section{低能圆柱的逐动量比较}\label{low}
+以下给出定理 \ref{four} 所需的额外分析。令 $L=2^j w$，
+$H_L$ 为圆柱上扣除真空的 Hamiltonian，$P_L$ 为动量，
+\[
+ R_L(t,x)=\Tr e^{-tH_L+\ii xP_L},\qquad R'_L=R_L-1,\qquad
+ G_{\rm cyl}(L)=L B_{\rm bulk}+F(L).
+\]
+本节的 $R'_L$ 表示扣真空。令 $D=\sqrt{t^2+x^2}$，由 \cite{tw} 第 2 节
+\begin{equation}\label{axis}
+ R_L(t,x)=\exp\{Lt F(D)/D-tF(L)\}\,R_D(Lt/D,-Lx/D).
+\end{equation}
+热时间、旋转后圆周可以取实数。记
+$Z_{L,p}(t)=\Tr'_{\{P_L=p\}}e^{-tH_L}$，$p\in (2\pi/L)\mathbb Z$。
+
+\begin{prop}\label{lowprop}
+在任意 $u<2A$ 以下，存在一列与 $L$ 无关的正数 $\{c_i\}$，计入重复，
+在 $[A,2A)$ 局部有限。对紧支在 $(-\infty,u)$ 的光滑函数 $f$，
+在所有允许动量上，一致有
+\begin{equation}\label{disp}
+ \Tr'_{\{P_L=p\}} f(H_L)
+       =\sum_i f(\sqrt{c_i^2+p^2})+O_f(e^{-\eta L})
+\end{equation}
+其中 $\eta>0$ 可随 $u$ 变化。两侧仅在固定紧动量带内可能非零。
+\end{prop}
+注意这里对完整能级计数。须排除某些额外的 $c_i$，才能使用此命题计算双激发对的贡献。
+下文分四步证明。
+
+\subsection{热迹的两种界}
+任取 $0<v<A$。当 $L,t$ 足够大时，
+\begin{equation}\label{heat}
+ |F(L)|\le C_v e^{-vL},\qquad 0\le\log R_L(t,0)\le C_v L e^{-vt}.
+\end{equation}
+确实，对于 $t\ge L/2$，从固定长宽比的时距 $\delta L$ 留出真空外谱隙 $v'>v$，
+得 $R_L(t,0)-1\le C_\delta e^{-v'(t-\delta L)}$。
+取 $\delta$ 足够小。对 $L\times2L$ 环面换轴并沿二倍序列求和，
+用 $G_{\rm cyl}(L)/L\to B_{\rm bulk}$ 得第一式。$t<L/2$ 时再换一次轴即有第二式。
+这对充分大的任意实周长成立，所用的是 \cite{gap,plane} 的圆周取整版本。
+此外任意固定能量以下 $|p|=O(L)$，由型恒等式
+$H_L(h)=\frac12 H_L(0)+\frac12 H_L(2h)+O(L)$ 及 $H_L(0)\ge|P_L|$ 得到。
+\newpage
+\subsection{每个动量只能有次线性多个低能级}
+由 \cite{gap} 的热迹倍增计数，对固定 $u<2A$，总计数 $O_u(L)$。
+这里及下文允许把 $u$ 略微增大后仍小于 $2A$。
+取 $N=\lfloor L^{1/3}\rfloor$，$u<u'<2A$。
+关于 $e^{-E}$ 取次数 $N$ 的二项尾多项式 $Q$，成功次数阈值为
+$\lceil N e^{-(u+u')/2}\rceil$。则 $0\le Q\le1$，$E\le u$ 时 $Q\ge1/2$，
+$E\ge u'$ 时 $Q\le e^{-cN}e^{-\sqrt N E}$。
+最后一个断言在固定紧段用二项偏差界，高能用 $2^N e^{-c_1 N E}$。
+最低幂 $\ge c_1 N$，系数绝对和 $\le3^N$。
+故 $K(x)=\Tr' Q(e^{-H_L})e^{\ii x P_L}$ 满足 $|K|\le C L$。
+
+给定充分大常数 $C_0$，再取充分小的常数 $\delta>0$，
+当 $C_0 N\le |x|\le\delta L$、$c_1N\le t\le N$ 时，
+$D\ge C_0 N$、$Lt/D\ge c_1 N/(2\delta)$。
+由 \eqref{axis}、\eqref{heat}，$|R'_L(t,x)|\le e^{-3N}$，故 $|K(x)|\le e^{-N}$。
+对 $K(x)e^{-\ii px}$ 乘 $(1-|x|/(\delta L))_+$ 积分，除以 $\delta L$。
+每个动量的系数都非负，因为三角核的 Fourier 变换是平方；动量 $p$ 的系数恰为一。
+用上面两段界，得
+\begin{equation}\label{few}
+ \sup_p\#\{0<E\le u,\ P_L=p\}\le C_u L^{1/3}.
+\end{equation}
+这一步仅用小比例的空间平移，下一步将用到半个圆周。
+
+\subsection{动量变换}
+定义
+\[
+ C(p,t)=\frac1{2\pi}\int_\R e^{-\ii px}\frac{t F(\sqrt{t^2+x^2})}{\sqrt{t^2+x^2}}\dd x.
+\]
+任取 $b<2A$。存在充分小的常数 $\delta>0$ 使对任意固定 $0<\alpha<\delta$，
+\begin{equation}\label{cf}
+ Z_{L,p}(t)=C(p,t)+O(e^{-bt}),\qquad \alpha L\le t\le\delta L .
+\end{equation}
+选 $v<A$ 且 $2v>b$。在 $|x|\le L/2$，$Lt/D\ge t/\sqrt{1/4+\delta^2}$，
+故可取 $\delta$ 使旋转后余迹的指数严格优于 $b$。把 \eqref{axis} 的指数只保留
+$Lt F(D)/D$，二次余项 $O(L^2e^{-2vt})$，另一项 $O(te^{-vL})$。
+作圆周 Fourier 反演，再补 $|x|>L/2$ 的指数尾，缩小 $\delta$ 即得 \eqref{cf}。
+
+\newpage
+把 $C(p,t)$ 的积分改用 $D$，得到
+\[
+ C(p,t)=\frac{t}{\pi}\int_t^\infty
+    \frac{\cos(p\sqrt{D^2-t^2})}{\sqrt{D^2-t^2}} F(D)\dd D.
+\]
+对 $|p|$ 取实值，定义
+\[
+ (\mathcal T_p g)(t)=g(t)-pt\int_t^\infty
+ \frac{J_1(p\sqrt{s^2-t^2})}{\sqrt{s^2-t^2}}g(s)\dd s .
+\]
+则有两条恒等式
+\begin{equation}\label{trans}
+ C(p,\cdot)=\mathcal T_p C(0,\cdot),\qquad
+ \mathcal T_p(e^{-m\,\cdot})(t)=e^{-t\sqrt{m^2+p^2}} .
+\end{equation}
+第一式代入 $C(0,s)$，先固定 $D$，把 $s$ 积分限制在 $[t,D]$。
+展开 $J_1$ 并以 $(s^2-t^2)/(D^2-t^2)$ 为变量作 beta 积分，得到
+$(1-\cos(p\sqrt{D^2-t^2}))/\sqrt{D^2-t^2}$，其中已包括外因子 $p$。
+只在固定 $D$ 的有限区间展开；交换原积分用 $|J_1|\le1$ 和指数尾。
+第二式可对
+\[
+ \int_t^\infty e^{-ms}J_0(p\sqrt{s^2-t^2})\dd s
+ = e^{-t\sqrt{m^2+p^2}}/\sqrt{m^2+p^2}
+\]
+取负的 $t$ 导数。后一公式可直接验证：内部核 $K$ 满足
+$K_{ss}-K_{tt}=-p^2K$，在 $s=t$ 有 $K=1,\ K_s+K_t=0$；
+两次微分、分部积分得 $I''=(m^2+p^2)I$，且 $I'(0)=-1$、无穷远衰减。
+
+设 $u<b'<b<2A$。先用 \eqref{cf} 处理 $s\le\delta L$，更大 $s$ 用 \eqref{heat}。
+取 $\alpha$ 足够小，使 $v\delta> 3b\alpha$。
+则对 $\alpha L\le t\le2\alpha L$，$|p|\le C L$，有
+\begin{equation}\label{exp}
+ Z_{L,p}(t)=\sum_{\lambda>0,\ P_L=0}
+ e^{-t\sqrt{\lambda^2+p^2}}+O(e^{-b't}) .
+\end{equation}
+这里 $J_1$ 的绝对值界至多付出多项式因子，$s=t$ 的平方根奇性可积。
+和式由 \eqref{trans} 逐项作用得到，交换由绝对收敛保证。
+同样，对 $Z_{2L,0}$ 和 $Z_{L,0}$ 由 \eqref{cf} 有相同误差的比较，
+只需把对 $2L$ 使用的下比例改为 $\alpha/2$。
+
+\newpage
+\subsection{由指数和恢复重数}
+说明为什么主项的指数精度足以恢复每个动量的带重数谱。取
+$u<b_1<b_2<b'<2A$。把 \eqref{exp} 两个和在能量 $b_2$ 处截去，
+尾部用时距 $\sqrt L$ 的热迹控制，为 $O(e^{-b_1 t})$，同样可用于两周长的静止和。
+由 \eqref{few}，剩余两列共有 $O(L^{1/3})$ 个数。置 $t_0=\lceil\alpha L\rceil$，
+以 $e^{-E}$ 为变量，把两列并起来去重，记节点数为 $d$。对 $0\le j<d$，
+在 $t=t_0+j$ 的两个指数和之差为 $O(e^{-b_1t_0})$。
+
+先取二阶 Gevrey 光滑检验 $f$，支撑在 $E\le u$，即在所用紧段有
+$|f^{(k)}|\le C^{k+1}(k!)^2$。这类检验包括有任意固定过渡区的光滑平台函数，
+可用 $e^{-1/x}\mathbf1_{x>0}$ 构造。于 $[e^{-b_2},1]$ 插值
+$g(x)=x^{-t_0} f(-\log x)$。由乘积法则和解析复合，
+至 $d$ 阶导数的模被
+$e^{u t_0}\exp(O(d\log L))$ 控制。Newton 插值的 $k$ 阶差商以
+$\|g^{(k)}\|_\infty/k!$ 控制，节点乘积多项式的系数绝对和至多 $2^k$。
+故次数小于 $d$ 的插值多项式的系数绝对和至多 $e^{u t_0+o(L)}$，不依赖能级间距。
+将它作用于上段指数和，在每个节点恰消去 $e^{-t_0E}$，得到两个 $f$ 和相差
+$O(e^{-\eta L})$。$d=0$ 时结论直接成立。
+
+先在零动量上将 $L$ 与 $2L$ 比较，平台函数保证任一更小紧段的计数一致有界。
+因此在 $[0,2A)$ 有局部有限的整数点测度子列极限，且上述检验算得的极限唯一。
+记原子列为 $(c_i)$，由极限能隙 $c_i\ge A$。这时将外端点 $b_2$ 略调高，
+先用已得的零动量一致计数，再对一般动量的 \eqref{exp} 用一次平台检验，
+即得一般动量的一致计数。回到原来的 $b_2$，$d$ 现已一致有界，
+故对任何固定光滑检验同样成立，误差仅需有限阶导数。
+对零动量把误差沿二倍序列求和，再以 $f(\sqrt{\lambda^2+p^2})$ 检验，
+在 $\lambda$ 远离零时各阶导数一致有界。由 \eqref{exp} 的比较即得 \eqref{disp}。
+对 $|p|$ 超出固定紧带，先用非负平台检验，右侧最终小于一，故该带外没有低能级。
+\hfill$\square$
+
+\newpage
+\section{双激发对的主项}\label{identify}
+\subsection{第一条圆柱曲线的排他性}
+由平面 $A$ 原子在固定小动量带上的非零投影及 \cite{gap,plane} 的圆柱谱收敛，
+在 $p=0$ 的任意固定 $A$ 邻域中，充分大 $L$ 必有能级。
+所以 $(c_i)$ 包含 $A$。再用 \cite{ratio} 的原始计数预算。写 $L=Pw$，
+$P$ 沿二倍序列，使用该文的
+\begin{align*}
+ f_0(E)&=e^{-2.6 E}(1-e^{-.35(E-5.5)})^4,\qquad x(E)=e^{-.165(E-4.78)},\\
+ B_{P/2}(E)&=\prod_{4\le Q\le P/2}
+ \Pr\{\mathrm{Bin}(6Q,x(E))\ge3Q\},\qquad Q=2^k .
+\end{align*}
+取 $B_\infty$ 为无穷乘积。该文在\emph{完整圆柱热迹}上给出
+\[
+ P^{-1}\Tr' (f_0 B_{P/2})(H_L)<2.355\cdot10^{-9}.
+\]
+其中 $A$ 曲线的代价大于 $1.75\cdot10^{-9}$，$[4.78,7.70]$ 中任一质量的代价
+大于 $.65\cdot10^{-9}$。这两项下和只用到能量不超过 $8.55$ 的格子，
+严格低于 $2A$。因 $B_{P/2}\ge B_\infty$，在各格用下确界，从内侧缩小并光滑逼近，
+由 \eqref{disp} 得相同的下和；动量格距为 $1/P$。这也适用于未被局部磁化场检出的完整热迹曲线。
+故 $c_i\le7.70$ 的部分恰为一条 $A$。
+
+\subsection{余项随圆周至多线性增长的热迹式}
+设 $f\ge0$ 光滑，紧支于 $(0,13)$。记
+\[
+ T_L(f)=\Tr f(H_L),\qquad
+ I_f=\int_{\R^2}f(E_A(p)+E_A(q))\frac{\dd p\,\dd q}{(2\pi)^2},
+ \qquad E_A(p)=\sqrt{A^2+p^2}.
+\]
+则
+\begin{equation}\label{full}
+                   T_L(f)=\tfrac12 L^2 I_f+O_f(L).
+\end{equation}
+这里的 $O(L)$ 余量至关重要，单有 $o(L^2)$ 不够给出离散性。
+
+\newpage
+\begin{proof}
+由 \eqref{axis} 在 $x=0$ 及 \eqref{heat}，对
+$L^{1/4}\le t\le 2L^{1/2}$，有
+$R_{2L}(t,0)-R_L(t,0)^2=O(e^{-cL})$。先说明如何合法地换成固定光滑检验。
+任一固定 $K$ 以下圆柱能级数至多多项式增长：在 $t=C\log L$ 用 \eqref{heat} 即可。
+两圆柱能量之和亦然。
+
+设 $N=\lfloor L^{1/2}\rfloor$。对 $g(x)=f(-\log x)$，$0\le x\le1$，
+用次数 $\le N$、幂次 $\ge c_f N$ 的多项式一致逼近，误差 $O_k(N^{-k})$，系数绝对和
+$\le C_k^N$。给出构造细节。令 $B_N$ 是 Bernstein 算子，先用
+$I-(I-B_N)^k$。由 $j$ 阶导数的有限差分公式
+\[
+ (B_N g)^{(j)}(x)=(N)_j\,\mathbb E[\Delta_{1/N}^j g(Z/N)],\quad
+ Z\sim\mathrm{Bin}(N-j,x),
+\]
+其中 $(N)_j$ 为下降阶乘。把差分写成导数在小立方的积分，
+由二阶 Taylor 式、均值偏差 $O_j(1/N)$ 和方差 $O(1/N)$ 得
+$\|(I-B_N)g\|_{C^j}\le C_jN^{-1}\|g\|_{C^{j+2}}$，迭代即得误差。
+固定次数的迭代可写成一次 $B_N$ 作用在有界函数上；当取样点小于
+$\frac12\inf\supp g$ 时，由二项偏差界和有限次并集，这些系数指数小。
+删去这些 Bernstein 项即可。高能尾先取 $K$ 充分大，
+用 $C_k^N e^{-c_f N E}$ 留出时距 $L^{1/4}$ 作热迹。
+故 $k$ 取得充分大后，两个迹上都可将误差压到 $O(L^{-2})$。
+常数选择上，$K$ 也可先固定，因为固定 $k$ 时系数和 $\le2^k3^N$，
+可取统一的指数底 $4$。
+
+于是
+\[
+ T_{2L}(f)=2T_L(f)+\sum_{E,E'>0} f(E+E')+O_f(L^{-2}).
+\]
+在双和中，两能量均小于 $13-5.32729<7.70$，这里对充分大圆周使用有严格余量的
+谱隙下界。由命题 \ref{lowprop} 两次比较，只需 $A$ 曲线。
+可先乘等于一的低能截断，检验函数族的有限阶导数一致有界。
+普通 Riemann 和的任意阶余项由分部积分或 Poisson 求和得到，双和为
+$L^2 I_f+O_f(L^{-2})$。扣除 $\frac12 L^2 I_f$ 后余量每步倍增再加 $O_f(L^{-2})$，
+除以圆周后误差可和，即证 \eqref{full}。
+\end{proof}
+
+\newpage
+\section{分离插入的构造}\label{pair}
+\subsection{需要扣除的连续谱}
+在质量、动量的紧窗上，令
+\begin{equation}\label{diff}
+ \mathcal D_*=\frac{Q_7}{(\PH-\PP)^7}-R_A\,P_7(A^2/\M^2),
+ \qquad P_7(v)=1-7v+14v^2-7v^3 .
+\end{equation}
+不在真空上用此式。对两条质量 $A$ 的未来动量，$k_i=E_A(p_i)-p_i$，
+总质量 $m$ 满足 $A^2/m^2=k_1k_2/(k_1+k_2)^2$。
+于是
+\[
+ (k_1^7+k_2^7)/(k_1+k_2)^7=P_7(A^2/m^2) .
+\]
+下面证明在 $(0,13)$ 对本文的手征插入 $W$，$\D_*W$ 的平移谱按质量分解后是纯点的。
+在定义 $\D_*W$ 时可以固定正时间并限于任意紧谱窗。
+关键是对所有宽度使用同一族分离插入，且其总误差按每单位圆周有界。
+
+\subsection{从缓冲环的有界比较到指数精度}
+给出下文所用的局部估计。每个观测先为固定次数、固定大小小盘中平滑自旋多项式的平移。
+在平面或大圆柱上，若两组支撑相距 $r$，总共只有固定多个小盘，则协方差
+为 $O(e^{-cr})$，圆柱上取周期距离，必要时把 $r$ 截在 $L/8$。
+这是 \cite{gap} 的双副本恒等式、分歧臂界及四阶矩界。
+该论证也适用于其中一组为有界的任意远侧观测：只需从第一组的小盘作分歧臂估计。
+多项式的绝对系数和增加时，按线性逐项乘相应因子。
+
+若固定数目的小盘都在半径 $L/16$ 的共同方框内，真空圆柱期望与平面期望相差
+$O(e^{-cL})$。具体地，在格上于半径 $L/8$ 处取一层分离边界自旋。
+由 \cite{gap} 引理 2，把该层看成内集，在半径 $L/4$ 的共同框内比较两种边界层分布，
+密度比 $Z$ 一致有界。给定此层自旋，两种内部条件分布一致。
+故观测 $O$ 的差等于平面 $\operatorname{Cov}(O,Z)$；按上段从内部小盘向边界作分歧臂估计。
+格距趋零后估计保持。这里所需的是\emph{密度比有界}，无须把临界方环的幂衰减改为指数衰减。
+
+\newpage
+\subsection{带一次荷的平面聚类}
+在平面上，所用配对还会有至多两个荷替换，分居反射面的两侧，每侧至多一个。
+参考小盘离反射面有固定余量，若同侧还有另一个小盘则留固定正距离。
+这种配对也有上节的指数聚类。按 \cite{cur,ch}，对每个替换用第 $j$ 层局部多项式，
+固定阶矩代价 $O(2^{dj})$，径向误差 $O(2^{-(N-d)j})$，$d$ 固定，$N$ 可任意大。
+在全配对及分组配对中逐处相减，对改动的盘用径向误差，对另一个逼近盘用矩界。
+从第 $j$ 层起的尾和为 $O(2^{-(N-2d)j})$。外域泛函界只依赖固定的局部盘和余量，
+其余平移不改变各个固定矩的上界。
+选 $j=\lfloor\epsilon r\rfloor$，$\epsilon$ 充分小，聚类估计的矩代价可由指数衰减吸收，
+再固定充分大的 $N$。这就得到需要的估计。这里不在圆柱上构造守恒荷。
+
+\subsection{单端滤波}
+取小的固定格长 $\ell=w/N_0$，使 $\pi/\ell>30$，圆柱上有 $N_L=L/\ell$ 个位置。
+取实偶光滑 $\chi$，在 $|p|\le13$ 上等于一，支撑于 $|p|<14$，且 $0\le\chi\le1$。
+选实、径向、非负、非零的磁化场平滑核，支撑在小盘内，将盘心移至正时间 $t_*>1$，
+中心化后记为 $X_*$。第一质量上的动量测度写作 $a(p)\dd p/(2\pi)$。
+由单壳谱表示，$a(p)$ 是正光滑函数；径向核的壳上因子为正，
+此外只有真空至单壳常数、$1/E_A(p)$ 和时间阻尼。
+
+在 $(x,p)=(e^{-E},p\bmod 2\pi/\ell)$ 上取实偶光滑函数 $g$，避开 $x=0,1$，
+使
+\[
+ g(e^{-E_A(p)},p)=\chi(p)\sqrt{\ell/a(p)},\qquad
+ g(e^{-E},p)=0\quad\text{在其余单端谱上}.
+\]
+可用紧动量带上第一壳与其余质量的间隙。使用窄邻域使能量小于 $16$，
+因此谱锥排除非零的动量折叠。这也适用于 $Q_7 X_*$，因图对易性不扩大真空向量的谱支撑。
+
+\newpage
+对 $d=1,2,\ldots$，令 $n_d=\lceil d^{1/3}\rceil$。
+以 $x^k e^{\ii j\ell p}$、$0\le k\le n_d,\ |j|\le n_d$ 的线性组合 $g_d$ 逼近 $g$，
+一致误差 $O_K((1+d)^{-K})$ 对每个 $K$ 成立，系数绝对和 $\le C e^{C n_d}$。
+例如代 $x=(1+\cos t)/2$ 后截取二维 Fourier 级数，再展开 Chebyshev 多项式。
+记误差为 $O(d^{-\infty})$，以下均指对任意固定幂的界。
+$g_d$ 作用于 $X_*$ 是正时间和空间平移的有限和，记为 $Y_d$。
+平面物理空间内
+\[
+ Y_d\longrightarrow Y=g(e^{-\PH},\PP)X_*,
+ \qquad Q_7Y_d\longrightarrow Q_7Y
+\]
+的误差均为 $O(d^{-\infty})$。圆柱上用同一组系数和本圆柱的中心化。
+记 $Y_{d,i}$ 为平移至 $i\ell$ 的版本，令
+\[
+ \psi_{ij}=[Y_{d,i}Y_{d,j}-\langle Y_{d,i}Y_{d,j}\rangle]_{\rm ph},
+ \qquad d=\operatorname{dist}(i,j)
+\]
+为无序对向量。圆柱上的 $d$ 取最小周期格距，平面上取 $|i-j|$。
+仅用 $d\ge d_0$，其中 $d_0$ 固定足够大，使两个支撑分离，且 $n_d/d$ 一致充分小。
+不纳入的小间距每个位置只有固定多个。
+
+\subsection{两粒子参照空间}
+平面单粒子参照空间为 $L^2([-\pi/\ell,\pi/\ell],\ell\,\dd p/(2\pi))$，
+圆柱用相应的 $N_L$ 点归一离散平均。记 $a_i(p)=e^{\ii i\ell p}\chi(p)$。
+在对称二次张量空间中置
+\[
+ b_{ij}=2^{-1/2}(a_i\otimes a_j+a_j\otimes a_i),\qquad i\ne j.
+\]
+从无序对的标准正交基到 $b_{ij}$ 的合成算子为压缩，
+因为未乘 $\chi$ 时正交，乘子模至多一。参照能量 $H_2$ 为两个 $E_A$ 之和。
+这一定义只使用第一壳的色散关系。
+
+\newpage
+\section{总误差按单位长度有界}\label{pairtrace}
+\begin{lem}\label{matrixpair}
+以 $a,b$ 表示两个无序对，$D_{ab}$ 为四个位置的最大两两格距，圆周用周期距离。
+对 $F=1$ 或固定光滑紧支能量函数，在圆柱上有
+\begin{equation}\label{product}
+ \la\psi_a,F(H_L)\psi_b\ra
+ =\la b_a,F(H_2)b_b\ra+O_K((1+D_{ab})^{-K}).
+\end{equation}
+平面上的相同等式用 $\PH$。所有常数与位置、圆周无关。
+在平面上对任意正质量紧窗 $J$ 和有限 $p_0$，另有
+\begin{equation}\label{defect}
+ \|\mathbf1_{\M\in J,\,|\PP|\le p_0}\D_*\psi_{0d}\|
+       = O(d^{-\infty}).
+\end{equation}
+\end{lem}
+\begin{proof}
+先取同一对的范数。把同位置的原小盘和反射盘合成一组，使用两组的空间聚类。
+每组内部用平面比较，误差代价至多 $e^{C d^{1/3}}$，由分离距离的指数衰减吸收。
+减真空项也指数小。所得范数平方等于 $\|Y_d\|_{\rm plane}^4+O(e^{-cd})$，
+故范数一致有界。平面的 $Q_7\psi_{0d}$ 展开成两个单次替换的和，同理范数一致有界。
+
+现设 $D=D_{ab}$ 足够大。把 $F(H_L)$ 用 $e^{-H_L}$ 到 $\lceil D^{1/3}\rceil$ 次的多项式逼近，
+误差 $O(D^{-\infty})$，系数和 $\le e^{C D^{1/3}}$。
+因两向量范数一致有界，先在配对外作此替换。每个幂只给右半边添加共同时间平移。
+对四个位置按两两格距 $<D/10$ 连边。同一连通组的直径至多 $3D/10$，故至少有两组。
+不同组的小盘距离至少为 $c D$，可以逐组聚类；全部系数的代价仍为 $e^{O(D^{1/3})}$。
+
+若有单点组，其期望为零。此时减真空项中也有一个间距至少 $D/10$ 的原对，故贡献指数小。
+若恰好两组且都由各自原对组成，断开项正好被减真空消掉。
+这两种情形的参照配对也为 $O(D^{-\infty})$，因为每种跨侧配对都有一条长边。
+将 $F$ 放回后，参照核是紧支光滑乘子的 Fourier 系数，圆柱上用其周期求和。
+\renewcommand{\qedsymbol}{}\end{proof}\newpage\noindent\textbf{引理 \ref{matrixpair} 的证明续。}
+剩余情形是两组各有一前一后两个位置。
+两原对的间距都至少为 $D/10$，所以两侧的滤波精度均为 $O(D^{-\infty})$。
+每条短配对边的圆柱二点函数可以换成平面二点函数，具体如下：
+若边长小于 $L/32$，各小盘连同时间平移能放入共同的缓冲框。
+若边长大于等于 $L/32$，单端中心化和平面、圆柱的聚类分别给出指数小量。
+周期距离取最短代表。由此得到两个平面二点配对的乘积，
+总误差 $O(e^{-c D})$，这里和下文 $c$ 可减小。
+
+这两个二点配对的乘积正对应平面张量积上的能量和。先在张量空间将多项式
+换回 $F$，然后才把两个 $Y_d$ 型单端换成 $Y$。
+这个次序避免了以指数大的系数乘单端的超多项式误差。
+由于 $Y$ 的测度为 $\ell\chi^2\dd p/(2\pi)$，结果即为参照式中的一种配对。
+另一种配对带长边，误差 $O(D^{-\infty})$。
+二维光滑核的周期求和中，除最短代表外的项总和 $O_K(L^{-K})$，
+故可用离散参照式。对于有界 $D$，范数界即可。这样证明了 \eqref{product}。
+
+为证明 \eqref{defect}，取支撑在正质量、有限动量范围的光滑截断 $\zeta(E,p)$，
+在所给窗上为一。展开 $\|\zeta\D_*\psi_{0d}\|^2$，
+只出现 $\psi_{0d}, Q_7\psi_{0d}$ 两侧的配对和光滑紧支乘子。
+将乘子写成 $(e^{-E},p\bmod 2\pi/\ell')$ 的光滑函数，
+$\ell'$ 依紧支范围取得充分小，避免动量折叠。平面谱锥保证截断正确。
+用和 $g_d$ 同样的多项式逼近，共同空间平移也只有 $O(d^{1/3})$。
+在 $Q_7\psi_{0d}$ 中按分离乘积规则作替换；真空被荷消去。
+两列聚类后如上先恢复乘子，随后在平面张量积将单端换成 $Y,Q_7Y$。
+此时 $Q_7$ 的对应乘子为 $R_A(k_1^7+k_2^7)$，所以 \eqref{diff} 的差恰为零。
+平方范数误差 $O(d^{-\infty})$ 给出所求。此证明不要求预先构造双粒子散射极限。
+\hfill$\square$
+
+\newpage
+\subsection{两插入向量的总计数}
+令 $S_L$ 是圆柱上把无序对基送到 $\psi_{ij}$ 的合成算子，仍只用 $d\ge d_0$。
+对每个给定 $D$，直径至多 $D$ 的下标组至多 $C N_L(1+D)^3$ 个。
+由 \eqref{product}，Gram 误差的元素绝对和为 $O(L)$，故迹范数也为 $O(L)$。
+固定一行时相同的和一致有界，Schur 检验给出 $\|S_L\|\le C$。
+在平面上全部无序对的合成算子 $S$ 同样有界，即
+\begin{equation}\label{bessel}
+ \sum_{d\ge d_0}\sum_{i\in\mathbb Z}|\la\psi_{i,i+d},v\ra|^2\le C\|v\|^2 .
+\end{equation}
+参照 Gram 矩阵至多为单位阵。因此
+\[
+ \Tr(S_L^* S_L-I)_+\le C L .
+\]
+对任意 $0\le f\le1$，$f\in C_c^\infty((0,13))$，再对 \eqref{product} 取对角和：
+\[
+ \Tr S_L^* f(H_L) S_L=\tfrac12 L^2 I_f+O_f(L).
+\]
+事实上补上 $d<d_0$ 的位置以及对角的单位张量，至多改变 $O(L)$。
+完整参照迹是对称张量迹，等于有序对迹的一半加上 $O(L)$。
+乘子 $\chi(p)\chi(q)$ 在 $f(E_A(p)+E_A(q))$ 的支撑上为一，
+故有序对迹主项正是 $L^2 I_f$。由 \eqref{full} 得
+\begin{equation}\label{sat}
+ \Tr f(H_L)-\Tr S_L^* f(H_L) S_L=O_f(L).
+\end{equation}
+
+\subsection{如何加入一组额外向量}
+设 $V_L$ 是另一个有限列合成算子，$T=(S_L,V_L/\sqrt 2)$。
+以下界避免假定任意一组列已经严格正交：
+\begin{equation}\label{join}
+ \tfrac12\Tr V_L^* f(H_L)V_L
+ \le C_f L +\tfrac12\Tr(V_L^*V_L-I)_++\|S_L^*V_L\|_{\rm HS}^2 .
+\end{equation}
+确实，$\Tr T^* f(H_L)T\le\Tr f(H_L)+\Tr(T^*T-I)_+$，
+因为 $TT^*$ 与 $T^*T$ 的非零特征值相同。
+对后者的分块二次型，以
+$\sqrt 2|\la u,S_L^*V_L v\ra|\le\|V_L^*S_Lu\|^2+\|v\|^2/2$
+控制非对角项，再用正部迹的次可加性和 \eqref{sat} 即得。
+常数 $C_f$ 与额外列数无关。
+\newpage
+\section{非原子部分上的荷作用}\label{nonatomic}
+\begin{prop}\label{pure}
+对第 \ref{cyclic} 节的任一固定手征词，在 $0<m<13$ 的非原子质量部分，
+$\D_* W=0$。特别地，在 $2A\le m<13$ 的该部分，
+$Q_7/(\PH-\PP)^7$ 在这些向量上乘以
+$R_A P_7(A^2/m^2)\ge R_A/64$。
+\end{prop}
+\begin{proof}
+把 $W_h$ 固定在一正时间作为物理向量 $W$。取一个正质量紧区间
+$J\subset(0,13)$，选 $0<p_0<\pi/\ell$ 使 $m\in J,\ |p|\le p_0$ 的能量落在
+$(0,13)$ 的紧子区间，选 $0\le f\le1$ 光滑紧支于 $(0,13)$，在该能区为一。
+在此窗记 $D=\D_*$。由同层手征谱输运，$W,DW$ 的正谱在 $(m,p)$ 上写成
+\[
+       b(m,p)\,\lambda(\dd m)\dd p,\qquad b(m,p)\,\lambda'(\dd m)\dd p ,
+\]
+公共 $b$ 连续且严格正，窗上有正的上下界。说明这一点：$W$ 和把七个导数换成
+$\mathcal V_7$ 的插入升至相同自旋后有共同的 $e^{-2n\theta}$ 快度因子；
+再除去七个导数的乘子，回到原自旋。$\D_*$ 中第二项只依赖 $m$。
+正时间因子为 $e^{-2t_*E}$，而 $\dd\theta=\dd p/E$。
+这说明此处只需要有限个同自旋插入的联合矩阵谱，无需选定整个空间的荷本征基。
+
+若 $\lambda'$ 含非原子部分，去掉两测度的所有原子，再取一个
+$\lambda'$ 正测度子集 $K$，在上面 $\lambda\le C_0\lambda'$。
+这是将 $\lambda$ 对 $\lambda'$ 作 Lebesgue 分解、去掉奇异支撑并截断密度得到的。
+对任意 $r$，可分出两两不交的 $K_j\subset K$，$1\le j\le r$，各有正 $\lambda'$ 测度。
+取 $\varphi\in C_c^\infty((-p_0,p_0))$ 非零，$|\varphi|\le1$。置
+\begin{align*}
+ g_j(p)&=\int_{K_j} b(m,p)\lambda'(\dd m),\\
+ h_j(m,p)&=\mathbf1_{K_j}(m)\varphi(p)
+        \sqrt{\ell/(2\pi g_j(p))},\qquad v_j=h_j DW,\quad u_j=h_j W .
+\end{align*}
+乘子在窗外设为零。有 $v_j=D u_j$，且
+\begin{equation}\label{normextra}
+ \|v_j\|^2=c_0:=\ell\int |\varphi(p)|^2\frac{\dd p}{2\pi}>0.
+\end{equation}
+\renewcommand{\qedsymbol}{}\end{proof}\newpage\noindent\textbf{命题 \ref{pure} 的证明续。}
+写 $U_i=e^{\ii i\ell\PP}$。
+$\{U_i v_j\}_{i\in\mathbb Z,1\le j\le r}$ 的合成算子是压缩；
+$\{U_i u_j\}$ 的合成算子范数至多 $\sqrt{C_0}$。
+这是各 $j$ 的质量支撑不交和格点 Fourier 等距性，由 $g_j$ 的归一化直接得到。
+在 $\Pi=\mathbf1_{\M\in J,|\PP|\le p_0}$ 上用闭荷的对称性，
+\begin{align}
+ \sum_{d\ge d_0}\sum_{i\in\mathbb Z,\,j}
+       |\la \psi_{0d},U_i v_j\ra|^2
+ &\le C_0\sum_{d\ge d_0}\|\Pi D\psi_{0d}\|^2 =: C_1<\infty .\label{uniform}
+\end{align}
+特别是 $C_1$ 与 $r$ 无关。由空间平移，左侧也等于
+$\sum_j\|S^*v_j\|^2$。这一步只对紧窗中的向量使用对称性。
+
+\subsection{从平面向量到圆柱上的列}
+先固定 $r$。用正时间紧支平滑自旋多项式 $z_j$ 逼近 $v_j$，
+减真空，令 $\sum_j\|z_j-v_j\|^2<\epsilon^2$。这只用到物理空间定义中的稠密性。
+将同一多项式放到圆柱上，按圆柱真空重新中心化，取每个 $z_j$ 的全部 $N_L$ 个格点平移，
+所得即式 \eqref{join} 的 $V_L$。给出三个极限：
+\begin{align}
+ N_L^{-1}\Tr V_L^*f(H_L)V_L&\longrightarrow\sum_j\la z_j,f(\PH) z_j\ra,\label{v1}\\
+ N_L^{-1}\|S_L^*V_L\|_{\rm HS}^2&\longrightarrow \sum_j\|S^*z_j\|^2,\label{v2}\\
+ \limsup N_L^{-1}\Tr(V_L^*V_L-I)_+&\le
+             \epsilon(2\sqrt{r c_0}+\epsilon).\label{v3}
+\end{align}
+式 \eqref{v1} 先用固定多项式逼近 $f(-\log x)$，再对有限个实平移应用局部圆柱收敛。
+式 \eqref{v2} 用空间平移把每个额外列固定在零位置，然后对所有无序对求和。
+对固定 $z_j$，三处支撑的直径为 $D'$ 时，若 $D'$ 充分大，按引理 \ref{matrixpair}
+分组必有单点组。三个观测各已中心化，减去双插入的真空项不影响配对。
+故该配对为 $O_{z_j}(\exp(-cD'+C(D')^{1/3}))$。每个直径以内仅 $O((1+D')^2)$ 对，
+可先截在固定直径，再取局部极限。这里允许截断随固定的 $z_j$ 变化。
+
+\newpage
+\subsection{控制额外列之间的 Gram 误差}
+为证 \eqref{v3}，取平面上 $i=0,\ldots,N_L-1$ 的 $z_j$ 平移列，合成算子记为 $Z$，
+相应 $v_j$ 列合成算子记为 $V$。因 $V$ 是压缩，
+\[
+ \Tr(Z^*Z-I)_+
+ \le\|Z^*Z-V^*V\|_1
+ \le\|Z-V\|_{\rm HS}(\|Z\|_{\rm HS}+\|V\|_{\rm HS})
+ \le N_L\epsilon(2\sqrt{r c_0}+\epsilon).
+\]
+对固定 $z_j$，圆柱 Gram 矩阵和 $Z^*Z$ 的迹范数差为 $o(N_L)$。
+在格距 $\le N_L/2$ 时，先截在固定格距，
+对有限个差值用平面收敛，对尾部用两侧共同的指数聚类。
+大于 $N_L/2$ 时，按绕回的短距 $k$ 计，每个短距至多 $2k$ 对位置，
+故周期接缝处的总绝对误差由常数乘 $\sum_{k\ge1} k e^{-ck}$ 控制，
+有限个小距可用固定常数。用元素绝对和控制迹范数，即证 \eqref{v3}。
+
+将 \eqref{join} 除以 $N_L$，先 $L\to\infty$，后 $\epsilon\downarrow0$。
+由 \eqref{bessel} 和 \eqref{uniform}，右边至多为 $C_f\ell+C_1$；
+由 $f$ 的选择，左边为 $r c_0/2$。因 $r$ 任意，得到矛盾。
+故 $\lambda'$ 在 $J$ 上为纯点。取可数个这样的紧窗，
+并用引理 \ref{abs} 将所有相关原子限制在 $\nu$ 的原子上。
+最后 $0\le v=A^2/m^2\le1/4$ 时，$P_7(v)$ 单调递减且 $P_7(1/4)=1/64$。
+命题得证。\hfill$\square$
+
+\subsection{结论所覆盖的谱}
+命题 \ref{pure} 包含可能的奇异连续谱，因为论证从非原子测度的任意有限分割出发。
+它并不把所有 $m\ge2A$ 的谱都认作两粒子谱。
+具体所得只是在 $m<13$ 的非原子部分，用到的向量满足 \eqref{diff} 的零关系。
+对原子部分，包括嵌入连续谱的原子，证明没有强制这个关系。
+\newpage
+\section{第七阶荷与质量的联合检验}\label{joint}
+在 $\mathcal W_{40}$ 中取所有 $|a|\le31$ 的词，记其集合为 $\mathcal J$，共 27 列。
+令 $\mathcal R$ 为在这些词之前加一个 $7$ 所得的有序列号表。
+设
+\[
+ t_7=.72478146,\qquad d=.002,\qquad
+ Z=\frac{Q_7}{t_7(\PH-\PP)^7}.
+\]
+依引理 \ref{abs}，第 $a$ 列在 $Z$ 下变为 $e_{(7,a)}/t_7$。
+因而 $(Z+d)$ 的像向量的 Gram 矩阵为
+\[
+ K=t_7^{-2}G_{\mathcal R,\mathcal R}
+ +2d\,t_7^{-1}G_{\mathcal J,\mathcal R}+d^2G_{\mathcal J,\mathcal J}.
+\]
+计算逐项验证 $G_{\mathcal J,\mathcal R}$ 对称。有理 Schur 补得到
+\begin{equation}\label{negative}
+ \boxed{n_-\big(b_*H_{\mathcal J,\mathcal J}+180000K
+                   -169G_{\mathcal J,\mathcal J}\big)=3 .}
+\end{equation}
+负主元在从一开始数的第 $5,16,25$ 步，列按程序的递归顺序。
+
+考察二次型 $\la v,\M^2v\ra+180000\|(Z+d)v\|^2$，只在上述有限词的线性组合上使用。
+下列三部分都给出至少 $169$ 倍的相应平方范数。
+\begin{enumerate}
+\item $m\ge13$，直接用质量平方。只需荷的平方范数非负。
+\item $m=A$，由 $Z=R_A/t_7>.7247799/t_7$ 得证。
+\item $0<m<13$ 的非原子部分，依阈下离散性有 $m\ge2A$。
+命题 \ref{pure} 给出 $Z\ge R_A/(64 t_7)>.01562$，因此
+\[
+ 4(5.32729)^2+180000(.01562+.002)^2>169 .
+\]
+\end{enumerate}
+在第三项中不等号表示这些向量上的标量乘子界。由图对易性，若某个质量投影消去 $v$，
+也消去 $(Z+d)v$。若 $m<13$ 中除 $A$ 外的原子总秩至多为二，
+在 \eqref{negative} 的负空间中可选择非零向量消去这至多两个方向。
+以上三项与 \eqref{mom} 随即矛盾。故除 $A$ 以外至少有三个原子方向，
+其中 $B$ 只有一个。由引理 \ref{abs}，出现这些方向的质量必有磁化权重。
+这完成定理 \ref{four}。\hfill$\square$
+
+\newpage
+\newpage
+\section{两个不相交的第七阶荷区间}\label{bands}
+还能具体区分新增的两个方向。若 $M$ 是原子，在该壳上对一个归一化方向 $v$
+记 $z(v)=\langle v,Zv\rangle$，其中 $Z=Q_7/(t_7(\PH-\PP)^7)$。
+本节使用的方向是试探列先取线性组合、再投到单个质量得到的。
+以下各行分别断言存在一个磁化可见质量 $M>9.11$ 和相应方向，满足
+\begin{equation}\label{ellipsoids}
+      M^2+k\|(Z-r)v\|^2<c,\qquad M<L,\qquad |z(v)-r|<\delta .
+\end{equation}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & $k$ & $c$ & $L$ & $\delta$\\\midrule
+$.0121$&$700000$&$113.47$&$10.653$&$.00661$\\
+$-.0010805$&$10^8$&$165.95$&$12.883$&$.000912$\\
+$-.0010805$&$10^9$&$166.50$&$12.904$&$.000290$\\
+$-.0010805$&$10^{10}$&$168.84$&$12.994$&$.000093$\\
+\bottomrule
+\end{tabular}
+\end{center}
+第一行给出严格正的荷期望，第二至四行各自给出严格负的荷期望。
+后三行是不同检验，未必能由同一方向同时达到。
+当只取第一行和第二行时，定理 \ref{four} 的条件结论可以收紧为 $[2A,12.883)$。
+
+\subsection{有限证书}
+用全部 49 列，并把每个词前再加一个 $7$。后者允许超出第 40 层。
+统一升到第 48 层，用 \eqref{mat} 的第一式计算归一化内积矩阵
+\[
+        \begin{pmatrix}G&C\\ C^{\mathsf t}&D_2\end{pmatrix}.
+\]
+新列的作用恰为 $t_7 Z$。第 48 层的计算只用总范数，不用新的质量平方矩。
+程序 \texttt{seventh.py} 逐元素验证左上角仍为 $G$，并验证 $C=C^{\mathsf t}$。
+对表中每一行，\texttt{data/bands.json} 保存一个整数列 $u$，
+\texttt{two\_bands.py} 以有理数验证 $u^{\mathsf t}Gu>0$ 和
+\[
+ \frac{u^{\mathsf t}\big[b_*H+k(t_7^{-2} D_2-2r t_7^{-1} C+r^2G)\big]u}
+ {u^{\mathsf t}G u}<c.
+\]
+找列时可以用高精度近似逆；判定只对保存的整数列作精确乘法。
+\newpage
+\subsection{从二次型取出一个质量}
+将所得试探向量在质量方向分解。第一行 $c<4A^2$，故至少有一个阈下原子分量的
+相应商小于 $c$。其余三行有 $c<169$；在 $m\ge13$ 上只看质量项，
+在 $2A\le m<13$ 的非原子部分用命题 \ref{pure} 和
+$4(5.32729)^2+k(.01562-r)^2>c$，均排除相应的严格小于。
+因此也各有一个原子分量的商小于 $c$。这里分解的是正测度；
+若原向量在某集合的投影为零，荷作用后的投影也为零。
+即使窗内原子可数无穷，也可逐个用投影并把非负的不等式求和。
+
+由 \cite{ch,tw}，$A,B$ 上 $Z$ 的标量乘子分别大于 $.9999$、小于 $-.021$，
+两者与 $r$ 的距离平方乘 $k$ 都大于 $c$。
+故所取原子在 $9.11$ 以上，其磁化可见性由引理 \ref{abs} 保证。
+除以投影范数即得 \eqref{ellipsoids} 的第一式。直接检查 $c<L^2$ 及
+$k\delta^2>c-9.11^2$，用 Cauchy 不等式得到其余两式。
+正负两个期望区间不交，若两个检验给出同一质量，则其方向不可能共线。
+
+\subsection{尚余的简并情形}
+在 $m<2A$，由局部质量重数有限，可在一个原子上取上述向量及荷像张成的有限维空间。
+只在向量的定义域上作对称配对即足以区分两种符号。
+若该壳为一维，每个试探方向的归一化期望都相同。
+因此，若 $(9.11,2A)$ 中只有一个可见质量，且它在所用局部场族中单重，
+则第一、第二行必给出不同的质量，第二行必在 $[2A,12.883)$。
+若有两个不同的阈下可见质量，则连同 $A,B$ 已有四个不同质量。
+所以若到 $12.883$ 为止仍只有三个不同可见质量，唯一可能的情形是第三个质量
+至少二重，同时允许这两种符号。这一情形尚未排除。
+
+\noindent 对第一行取得的原子，并未证明它恰为第三\emph{小}的质量。
+同样，第二行的质量上界与候选 $r_4 A$ 相容，不能据此把它等同于该候选。
+
+\newpage
+\section{两个较高候选极点不能同时缺失}\label{abgoal}
+这一部分走另一条路线。它使用第 \ref{cyclic} 至 \ref{compute} 节的矩阵和第 \ref{pair} 节的
+平面局部估计，不需要圆柱上双激发计数的饱和性。需要另行接受
+\cite{fus,cont,gold,vertex,response} 的解析构造和定量结论。在本节及以下三节，记
+\[
+ u=B/A=(1+\sqrt5)/2,\quad r_3=2\cos(\pi/30),\quad
+ r_4=2u\cos(7\pi/30),\quad C=r_3 A,\quad D=r_4 A .
+\]
+字母 $C,D$ 只标记候选位置。用 $T_+=(A+B)^2$，$s_0=(B-A)^2$。
+\begin{thm}\label{abthm}
+在下列输入下，混合双壳函数 $\mathcal L$ 在 $B^2$ 有非零留数，而且在
+$C^2,D^2$ 至少一处有非零留数。因此
+\[
+ \boxed{\nu(\{2A\cos(\pi/30)\})+\nu(\{2B\cos(7\pi/30)\})>0.}
+\]
+\end{thm}
+\noindent 证明分为三个步骤。先把已知的 $AB$ 投影公式从磁化场推广到所有荷词。
+然后用九个线性组合的正谱上界控制整个割线上的加权积分。最后在圆盘内比较同一个函数值。
+
+\subsection{具体输入及用途}
+\begin{enumerate}
+\item 依 \cite{gold,vertex,response}，取
+$\mathcal L(s)=\mathcal F(s)/(4ABw^2\sqrt{\nu_A\nu_B})$，其中 $\nu_M=\nu(\{M\})$，
+$\mathcal F$ 是两条外腿已取磁化留数的三点函数。在 $\mathbb C\setminus[T_+,\infty)$
+单值亚纯，实解析反射，$\mathcal L(0)=0$ 且 $\mathcal L(s_0)>.082$。
+乘上消去实际极点的 Blaschke 因子后，盘内至多逆边距的幂次增长。去掉 $\pm1$
+的圆周开弧上有局部平方可积的分布边界。
+\item 依 \cite{gold,cont}，$A^2$ 是实际极点，$u$ 取上述精确值。
+其它可能极点仅为 $B^2$、质量比在 $(1.9778,1.993)$ 和 $(2.396,2.409)$ 中各至多一个，
+均简单。每个实际极点对应磁化谱原子。由 \cite{fus} 第 5 节的等长腿公式，对每个 $j\in\mathcal S$，
+\begin{equation}\label{qratio}
+ R_{j,B}=\rho_j R_{j,A},\qquad
+ \rho_j=2u^{-j}\cos(j\pi/5),\qquad R_{j,M}=q_{j,M}/M^j .
+\end{equation}
+\item 依 \cite{fus} 第 2 节，$p_A=\omega(\{A\})>p=.929895$，
+$|R_{7,A}-.72478146|<.00000148$。依 \cite{vertex,gold} 还使用下一页给出的
+磁化场重建与两粒子投影。这里没有假定 $B^2,C^2,D^2$ 已是极点。
+\end{enumerate}
+\newpage
+\subsection{可能的位置是精确的}
+记 $X_0=u^2=(3+\sqrt5)/2$，$Y=(M/A)^2$。
+高处的实际极点须满足 \cite{cont} 的七阶荷正弦公式。
+为便于复核，写 $P(a,b)=a^6-5a^4b+6a^2b^2-b^3$，
+$r=X_0^3-7X_0^2+14X_0-7$。由 \eqref{qratio}，
+\[
+ X_0^3 P(Y+1-X_0,Y)-rP(Y-1+X_0,X_0Y)=0.
+\]
+这由两条复共轭根的七次幂差除以根差得到，见 \cite{fus} 第 5 节。
+用 $X_0^2=3X_0-1$ 展开，左端为
+\begin{align*}
+ &-7(X_0-1)^2(Y-1)(X_0-Y)\\
+ &\qquad\cdot [Y^2-(X_0+2)Y+(X_0-1)^2]\,
+           [Y^2-(2X_0+1)Y+X_0] .
+\end{align*}
+两个二次式的较大根分别为
+\[
+ \frac{X_0+2+\sqrt{3X_0(4-X_0)}}2=r_3^2,\qquad
+ \frac{2X_0+1+\sqrt{12X_0-3}}2=r_4^2 .
+\]
+第一式可展开 $\cos(\pi/15)=\cos(2\pi/5-\pi/3)$，第二式可展开
+$\cos(7\pi/15)=\cos(2\pi/3-\pi/5)$。两个较小根都小于一。
+故上述两段各自唯一的可能点就是 $C,D$。
+
+\subsection{磁化场的两粒子投影}
+在实时间采用 $U(t,x)=e^{\ii t\PH-\ii x\PP}$。令
+$P_M(\theta)=(M\cosh\theta,M\sinh\theta)$，$\delta=\alpha-\theta$，
+\[
+ S(\delta)=A^2+B^2+2AB\cosh\delta .
+\]
+由 \cite{gold} 第 3、4 节，入射空间的平移等变等距嵌入
+$\mathcal I:L^2(\dd\alpha\dd\theta/(2\pi)^2)\to\HH$ 满足
+\begin{equation}\label{abscalar}
+ \mathcal I^*X(f)\Omega=
+ \widehat f(P_A(\alpha)+P_B(\theta))\,w\sqrt{AB}\,\mathcal L_-(S(\delta)).
+\end{equation}
+其中 $\widehat f(k)=\int f(y)e^{\ii k\cdot y}\dd^2 y$。
+两种速度次序都包含在此空间中。下节仅对通常的 $X$ 使用 Wightman 温和性，
+以欧氏局部逼近处理荷替换。
+\newpage
+\section{在入射空间上逐个施加守恒荷}\label{abcharge}
+\begin{lem}\label{add}
+对任意紧快度支撑的 $g(\alpha,\theta)\in L^2$，有 $\mathcal I g\in\operatorname{Dom}Q_j$ 且
+\[
+ Q_j\mathcal I g=\mathcal I((q_{j,A}e^{-j\alpha}+q_{j,B}e^{-j\theta})g).
+\]
+\end{lem}
+\begin{proof}
+先取光滑乘积 $g=g_A\otimes g_B$，每个因子的速度支撑为紧集，两个紧集分离。
+以下 $r\to-\infty$，$R=|r|$。记
+\[
+ G_{M,r}(x)=\int\frac{\dd p}{2\pi}\,
+ g_M(\operatorname{arsinh}(p/M))\,e^{-\ii r E_M(p)+\ii px},
+ \qquad E_M(p)=\sqrt{p^2+M^2}.
+\]
+依 \cite{gold} 第 3 节，以 $k_1,k_2$ 为两个场的转移动量，
+把 $X(y_1)X(y_2)\Omega$ 看成向量值温和分布，乘子 $H(k_1,k_2)$ 作用后在
+$(0,x_1),(0,x_2)$ 取值，记为 $\Psi_H(x_1,x_2)$。
+即先按 $e^{\ii k\cdot y}$ 展开，每个空间点给相位 $e^{-\ii p_i x_i}$。
+当 $H$ 光滑紧支时这个记号无取点问题。谱条件为 $k_1+k_2,k_2$ 都在闭未来锥。
+取 $H=h_A(k_1)h_B(k_2)/(f_A f_B)$，$f_M=\sqrt{Mw\nu_M}$。
+$h_M$ 是各自紧壳段附近的一，光滑紧支，避开其它磁化质量。
+令
+\[
+ \Phi_r(H)=e^{\ii r\PH}
+ \int G_{A,r}(x_1)G_{B,r}(x_2)\Psi_H(x_1,x_2)\dd x_1\dd x_2 .
+\]
+则 $\Phi_r(H)\to\mathcal I g$。另取
+\[
+ H'=H\{R_{j,A}(k_1^0-k_1^1)^j+R_{j,B}(k_2^0-k_2^1)^j\}.
+\]
+由同一极限，$\Phi_r(H')$ 趋于引理右侧。确实，在单端真空向量上只取到壳值；
+第一端换成有相同壳值的波包仅相差一个消去真空的算子，利用分离速度的交换子估计，
+其作用于第二端的误差快于任意幂。这里仍然只涉及普通磁化场。
+
+下面构造欧氏向量 $v_r(H),v_r(H')$。分别与上述两列相差 $o(1)$，
+且 $\|Q_jv_r(H)-v_r(H')\|\to0$。这可以避开对实时间荷替换场的全局增长假设。
+\renewcommand{\qedsymbol}{}\end{proof}
+\newpage
+\subsection{有序的欧氏移位}
+在欧氏正时间 $1,3$ 附近各取固定小盘，半径 $<1/8$，盘内以光滑实核平均中心化的 $X$。
+对应单端转移乘子为
+\[
+ d_i(k_i)=\int \chi_i(\tau,x)e^{-\tau k_i^0-\ii x k_i^1}\dd\tau\dd x .
+\]
+欧氏空间坐标用与实时间 $X(0,x)$ 一致的符号，即在前面正时间向量约定中取 $-x$。
+核取非负且空间偶，在各自紧动量支撑上由缩小盘保证 $d_i>0$。
+置 $e=k_1^0+k_2^0,\ l=k_2^0$，变量为 $z=e^{-e},z'=e^{-l}$。
+将 $H/(d_1d_2)$ 写成 $(z,z',k_1^1,k_2^1)$ 函数。在 $z,z'\in[0,\exp(1)]$
+上它是光滑的，两零端附近为零，两个动量变量紧支。只需在 $e,l\ge-1$ 使用。
+在原支撑之外的商按紧支函数作零延拓。
+
+令 $n=\lceil R^{1/3}\rceil$。对前两变量用次数各至多 $n$ 的 Chebyshev 截断，
+同时对两个空间动量变量作 Fourier 反演，将其对偶位移截在 $[-n,n]^2$。
+所得 $P_n$ 是如下乘子的有限和及有限区间积分
+\[
+ z^a(z')^b e^{-\ii(\xi_1 k_1^1+\xi_2 k_2^1)},\qquad
+ 0\le a,b\le n,\quad|\xi_i|\le n .
+\]
+系数的总变差至多 $e^{O(n)}$，对原商的误差在任意固定阶导数下一致为 $O(n^{-\infty})$。
+事实上以余弦代换两条紧区间，周期光滑函数的混合 Fourier 系数在四个频率上快速下降；
+Chebyshev 基的任意固定阶导数至多多项式增长，展开成幂基的代价至多指数。
+空间位移截断在展开为幂之前进行。
+
+由 \cite{vertex} 第 2 节的向量重建，$d_1d_2P_n$ 正是两个欧氏盘分别加上
+$a,a+b$ 的时间平移和相应空间平移。排序一直保持。
+在向量温和分布中，它替代 $H$ 的误差仍快于任意幂。
+具体地，乘上在 $e,l\ge0$ 为一、在 $e,l\le-1$ 各自截去的光滑因子。
+因时间有正余量且有序，$d_1d_2$ 的任意固定阶导数有
+$C_K e^{-c(e+l)}(1+|k_1^1|+|k_2^1|)^{-K}$ 界，空间方向用分部积分即得。
+故乘积误差的每一 Schwartz 半范数均为 $O(n^{-\infty})$。
+\newpage
+\subsection{两列的比较和闭图}
+先把 $x_i/r$ 各自截在对应速度支撑的固定小邻域，两个邻域保持正距离。
+对外部波包的动量积分分部积分，截去部分在任意固定空间加权范数下为 $O(R^{-\infty})$。
+在截断内，$x_i=O(R)$，相位微分及两重积分均只付多项式，故上页的误差仍快于任意幂。
+以截断后的积分将 $d_1d_2P_n$ 代入 $\Phi_r$，定义为 $v_r(H)$。对 $H'$ 同样作。
+全部欧氏对都空间分离，距离至少 $cR$。有界区间的积分可先作有限和，
+各固定 $r$ 上图范数连续性来自局部逼近和两点、四点配对的连续性。
+共同实时间平移与闭荷图对易。
+
+考察 $\|Q_j v_r(H)-v_r(H')\|^2$，可先去掉共同实时间平移。
+每个 $Q_j$ 按分离乘积规则替换一个盘。取反射配对时，第一位置的两个盘组成一组，
+第二位置的两个盘组成另一组。组间距离 $\ge cR$。
+第 \ref{pair} 节的平面聚类证明对任意一个固定 $Q_j$ 同样成立，量纲常数随 $j$ 变化。
+因此整个平方范数等于在两个独立平面物理空间的张量积上所算的平方范数，
+总误差为 $O(\exp(-c'R+O(n)))$。波包积分的多项式因子已吸收。
+在张量积中用 $Q_j\otimes1+1\otimes Q_j$，每个盘的时间、空间平移作用在自己的因子上；
+$a$ 对两个因子同时平移。这里无交换项，两个速度邻域不相交。
+
+在此张量积中，先将 $P_n$ 恢复为原商，误差 $O(R^{-\infty})$。
+此时可直接对两个固定盘向量及各自荷像使用联合谱定理，因平移乘子一致逼近，
+固定盘和荷像的范数有限。$H'$ 的逼近也如此。
+剩余的商乘子只取两盘的 $A,B$ 壳，荷像的支撑仍包含于原谱支撑，
+且壳上分别乘以 $R_{j,M}(k^0-k^1)^j$。按 $H'$ 的定义，张量积中的差恰为零。
+故 $Q_j v_r(H)-v_r(H')\to0$。由闭图即得引理在分离乘积上的结论。
+在固定快度紧段上乘子有界，分离乘积的有限和在 $L^2$ 中稠密，再用闭图完成证明。
+\hfill$\square$
+\newpage
+\section{混合通道的矩阵积分界}\label{abint}
+在本节用第 40 层的原始 49 个词，不再作额外的逐列缩放。
+置 $y_a=\prod_{j\in a}R_{j,A}$，$y_\varnothing=1$，
+\[
+ P_a(x)=\prod_{j\in a}\{x^j+\rho_j(1-x)^j\},\qquad
+ v_y(x)=(y_aP_a(x))_{a\in\mathcal W_{40}} .
+\]
+取 $\mathcal U$ 为 \texttt{data/ab.json} 中九行整数同除以 $10^{55}$ 所得矩阵。
+记
+\[
+ N_*=\Tr\mathcal U(b_*H-28G)\mathcal U^{\mathsf t},\qquad
+ Q=\mathcal U^{\mathsf t}\mathcal U/N_* .
+\]
+程序验证 $.999<N_*<1$。以下 $Q$ 指九行给出的正矩阵，物理荷仍带阶数下标。
+
+\subsection{在两个速度次序上求和}
+在 $AB$ 空间置 $k_A=Ae^{-\alpha}, k_B=Be^{-\theta}, x=k_A/(k_A+k_B)$。
+把第 $j$ 阶荷除以 $(\PH-\PP)^j$，由引理 \ref{add} 和式 \eqref{qratio}，
+所得乘子为 $R_{j,A}(x^j+\rho_j(1-x)^j)$。
+先对紧快度波包使用荷的对称性，把每个荷从词列移到波包上，再用引理 \ref{abs} 及导数嵌入。
+故该列在入射空间的投影是空词投影乘 $y_aP_a(x)$。不需要荷的全局联合谱。
+空词由 $\bar\partial T_h$ 与 $\partial X$ 的向量等式在正质量紧窗上确定，
+其归一化质量律是磁化的 $D_*m^{-3}\nu$，$D_*=675\cdot81/8$。
+同一换算对任一平移等变的正交投影也成立，因为这里只乘了平移谱的标量函数。
+
+令 $S=S(\delta)$。由 \eqref{abscalar}，$AB$ 对 $\nu$ 的贡献为
+$wAB|\mathcal L_-(S)|^2\dd\delta/(2\pi\sqrt S)$ 在 $\sqrt S$ 下的推前。
+这里快度从 $(\alpha,\theta)$ 换成 $(\delta,\beta_{\rm tot})$ 的 Jacobian 为一，
+总动量为零时再除以 $\sqrt S$。于是由 $m^2-28>0$ 和 \eqref{mom}，
+\begin{equation}\label{master}
+ D_*wAB\int_\R \frac{S-28}{S^2}|\mathcal L_-(S)|^2
+ v_y(x)^{\mathsf t}Qv_y(x)\frac{\dd\delta}{2\pi}
+ \le \Tr Q(\pi h\mu H-28G)\le1 .
+\end{equation}
+正性允许对无界质量作单调截断。两粒子不同，式中不含全同粒子的对称因子。
+\newpage
+\subsection{化为圆周平均}
+记 $d=(1+u)^2,\ \lambda=(u-1)^2/d$，用
+\[
+ z(s)=\frac{1-\sqrt{1-s/T_+}}{1+\sqrt{1-s/T_+}},\qquad z_0=z(s_0).
+\]
+在 $z=e^{\ii t}$ 上，$v=\cos^2(t/2)$，$S=A^2d/v$。
+对 $0<t<\pi$，有 $\dd|\delta|/\dd t=1/\sqrt{v(1-\lambda v)}$。
+两个次序给出的 $x_\pm$ 是二次式
+\[
+ x^2-\left(1+\frac{1-u^2}{d}v\right)x+\frac{v}{d}=0
+\]
+的两根。这由 $S=A^2/x+B^2/(1-x)$ 得到。定义
+\[
+ Y_y(v)=\tfrac12\sum_\pm v_y(x_\pm)^{\mathsf t}Qv_y(x_\pm),\quad
+ h(v)=\frac{D_*wu}{d}\frac{1-28v/(5.32729^2d)}{\sqrt{1-\lambda v}}.
+\]
+两根取平均恰与 $\delta$ 的两种符号对应。用 $A>5.32729$、两岸反射和
+\eqref{master} 得
+\begin{equation}\label{circle}
+ \int_{-\pi}^{\pi}|\mathcal L(S+\ii0)|^2\sqrt v\,h(v)Y_y(v)
+ \frac{\dd t}{2\pi}\le1 .
+\end{equation}
+
+\subsection{把未知的七种荷值一起控制}
+对称矩阵 $K$ 定义
+\[
+ \mathcal Y(K;v)=\tfrac12\sum_\pm P(x_\pm)^{\mathsf t}(Q\circ K)P(x_\pm),
+\]
+其中 $\circ$ 为逐元乘法，$P(x)$ 是所有 $P_a(x)$ 组成的列。
+这是保持半正定序的线性泛函，$Y_y=\mathcal Y(yy^{\mathsf t};\cdot)$。
+由 $A$ 壳单重性，$G\succeq p\,yy^{\mathsf t}$。取 $r=.72478146,\ T_0=.0000021$。
+以 $e_a$ 暂记坐标列，构造两个 28 行矩阵 $E,F$。首行分别为 $e_0^{\mathsf t},0$，
+其余行遍历所有 $a=(7,b)$，分别取
+\[
+ e_a^{\mathsf t}-r e_b^{\mathsf t},\qquad r e_b^{\mathsf t}.
+\]
+有 $Ey=e_0'+\xi T_0 Fy$，$e_0'$ 为首坐标列，
+$\xi=(R_{7,A}/r-1)/T_0$ 满足 $|\xi|\le1$。
+\newpage
+记
+\[
+ V=GE^{\mathsf t}(EGE^{\mathsf t})^{-1},\quad
+ c=Ve_0',\quad L=T_0VF,\quad R=G-VEG,\quad \eta=(I-VE)y .
+\]
+则
+\[
+ y=c+\xi Ly+\eta,\qquad
+ \eta\eta^{\mathsf t}\preceq(p^{-1}-1)R .
+\]
+最后一式也可见 \cite{fus} 第 4 节。对任一行 $b$，空词坐标和 $b(I-VE)$ 的
+Gram 矩阵为 $\operatorname{diag}(1,bRb^{\mathsf t})$，
+减去 $p(1,b\eta)^{\mathsf t}(1,b\eta)$ 后取行列式即可。
+
+将等式代入六次，$y-c$ 是十二项之和。按 $k=0,\ldots,5$ 顺序，
+每对的第一项为 $\xi^k L^k\eta$，第二项为
+$\xi^{k+1}L^{k+1}c$，仅最后一次把 $c$ 换成 $y$。
+权重依次取 $\beta_0=.78,\ \beta_1=.12,\ \beta_2=\cdots=\beta_{11}=.01$，
+和为一。由加权 Cauchy 不等式，$(y-c)(y-c)^{\mathsf t}\preceq J$，其中
+\begin{align*}
+ J&=\sum_{k=0}^5\left[
+ \frac{p^{-1}-1}{\beta_{2k}} L^k R (L^k)^{\mathsf t}
+ + \frac{L^{k+1}K_k (L^{k+1})^{\mathsf t}}{\beta_{2k+1}}\right],\\
+ K_0&=\cdots=K_4=cc^{\mathsf t},\qquad K_5=G/p .
+\end{align*}
+设 $Y_0=\mathcal Y(cc^{\mathsf t};v),\ Y_e=\mathcal Y(J;v)$。下节的区间检验给出
+\[
+ Y_0>0,\qquad 0\le Y_e<.04^2 Y_0\quad(0\le v\le1).
+\]
+将 $v_y(x_\pm)$ 在两份 $Q/2$ 半范数的直和中用三角不等式，
+得 $Y_y\ge(\sqrt{Y_0}-\sqrt{Y_e})^2\ge.96^2Y_0$。
+这一步保留了试探词之间的相关性。
+
+\noindent\textbf{检验行的选取。}
+在选择九个行向量时以近似荷值作带权对数积分的数值优化，
+再保存它们的整数近似。上述论证对任何给定的九行都成立。
+判断不依赖于优化是否找到最大值，也不使用挑选阶段的浮点积分。
+\newpage
+\section{排除两种极点缺失情况}\label{abdisc}
+置
+\[
+ W(t)=|\cos(t/2)|\,h(\cos^2(t/2))\cdot .96^2Y_0(\cos^2(t/2)),\quad
+ K(t)=\frac{1-z_0^2}{1+z_0^2-2z_0\cos t}.
+\]
+由 \eqref{circle}，$W$ 对应的边界平方积分至多为一。令
+\[
+ \ell_*=\int_{-\pi}^{\pi}K(t)\log W(t)\frac{\dd t}{2\pi},\qquad
+ b(q)=\frac{z(q^2 A^2)-z_0}{1-z(q^2 A^2)z_0}.
+\]
+对任一包含所有实际极点质量比的集合 $J_0\subset\{1,u,r_3,r_4\}$，有
+\begin{equation}\label{hbound}
+ |\mathcal L(s_0)|\le
+ \frac{z_0}{\prod_{q\in J_0} b(q)\sqrt{(1-z_0^2)\exp(\ell_*)}} .
+\end{equation}
+\begin{proof}
+取模平方为 $W$ 的外函数 $O$。具体地，首因子用 $((1+z)/2)^{1/2}$，
+其余正光滑权重的对数作 Poisson 积分，加调和共轭，除二后取指数。
+故 $O$ 有界，在去掉 $-1$ 的闭弧上光滑，且 $|O(z_0)|^2=\exp(\ell_*)$。
+取 $J_0$ 相应的 Blaschke 乘积 $\mathcal B$。
+由 $\mathcal L(0)=0$，
+\[
+ U(z)=O(z)\mathcal B(z)\mathcal L\big(4T_+z/(1+z)^2\big)/z
+\]
+盘内全纯且至多逆边距幂增长。其 Taylor 系数至多多项式增长，故有分布边界。
+在去掉 $\pm1$ 后，边界已有平方积分至多一的代表。整个分布与之相减，
+差支撑在两点，负频系数为多项式加交错符号乘多项式。
+因为 $U$ 的负频为零，两条奇偶子列都平方可和，两个多项式必为零。
+所以 $U\in H^2$ 且范数至多一。在 $z_0$ 对幂级数用 Cauchy 不等式即得所求。
+\end{proof}
+\newpage
+\subsection{区间算术及数值结论}
+\texttt{ab\_bound.py} 使用 Arb 实球。初始精度为 768 位。输入为整数行、
+有理数 $G,H$ 以及明确的有理上下界。由 $\rho_j$ 生成每个次数至多 38 的
+$P_a(x)$。对 $Q\circ K$ 先求出 $P(x)^{\mathsf t}(Q\circ K)P(x)$ 的幂基系数。
+将 $x^k$ 换为 $a_k(v)=(x_+^k+x_-^k)/2$，使用
+\[
+ a_0=1,\quad a_1=\tfrac12\left(1+\tfrac{1-u^2}{d}v\right),\qquad
+ a_k=2a_1a_{k-1}-\tfrac vd a_{k-2}.
+\]
+由此得到 $Y_0,Y_e$ 两个次数至多 76 的实多项式。按 $v$ 的 64 个等分区间的中点
+预作 Taylor 平移。随后取 144 位，用闭区间
+$[i\pi/4096,(i+1)\pi/4096]$ 覆盖 $[0,\pi]$，每格计算完整 $v$ 球，
+选一个就近的 Taylor 中心，在全格用 Horner 公式。中心选择不需要向外舍入，
+因为任意一个展开都是完整的多项式。
+
+逐格验证 $Y_0$ 的下界为正，以 $Y_e$ 的上界除以 $Y_0$ 的下界，
+开根后最大上界小于 $.03801$。对 $K(t)\log(h(v)Y_0(v))$ 作同样的整格区间求和，
+取平均。常数部分加 $2\log .96$，唯一端点奇性用
+\[
+ \int K(t)\log|\cos(t/2)|\frac{\dd t}{2\pi}
+ =\log((1+z_0)/2)
+\]
+精确处理，积分取整个圆周。该式可由 $\log|1+az|$ 对 $a\uparrow1$ 的
+$L^1$ 极限得到。结果为 $\ell_*>8.9535$。
+代入式 \eqref{hbound}，使用区间计算中的完整下界，得到
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+假设 & $J_0$ & $|\mathcal L(s_0)|$ 的严格上界\\\midrule
+$C,D$ 两处均无极点 & $\{1,u\}$ & $.06155$\\
+$B$ 处无极点 & $\{1,r_3,r_4\}$ & $.07773$\\
+\bottomrule
+\end{tabular}
+\end{center}
+都与 $\mathcal L(s_0)>.082$ 矛盾。这证明定理 \ref{abthm}。
+这里只能保证 $\{C,D\}$ 中至少有一处实际极点。若只漏掉其中一处，
+这组积分估计没有给出矛盾。尤其不能由它直接识别第一个定理中的 $m_3$。
+\newpage
+
+\subsection{高处留数的符号和下界}
+设 $z_M=z(M^2)$，$B_M(z)=(z-z_M)/(1-z_M z)$，
+以 $O(0)>0$ 固定外函数。它在 $(-1,1)$ 上取实正值。
+取 $\mathcal L$ 对变量 $s$ 的留数
+\[
+  L_M=A^{-2}\operatorname{Res}_{s=M^2}\mathcal L(s),\qquad M=C,D .
+\]
+没有极点时定义为零。可以把定理 \ref{abthm} 中的非零性加强为
+\begin{equation}\label{reslower}
+                   \boxed{\min(L_C,L_D)<-.02 .}
+\end{equation}
+事实上，令 $s(z)=4T_+z/(1+z)^2$，
+$F(z)=O(z)B_A(z)B_B(z)\mathcal L(s(z))/z$。其边界范数至多一。
+从 $F$ 减掉 $z_C,z_D$ 两处的主部，所得 $F_0$ 全纯，由同一分布边界论证属于 $H^2$。
+每个主部在圆周上只有严格负频，故 $\|F_0\|_{H^2}\le1$。由于 $z_0<z_A<z_B$，
+\[
+ F(z_0)>\frac{.082}{.06155\sqrt{1-z_0^2}},\qquad
+ F(z_0)=F_0(z_0)-\sum_{M=C,D} d_M L_M ,
+\]
+其中
+\[
+ d_M=\frac{O(z_M)B_A(z_M)B_B(z_M)}
+ {(s'(z_M)/A^2)\,z_M(z_M-z_0)}>0 .
+\]
+在同样的 4096 格上把 Poisson 核的中心依次换成 $z_C,z_D$，
+取对数平均的上界，得 $d_C<3.009,\ d_D<13.579$。
+因 $F_0(z_0)\le(1-z_0^2)^{-1/2}$ 且
+$.082/.06155-1>.02(3.009+13.579)$，即得 \eqref{reslower}。
+该留数属于混合三点函数，其符号与二点原子的正权重概念不同。
+
+\subsection{为什么一个积分界仍不够}
+在只保留权 $W$ 的单个积分界、盘内零点及给定极点表时，式 \eqref{hbound} 是可达的。
+取 $U(z)=\pm\sqrt{1-z_0^2}/(1-z_0z)$，由定义反解 $\mathcal L$，选符号令它在 $s_0$ 为正。
+用同一球算术双侧计算，缺 $C$ 而保留另三点时最大值在 $(.14,.146)$，缺 $D$ 而保留另三点时
+在 $(.30,.311)$。两者均能经缩放给出 $.083$。这里的例子只满足这一组标量约束。
+它们没有被证明是 Ising 模型的三点函数。要从这一路线强迫两个极点分别出现，
+还需要更强的物理输入或其它独立检验。
+\newpage
+
+\section{与八个候选质量的关系}
+设 $\gamma=\pi/30$。沿用 \cite{eight} 的目标，以 $A$ 为单位，
+要求在以下每一点都有严格正的磁化权重。
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+序号&候选比值&本稿能使用的结论\\\midrule
+1&$1$&前稿的最低孤立原子\\
+2&$r_2=2\cos(6\gamma)$&精确等式另依赖 \cite{gold} 的分析输入\\
+3&$r_3=2\cos\gamma$&与第 4 项至少一项成立\\
+4&$r_4=2r_2\cos(7\gamma)$&与第 3 项至少一项成立\\
+5&$r_5=2r_2\cos(4\gamma)$&未证\\
+6&$r_2r_3$&未证\\
+7&$r_2r_4$&未证\\
+8&$r_2r_5$&未证\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent 单从定理 \ref{third} 和前两壳估计，无法保证第三个质量在
+$AB$ 混合双壳函数中产生极点。定理 \ref{abthm} 已保证两个较高候选点中至少一个有极点。若能证明两处
+确有非零留数，则可同时得到第 3、4 项。
+对更高能量，式 \eqref{full} 中会出现更多种双激发和多激发组合；
+仅扣除 $AA$ 空间已无法得到 \eqref{sat} 的余量。这里没有用最小散射矩阵、
+阈上稳定性假设或候选粒子表作为计数依据。
+
+\subsection{审阅重点}
+\begin{enumerate}
+ \item 定理 \ref{third} 仅需前五节。重点在 \eqref{mom} 的外场归一化、闭荷与质量投影的图对易性、
+ 手征后裔的迭代作用以及低能计数的适用场族。
+ \item 定理 \ref{four} 另需第六节起的推导。尤其应核查逐动量指数和的反演、
+ 对所有位置对的迹范数误差、荷替换的聚类，以及 \eqref{v1} 至 \eqref{v3} 的极限次序。
+ \item 定理 \ref{abthm} 另需复核第 \ref{abcharge} 节的有序乘子逼近、入射投影的归一化，
+ 以及 \cite{vertex,response,gold} 的分布边界和混合三点下界。
+ \item 代码核验矩阵、块递推、惯性和积分界。排版及程序运行成功
+ 不保证连续极限的分析构造成立。本文没有给出全套证明的独立审定。
+\end{enumerate}
+\newpage
+\section*{计算与来源}
+本稿位于 \texttt{ising\_spec2}。在此目录使用 PowerShell 和前稿 Python 环境，
+令 \texttt{PYTHONPATH} 包含上一级的 \texttt{ising\_spec1} 及其中的
+\texttt{\_deps}。最后三行读取已保存的矩阵，可分别单独运行。省略 \texttt{--generate} 可直接检验已有的整数列。
+\begin{verbatim}
+python -B make_words.py 40
+python -B audit_spin.py 40
+python -B mass_matrix.py 32
+python -B mass_matrix.py 40
+python -B seventh.py
+python -B two_bands.py --generate
+python -B certificate.py
+python -B ab_bound.py
+\end{verbatim}
+\noindent 文件路径以共同父目录为基准。引文为对应的本地研究稿。
+\begin{thebibliography}{99}\small
+\bibitem{gap}\texttt{ising\_spec/ising\_mass.tex}，最低质量、分歧簇和圆柱计数。
+\bibitem{cur}\texttt{ising\_spec/ising\_currents.tex}，局部流及 Ward 恒等式。
+\bibitem{eight}\texttt{ising\_spec/ising\_e8.tex}，八个候选原子与条件散射方案。
+\bibitem{plane}\texttt{ising\_spec1/m2\_plane.tex}，连续圆柱和第二质量。
+\bibitem{ratio}\texttt{ising\_spec1/mass\_ratio.tex}，正热迹预算。
+\bibitem{shell}\texttt{ising\_spec1/second\_shell.tex}，手征场的质量矩。
+\bibitem{sub}\texttt{ising\_spec1/subthreshold.tex}，体压力和质量界。
+\bibitem{ch}\texttt{ising\_spec1/shell\_charge.tex}，第七阶荷与物理范数。
+\bibitem{mix}\texttt{ising\_spec1/mixed\_poles.tex}，原第三个变分方向。
+\bibitem{tw}\texttt{ising\_spec1/twist.tex}，斜环面与低能计数。
+\bibitem{fus}\texttt{ising\_spec1/fusion.tex}，守恒荷的词和四十级 Gram 矩阵。
+\bibitem{cont}\texttt{ising\_spec1/continuation.tex}，混合三点函数的阈上延拓。
+\bibitem{gold}\texttt{ising\_spec1/golden.tex}，混合三点留数与黄金分割。
+\bibitem{vertex}\texttt{ising\_spec1/vertex.tex}，重建和割平面分布边界。
+\bibitem{response}\texttt{ising\_spec1/response.tex}，混合三点响应下界。
+\end{thebibliography}
+\end{document}
+
+
+
+
+
+

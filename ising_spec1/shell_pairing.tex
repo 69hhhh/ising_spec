@@ -1,0 +1,343 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{143255}\definecolor{teal}{HTML}{00675E}
+\usepackage[unicode,colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal,pdftitle={磁性 Ising 模型的第二质量空间}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{navy},beforeskip=.95em,afterskip=.45em},subsection={format=\normalsize\bfseries\color{teal},beforeskip=.75em,afterskip=.28em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{navy}第二质量的重数与留数配对}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\newcommand{\F}{\mathcal F}\newcommand{\HH}{\mathcal H}
+\newcommand{\ve}{\varepsilon}\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.18em}
+\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+{\color{teal}\small\bfseries 第二质量比研究补稿 \quad / \quad 供独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{navy}允许第二质量简并时的融合判据}\par
+\vspace{4pt}{\large 局部标量插入、有限维厄米矩阵与一个非负的欧氏量}\par
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}
+\section{去掉第二壳单重的假设}
+沿用 \cite{R,S} 的模型及输入，特别是
+\[
+ A=m_1,\quad B=m_2,\quad 1.43<u=B/A<1.724,\qquad
+ q=a_7(A)\ne0 .
+\]
+$X$ 仍为固定的中心化径向平滑磁化场。以下只用自旋 $s=7$。
+令 $\alpha=\arccos(u/2)$，$\beta=\arccos(1/(2u))$。
+在三点函数的质量 $B$ 腿上允许局部自旋多项式的旋转平均，具体见下一节。
+以 $V$ 表示它们在 $B$ 壳上的有限维重数空间。定义线性型 $L$ 和双线性型 $D$ 为
+\begin{align*}
+ L(v)&=\operatorname{Res}_{AAB}\langle X\,X\,F_v\rangle,\\
+ D(v,w)&=\operatorname{Res}_{BBA}\langle F_v\,F_w\,X\rangle .
+\end{align*}
+$F_v,F_w$ 是相应局部代表，取向和留数分别按 \cite{R} 第 7 节及 \cite{S} 第 1 节。
+内积第一变量共轭线性，定义 $\ell\in V$ 使 $L(v)=\langle\ell,v\rangle$。对任意正交归一基置
+\[
+ \mathcal J=\|D(\ell,\cdot)\|^2
+ =\sum_j\left|\sum_i\overline{L(e_i)}D(e_i,e_j)\right|^2 .
+\]
+\begin{thm}\label{pair}
+在 \cite{P,M,C,R,S} 的输入下，以上对象有定义，$\mathcal J$ 与代表及基的选择无关，且
+\[
+ \boxed{(u^2-u-1)\mathcal J=0 .}
+\]
+特别地，只要证明 $\mathcal J>0$，即有
+$m_2/m_1=(1+\sqrt5)/2=2\cos(\pi/5)$。
+\end{thm}
+
+$\mathcal J$ 的定义只用磁化场及其局部乘积的二点、三点配对。
+它检验两个顶点是否通过同一第二质量方向相连。即便两个顶点分别非零，
+在重数大于一时仍可能落在互相正交的子空间。本稿没有证明 $\mathcal J>0$。
+
+\newpage
+\section{局部标量的质量空间}\label{space}
+所有盘心相对坐标用 $(t,x)$，复坐标 $t+\ii x$。
+取支撑在半径 $1/10$ 开盘内的有限个光滑磁化测试，支撑两两分离。
+将其乘积对绕盘心的旋转作均匀平均，再中心化。记这些随机变量的复线性张成为 $\mathcal P$。
+允许单个测试，因此 $X\in\mathcal P$。平移各盘心而保持盘内相对形状。
+乘积在旋转下的非零整数 Fourier 分量也会用到，称作确定自旋的局部插入。
+
+\subsection{二点矩阵}
+对任意有限组 $F_i\in\mathcal P$，在距截面 $r=1/2$ 处取正时间物理向量 $v_r(F_i)$。
+联合谱的矩阵元记为 $\mu^r_{ij}$，即
+$\langle v_r(F_i),E(\cdot)v_r(F_j)\rangle$。对 $t>2r$，
+\[
+ \langle(\Theta F_i)(0) F_j(t,x)\rangle
+ =\int e^{-(t-2r)e+\ii px}\mu^r_{ij}(\dd e,\dd p).
+\]
+旋转协变和 \cite{S} 第 2 节的反演证明表明，剥去阻尼的矩阵测度
+$e^{2re}\mu^r_{ij}$ 在双曲流下不变。中心化与 \cite{C} 第 18 节的时间谱隙排除了原点和
+所有支撑到达 $0\le e<A$ 的轨道。因此在
+$(e,p)=(m\cosh\theta,m\sinh\theta)$ 上有
+\[
+ \mu^r_{ij}=e^{-2re}\dd\theta\,\lambda_{ij}(\dd m),
+ \qquad \lambda\ \text{为正半定矩阵值测度}.
+\]
+对自旋 $n$ 的单一插入则出现额外因子 $e^{-2n\theta}$，符号按
+$\partial=(\partial_t-\ii\partial_x)/2$ 的自旋为 $+1$ 选定。
+这些结论也适用于有反射物理向量极限、二点函数有旋转协变性的局部插入。
+
+定义 $[F_i]$ 间的内积为 $\lambda_{ij}(\{B\})$，商去零空间即得到 $V$。
+内积并非以单一动量的点谱投影定义。特别地，
+\begin{equation}\label{ker}
+ [F]=0\quad\Longleftrightarrow\quad E_Bv_r(F)=0,\qquad
+ E_B=E\big(\{(e,p):e^2-p^2=B^2,\ e>0\}\big).
+\end{equation}
+此等价由对 $\theta$ 的严格正积分得到。因而用 $E_Bv_r(F)$ 的物理范数
+代替 $V$ 范数只相差一个固定正常数。
+
+\newpage
+\subsection{有限秩与有限质量集}
+取 $B<b<b'<2A$，并取 $p_0>0$ 使 $\sqrt{b^2+p_0^2}<b'$。
+按 \cite{M} 命题 7 和 \cite{R} 第 7 节的计数，周长 $L$ 沿整数二次幂增大时，
+低于 $b'$ 的态总数至多为 $C_{b'}L$。给出从这一事实到有限秩的细节。
+
+对任意有限组在 $V$ 中线性无关的代表，记其数目为 $k$。
+取关于 $e^{-e}$ 的连续非负窗，等于一于 $B$ 曲线，支撑在 $e<b'$ 内；
+可取为一个覆盖 $|p|\le p_0$ 整段的公共能量窗。
+在此动量段上，平面的窗口矩阵关于 $\dd p$ 的密度至少为
+\[
+ \frac{e^{-2r\sqrt{B^2+p^2}}}{\sqrt{B^2+p^2}}\,
+  (\lambda_{ij}(\{B\}))_{i,j\le k}.
+\]
+由正定性，最小特征值在整段有正下界。这里可在旋转平均前先对有限组固定多项式
+使用 \cite{R} 第 3、5 节的矩收敛。等价地，用该文的可数稠密组：
+在几乎每个动量纤维上，窗口作用后的秩至少为 $k$，故稠密组中有一个 $k$ 阶正主子式。
+各主子式连续，取有限多个闭子区间，合计长度至少 $p_0$，每段固定一个主子式且留正余量。
+固定大 $L$ 后先送格距趋零，故在每个相应网格动量上至少要有 $k$ 个态。
+于是 $kp_0/(2\pi)\le C_{b'}$，$V$ 有限维，因而完备。
+
+同一计数也说明，对有限多个确定自旋的插入，质量支撑在 $m<b$ 上的并集为有限集。
+若任选 $k$ 个不同的支撑点，在 $|p|\le p_0$ 上取互不相交的窄曲线窗，
+相应正谱密度在每个窗给出一个非零方向。上述计数同样适用。
+插入若由物理范数极限给出，需要的是稠密组的逐纤维逼近。
+依 \cite{R} 第 5 节，先从可数稠密组对有限目标取共同子列，利用物理范数的平方可积性
+在几乎处处得到纤维收敛，再选正主子式。全程无需把范数收敛直接当作逐动量一致收敛。
+
+因 $[X]\ne0$，$\dim V\ge1$。上述论证没有确定 $\dim V$ 的精确值，
+也无需把 $\mathcal P$ 的平移张成性扩大到整个物理空间。
+
+\newpage
+\section{将一次荷作用化为质量空间上的厄米矩阵}
+记 $\mathcal QF$ 为将乘积中各因子逐个替为 $C_h$ 后求和并作同样的旋转平均。
+旋转平均时，旋转的是原各测试的形状和位置，荷的手征方向保持固定。
+由 \cite{C} 第 15、16 节，
+\[
+ v_r(\mathcal QF)=Q_7 v_r(F).
+\]
+事实上，单项式的因子分离；旋转平均作为 Riemann 和的极限在闭图范数中存在。
+对荷替换项先以局部多项式一致逼近，再对固定多项式用旋转连续性即可。
+$\mathcal QF$ 的自旋为 $7$，因为原插入是标量且各替换项均额外带自旋 $7$。
+其真空分量为零。令
+\[
+ TF=(-2\bar\partial/B)^7\mathcal QF,\qquad
+ \bar\partial=(\partial_t+\ii\partial_x)/2 .
+\]
+$TF$ 的自旋为零。导数对整个盘心取，可分配到各平滑测试上，分离性不变。
+取盘心平移时，参考截面固定，微分对物理向量的作用由谱乘子给出。
+在 $B$ 壳上这给出
+\begin{align}
+ E_Bv_r(TF)&=e^{7\theta}Q_7 E_Bv_r(F), \label{T}\\
+ E_Bv_r(\mathcal QF)&= E_Bv_r\big((-2\partial/B)^7 TF\big).\label{inverse}
+\end{align}
+这里 $e^{7\theta}$ 表示谱乘子。等式可先在有界动量段上证明，
+再由正的时间余量取极限。第二式也可由 $\Delta=4\partial\bar\partial$ 直接看出。
+
+\begin{lem}\label{herm}
+存在 $V$ 上的厄米矩阵 $T_B$，使 $T_B[F]$ 由 $TF$ 在 $B$ 壳上的投影代表。
+\end{lem}
+\begin{proof}
+先验证这个投影确实落在 \eqref{ker} 的有限维像中。
+对 $TF$ 中唯一的 $C_h$ 采用 \cite{C} 第 15 节的局部多项式逼近，
+把中心导数转到平滑测试。取初始盘半径小于各分离支撑之间的间距和到外盘边界距离的充分小固定倍数。
+在反射截面留余量，物理范数误差一致趋零，见下页的具体说明。
+因为 $TF$ 为标量，可再将整个近似物绕盘心平均并中心化，极限不变。
+
+\newpage
+这里有两个稠密性细节。第一，记逼近层为 $j$，局部荷的维数为 $E_*=7+1/8$。
+对每一固定旋转角，\cite{C} 第 15 节的相邻差估计为
+\[
+ C\,2^{-(M_0-2E_*)j/2}
+\]
+（物理范数），其中 $M_0$ 为任意充分大的固定截断层数。
+同盘其余因子及其平移导数只作为分离的外多项式，所需有限阶矩一致有界。
+对盘的反射或旋转，内盘近似误差的径向范数不变，时间截面余量仍相同。
+故可对测试位置和角度积分，并可对取整体旋转平均后的近似物使用同一误差。
+对 $\mathcal QF$ 的自配对，先同时升两处的逼近层数，逐处作差，
+得到 $O(2^{-(M_0-2E_*)j})$ 的配对误差。这同时保证第 \ref{space} 节使用的旋转律。
+
+第二，固定一层后，盘内多项式的平滑积分可先用有限和逼近。
+若近似物的测试不分离，按 \cite{C} 第 16 节的局部稠密性论证，
+用小直径分片，去掉支撑相交项。去掉部分的 $L^2$ 范数趋零，
+因为平方的矩积分只涉及有限阶局部可积核和收缩到对角线的区域。
+整体旋转平均为 $L^2$ 压缩，故同样可逼近。于是 $E_Bv_r(TF)$ 是
+$E_Bv_r(\mathcal P)$ 中向量的极限。这个像有限维，故闭。
+
+若 $[F]=0$，因 $Q_7$ 与联合谱投影对易，\eqref{T} 右侧为零。
+这给出良定义的线性映射 $T_B$。为检验厄米性，在 $E_B$ 上再截至 $|\theta|\le n$。
+此时 $e^{7\theta}$ 有界、实且与 $Q_7$ 在其定义域上对易，
+故 $e^{7\theta}Q_7$ 对称。送 $n\to\infty$，
+由 \eqref{T} 和 \eqref{ker} 后的固定比例知 $T_B$ 厄米。
+\end{proof}
+
+该构造只需要对 $\mathcal P$ 中的向量作用一次 $Q_7$。
+例如要计算 $T_B^2[F]$，可先以普通的 $F'\in\mathcal P$ 代表 $T_B[F]$，
+再对 $F'$ 作用一次。没有假设 $Q_7$ 本质自伴或 $\mathcal QF$ 仍在它的定义域中。
+
+\newpage
+\section{三点留数在质量空间上的定义}
+先取三个 $\mathcal P$ 中的普通代表，记它们的平移配对为 $G$。
+将其中一整个盘的插入 $F_i$ 换成 $\mathcal QF_i$，记为 $G_i$。
+在各盘互相远离处，对原单项式中每个磁化因子使用 \cite{C} 的 Ward 等式，
+再作各盘的旋转平均，并按线性展开中心化项，得到 $\sum_i G_i=0$。
+下面说明两类三重留数为何仍可按 \cite{R,S} 处理。
+
+\subsection{碰撞和衰减}
+当一对盘靠近而另一盘远离时，保留远盘为荷插入的那项，
+在近对距离小于 $1$ 时把另两项各改成保留项的负一半，
+在 $1$ 与 $2$ 之间光滑过渡。全体相近时三项一同截断，
+具体截断可用 \cite{R} 第 7 节。保留项在近对有重合时仍有意义：
+荷所在盘与近对有固定分离，近对只形成普通局部多项式。
+这使 $\sum G_i=0$ 在全空间成立，且第 $i$ 盘远离固定另两盘时 $G_i$ 保留原值。
+
+按第 \ref{space} 节，将本次涉及的所有盘插入在 $b<2A$ 下的质量并入 $P$，各取一次，
+并加入 $A,B$。将 $\prod_i P(\Delta_i)$ 作用到 $G,G_i$。
+所得配对都满足 \cite{R} 第 7 节的直径界和 \cite{S} 命题 2 的条带界，理由如下。
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item 近对区域只要求远端有能隙。远端的 $P(\Delta)$ 不击中过渡权，
+近端所有普通乘积的范数由一致有限阶矩控制。若近端含荷插入，其出现处与
+另一盘分离，内部因子也分离，故上节的相邻差估计可用。
+\item 在各盘分离区域，普通乘积和它的有限阶平移导数有任意固定阶矩。
+对荷盘内的单次替换使用上节的逼近，随机变量的 $L^p$ 范数至多
+$C_p2^{E_*j}$，物理误差至多 $C2^{-(M_0-2E_*)j/2}$。
+与另两盘配对的误差至多 $C2^{-(M_0-E_*)j}$。
+置于中间的盘也可用同一有界近似，按 \cite{S} 第 2.3 节选择层数和截断值。
+\item 对直径界，若某对时间投影很近，仍用联合端部范数；
+否则用两段传播和中间截断。对条带估计，整个矩形采用同一组有界近似，
+\cite{S} 的谱锥、拼接及调和测度估计不变。
+\end{enumerate}
+
+\newpage
+\subsection{代表无关性和荷的替换}
+因此在 $AAB$ 和 $BBA$ 两种指定动量附近均可取三重留数。
+$P$ 的额外因子不改变留数，因为未施多项式的配对在虚动量附近有正指数衰减，
+除回这些因子后得到同一解析芽。对于 $AAB$，只需 \cite{R} 第 7 节的直径估计；
+对于 $BBA$，必须同时使用 \cite{S} 的条带改进。
+
+设普通代表中的一条 $B$ 腿改成 $[F]=0$ 的插入。此时三重留数为零。
+具体地，另取一腿固定为原点，对另外两腿完整施以 $P(\Delta)$，
+对所考察的腿先施 $P(\Delta)/(\Delta-B^2)$ 这个多项式。
+当这条腿趋于无穷而其余两点固定时，以远点方向为正时间轴。
+由 \eqref{ker} 和标量性，余下的 $B$ 壳也消失，
+故所得函数连同所需导数为 $O(e^{-b|z|})$，常数可依赖其余固定点。
+将余下的 $\Delta-B^2$ 分部积分到相应 Laplace 核上即得零。
+全施多项式后的绝对收敛保证可先对这条腿积分。
+于是 $L,D$ 分别为良定义的线性型和双线性型。
+
+若 $[F']=T_B[F]$，由 \eqref{inverse} 得
+\[
+ E_B v_r\left(\mathcal QF-(-2\partial/B)^7 F'\right)=0 .
+\]
+两项具有相同自旋，故亦可对任意正时间方向作相同论证。
+在换点配对中减掉对 $F'$ 的普通三点配对施该微分式所得的函数。
+当被考察的腿远离其余两点时，碰撞延展保留的是原换点配对，
+哪怕另两点互相重合。故与上段相同，差的三重留数为零。
+若该腿的实动量为 $B(\cos\phi,\sin\phi)$，则
+\[
+ \boxed{\operatorname{Res}(\text{该腿替为 }\mathcal QF)
+  =e^{-7\ii\phi}\operatorname{Res}(\text{该腿取 }F').}
+\]
+这里右边是普通盘插入，动量因子来自对平移变量的分部积分。
+对 $A$ 腿固定采用 $X$，由 \cite{R} 第 5 节同理得到乘子 $q e^{-7\ii\phi}$。
+因此每一条换点留数也不依赖所用的碰撞延展。
+
+\newpage
+\section{两个顶点在第二质量空间上选出的方向}
+\begin{proof}[定理 \ref{pair} 的证明]
+记 $T=T_B$。$AAB$ 三腿的辐角为 $\alpha,-\alpha,\pi$，
+而 $BBA$ 的为 $\pi-\beta,-\pi+\beta,0$。
+由上节的替换规则对 $\sum_iG_i=0$ 取留数，得
+\begin{align}
+ L(Tv)&=2q\cos(7\alpha)L(v),\label{left}\\
+ e^{7\ii\beta}D(Tv,w)+e^{-7\ii\beta}D(v,Tw)&=qD(v,w).\label{right}
+\end{align}
+因为 $q$ 为实数且 $T$ 厄米，\eqref{left} 意味着
+$T\ell=\lambda\ell$，$\lambda=2q\cos(7\alpha)$。
+在 $V$ 中取 $T$ 的正交归一特征基，$Te_j=\lambda_j e_j$。
+若 $\mathcal J>0$，必有某个 $j$ 使 $D(\ell,e_j)\ne0$。代入 \eqref{right} 得
+\[
+ e^{7\ii\beta}\lambda+e^{-7\ii\beta}\lambda_j=q .
+\]
+由 $1.43<u<1.724$ 可知 $2\pi/7<\beta<3\pi/7$，
+例如 $1/(2u)<1/2$ 且 $1/(2u)>.28>\sin(\pi/14)$。
+故虚部给出 $\lambda=\lambda_j$，实部给出 $2\cos(7\beta)\lambda=q$。
+由于 $q\ne0$，两式合并为
+\[
+ 4\cos(7\alpha)\cos(7\beta)=1 .
+\]
+令 $T_7(\cos x)=\cos(7x)$，直接展开得
+\[
+ u^6\big(4T_7(u/2)T_7(1/(2u))-1\big)
+ =-7(u^2-1)^2(u^4-3u^2+1)(u^4-4u^2+1).
+\]
+在 $2<u^2<3$ 内只可能 $u^4-3u^2+1=0$。
+其分解为 $(u^2-u-1)(u^2+u-1)$，故 $u=(1+\sqrt5)/2$，
+亦即 $2\cos(\pi/5)$。若 $\mathcal J=0$ 则定理的乘积式自动成立。
+$\mathcal J$ 的基无关性来自 Riesz 表示和 Parseval 等式。
+\end{proof}
+
+\noindent\textbf{更强的分离结论。}
+若 $D(e_i,e_j)\ne0$，同样比较虚实部就有
+$\lambda_i=\lambda_j$ 且 $2\cos(7\beta)\lambda_i=q$。
+因此若黄金比不成立，则 $D$ 在 $L$ 所对应的整个特征空间上消失。
+特别地，对于 $\dim V=1$，两个普通磁化留数非零就足够。
+
+\newpage
+\section{如何用欧氏关联函数表述剩下的非零性}
+给出一个不使用 $Q_7$ 的检验形式。选择 $F_1,\ldots,F_n\in\mathcal P$，
+使其在 $V$ 中的类线性无关。记
+\[
+ K_{ij}=\lambda_{ij}(\{B\}),\qquad l_i=L([F_i]),\qquad d_{ij}=D([F_i],[F_j]).
+\]
+$K$ 可直接由两点谱取质量原子。比如在 $p$ 的有界区间上取联合谱窗收缩到 $B$ 曲线，
+将所得矩阵除以该段的 $\int e^{-2rB\cosh\theta}\dd\theta$ 即可。
+另两组数由全施多项式的三点积分给出。
+若这些类张满 $V$，取列向量 $a=K^{-1}\overline l$，则
+\[
+ \ell=\sum_i a_i [F_i],\qquad
+ \mathcal J=(a^{\mathsf T}d)\,K^{-1}(a^{\mathsf T}d)^* .
+\]
+故只需证行向量 $a^{\mathsf T}d$ 非零。具体地，$L(v)=l^{\mathsf T}v$，
+而 $\langle\ell,v\rangle=a^*Kv$，所以复共轭的位置由内积约定唯一确定。
+
+\subsection{无需预先知道重数的版本}
+也可按递增有限维子空间处理。取 $\mathcal P$ 中一列插入，
+使其 $E_B v_r$ 的像张成的闭空间等于 $E_Bv_r(\mathcal P)$。这样的序列存在，
+因为右边有限维；也可由支撑分离光滑测试的可数稠密组构造。
+记 $V_n$ 为前 $n$ 个类的张成，$P_n$ 为 $V$ 到 $V_n$ 的正交投影。
+每一步去掉 Gram 矩阵中的线性依赖后，按上式计算的数恰为
+\[
+ \mathcal J_n=\|D(P_n\ell,\cdot)|_{V_n}\|^2 .
+\]
+对充分大的 $n$ 有 $\mathcal J_n=\mathcal J$。
+在尚未控制遗漏方向时，有限步的 $\mathcal J_n>0$ 本身不足以推出结论。
+例如 $V=\mathbb C^2$，$L(v)=v_1$，$D(v,w)=v_2w_2$，
+则 $\mathcal J=0$，但在向量 $(1,1)$ 张成的直线上会得到严格正数。
+
+\noindent\textbf{未决问题。}
+本稿将第二壳上标量乘子的假设换成了可由局部插入构造的厄米矩阵。
+还须从具体模型证明 $\mathcal J>0$。两点谱权严格为正、两类三点留数存在，
+以及它们各自满足 Ward 等式，均不能单独提供该下界。
+
+\begin{thebibliography}{9}\small
+\bibitem{R} 本目录 \texttt{mass\_ratio.tex}，第 3、5 至 8 节，研究稿。
+\bibitem{S} 本目录 \texttt{bba\_strip.tex}，第 2 至 5 节，研究稿。
+\bibitem{P} 本目录 \texttt{m2\_plane.tex}，第 3 至 5 节，研究稿。
+\bibitem{M} 相邻目录 \texttt{ising\_spec/ising\_mass.tex}，命题 7 和引理 8，研究稿。
+\bibitem{C} 相邻目录 \texttt{ising\_spec/ising\_currents.tex}，第 15 至 18 节，研究稿。
+\end{thebibliography}
+\end{document}
+

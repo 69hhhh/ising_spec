@@ -1,0 +1,351 @@
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\LLL}{\mathscr L}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿的谱与散射推导，待复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第三留数的定量估计}\par
+\vspace{4pt}{\large 用相位平均改进能量型界，再将一个正权矩换成留数}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{两个输入数}
+本篇采用 \texttt{adc.tex}（四边形稿）的记号，真实第一质量为 $a_*$，
+以它为单位取 $A=1,\ B=2\cos(6\gamma),\ C=2\cos\gamma,\ D=2B\cos(7\gamma)$，
+$\gamma=\pi/30,\ s_j=\sin(j\gamma)$。置
+\[
+     w=2\pi,\quad h=9/w,\quad D_*=\frac{675\cdot81}{8},\qquad
+                   5.32729<a_*<5.33617.
+\]
+用 $\ell_{AB}(s)=\LL(a_*^2s)$，另一混合函数 $\ell_{AD,+}$ 取四边形稿的取向，
+留数均对无量纲平方 $s$ 计算。
+\begin{thm}\label{main}
+在第 2 节输入下，
+\begin{align}
+        0<Y&=\frac{\res_{B^2}\ell_{AD,+}}{.67118}<1.001,\label{first}\\
+         X&=-\frac{\res_{C^2}\ell_{AD,+}}{8.2406}>.860.\label{second}
+\end{align}
+还可保留联合界 $X-.25(Y-1)>.865$。
+\end{thm}
+分母仅为选取的十进制有理数，用于将两个量换到近似相同的尺度。
+关键在于对较高的两个 $AB$ 极点只使用位置约束和一个正谱界。
+本篇不输入第二至第八粒子的任何预估形状因子。
+\par 复算采用 \texttt{ab\_adc.py}，主程序用 Arb 的实球和复球运算。
+在下文各阶段使用不同的有限矩阵，写明了它们的用途和阶数。
+
+\newpage
+\section{研究输入}
+使用以下各稿的证明及其所依赖的平面构造。
+\begin{enumerate}
+ \item \texttt{spectrum.tex}（主稿）、\texttt{tilt.tex}（计数补稿），
+ 阈下谱在真实质量 $9.36$ 及以下只有两条单重壳，质量为 $a_*,Ba_*$。
+ 空词的概率测度为 $D_*m^{-3}\nu(\dd m)$。两壳的概率记 $p_A,p_B$，
+ 快度归一化为 $2\pi\delta$，故
+ \[
+                f_i=(a_*i)^2\sqrt{wp_i/D_*},\qquad i=A,B.
+ \]
+ \item \texttt{energy.tex}（能量稿）、\texttt{visible4.tex}（第四极点稿）。
+ 用到能量密度不等式、高动量极限与手征空间识别、临界应力张量公式及
+ 第 24 级两试探列。第 3 节给完整物理空间的一个改进算子界。
+ \item \texttt{third\_pole.tex}（第三极点稿）和主稿第 15 节的 $AB$ 圆盘界。
+ 用相邻目录 \texttt{fusion.tex} 的静止荷区间和相邻目录 \texttt{golden.tex} 所用的
+ 第一、第二壳关系。静止荷关系在此用
+ $R_{7,B}/R_{7,A}=2\cos(7\pi/5)/B^7$，由 $AAB$ 留数或相邻目录
+ \texttt{golden.tex} 给出的第一极点与 Ward 公式得到。
+ \item \texttt{aa\_poles.tex}、\texttt{abb.tex}、\texttt{abd.tex}（取向稿）
+ 与四边形稿，给出第 7 节中使用的三点归一化及散射界。
+\end{enumerate}
+
+\subsection{目标正权矩}
+令 $a=26,\ b=23,\ c=a+b+1=50$，$\beta=a!b!/c!$，
+$S(x)=1+B^2-B^2x-1/x$。取
+\begin{equation}\label{I}
+ I=\int_0^1\frac{x^a(1-x)^b}{\beta}
+      \frac{135\sqrt B}{8a_*}\frac{(1-x)^2}{x}
+                     \frac{\ell_{AB}(S(x))}{S(x)}\dd x .
+\end{equation}
+按能量稿第 9 节，$I=\la e_A,M_{ab} e_B\ra$，$e_i$ 是单位壳向量。
+我们要证 $I>.748$。
+
+\newpage
+\section{相位平均下的算子界}
+采用能量稿的高动量识别，$p$ 为正光锥变量，内积的测度为 $\dd p/p$。
+用能量稿第 6 节的 $H_r,E_r$，令 $r\downarrow0$。
+对 $F>0$、$F-1$ 光滑紧支，置
+\[
+          J(F)=\frac{1}{48\pi}\int_\R\frac{|F'(v)|^2}{F(v)}\dd v .
+\]
+能量稿定理 1 缩放后给 $H_r+E_r(F-1)+J(F)\ge0$。
+取实变量 $v$，定义
+\[
+  g(v)=(1+\ii v)^{-24}=\rho(v)e^{\ii\theta(v)},\qquad
+  \rho=(1+v^2)^{-12},\qquad \theta=-24\arctan v .
+\]
+以 $\mathbb E$ 表示对相位 $\varphi$ 的圆周均匀平均，设
+\[
+        P(t)=\frac{|1+e^{\ii t}|^8}{\binom84},\qquad
+    F_\varphi(v)=1-\rho(v)+\rho(v)P(\varphi+\theta(v)).
+\]
+这里 $\mathbb E P=1$，第一 Fourier 系数为 $4/5$。
+先以 $(1-\epsilon)\rho$ 代替 $\rho$，使 $F_\varphi$ 严格正。
+可除去空间截断，因为固定 $\epsilon>0$ 时分母有正下界，
+且能量稿第 6 节的型范数收敛对相位一致。
+\par 用两个正项的平方和不等式，先将 $1-\rho$ 与 $\rho P$ 分开，
+再对 $\varphi$ 积分，交叉项含 $P'$ 因而平均为零。得到
+\begin{equation}\label{J}
+ \mathbb E J(F_\varphi)
+  \le \frac1{48\pi}\int\left(
+   \frac{\rho'^2}{\rho(1-\rho)}+
+                 \frac{16}{7}\rho\,\theta'^2\right)\dd v .
+\end{equation}
+确实 $\mathbb E(P'^2/P)=16/7$，用 $\cos^8(t/2)$ 的积分递推即可。
+在 $P=0$ 处按连续值定义。将 $\rho$ 换成 $(1-\epsilon)\rho$
+只会使上式右边变小。
+
+\newpage
+用 $1-\rho\ge12v^2/(1+12v^2)$、$\int v^2\rho=\int\rho/21$，右边至多
+\[
+       C_0=\frac{\binom{22}{11}}{4^{11}\cdot48}
+             \left[48(1+12/21)+\frac{16}{7}24^2\right]<4.90 .
+\]
+记 $U,V$ 为两个波包。先用正型的 Cauchy 不等式，再对相位用一次，
+平均时在非对角配对前乘 $e^{-\ii\varphi}$。$H_r$ 在这一项平均为零，
+$E_r$ 给 $(1-\epsilon)(4/5)E_r(g)$。
+常数 $J(F_\varphi)$ 的第一 Fourier 系数模至多 $C_0$。
+因对角项有 $\mathbb E(F_\varphi-1)=0$，故送 $\epsilon\downarrow0$ 后
+\begin{align*}
+ \tfrac45|\la U,E_r(g)V\ra|
+ &\le\|\sqrt{H_r+C_0}U\|\,\|\sqrt{H_r+C_0}V\|
+                            +C_0|\la U,V\ra| .
+\end{align*}
+最后一项特意保留了两个波包的重叠。
+在谱紧窗上取能量稿的弱极限，再按型连续性去窗，$H_r$ 换为 $p$。
+取 $U=\psi_a v,\ V=\psi_c u$，其中 $\psi_j(p)=p^j e^{-p}$，
+$u,v$ 是任意内部单位向量。
+\[
+  \|\sqrt{p+C_0}\psi_j\|^2=\frac{(2j)!}{2^{2j+1}}(1+C_0/j),
+  \qquad \la\psi_a,\psi_c\ra=\frac{(a+c-1)!}{2^{a+c}} .
+\]
+代入能量稿 $M_{ab}$ 的定义，得到
+\begin{equation}\label{op}
+ \|M_{ab}\|\le D_0=\frac54\frac{c!}{a!}2^{b+1}
+ \left[\sqrt{\frac{(2a)!}{(2c)!}(1+C_0/a)(1+C_0/c)}
+             +\frac{2C_0(a+c-1)!}{(2c)!}\right]<1.683.
+\end{equation}
+程序使用括号内的实际区间上端。该论证对正交补也适用。
+
+
+\newpage
+\section{把两条真壳换成第 24 级列}
+沿用第四极点稿第 5--7 节。写
+$e_i=\alpha_i v_i+\delta_i,\ \alpha_i>0,\ \delta_i\perp v_i$。
+记 $Z=Q_7/(H-\PP)^7$。对 $r_A=.72478146,\ r_B=-.01542786$ 有
+\[
+ \|(Z-r_i)v_i\|\le d_i,\quad |R_{7,i}-r_i|\le h_i,\qquad
+ \begin{array}{c|cc}
+       &d_i&h_i\\\hline
+    A&.00003123&.0000016\\
+    B&.000002378&.0000033
+ \end{array}
+\]
+用计数补稿的新下端 $t=9.36$，记 $l=5.32729$，则
+\begin{align*}
+ \|\delta_A\|^2&\le x^2=
+       \frac{5.33658^2-l^2+t^2(.000043)^2}{t^2-l^2}<.041^2,\\
+ \|\delta_B\|^2&\le y^2=
+       \frac{8.63701^2-(Bl)^2+t^2(1.04\cdot10^{-11})}{t^2-(Bl)^2}<.150^2 .
+\end{align*}
+其余壳对质量平方型的贡献按 $t^2$ 下界，
+另一条已知壳的投影按两荷之差估计。
+\par 令 $m=\la v_A,M_{ab}v_B\ra,\ g_A=M_{ab}v_B,\ g_B=M_{ab}^*v_A$。
+调用 \texttt{null\_forms.evaluate(26,23)}，仍按第四极点稿的
+$w_i$ 计算 $L_i=g_i-mv_i-(Z-r_i)w_i$，得到
+\[
+      m>.7690218,\qquad
+ \begin{array}{c|cc}
+     &\|L_i\|\ \text{上界}&\|w_i\|\ \text{上界}\\\hline
+   A &.000228&.713\\
+   B &.003736&2.758
+ \end{array}
+\]
+伴随的全范数用该稿式 (4.1)，因 $a\ge24$ 可以取三角形上的精确积分。
+由该稿式 (6.1) 或直接展开两个槽并移荷一次，
+\[
+ I\ge m\sqrt{(1-x^2)(1-y^2)}
+       -x\|L_A\|-y\|L_B\|-\sum_i(d_i+h_i)\|w_i\|-D_0xy>.748 .
+\]
+程序以球区间直接得到下界 $.74881$。
+
+\newpage
+\section{从加权圆盘界抽出三个留数}
+写 $T=(1+B)^2$，记
+\[
+ z(s)=\frac{1-\sqrt{1-s/T}}{1+\sqrt{1-s/T}},\qquad
+ s(z)=\frac{4Tz}{(1+z)^2},\qquad
+ p_i=z(i^2),\quad b_i(z)=\frac{z-p_i}{1-p_i z}\quad(i=A,B,C,D).
+\]
+用主稿的九行整数检验，记圆周 $z=e^{\ii t}$ 上的权为
+\[
+ W(t)=.96^2\sqrt v\,h_0(v)Y_0(v),\qquad
+ v=\cos^2(t/2),\quad
+ h_0(v)=\frac{D_* wB}{T}\,
+   \frac{1-28v/(5.32729^2 T)}{\sqrt{1-(B-1)^2v/T}} .
+\]
+这里 $Y_0$ 由 \texttt{ab\_bound.polynomials()} 的首行给出，
+在 $[0,1]$ 上严格正。由第三极点稿
+\[
+   O(z)\prod_i b_i(z)\frac{\ell_{AB}(s(z))}{z}
+            \ \text{属于 }H^2\text{ 单位球},\qquad |O|^2=W .
+\]
+$O$ 取外函数。令 $f$ 为上式去掉 $O$ 再乘 $1+z$ 所得的函数。
+因 $(1+z)/O$ 有界，$f\in H^2$。
+在圆周上，$\beta_3=\prod_{i=A,B,C} b_i$ 的模为一，且
+\[
+       E^2=\int_{-\pi}^{\pi}\frac{|1+e^{\ii t}|^2}{W(t)}
+                           \frac{\dd t}{2\pi}<.0142^2 .
+\]
+程序对 $[0,\pi]$ 的 4096 小段用整个区间代入，
+先在 64 个中心将 $Y_0$ 作精确多项式平移。
+端点处用 $|1+e^{\ii t}|^2/\sqrt v=4\cos(t/2)$。
+\par 对 $f/\beta_3$ 作 Cauchy 积分，余项的 $L^1$ 界由带权 Cauchy 不等式给出。
+
+\newpage
+写 $R_i^{AB}=\res_{s=i^2}\ell_{AB}$，则 $-1<q<p_A$ 时
+\begin{equation}\label{rem}
+ \frac{f(q)}{\beta_3(q)}
+  =\sum_{i=A,B,C}\frac{(1+p_i)b_D(p_i)R_i^{AB}}
+                        {p_i\,s'(p_i)(q-p_i)}+\mathcal E(q),\qquad
+     |\mathcal E(q)|\le\frac{E}{1-|q|}.
+\end{equation}
+确实圆周值除以 $\beta_3$ 后的 Cauchy 积分给右边余项，
+三个主部在非负频率的投影为零。这里的 $p_i$ 仅在本节表示圆盘点，
+与第 2 节的质量概率分开。
+
+\subsection{积分系数}
+在式 \eqref{I} 取 $x=y^2$，令 $H_y=(1+y)(1+By)$，则
+\[
+   q=z(S(x))=-\frac{(1-y)(1-By)}{H_y},\quad
+     1+q=\frac{2(1+B)y}{H_y},\quad q\le z((B-1)^2)<.015.
+\]
+利用 $S=4Tq/(1+q)^2$，积分成为
+\[
+  a_* I=\int_0^1 y V(y)\frac{f(q)}{\beta_3(q)}\dd y,\qquad
+  V(y)=\frac{135\sqrt B\, y^{2a-1}(1-y^2)^{b+2}}
+                      {8\beta H_y(1+B)b_D(q)}<0\quad(0<y<1).
+\]
+分母中的 $(1+q)$ 已消去。因 $1/(1-|q|)\le1.04/(1+q)$，
+式 \eqref{rem} 的误差贡献至多
+\[
+        \int_0^1\frac{-1.04\,E\,H_y}{2(1+B)}V(y)\dd y <.01231 .
+\]
+设 $\lambda_i=.5358,3.1193,2.7895$ 依次对应 $A,B,C$，
+\[
+    k_i=-\lambda_i\int_0^1 yV(y)
+           \frac{(1+p_i)b_D(p_i)}{p_i s'(p_i)(q-p_i)}\dd y .
+\]
+
+\newpage
+用 \texttt{acb.integral} 对上述有理被积函数作球运算。
+积分段上没有极点；对复球上的分母含零时，运算给非有限包络，须细分。
+得到
+\[
+ \begin{array}{c|cc}
+       &\text{下界}&\text{上界}\\\hline
+    k_A&7.08113&7.08114\\
+    k_B&4.31862&4.31863\\
+    k_C&1.33711&1.33712
+ \end{array}
+\]
+因此置 $\xi_A=-R_A^{AB}/(.5358a_*)$，
+$\xi_B=R_B^{AB}/(3.1193a_*)$，$\xi_C=-R_C^{AB}/(2.7895a_*)$，
+有
+\begin{equation}\label{bridge}
+      \left|I-k_A\xi_A+k_B\xi_B-k_C\xi_C\right|
+                              <.01231/a_* .
+\end{equation}
+其中两个已知留数的相反符号来自第三极点稿。
+
+\section{空词投影的界}
+这里 $p_i$ 恢复为质量概率。
+在主稿第 40 级的 49 列基中取空词 $t$，其范数为一。
+令 $G,J,K$ 分别为总内积、与 $Z-r$ 的混合内积、$Z-r$ 像的内积。
+按主稿的 48 级矩阵，后两者为
+$C_7-rG,\ D_7-2rC_7+r^2G$。取
+\[
+  L=(K+10^{-13}G)^{-1},\qquad v=LGt/\|LGt\|_G,\qquad w_0=LJt ,
+\]
+并令 $U=t-(Z-r)w_0$（按内部空间向量理解），$b_0=\la v,U\ra$。
+在 $i$ 壳上取 $r=r_i$，则
+\[
+   \sqrt{p_i}\le \|U\|+|R_{7,i}-r_i|\|w_0\| .
+\]
+对下界还可用
+$\sqrt{p_i}\ge |b_0|\|\EE_i v\|-\|U-b_0 v\|-|R_{7,i}-r_i|\|w_0\|$。
+
+
+\newpage
+对 $A$ 用 $|R_{7,A}-r_A|<.00000148$，对 $B$ 用第 2 节的精确比值，
+故 $|R_{7,B}-r_B|<.000000042$。直接算得
+\[
+ \begin{array}{c|cc}
+   &\|U\|\ \text{上界}&\|w_0\|\ \text{上界}\\\hline
+    A&.971637&40\\
+    B&.196122&159
+ \end{array}
+\]
+对 $B$ 另有 $b_0>.19612,\ \|U-b_0v\|<.000167,\ \|(Z-r)v\|<.000004$，
+$\|\M v\|<8.638$，最后一界用主稿的第二矩矩阵。
+$A$ 壳的平方投影小于 $10^{-10}$，因两荷相距大于 $.74$。
+所以
+\[
+ \|\EE_B v\|^2\ge
+ \frac{9.36^2(1-10^{-10})-\|\M v\|^2}{9.36^2-(5.32729 B)^2}.
+\]
+据此得
+\begin{equation}\label{prob}
+               \sqrt{p_A}<.9717,\qquad .19360<\sqrt{p_B}<.19614 .
+\end{equation}
+
+\section{一起使用三个散射系数}
+记 $R_k=-\ii\res_{\ii k\gamma}S$，$S_k=S(\ii k\gamma)$ 按正则点使用，
+$L_0=\sqrt{w/D_*}/\pi$。由阈下稿的归一化及第三极点稿的符号，
+\[
+ -R_A^{AB}=\frac{f_A\sqrt B\,s_{24}}{\pi a_*}\sqrt{R_{12}},
+ \qquad R_B^{AB}=\frac{f_B\sqrt B\,s_{18}}{\pi a_*}H,
+ \qquad H=\sqrt{R_{12} S_6}.
+\]
+第一式用 $s_{12}=B s_{24}$，第二式用 \texttt{abb.tex}。
+取 $P=\sqrt{R_2 S_{14}}$。取向稿给
+$P^2=\la v_-,v_+\ra=N^2-2\|v_{\rm o}\|^2$，
+$P\le N<1.0000011\,P$。
+
+\newpage
+由式 \eqref{prob}，必有
+\[
+  \xi_A\le U_A=\frac{.9717\sqrt B\,s_{24} L_0\sqrt{R_{12}}}{.5358},
+  \qquad \xi_B\ge L_B=\frac{.19360\sqrt B\,s_{18} B^2 L_0 H}{3.1193}.
+\]
+令 $l=5.32729$。由式 \eqref{bridge}，只要下式右侧正，即有
+\[
+ \xi_C\ge L_C=\frac{.748-.01231/l-7.08114\,U_A+4.31862\,L_B}{1.33712}.
+\]
+再由四边形稿两式可得
+\begin{align*}
+     Y&\le \frac{\sqrt D\, s_5 L_0 B^2\cdot.19614\cdot 5.33617\,P}{.67118},\\
+     X&\ge \sqrt{D/B}\frac{s_9}{s_{14}}\frac{H}{1.0000011\,P}
+                     \frac{2.7895\,l L_C}{8.2406}.
+\end{align*}
+
+\subsection{最后的区间检验}
+参考值取自 $S_*=[2][10][12]$，按取向稿式 (1.4)，每个实际输入
+$R_2,S_6,R_{12},S_{14}$ 均为参考值乘
+$\exp(-\lambda s_j+\epsilon_j)$，
+$|\epsilon_j|\le5.6\cdot10^{-7}$。由 $R_{12}^*<206,\ R_{12}>148$，
+有 $0\le\lambda<.348$。将这个共同区间按 $.0001$ 等分，
+每格使用同一 $\lambda$ 区间和四个可独立变化的误差球。
+所有格上 $L_C>.1625$，进而
+\[
+           Y<1.00025,\qquad X>.86099,\qquad X-.25(Y-1)>.86596 .
+\]
+脚本的正式比较取定理 \ref{main} 的稍松界。$Y>0$ 由所有因子正得到。
+\hfill$\square$
+\par 独立复核宜检查第 3 节的常数项、第 4 节伴随的全范数、
+第 5 节的变元代换及第 7 节两种快度归一化的转换。
+\end{document}
+

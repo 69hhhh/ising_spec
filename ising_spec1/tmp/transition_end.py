@@ -1,0 +1,35 @@
+def result():
+    J=a('.004954')-a('.138')**2/a('5.35')-a('.052')**2/a('8.65')
+    need(J<a('.001082'))
+    need(a('13.7')*a('.00056')<a('.0077'))
+    need(a('.19')/a('.986')<a('.2'))
+    x,y=a('.151'),a('.068')
+    F1,F2,G1,G2=map(a,['1.014','.0005','.0077','1.02'])
+    z=a('.001349')*a('.986')*a('.980')
+    diag=x*x*F1*G1*a('.69')+y*y*F2*G2*a('1.06')+x*y*F2*G1*a('.21')
+    A=a('.041')*J.sqrt();B=a('.126')*J.sqrt()
+    hi=a('.31')*x*(F1*B+G1*A)+a('.45')*y*(F2*B+G2*A)+A*B
+    print('signal, low errors, high errors',z,diag,hi)
+    need(z>a('.001303') and diag<a('.000125') and hi<a('.000254'))
+    ks=x*x*G1*G1+y*y*G2*G2+a('.126')**2*J/13+21600**2*a('3.82e-12')
+    need(ks<a('.0066'))
+    jump=107*21600*a('1.11e-10')
+    need(jump<a('.000257'))
+    total=a(0)
+    for P in [1,2,4,8]:
+        # Estimated squared norm at the next circumference.
+        J2=a('.00161')*a('.041')**2*P*exp(-2*a('.65')*a('2.99')*(P-1))
+        J2+=(a('.18')*P+1000/a(9))*(214*exp(a('.65')*a('5.34')*(2*P-1)))**2*2*exp(-26*2*P)
+        v=(a('.18')*P+a('10.54')/9)*a('.0066')+a('.00496')*a('.126')**2
+        total+=(J2*v).sqrt()
+        print('left shell projection step',P,(J2*v).sqrt())
+    need(total<a('.000192'))
+    need(2*16*exp(-a('1.9')*15)<a('1e-9'))
+    small=107*21600*exp(a('.65')*a('5.34'))*a('2.2e-23')
+    small+=2*107*21600*exp(-23*4)
+    need(small<a('1e-12'))
+    lower=z-diag-hi-jump-total-a('2e-9')
+    print('limit incl. f(A) >',lower,'first-shell coefficient >',lower/a('1.014'))
+    need(a('.001303')-a('.000125')-a('.000254')-a('.000257')-a('.000192')-a('2e-9')>a('.00046')*a('1.014'))
+    print('All scalar comparisons passed.')
+

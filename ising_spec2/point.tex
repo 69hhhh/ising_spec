@@ -1,0 +1,449 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={在有限重壳上选取局域点场}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}在有限重壳上选取局域点场}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用平面、径向空间和带噪观测各稿，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}在有限重壳上选取局域点场}\par
+\vspace{4pt}{\large 反向使用方环观测，径向传递的稠密性与双侧能量界}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\section{结论}
+取正场强 $h$ 的磁性平面，沿用相邻目录流稿
+\texttt{ising\_spec/ising\_currents.tex} 的规范。
+$H$ 为物理能量，$D$ 为临界径向空间 $\cH$ 的能量，
+$x=1/8,\ y=15/8$。$Q_l$ 为正手征的七个高阶荷。
+取物理非零质量壳 $M$，设其快度分解的重数有限。
+\begin{thm}\label{pt}
+在下述研究输入下，对壳上的任意内部向量，都可取有限个定自旋
+点插入的平移导数之和 $Y$，使其总自旋为零，真空到 $M$ 的系数
+等于该向量。对 $Y$ 以及它的任意固定有限次局部荷替换 $Y'$，有
+\[
+         \|e^{-\delta H}Y'(0)e^{-\delta H}\|
+                 \le C\delta^{-N}\qquad(0<\delta<1).
+\]
+指数和常数可依赖插入及替换。可减去真空常数。
+\end{thm}
+这里点插入先在分离欧氏构形上定义。式中的算子把点夹在相距
+$2\delta$ 的截面间。第 7 节给出相关的温和分布与类空相等性。
+取 $M=G$，就可以选出 \texttt{bb\_g} 的 $v_G$，
+即使没有第六壳单重性。此定理本身不涉及磁化系数的非零性。
+
+\newpage
+\subsection{使用的输入}
+使用流稿的局部矩、任意共同背景的缓冲比较、临界径向空间与换圆、
+同心环带 Dyson 展开、围道及局部逼近；使用 \texttt{noise}（方环稿）
+的条件协方差与高斯紧性，包括局部倾斜。格点自旋若乘固定的临界
+归一常数，同时改变带噪观测的参数和场强即可。
+时间截面、重建及快度取值用 \texttt{ising\_spec1/vertex}（割面稿）、
+\texttt{ad\_disks}（外腿稿）、\texttt{annulus} 的约定。
+各节指出怎样扩充原来只用于某些后裔的估计。
+
+\section{由内态到两截面的范数}
+将半径 $R$ 内的光滑磁化多项式 $A$ 连同圆内场强送到单位圆，
+所得临界内态记为 $u_R(A)$。先限于因子支撑紧含于开圆。
+$\cT_\delta(A)$ 表示将其中心置于零，在 $-\delta,\delta$ 两面
+之间的物理传递。精确定义是在两面外分别插入正时间多项式及
+另一侧的反射共轭，多出的传播时间由位置本身给出。
+\begin{lem}\label{op}
+有固定数 $c>1$，若 $0<R<1,\ \delta\ge cR$，则
+\begin{equation}\label{operator}
+            \|\cT_\delta(A)\|\le C_h \|u_R(A)\|_{\cH}.
+\end{equation}
+右端常数与 $R$、多项式及次数无关。
+\end{lem}
+\noindent\textbf{证明。}
+用 $B_t$ 表示物理半边长 $tR$ 的方框。可选固定的
+$1\ll a<b<f<g<k<c$，相邻尺度间留出流稿缓冲比较要求的距离。
+在格距 $e$ 上以 $B_g$ 边界的一层点 $\Gamma$ 隔开内外，
+取参照概率为零场全平面在 $B_k$ 内作场强 $h$ 的倾斜。
+以下先固定 $R$ 和 $A$，再取 $e\to0$。
+
+\newpage
+\subsection{把外部条件写成有界观测}
+设 $\alpha$ 是 $\Gamma$ 上任意自旋条件。参照概率条件在 $\alpha$ 后，
+$\Gamma$ 内部的律就是所求常磁场的条件律。取 $B_f$ 边界的一层 $\Gamma'$。
+令 $D_{e,\alpha}$ 为两种参照律（给定 $\alpha$ 和未给定）在
+$\Gamma'$ 上的密度比。由流稿第 3 节的缓冲比较，
+$0\le D_{e,\alpha}\le C$，与各参数及 $\alpha$ 无关。格点 Markov 性给出
+\[
+            \ex_h[A_e\mid\alpha]=\ex_{\rm ref}[D_{e,\alpha} A_e],
+\]
+其中 $A_e$ 是 $A$ 的格点版。只在有限层上条件化，所有构形有正概率。
+
+任给 $\epsilon>0$，存在有限表 $J_e$，每项为支撑于
+$U\Subset B_b\setminus B_a$ 的平滑磁化测试的指数函数之线性组合，
+$|J_e|\le C$。当 $e$ 充分小时，对每个 $\alpha$ 可选一项使
+\begin{equation}\label{approx}
+ \left|\ex_{\rm ref}[(D_{e,\alpha}-J_e)A_e]\right|<\epsilon .
+\end{equation}
+此处 $U$ 选为绕中心的开方环。说明方环稿中内外角色的调换。
+先把 $A_e$ 截断到固定高度，尾由参照律下局部矩一致控制。
+给方环加白噪声观测 $Z$，方环稿的条件协方差上界用于内侧
+截断观测与外侧 $D_{e,\alpha}/C$。两者在协方差中对称，
+环上差异簇的检验仍是同一贯穿事件。
+在该稿高斯紧性引理中把 $D$ 换成外侧这个函数。
+固定阶的算子估计只用了 $\|\rho D\|_2\le\|\rho\|_2$，
+尾界只用了 $|D|\le1$ 与倾斜密度 $\rho$ 的四阶矩。
+故仍可用有限表逼近 $\ex_{\rm ref}[D\mid Z]$，再对噪声平均。
+按方环稿末节在紧支倾斜下的证明，此处可直接使用参照律。
+恢复 $C$ 及截断尾即得式 \eqref{approx}。没有把边界层当成
+连续磁化场的可测函数。
+
+\newpage
+\subsection{在临界圆上估计}
+取连续极限，有限表的每项给出同一参照倾斜下的
+$\ex_{\rm ref}[JA]$。有界性也由三角多项式的全局界得到。
+在半径 $R$ 的临界内积中这是 $u_R(A)$ 与外泛函的配对。
+用流稿第 10 节的反演公式（只需固定框版），外泛函的平方范数不超过
+\[
+            C^2 Z(q+q^*)/Z(h\ind_{B_k})^2 ,
+       \qquad q=h\ind_{B_k\setminus\{|z|<R\}},
+\]
+星号为关于该圆的反演并带场强雅可比。因反演后各指数中的
+实测试仍为实测试，反演的表项也模不超过 $C$。
+用 Cauchy--Schwarz 与反演不变性，分子中配分函数至多 $Z(2q)$，
+分母至少一。因 $R\le1$ 且 $k$ 固定，此界一致。
+极限由局部指数矩得到，方框边界可用薄层逼近。让 $\epsilon$
+趋零可知
+\begin{equation}\label{cond}
+ \limsup_{e\downarrow0}\ \sup_\alpha
+                   |\ex_h[A_e\mid\alpha]|\le C_h\|u_R(A)\| .
+\end{equation}
+无需关于 $A$ 一致的格距阈值。
+
+\subsection{传到物理范数}
+在格点的两时间行外放 $F_-,F_+$，把各自的条件期望记作
+$f_-,f_+$，分别只依赖相应的一行。给定两行后，中间的条件期望
+由上式左侧取上确界前的界控制，因为可再给定 $\Gamma$。
+因此
+\[
+     |\ex_h[F_- A_e F_+]|
+        \le \sup_\alpha|\ex_h[A_e\mid\alpha]|
+                          \|f_-\|_2\|f_+\|_2 .
+\]
+每个平方范数正是关于该行的反射配对。可先在有限宽周期格上做，
+再取平面极限，或在平面直接用行条件独立。截面取到最近格行。
+左边及两项反射配对均有局部矩极限。由稠密性得引理。\hfill$\square$
+
+\newpage
+\section{增长至多为幂的内态}
+记 $T(r,s)$ 为从半径 $s$ 到 $r$ 的同心传递，$s\le r$，
+包括环带上的实际磁场。固定 $R_0\le1$，置 $r_j=2^{-j}R_0$，
+$T_j=T(r_{j-1},r_j)$。流稿给出
+\[
+       \|T_j-2^{-D}\|\le C r_{j-1}^y,\qquad
+       \sup_{r_j\le s\le r\le r_{j-1}}\|T(r,s)\|\le C .
+\]
+称相容族 $v(r)=T(r,s)v(s)$ 为可用的，若
+$\|v(r)\|\le C r^{-N}$。给出相容的 $v(r_j)$ 即可内插到全部半径。
+
+\begin{lem}\label{dense}
+所有定整数自旋的可用族在 $R_0$ 的值之线性张成稠密于 $\cH$。
+\end{lem}
+\noindent\textbf{低能图的构造。}
+给整数 $m\ge1$，按 $D\le m$ 和 $D>m$ 分块记
+$T_j=\left(\begin{smallmatrix}a_j&b_j\\c_j&d_j\end{smallmatrix}\right)$。
+低块最小奇异值至少 $2^{-m}-\eta$，高块范数至多
+$2^{-m-x}+\eta$，非对角块范数至多 $\eta$。
+这里从足够大的 $j_m$ 以后开始，$\eta$ 可任意小。
+令低空间到高空间的图 $L_j$ 满足
+\[
+      L_{j-1}=(c_j+d_j L_j)(a_j+b_j L_j)^{-1}.
+\]
+在单位球内右边保球，且 Lipschitz 常数至多
+$(2^{-m-x}+2\eta)/(2^{-m}-2\eta)<1$，这由两式相减得到。
+从远端零图逆推并取极限，得相容各图，$\|L_j\|\to0$。
+低空间有限维，所有图与旋转相容。图上转移可逆，
+逆范数按低坐标至多 $(2^{-m}-2\eta)^{-1}$。
+因此图中任意值均出自可用族，并且可拆成有限个定自旋族。
+
+\newpage
+\subsection{消去无限阶平坦的可能}
+若 $w$ 正交于全部这些值，记 $w_j=T(R_0,r_j)^*w$。
+正交于图给 $\|\pr_{\le m}w_j\|\le\|\pr_{>m}w_j\|$。
+用 $T_j^*$ 的高行得到
+\[
+       \|\pr_{>m}w_j\|\le(2^{-m-x}+2\eta)
+                                  \|\pr_{>m} w_{j-1}\| .
+\]
+所以 $\|w_j\|=O_m(2^{-mj})$ 对每个 $m$ 成立。
+下面验证非零外态不可能有这种衰减，避免对无限维热传递直接求逆。
+
+置 $t=\log(R_0/r)$，$g(t)=2\pi hR_0^y e^{-yt}$。
+外态向内传播 $w(t)=T(R_0,r)^*w$ 由时变对称型
+\[
+             A(t)=D-g(t)V_{\av}
+\]
+的热演化给出。可用能量截断 $P_n=\ind_{D\le n}$，
+$A_n=P_n A P_n$ 限在其像上，解 $w_n'=-A_n w_n$，
+$w_n(0)=P_n w$。在每个固定时刻 $w_n(t)\to w(t)$。
+确实 Dyson 积分在正间距处逐项强收敛，分各热间距的一半给相邻
+插入，流稿的 $C(1+d^{-x})$ 界给单纯形上可求和的控制，
+插入截断不改变界。该展开也给 $w(t)$ 在零点强连续。
+
+由同一热界有对任意 $\epsilon>0$ 的型估计
+\[
+           |\la u,V_{\av}u\ra|
+               \le\epsilon\la u,Du\ra+C_\epsilon\|u\|^2 .
+\]
+具体地，按 $1+D$ 的二进块分解，第 $i,j$ 块的算子范数
+至多 $C 2^{x\max(i,j)}$，取两侧相同的热时间
+$2^{-1-\max(i,j)}$ 即得。用 $x<\alpha<1/2$ 及
+$\sum_i 2^{xi}\|u_i\|\le C_\alpha\|(1+D)^\alpha u\|$ 即可。
+
+\newpage
+选 $C_0$ 使 $A_n+C_0\ge(1+D)/2$，并令
+\[
+       F_n=\frac{\la w_n,(A_n+C_0)w_n\ra}{\|w_n\|^2}.
+\]
+在 $w\ne0$ 的假设下，只取充分大的 $n$，有限维解从不为零。
+由直接微分
+\[
+       F_n'=-2\Var_{w_n}(A_n)+
+                   \frac{\la w_n,A_n'w_n\ra}{\|w_n\|^2}
+              \le C e^{-yt} F_n,\qquad
+       (\log\|w_n\|)'=C_0-F_n .
+\]
+取足够小的 $t_1>0$，使 $\|w(t_1)\|>0$。第二式给
+$\int_0^{t_1}F_n\dd t$ 一致上界，故有 $s_n\in(0,t_1)$ 使
+$F_n(s_n)$ 一致有界。第一式推出 $t\ge t_1$ 时 $F_n(t)\le C'$。
+再积分第二式并取极限，得
+\[
+                \|w(t)\|\ge \|w(t_1)\| e^{-C'(t-t_1)} .
+\]
+这和所有 $m$ 的二进点估计矛盾，引理 \ref{dense} 得证。\hfill$\square$
+
+\section{内态的实现}
+在每个小半径 $s$，含内场的局部多项式向量稠密于临界径向空间。
+说明其中场强的去除。取有限个支撑在开圆内的光滑磁化多项式，
+将它们乘 $e^{-\sigma(h\ind_{|z|<s})}$，在临界反演内积的两侧
+已有相应的正场强，故乘完正好恢复原多项式。
+先在稍小的同心圆内对负源作平滑和 Taylor 逼近，
+再让薄层消失。在反演配对中，绝对收敛可由带绝对值测试的非负矩
+展开及流稿外侧向量的同一反演估计得到。下面给出靠近圆心时的一项细节。
+
+\newpage
+对圆内的非负源 $f$ 及其反演 $f^*$，分成靠近圆心的部分和
+圆周附近部分。圆周附近的合并源在紧环带上有界。
+圆心附近及其反演分居相隔固定比例的内外，应用流稿缓冲比较，
+再反演，得到 $Z(f+f^*)<\infty$。可先挖去中心小孔并扩大外框，
+所有非负项单调取极限。用放大常数后的源即可兼顾多项式和所有
+Taylor 截断。薄层误差逐项由矩核的局部可积性及反演消失。
+由临界多项式的稠密性，得所述结论。
+
+\subsection{两截面与缩小支撑}
+由引理 \ref{op}，固定 $\delta\ge cR$，传递在径向空间上连续。
+取可用族 $v$，对每个充分小 $s$ 用该连续映射作用于 $v(s)$。
+结果与 $s$ 无关，因为对更小盘的普通插入等式先成立，再由
+传递的有界性延伸。于是有相容的
+$T_\delta=e^{-\delta H}Y e^{-\delta H}$，此处右边先是记号。
+取 $s=\min(R_0/2,\delta/(2c))$ 得
+$\|T_\delta\|\le C(1+\delta^{-N})$。
+在紧能量块上去掉两侧传播得到与 $\delta$ 无关的型。
+按 $1+H$ 的二进块分解，并取
+$\delta=2^{-1-\max(i,j)}$，即得
+\begin{equation}\label{power}
+        (1+H)^{-L}Y(1+H)^{-L}\quad\text{有界}\qquad(L>N+1).
+\end{equation}
+平移导数可在两侧乘能量、动量，故有同样的结论。
+
+\subsection{统一的局部逼近}
+为使分离构形中的定义也能随截面旋转，说明如何选同一族逼近。
+固定量纲上界 $N$，以流稿第 14--15 节的图消去法，在任意固定
+小半径 $R$ 下取 $s_j=2^{-j}R$，以固定有限组临界低投影成基的
+平滑多项式在 $s_j$ 上拟合 $s_j^N v(s_j)$。
+
+\newpage
+确切地，取整数 $m$ 大于 $N$ 加任意给定的误差指数。
+按流稿从大圆往内递推高空间到低空间的图，使每个图沿实际传递
+落在前一个图中。取 $R$ 充分小，每步高坐标压缩率小于 $2^{-m}$。
+拟合时投影到沿图的低空间，因缩放后场强趋零，
+所选方阵有一致有界的逆。故有局部多项式 $A_j$，使
+\[
+ \|u_R(A_j)-v(R)\|\le C R^{-N}2^{-j(m-N)},\qquad
+        \|A_j\|_{L^p}\le C_p R^{-N}2^{jN}
+\]
+对任意固定有限 $p$ 成立。旋转时可同转全部逼近，
+需要时再取自旋投影。固定有限个分离点，取 $R$ 小于其间距的固定小倍。
+在反射正配对或普通期望中逐个改换逼近级，用流稿第 14 节的
+外泛函估计于一处，其余处用矩界，取 $m$ 大于所有损失之和。
+由此在分离紧集一致收敛，所得值与选择无关。
+也可由下一节的乘积算子估计直接得到。各分离矩因而保留
+欧氏协变性。这里可随分离紧集选拟合尺度，因为相容族在任一更小半径
+仍给出相同的传递及配对。
+
+\section{多个点及围道}
+若一个条带内有 $n$ 个小圆，每一圆按引理 \ref{op} 的固定比例
+扩大后仍互不相交且严格在条带中，则
+\begin{equation}\label{many}
+    \left\|\cT\left(\prod_i A^{(i)}\right)\right\|
+                      \le C_h^n\prod_i\|u_{R_i}(A^{(i)})\| .
+\end{equation}
+对普通多项式，在各扩大方框边界同时条件化，内部条件独立，
+故式 \eqref{cond} 的上界直接相乘。再对外侧两行重复
+引理 \ref{op} 的最后一步。逐变量连续延伸即得一般情形。
+在此估计中无需比较高阶逼近者的随机变量绝对矩。
+
+\newpage
+\subsection{单端局部作用}
+对正手征荷，使用流稿的闭形式
+$J_h\dd z-\pi h K_h\dd\bar z$ 与相应常数，在点外积分。
+$J_h,K_h$ 本身是可用族，见流稿同心演化。作任何固定有限次替换时，
+由内向外选互相分开的同心圆，暂不允许圈穿过另一圈。
+用式 \eqref{many}，内态的逼近在分离紧集上对传递算子范数一致收敛。
+故插入和积分可先用局部多项式进行，再逐处取极限。
+在条带内变形围道，只须在普通分离外测试下验证。
+以局部多项式逼近内点和其余圈后由闭性成立，再取极限。
+因而同一条带中可将所有半径选为离截面余量 $\delta$ 的不同固定小倍。
+在式 \eqref{many} 中取各小圆半径为更小的固定倍数。
+所得界至多 $C\delta^{-N'}$，圈长因子也计入。
+由条带相容性和二进块论证，这些点替换都满足式 \eqref{power}。
+
+\subsection{与荷的对应}
+在正侧留足余量的真空列上，外圈给真实的物理荷。
+事实上，逼近内点与内圈时，原向量及再放一次固定外圈后的向量
+按式 \eqref{many} 同时收敛。普通分离多项式的命题由流稿
+及 \texttt{bbb\_fibers} 第 2 节的围道规则给出，因而可应用闭图。
+需要多个分离因子时，外圈分开为各点之和。
+在全平面期望上，和为零的 Ward 公式同样由分离多项式传回。
+这也说明平移导数可在局部替换后再取，围道移过的微小环带
+由闭性消去。取实际谱隙时，将所用的有序词转到真空一侧，
+只在前稿已有联合谱的能带内作交换多项式代入。
+对时间反射的伴随词要倒序；物理壳上的实荷给出相应的伴随作用。
+
+\newpage
+\section{选定壳方向}
+固定 $R_0$ 和 $\delta>cR_0$。在 $\cH$ 上引理 \ref{op}
+给出连续映射 $v\mapsto \cT_\delta(v)\Omega$。若某个快度紧段上
+质量 $M$ 的内部方向 $e$ 与全部定自旋可用族在该壳的系数正交，
+则按引理 \ref{dense}，它也与该盘内普通多项式的壳分量正交。
+这里的定自旋系数已提出
+$e^{-\delta M\cosh\alpha}$。下面说明取系数和张成的具体含义。
+
+\subsection{单点的旋转}
+对分离插入在紧快度窗取投影，平移产生
+$e^{-t M\cosh\alpha+\ii u M\sinh\alpha}$。同转中心和局部构形，
+转动生成元在此指数上给 $-\ii\partial_\alpha$。
+由外腿稿第 2 节的转动微分法，定自旋插入的系数
+是 $e^{n\alpha}v_n$，其中 $n$ 是按转动方向带号的整数自旋。
+具体地，可先和一个反射侧的标量盘配对，用共同平移的
+Laplace 及 Fourier 唯一性传到质量分解，快度导数作为分布导数。
+反射侧的标量盘可在有限重壳上取系数张成组，
+这里用 \texttt{acf} 第 2 节、\texttt{vir8} 末节使用的普通盘张成性。
+也可用割面稿的实体 boost 在重建中给出的同一微分式。
+在壳上乘相反的光锥动量 $|n|$ 次，用平移导数实现并除 $M^{|n|}$，
+就给出自旋零、系数 $v_n$ 的插入。故只需这些常向量张成。
+
+\subsection{壳上的稠密性}
+让 $R_0$ 任意增大也成立。引理 \ref{dense} 的证明对每个固定
+有限 $R_0$ 不变，开头只在充分小的尺度用小扰动。
+式 \eqref{operator} 对 $R_0>1$ 也成立，常数可依赖 $R_0$，
+因为配分函数仍在固定紧支上。
+因此任意有限盘的普通多项式都可用上述正交性检验。
+
+\newpage
+取任一有界支撑的正时间普通多项式，整体移至足够远的正时间，
+即可装入相应条带，且其中心位移只给处处非零的乘子。
+由任意快度紧窗及物理空间的稠密性，$e$ 必为零。
+由有限重，选取向量只需有限线性组合。
+对于上段的普通标量盘张成性，如只使用已知的 $G$ 壳，
+直接取 \texttt{vir8} 的各方向盘即可。
+一般有限重壳也可如下取普通列。任取固定盘中的普通多项式，
+在中心作旋转 Fourier 分解，各定自旋列取相反的平移导数后
+有标量系数。这里旋转微分与快度分解采用前稿普通局部列的协变约定；
+按旋转参数的连续性，Fejér 和在留有余量的物理范数中收敛。
+由所有普通列的稠密性即得张成。这一步也可直接对上一节
+定自旋逼近列应用，再在快度紧窗上取极限。
+这证明定理 \ref{pt}。\hfill$\square$
+
+\section{一外态的因果分解}
+说明此结果如何用在第二壳作外态的情形。
+设第一点 $Y$ 如上，第二点为磁化 $X$，均可带平移导数和局部荷词。
+外态为 $B$ 的紧快度波包。在两种时间次序中，插入间距
+$\epsilon+\ii t$，$\epsilon>0$。式 \eqref{power} 及从真空出发的
+同一权重界给 $C(1+\epsilon^{-1})^L$ 型估计，取 $0<\epsilon\le1$。
+确实，真空向量和外波包之间仅有一条中间谱，
+两侧权重在该谱上由 $e^{-\epsilon H}$ 吸收。
+对实时间测试，能量变量的迅速衰减也可直接吸收两个权重。
+于是极限为温和分布，快度取局部 $L^2$ 值。
+在初始欧氏排序里取共同中心后，转动微分式同前节，
+到边界后变为实 boost 协变，定自旋只多一个光滑因子。
+逆 boost 后即可用积分为一的快度测试取出静止分布。
+
+\newpage
+\subsection{类空区}
+在 $|t|<|u|$ 的类空紧块，两种边界相等。
+对可用族直接采用外腿稿第 2 节的四盘核论证。
+取共同时间有正余量，在相对复时间平面上取稍大的矩形，
+保持 $|\im\tau|<|u|-\epsilon_0$，$|\re\tau|$ 充分小。
+用第 4 节的局部多项式逼近，级 $j$ 的截断高度取
+$C2^{(N+1)j}$，任意高阶矩使截断在实构形物理范数中的
+误差任意次幂小。倾斜反射核在稍大矩形上给 $C2^{C'j}$ 界，
+其中 $C'$ 与拟合阶数无关。实线段上的相邻差由第 4 节
+任意阶小。两常数定理给稍小紧集上的一致收敛。
+在有界外能量窗去掉共同传播，由唯一性识别两种排序。
+对带圈的词，在固定紧块先取所有半径充分小，
+使不同组间的严格类空余量仍有一半。
+将圈用同一组内的普通多项式逼近，倾斜核证明仍适用：
+具体地，先保留各圈，组内每一点作上述有界逼近，
+把一组视为一个固定小盘，倾斜正余量大于整盘直径。
+实线段上的误差由式 \eqref{many} 或分离点矩估计控制。
+再在各圈积分。与两排序比较时先在实欧氏间距大于两组半径和的
+小开段比较，再解析延拓，故不需要组内的实时间有序性。
+
+\subsection{应用范围}
+两种排序之差因而有因果支撑。若在真空端分别有质量间隙 $i,j$，
+Fourier 支撑满足
+\[
+             \lambda\ge\sqrt{i^2+p^2}\quad\text{或}\quad
+             \lambda\le B-\sqrt{j^2+p^2}.
+\]
+故外腿稿第 3 节的波动方程表示可用，接触项仍按固定线性分解处理。
+实际将第六点的真空系数选为 $v_G$ 时，再施 \texttt{vir8} 的
+配平多项式，便能在 $2B$ 以下只保留该方向。
+这给出交换外腿所需的点插入，未由该交换直接排除割面极点。
+\end{document}
+

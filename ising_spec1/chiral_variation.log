@@ -1,0 +1,6 @@
+Level 14: 16 independent trial directions. Both forms strictly positive.
+H - 4.8365 G signs [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 1, 1] mass below 5.34
+H - 12.675 G signs [-1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1] mass below 8.645
+Ritz 1 squared overlap within 0.94407251213531 0.9440933936255527
+Ritz 2 squared overlap within 0.03846629309566293 0.03846906246152484
+All rational inertia and overlap checks passed.

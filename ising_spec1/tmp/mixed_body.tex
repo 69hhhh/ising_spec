@@ -1,0 +1,220 @@
+{\color{teal}\small\bfseries 第二质量比研究补稿 \quad / \quad 供独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{navy}两种三点留数的共同解析函数}\par
+\vspace{4pt}{\large 固定不同质量的两条腿，分离一个已知零点}\par
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}
+\section{同一积分中的两个取值}
+沿用 \cite{H} 中的工作假设和记号
+\[
+ A=m_1,\quad B=m_2,\quad 1.559<u=B/A<1.625 .
+\]
+$X$ 是同一中心化磁化场的径向平滑，$G$ 是三点配对。对接近 $2A$ 的 $b<2A$，取
+\[
+ P(l)=\prod_{m\in\supp\rho,\ m<b}(l-m^2),\qquad
+ W=\prod_{j=1}^3P(\Delta_j)G .
+\]
+区别于 \cite{H} 第 9 节，固定一个 $A$ 和一个 $B$。引入复数 $x$，令
+\begin{align}
+ k_1&=A(1,0),\quad k_2=A(-x,\sqrt{u^2-x^2}),\quad k_3=-k_1-k_2,\label{moment}\\
+ s&=k_3^2=A^2(1+u^2-2x),\qquad x_*=(1+u^2)/2.\notag
+\end{align}
+设 $\mathcal E$ 为中心 $g=1.04$、水平和垂直半轴分别为
+$a=.82125$、$b_0=.61875$ 的闭椭圆，包含内部。焦点为 $.50,1.58$。
+\begin{thm}\label{mixed}
+在前稿的输入下，可取 $b$ 使
+\[
+ N(x)=\int_{\R^4} e^{k_1\cdot z_1+k_2\cdot z_2} W(z_1,z_2,0)\dd^2 z_1\dd^2z_2
+\]
+在 $\mathcal E$ 的开邻域绝对收敛并给出单值全纯函数。且
+\[
+ \begin{split}
+ N(x_*)&=0,\\
+ N(u^2/2)&=P'(A^2)^2P'(B^2)\mathcal R_{AAB},\\
+ N(1/2)&=P'(A^2)P'(B^2)^2\mathcal R_{BBA}.
+ \end{split}
+\]
+\end{thm}
+两目标点都在焦点之间或端点上。已知零点在右焦点以外，来自应力张量守恒，
+与两个目标处所需的非零性相容。第 \ref{cheb} 节给出一组共同的积分系数。
+
+\newpage
+\section{非等长底边动量的条带比较}
+取 $z_2,z_3$ 为基边端点，记基边长 $d$，$z_1$ 相对中点的坐标为 $(t,h)$，$h\ge0$，
+三点直径为 $D$。按 \cite{S} 第 3、4 节，
+\[
+ U=\mathbb E\max(d,d/2+|t+hY|),\qquad
+ Y\text{ 的密度为 }1/(2\cosh(\pi y/2)).
+\]
+写 $l=\Re x$，$c=|\Re\sqrt{u^2-x^2}|$。设 $v\in[0,1]$ 为基边方向在第一坐标上的
+投影的绝对值，$k=\sqrt{1-v^2}$。则
+\begin{equation}\label{exponent}
+ A^{-1}\sum_j\Re k_j\cdot z_j
+ \le (ck+|l-1/2|v)d+v|t|+kh .
+\end{equation}
+事实上 $\Re k_1/A=(1,0)$，而 $(\Re k_2-\Re k_3)/(2A)$
+的两坐标模分别是 $|l-1/2|,c$。这给出上式的三项。
+
+令 $D_0=\max(ck+|l-1/2|v-1,0)$，$\alpha_\pm=v/2\pm D_0$。记
+\[
+ J(q)=\int_{|r(q)|}^\infty\frac{y\dd y}{\cosh(\pi y/2)},\quad
+ r(q)=\frac2\pi\operatorname{arsinh}\tan(\pi q/2).
+\]
+若 $|\alpha_\pm|<1$，由 \cite{S} 第 4 节的支撑线不等式，
+\[
+ 2U\ge (1+D_0)d+v|t|+\big(J(\alpha_+)+J(\alpha_-)\big)h .
+\]
+下一页验证在整个椭圆内
+\begin{align}
+ |\alpha_\pm|&<.867,\qquad J(\alpha_+)+J(\alpha_-)>k+.037,\label{margin}\\
+ c^2+(|l-1/2|+1/2)^2&<1.9^2 .\label{mass}
+\end{align}
+因此 $h>0$ 时 \eqref{exponent} 的右端严格小于 $2U$。
+在 $h=0$ 时，$|t|\le D-d/2$，\eqref{mass} 及 $d\le D$ 给出
+右端不超过 $1.9D$。当 $d\to0$ 时，$\sqrt{t^2+h^2}\le D$，
+右端至多 $D+O(d)$。
+
+\newpage
+\section{椭圆上界及复根}
+写 $x=l+\ii y$。则
+\[
+ c^2=\frac{\sqrt{(u^2-l^2+y^2)^2+4l^2 y^2}+u^2-l^2+y^2}{2}.
+\]
+此量关于 $u^2,y^2$ 不减，关于 $l^2$ 不增。
+最后一点可对 $l^2$ 求导，再用
+$(u^2-l^2+y^2)^2+4l^2 y^2=(l^2+y^2-u^2)^2+4u^2y^2$。
+根为零时按连续性处理。
+
+\subsection{有限区间复核}
+取 $i=-400,\ldots,399$，令 $l$ 的区间为
+$[g+ia/400,g+(i+1)a/400]$，在左端以 $u=1.625$ 和
+$y^2=b_0^2(1-\min(i^2,(i+1)^2)/400^2)$ 计算 $c$ 上界。
+$|l-1/2|$ 在两端取较大值。另以
+$v=2r/(1+r^2)$，$k=(1-r^2)/(1+r^2)$ 参数化，
+$r\in[0,1]$ 每 $1/400$ 一格，分别取 $v,k$ 的上界 $V,K$。
+代入 $D_0$ 得到上界 $D_+$。
+因 $J$ 为偶凹函数，$J(s+t)+J(s-t)$ 对 $s,t\ge0$ 均不增，
+故可在 $s=D_+$、$t=V/2$ 计算下界。
+把两个自变量的绝对值分别上取至 $1/2000$ 网格的严格上界 $q$，
+记 $p=\pi/2$，$z=\operatorname{arsinh}\tan(pq)$。由
+$1/\cosh w\ge 2(e^{-w}-e^{-3w})$，
+\[
+ J(q)\ge 2\left((1+z)e^{-z}-(1+3z)e^{-3z}/9\right)/p^2 .
+\]
+\texttt{mixed\_ellipse.py} 的有理数和 Arb 复算给出 \eqref{margin}、\eqref{mass}。
+
+\subsection{由严格余量得到全纯性}
+在 $D=1$ 上，靠近 $d=0$ 或 $h=0$ 时用直径界，其余用条带界，均有统一余量。
+由 \cite{R} 第 7 节、\cite{S} 第 3 节，选 $b<2A$ 充分接近 $2A$，则
+$e^{\sum k_j\cdot z_j}W$ 有一致的可积指数上界，在整族动量附近仍然成立。
+关于平方根变量的符号，反射所有 $z_j$ 的第二坐标使其反号而积分不变。
+因此在 $x=u$ 处的局部全纯展开也只含根的偶次幂，给出跨过分支点的单值延拓。
+两个留数公式由 \cite{R,S} 的变换除以 $\prod_j P(k_j^2)$ 立即得到。
+
+\newpage
+\section{零质量平方处的消失}
+这里只需沿 \eqref{moment} 在 $x=x_*$ 附近考察。
+这时 $1.7<x_*<1.821$，$k_3^2=0$ 且 $k_3\ne0$。
+两条开方分支中选一条使 $k_{3,1}+\ii k_{3,2}=0$。
+三条实部共线，$\sum_j\Re k_j\cdot z_j\le A x_*D<1.821AD$。
+可再要求 $b>1.9A$。只须直径衰减即可在此处使用应力张量。
+
+令 $\mathcal T$ 为与 $X$ 同核平滑的 $T_h$。记 $G_T$ 为第三处换为
+$\mathcal T$ 的配对，乘两个光滑截断，分别在 $|z_j-z_3|\le1$ 时为零，
+在 $|z_j-z_3|\ge2$ 时为一，$j=1,2$。保留 $X_1,X_2$ 彼此相撞的配对。
+按 \cite{C} 第 18 节，$T_h$ 只见磁化谱，
+$\bar\partial T_h=\kappa\partial\sigma_h$ 对分离插入成立，$\kappa=15\pi h_{\rm mag}/16$，
+$h_{\rm mag}$ 表示恒磁场。因此
+\[
+ E=\bar\partial_3G_T-\kappa\partial_3G
+\]
+支撑在 $|z_3-z_1|\le2$ 或 $|z_3-z_2|\le2$。取平移不变的光滑分解
+$E=E_1+E_2$，$E_j$ 支撑在 $|z_3-z_j|\le3$。
+例如以第一距离在 $2$ 以内为一、$3$ 以上为零的权乘 $E$ 作 $E_1$，余下为 $E_2$。
+
+记 $P_i=P(\Delta_i)$。对 $j=1,2$ 令 $i$ 为另一个下标。关键是
+\[
+ P_iP_3E_j,\qquad P_1P_2P_3G_T
+\]
+及所需的有限阶中心导数均满足 $C_\lambda e^{-\lambda D}$，$\lambda<b$。
+第一项在 $D$ 大时，远点 $i$ 总受完整的 $P_i$，另一端的两个插入相距有界。
+普通磁化场的积有一致矩界。含 $\mathcal T$ 的积只在与另一测试分离时使用，
+由 \cite{C} 第 15 节同心挖孔的相邻逼近差估计，反射范数一致有界。
+求导只作用于光滑测试或截断，不改变该论证。
+
+
+\newpage
+\subsection{应力张量在中间时的界}
+对第二项，截断过渡区仍用远点。在三个支撑都分离处，若 $\mathcal T$ 在中间，
+不能直接用任意阶随机变量矩。可按 \cite{S} 第 2 节同时作有界逼近：
+把 $P_3\mathcal T$ 换为层数 $j=\lceil\delta_0D\rceil$ 的局部多项式，
+自旋二给固定 $L^p$ 范数至多 $C_p2^{2j}$。
+留固定截面余量时物理范数误差至多 $C2^{-(K-4)j/2}$，
+对另两个分离磁化测试的配对误差至多 $C2^{-(K-2)j}$。
+这是 \cite{C} 第 15 节对 $T$ 的逼近，中心导数作用在测试上。
+先定任意小 $\delta>0$，取 $2\delta_0\log2<\delta/2$，再取 $K$ 充分大。
+将三个局部插入截到模 $e^{\delta D}$，由足够高阶矩，
+配对及各端点能量 $<b$ 的泄漏均可压到 $O(e^{-3bD})$。
+两端的物理范数仍一致有界。
+
+以最远点连线作时间，若相邻两段均大于 $2$，应用两段传播，中间插入代价
+$e^{\delta D}$；任一段小于等于 $2$ 时，先合并该段，代价至多
+$e^{2\delta D}$，另一段仍有 $D-O(1)$。令 $\delta$ 充分小即得所需界。
+若两个 $X$ 的支撑相交，按前页的远点论证即可。
+至此所有变换在所需邻域绝对收敛。
+
+\subsection{保留靠近碰撞的壳因子}
+由于 $P_iP_3E_j$ 已有直径衰减，可以分部积分得
+\[
+ \widehat{P_1P_2P_3E}
+ =P(k_1^2)\widehat{P_2P_3E_1}+P(k_2^2)\widehat{P_1P_3E_2}.
+\]
+两项在 \eqref{moment} 上均消失。另一方面把 $\partial_3,\bar\partial_3$
+转到指数，即有
+\[
+ (k_{3,1}+\ii k_{3,2})\widehat{P_1P_2P_3G_T}
+ =\kappa(k_{3,1}-\ii k_{3,2})N(x).
+\]
+在选定的 $x_*$ 分支上，左端为零，右端系数非零，故 $N(x_*)=0$。
+这完成定理 \ref{mixed} 的证明。
+
+\newpage
+\section{一组共同系数和余项}\label{cheb}
+令 $L(x)=N(x)/(x-x_*)$，在已知零点取可去延拓。定义
+\[
+ d_j=\frac{2-\mathbf1_{\{j=0\}}}{\pi}\int_0^\pi
+ L(g+f\cos\theta)\cos(j\theta)\dd\theta,\qquad f=.54 .
+\]
+这只涉及一族绝对收敛的磁化三点积分，且积分段与 $x_*$ 分离。
+记 $\rho_0=8/3$，则 $a=f(\rho_0+\rho_0^{-1})/2$，
+$b_0=f(\rho_0-\rho_0^{-1})/2$。设
+\[
+ M=\max_{x\in\partial\mathcal E}|L(x)|,\qquad
+ y_A=(u^2/2-g)/f,\quad y_B=-1 .
+\]
+由 $x_*>g+f$，椭圆边界到 $x_*$ 的距离至少为
+$g+a-x_*>.04$。事实上距离平方是 $\cos\theta$ 的二次多项式，
+极小点在 $1$ 右侧。因此 $M$ 可用边界上 $N$ 的积分绝对值上界乘 $25$ 控制。
+写 $S_n(y)=\sum_{j=0}^n d_j T_j(y)$，其中 $T_j$ 是第一类 Chebyshev 多项式。
+以 $x=g+f(z+z^{-1})/2$ 展开 Laurent 级数，
+正负 $j$ 次系数同时等于 $d_j/2$（$j>0$），故 $|d_j|\le 2M(3/8)^j$。于是
+\[
+ \sup_{-1\le y\le1}|L(g+fy)-S_n(y)|
+ \le \frac{16M}{5}(3/8)^{n+1}.
+\]
+由定理 \ref{mixed} 和 \cite{H} 定理 1，得到充分条件
+\[
+ \boxed{\quad\min\{|S_n(y_A)|,|S_n(-1)|\}>
+ \frac{16M}{5}(3/8)^{n+1}
+ \quad\Longrightarrow\quad
+ u=2\cos(\pi/5)=\frac{1+\sqrt5}{2} .\quad}
+\]
+反过来，若两留数非零，则对充分大的 $n$ 该不等式成立。
+衰减因子 $3/8$ 只反映解析域大小。尚未求得可用的 $M$ 数值上界或这两项有限和的正下界。
+特别地，已知的 $x_*$ 零点并不排斥其他零点。
+
+\begin{thebibliography}{9}\small
+\bibitem{H} 本目录 \texttt{second\_shell.tex}，第 1、8、9 节及其工作假设。
+\bibitem{S} 本目录 \texttt{bba\_strip.tex}，第 2 至 4 节。
+\bibitem{R} 本目录 \texttt{mass\_ratio.tex}，第 7 节。
+\bibitem{C} 相邻目录 \texttt{ising\_spec/ising\_currents.tex}，第 15、18 节。
+\end{thebibliography}
+\end{document}

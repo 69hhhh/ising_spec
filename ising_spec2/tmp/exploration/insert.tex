@@ -1,0 +1,46 @@
+\section{留数的符号和第四个极点的检验}\label{interpolate}
+记 $M_1=A,M_2=B,M_3=C,M_4=D$，
+$L_j=A^{-2}\operatorname{Res}_{s=M_j^2}\LL(s)$，可去点的留数为零。
+以下第一列假设只有前述研究稿输入，第二列另假设 $D^2$ 无极点。各项均为开区间。
+\[
+\begin{array}{c|cc}
+ &\text{允许全部四个极点}&\text{缺少第四个极点}\\\hline
+ -L_1&(.317,1.78)&(.327,.714)\\
+ L_2&(.848,8.58)&(1.098,2.839)\\
+ -L_3&(.035,6.49)&(.473,1.583)\\
+ L_4&(-.143,.626)&0
+\end{array}
+\]
+\subsection{两点插值}
+两列分别取 $n=4,3$。记 $s(x)=4T_+x/(1+x)^2$，取实值
+\[
+ H_n(x)=(-1)^n\sqrt{1-x^2}\, O(x)\prod_{j\le n} B_{M_j}(x)\,\frac{\LL(s(x))}{x},
+ \qquad -1<x<1 .
+\]
+它是 Hardy 单位球内同一个函数在各归一化求值核上的内积。从 \eqref{lower} 得
+$H_n(z_0)>a_n$，$a_n$ 为上式在 $z_0$ 以 $.144$ 换掉 $\LL(s_0)$ 所得的值。
+有 $a_4>.2036,\ a_3>.4828$。令 $\delta=|(x-z_0)/(1-xz_0)|$，
+两归一化求值核的内积为 $\sqrt{1-\delta^2}$。沿第一个核及其正交补分解，便有
+\begin{equation}\label{pick}
+ 1\ge H_n(x)\ge a_n\sqrt{1-\delta^2}-\delta\sqrt{1-a_n^2}.
+\end{equation}
+在 $x=z_{M_j}$ 用 $(s'(x)/A^2)=4d(1-x)/(1+x)^3$，极限给出
+\[
+ H_n(x)=(-1)^j L_j\,
+ \frac{O(x)\prod_{k\le n,\,k\ne j}|B_{M_k}(x)|}
+ {4d(1-x)(1+x)^{-3}x\sqrt{1-x^2}} .
+\]
+故表中符号来自其余 Blaschke 因子。以 \texttt{ab\_interpolate.py} 对 $O(x)$ 作双侧区间积分，
+上界可在权中省去误差率因子，得到表列界。
+
+\subsection{一次类空检验即可使用的充分条件}
+若 $D^2$ 无极点，分别取 $x=z(-kA^2)$ 代入 \eqref{pick}，得到
+\[
+\begin{array}{c|cccc}
+ k&4&6&9&12\\\hline
+ -\LL(-kA^2)\text{ 的严格下界}&.0424&.0318&.0221&.0164
+\end{array}
+\]
+例如，若可独立推出 $\LL(-9A^2)\ge-.0221$，即得 $\nu_D>0$。
+同样，$-L_3\ge1.583$ 也是充分条件。两条充分条件本身均未得到证明。
+

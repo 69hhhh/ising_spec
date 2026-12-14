@@ -1,0 +1,281 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用前稿分析输入，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}混合散射在整条实轴上的识别}\par
+\vspace{4pt}{\large 用反向转移的开隙控制散射波包上的任意固定次荷}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\HHp}{H_{\rm ph}}
+\newcommand{\dmu}{\dd\mu}
+\section{从局部到全部实快度}
+置 $A=1,\ \gamma=\pi/30,\ B=2\cos(6\gamma)$。
+令 $P_\theta=(\cosh\theta,\sinh\theta)$，$X$ 为中心化磁化场，
+$S$ 为 \texttt{aa\_fusion.tex} 的亚纯振幅。令
+\[
+   S_{AB}(w)=S(w+6\ii\gamma)S(w-6\ii\gamma).
+\]
+\begin{thm}\label{main}
+在第 2 节所列研究输入下，任意实快度 $\alpha>\theta$ 的波包上，
+$A,B$ 的入、出等距满足
+\[
+       I_{\rm in}=I_{\rm out} S_{AB}(\alpha-\theta).
+\]
+令 $F(w)=\ell_{AB}(1+B^2+2B\cosh w)$，归一化见
+\texttt{visible6.tex}。则对几乎处处的实 $t>0$，
+\[
+           \boxed{F(t+\ii0)=S_{AB}(t)F(-t+\ii0).}
+\]
+\end{thm}
+第一式按乘子理解。另一种速度次序用空间反射。
+这里的强结论是两种入、出像之间的等式，包括任意高的有限入射能量。
+证明中仅在建立带内公式时采用前稿的低谱分类。
+不对高能谱的通道数或渐近完备性作假设。
+
+\newpage
+\section{带内已有的恒等式}
+使用下列各稿及所引输入。
+\begin{enumerate}
+\item \texttt{aa\_causal.tex}（因果稿）和 \texttt{ab\_no\_pole.tex}
+（选角稿）第 2--5 节，特别是一个内场作任意固定次数的第七阶荷替换。
+\item \texttt{aa\_scat.tex}（散射稿）、\texttt{ad\_edge.tex}
+第 6 节、相邻目录的 \texttt{golden.tex} 第 3--4 节，使用
+波包估计、荷可加性和单壳边界。
+\item \texttt{ab\_fusion.tex}（混合稿）及 \texttt{aa\_divisor.tex}
+（极点稿），使用小实段识别、两个中心及散射分母的消去。
+\end{enumerate}
+令 $Q$ 为闭对称的第七阶守恒荷，除以第一静止值。
+记 $q=2\cos(42\gamma)$，则在 $B$ 壳上 $Q=q e^{-7\theta}$。
+静止外态用极点稿第 2 节的式 (2.1)，只取 $l=7$。
+将其中多项式记为 $V(k,Z)$，$k=(\lambda,p)$，
+$Z$ 在正排序中代表 $Q-q$。$V_*(w)=V(P_w,e^{-7w})$ 不恒零。
+按该节得到亚纯的双壳系数
+\[
+   \TT_V(P_w)=-4\ii f_A^2 B\sinh w\ V_*(w)(S_{AB}(w)-1)
+                  \qquad(0<\im w<\pi).
+\]
+这里 $f_A>0$，快度测度为 $\dd\mu(\alpha)=\dd\alpha/(2\pi)$。
+上式来自开带中的亚纯唯一性，物理边界当时只在小实段计算过。
+$S_{AB}$ 在实轴无奇点且模一。确实，实性、幺正性给
+$S(w-6\ii\gamma)=1/\overline{S(w+6\ii\gamma)}$（$w$ 实），
+商在孤立例外点两边模一，故为非零可去值。
+
+\newpage
+\subsection{两个边界方向}
+对 $0<u_1\le u\le u_2<\infty$，先避开极点稿的
+$(U_+U_-)^{14}G_7$ 和 $V_*$ 在壳上的离散零点。
+极点稿第 2 节的中心 $\lambda_0=\pm1/20$ 在 $w=u+\ii h$ 处，
+核的虚部为零时沿径向取值 $\tau=1$ 的实部下界为
+\[
+                 (1\pm\cos h/\cosh u)/10 .
+\]
+即使 $h=0$ 仍一致严格正。实边可能为零的核，其参数
+$v>\lambda_0\tanh u$ 且有一致余量。于是壳切向复偏移及
+能量正虚偏移给同号的严格虚部导数。由选角稿第 5 节的边界论证，
+$k_\epsilon=(\cosh\alpha+\ii\epsilon,\sinh\alpha)$ 时有
+\begin{equation}\label{lip}
+ \lim_{\epsilon\downarrow0}(k_\epsilon^2-1)^2
+       \RR_\theta[V](k_\epsilon)
+      =\TT_V(P_{\alpha-\theta+\ii0}) .
+\end{equation}
+这里 $u=\alpha-\theta$，$V$ 在外态静止系中计算。
+$\RR_\theta$ 对应外快度 $\theta$ 的对角，含选角稿第 3 节共同的 $k^2$。
+式 \eqref{lip} 先在 $\alpha$ 上取分布边界，并可对外参数测试。
+
+\par 详细地说，允许将每个外快度的推迟分解先用逆 boost 变到外态静止系，
+荷替换乘 $e^{7\theta}$。
+两种间隙在低谱及真空减项上仍成立。
+在小实段的识别和带内延拓可对每一 $\theta$ 做，
+所得亚纯函数相同，因小实段的散射乘子只依赖快度差。
+外快度光滑性和因果核估计在紧段一致。
+式 \eqref{lip} 中的能量偏移经逆 boost 为未来类时，
+因此上述同号条件不变。这一推理只在低能消去式上需要荷的显式协变乘子。
+
+\newpage
+\section{紧转移作用在第二壳上}
+在 $\alpha>\theta$ 内取一个小紧矩形。选散射稿的平滑函数 $h$，
+使 $\widehat h$ 支撑在相应第一壳的充分小邻域，壳附近为一。
+缩小矩形与邻域，要求对全部外快度及 $k\in\supp\widehat h$ 有
+\begin{equation}\label{reverse}
+ k^2>1/2,\quad k^0>0,\qquad B P_\theta-k
+                 \ \text{不属于物理能量动量谱}.
+\end{equation}
+确实，壳上差不为零，平方至多 $(B-1)^2<1$。
+在大快度差处其平方可为负，结论相同。
+令 $e(p)=\sqrt{1+p^2}$，取
+\[
+ C_r(g)=f_A^{-1}\int G_r(x)X_h(r,x)\dd x,\qquad
+ G_r(x)=\int g(\operatorname{arsinh}p)e^{-\ii r e(p)+\ii px}\frac{\dd p}{2\pi}.
+\]
+写 $L_a(\theta)=e^{-\ii a B\sinh\theta}L(\theta)$，
+$\Psi_r(a)=C_r(g)|B,L_a\rangle$。
+\begin{lem}\label{bound}
+对每一整数 $n\ge0$，$\Psi_r(a)$ 在 $Q^n$ 的定义域内，且
+\[
+               \|Q^n\Psi_r(a)\|\le K_n\|g\|_2\|L\|_2 .
+\]
+常数在所选矩形上不依赖 $r,a$、波包形状及进一步的支撑细分。
+\end{lem}
+\begin{proof}
+选角稿第 3 节从 $T_h$ 作 $j$ 次第七阶替换，最后施同一二阶微分，
+所得局部插入记为 $D_j$。在正排序的实际转移 $k$、外快度 $\theta$ 上，
+它给
+\[
+                   k^2 (Q-q e^{-7\theta})^j X .
+\]
+对 $j=0$ 也有 $k^2$。只在实频率使用此式。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{bound} 的证明续。}
+这条向量公式在任意紧中间能量窗成立。
+选角稿第 3 节中把荷从整个向量移到内外两盘，只用有阻尼的围道求和、
+外端荷像的收敛和紧谱投影下的闭图。
+低谱分类只用于随后将荷写成有限分支的数值。
+具体地，保留外动量的光滑测试，先取正实时间阻尼，
+以整个向量及下一次替换向量的范数极限取闭图。
+投影到所需紧能量窗，去掉阻尼是有界谱乘法并保持荷的图。
+对实际转移测试再用外动量与中间能量动量上的有限和逼近，
+即在稍大的紧盒上作光滑 Fourier 展开。
+各列由选角稿的正阻尼向量估计只付固定测试半范数。
+依次使用相同的图极限，得到前页公式至任意给定 $j$。
+这里无须假定 $Q$ 在这个窗上有界。
+$\widehat h/k^2$ 在支撑上光滑，故可在取上述转移后除掉共同的 $k^2$。
+
+\par 现在计算 $\langle\Psi_r(a),Q^{2n}\Psi_r(a)\rangle$。
+把 $Q^{2n}$ 按 $Q-q e^{-7\theta}$ 展开，
+得到有限个配对。每一项左内场用 $X_h^*$，右内场用
+$(D_j)_{\tilde h}$，$\widehat{\tilde h}=\widehat h/k^2$，
+右外波包多乘相应的有界光滑系数 $b_j(\theta)$。
+这里仅仅把整个荷幂写在一边，故只需一个内场允许荷替换。
+在每一项，交换两个内场后的反向排序为零。
+这是第二壳向量先受 $X_h^*$ 的转移，
+式 \eqref{reverse} 已排除所有支撑，包括真空。
+因此原配对可用两个平滑场的交换子计算。
+\par 在使用这个说法时，全部配对由选角稿的两种排序分布定义。
+先在两插入的共同平移和相对平移上作测试，
+共同平移按两个外动量差给相位，反向排序的中间谱支撑仍是上述差。
+未减项的真空因子也计入这个论证。
+
+\newpage
+对两个内场的平移中心 $(r,x),(r,y)$，
+交换子在两外波包间的配对至多为
+\[
+      C_N(1+|x-y|)^{-N}\|L\|_2\|b_jL\|_2 .
+\]
+确实，按因果稿第 2--4 节与选角稿第 3 节，
+减项后的交换子为外快度紧矩形上光滑依赖外参数的温和分布，
+相对坐标的支撑在双因果锥。共同平移只付模一相位。
+两个 Schwartz 核卷积后的相对测试，以 $(0,x-y)$ 为中心，
+每个固定 Schwartz 半范数（平移回中心后）在外参数紧集一致有界。
+当 $|x-y|\ge1$，乘一个在双锥上等于一、在该中心附近半径
+$|x-y|/3$ 内为零的光滑截断，全部所需半范数按任意幂衰减。
+对剩下的光滑外核用紧段上 $L^1$ 受 $L^2$ 控制。
+真空项是外态内积乘真空交换子，按同一支撑证明直接用 $L^2$ 配对。
+这一步不对波包求导，外相位 $a$ 没有代价。
+\par 最后用卷积不等式及
+$\int |G_r(x)|^2\dd x=\int |g(\alpha)|^2\cosh\alpha\,\dd\mu(\alpha)$。
+由对称性，刚才估计的量正是 $\|Q^n\Psi_r(a)\|^2$，引理得证。\hfill$\square$
+
+\section{有荷的长度极限}
+令 $I_\pm$ 为 $r\to\pm\infty$ 的波包等距。
+在给定矩形上，按边界稿第 6 节，
+\[
+   Q I_\pm u= I_\pm\big((e^{-7\alpha}+q e^{-7\theta})u\big).
+\]
+因为括号内的乘子保持支撑且有界，迭代可用于任意固定次幂。
+按平移等变性，$I_+^*I_-$ 是此速度次序上的一个收缩乘子 $S_0$，
+因总能量动量在这一开集上一一确定快度对。
+此时尚不知 $|S_0|=1$，也没有排除相反速度次序。
+
+\newpage
+\subsection{远离过渡区的替换}
+在散射稿第 3 节把第二波包改取第二壳，用隔离的第二壳产生算子，
+得该稿的任意幂衰减估计。
+具体地，$d_\pm$ 是支撑上 $\tanh\alpha-\tanh\theta$ 的最小、最大值
+（$d_-$ 为最小值）。只要
+\[
+   \min_{d_-\le d\le d_+}|rd-a|\ge\eta(|r|+|a|),
+\]
+$\partial_r\Psi_r(a)$ 就快于任意幂衰减。
+第二产生算子仍由普通 $X$ 的紧转移平滑给出，故类空截断及四点估计不变。
+在 $r=\pm T/2$ 的内、外两区，把 $\Psi$ 换为相应等距的误差
+记为 $\xi$。上述估计沿半线积分给 $\|\xi\|$ 的任意幂衰减。
+由引理 \ref{bound} 和两壳上的荷加法，
+\[
+      \|Q^j\xi\|^2\le\|\xi\|\,\|Q^{2j}\xi\|
+                     \le C_j\|\xi\|\,\|g\|_2\|L\|_2 .
+\]
+故即使左、右间插入固定荷多项式，仍可作同样的替换。
+
+\subsection{把双壳分子的乘子放进配对}
+按选角稿第 7 节，在实转移上将 $k^2 V$ 写成有限和
+\[
+              \sum_\ell b_\ell(\theta)\, D_\ell(\HHp,\PP)\,Q^{j_\ell}.
+\]
+这里 $\HHp,\PP$ 为真实中间态的能量、动量，
+$k$ 由减去右外动量及逆 boost 得到。
+$D_\ell$ 可含统一的光滑紧支截断，在所有所需转移和外动量对应的
+中间能量动量上等于一。因只用壳附近紧支平滑，这不改变配对。
+写 $M_\ell=D_\ell Q^{j_\ell}$。
+其在两粒子等距上的乘子记 $m_\ell$，有
+$\sum b_\ell m_\ell=V_*(\alpha-\theta)$。
+
+
+\newpage
+不计外乘子 $b_\ell$，对每项置
+\[
+ J_T^\ell(a)=
+     \langle\Psi_{T/2}(a), M_\ell\Psi_{-T/2}(a)\rangle
+            -\int |gL|^2m_\ell\dd\mu(\alpha)\dd\mu(\theta).
+\]
+第二项正是外态内积乘真空内对的贡献，第一腿的转移在真空上仅保留 $A$。
+按选角稿的对角化，在 $a$ 上积分后仅依赖于 $|g|^2,|L|^2$，
+分别线性。这里 $M_\ell$ 的解释可按引理 \ref{bound} 的证明，
+将所有荷留在右内场；还原外乘子的有限和后，减项核仍对外快度光滑。
+因此先取 $a$ 的 Schwartz 截断再恢复
+$2\pi\delta(B\sinh\theta-B\sinh\theta')$ 合法。
+
+\par 若 $|a|\le(d_-/2-\epsilon)T$，两端分别替换为一出一入，
+主项为 $\int |gL|^2m_\ell(S_0-1)\dd\mu\dd\mu$。
+若 $|a|\ge(d_+/2+\epsilon)T$，两端换成同一等距，
+主项为零，误差对 $T+|a|$ 快于任意幂衰减。
+过渡区由引理 \ref{bound} 给 $C\|g\|_2^2\|L\|_2^2$，
+常数对支撑细分一致。于是有
+\[
+  \lim_{T\to\infty}\frac1T\int_{\mathbb R}J_T^\ell(a)\dd a
+   =\int |gL|^2 m_\ell(\tanh\alpha-\tanh\theta)(S_0-1)\dd\mu(\alpha)\dd\mu(\theta).
+\]
+确实，误差上极限至多为常数乘
+$(d_+-d_-+2\epsilon)\|g\|_2^2\|L\|_2^2$，
+再将两轴各作光滑平方和细分，让速度宽度与 $\epsilon$ 趋于零。
+对外包极化后右侧可多乘 $b_\ell(\theta)$。
+至此用到的唯一高能控制是波包上的引理 \ref{bound}；
+没有将 $M_\ell$ 当作整个物理空间上的有界算子。
+
+\newpage
+\section{比较两个乘子}
+式 \eqref{lip} 左侧可按选角稿化成上述长度的 Abel 极限。
+推迟分解与 $\ii\chi(T)$ 乘交换子之差紧支，$\chi$ 在 $T\le0$ 为零、
+在 $T\ge1$ 为一。式 \eqref{reverse} 使反向排序与所需转移一致分离。
+对正排序也只保留壳附近频率，插入两个平滑及总动量截断。
+远离该邻域的核由 $\chi'$ 的变换除以非零能量差加 $\epsilon$ 得到，
+有限阶导数一致快速衰减，乘双壳因子后趋零。
+将多项式的转移参数换成跳跃上的真实频率时，
+导数打在 $\chi$ 上的项只在紧时间区，因因果支撑也只需紧空间区。
+
+\par 主项用 $(k_\epsilon^2-1)^2=-4\epsilon^2\cosh^2\alpha+O(\epsilon^3)$，
+$\epsilon^2\int_0^\infty T e^{-\epsilon T}\dd T=1$。
+积分后相对于快度测度的密度为
+$\cosh\alpha/(B\cosh\theta)$。故
+\[
+ \TT_V(P_{\alpha-\theta+\ii0})=
+  -4\ii f_A^2 B\sinh(\alpha-\theta)
+             V_*(\alpha-\theta)(S_0(\alpha,\theta)-1).
+\]
+与第 2 节的亚纯函数相比，得 $S_0=S_{AB}$ 几乎处处。
+避开的离散快度差不影响乘子。
+因 $|S_{AB}|=1$，正交投影至 $I_+$ 的像已经保持 $I_-u$ 的全部范数，
+故 $I_-=I_+ S_{AB}$。按混合稿第 5 节和黄金比稿的单壳公式，
+两岸分别给出射和入射 bra，取伴随得定理 \ref{main}。\hfill$\square$
+
+\par 本文只处理 $A,B$ 通道。复核时需检查选角稿多次替换的正阻尼向量极限、
+引理 \ref{bound} 中的反向排序以及第 4 节过渡区的统一性。
+\end{document}

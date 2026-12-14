@@ -1,0 +1,519 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{143255}\definecolor{teal}{HTML}{00675E}
+\usepackage[unicode,colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal,pdftitle={前两个质量壳的七阶荷}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{navy},beforeskip=.95em,afterskip=.45em},subsection={format=\normalsize\bfseries\color{teal},beforeskip=.75em,afterskip=.28em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{navy}前两个质量壳的七阶荷}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\newcommand{\F}{\mathcal F}\newcommand{\HH}{\mathcal H}
+\newcommand{\ve}{\varepsilon}\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.18em}
+\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+
+
+\newcommand{\cD}{\mathcal D}\newcommand{\cR}{\mathcal R}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\ph}{\mathrm{ph}}
+\begin{document}
+{\color{teal}\small\bfseries 第二质量比研究补稿 \quad / \quad 计算机辅助论证，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{navy}前两个质量壳的七阶荷}\par
+\vspace{4pt}{\large 真空手征后裔上的围道作用与单个融合条件的定量后果}\par
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}
+\section{主张与依赖}
+沿用 \cite{P,C,R,H,S} 的平面构造和有限圆柱估计，置
+\[
+ A=m_1,\qquad B=m_2,\qquad u=B/A,\qquad
+ h=9/(2\pi),\qquad x=1/8,\quad y=15/8 .
+\]
+在 $\sigma_h$ 生成的一粒子方向上，七阶荷的乘子写作
+$q_M e^{-7\theta}$，其中 $E=M\cosh\theta,\ p=M\sinh\theta$。
+按 \cite{C,R} 选取临界流
+\begin{equation}\label{current}
+ J=-2049 L_{-2}L_{-1}^{4}L_{-2}\Omega
+   +1720 L_{-2}L_{-1}^2 L_{-2}^2\Omega .
+\end{equation}
+令 $R_M=q_M/M^7$。下列区间只使用二点谱、荷的局部作用和前稿的质量界。
+\begin{thm}\label{charge}
+在上述输入下，
+\[
+ \boxed{\begin{aligned}
+ |R_A-.72478146|&<.0000016 ,\\
+ |R_B+.01542786|&<.0000033 .
+ \end{aligned}}
+\]
+特别地，$q_A q_B<0$，且 $.0212816<-R_B/R_A<.0212909$。
+\end{thm}
+\begin{prop}\label{imp}
+对 \cite{R,B,M} 定义的三重留数，分别有
+\begin{align*}
+ \cR_{AAB}\ne0 &\ \Longrightarrow\ 1.618016<u<1.618052,\\
+ \cR_{BBA}\ne0 &\ \Longrightarrow\ 1.61798<u<1.61809 .
+\end{align*}
+两者同时非零时，$u=2\cos(\pi/5)=(1+\sqrt5)/2$。
+\end{prop}
+定理 \ref{charge} 不以留数非零为前提。命题 \ref{imp} 的两个前提仍待证明。
+特别地，异号性本身没有给出任一三点函数的留数。
+
+\newpage
+\section{从磁化场到手征后裔}\label{local}
+记 $Y$ 为临界手征态场对应，$W$ 为真空模中实系数、能量和自旋均为 $n\ge2$ 的手征后裔。
+$W_h$ 使用 \cite{C} 的同心挖孔定义。设
+\[
+ \cD W=\Res_{z=0}Y(J,z)W,\qquad
+ \omega_h=J_h\dd z-\pi h K_h\dd\bar z .
+\]
+$\cD W$ 的能量和自旋均为 $n+7$。这里 $K$ 的能量为 $6+x$、自旋为 $6$。
+在正时间内把插入理解成时间反射 Hilbert 空间 $\HH_{\ph}$ 的向量。
+以 $Q_7$ 表示 \cite{C} 第 16 节在支撑分离的自旋多项式上定义的对称算子的闭包。
+
+\begin{lem}\label{domain}
+每个正时间点 $z_0$ 都有
+\[
+ W_h(z_0)\in\operatorname{Dom} Q_7,\qquad
+ Q_7 W_h(z_0)=(\cD W)_h(z_0).
+\]
+\end{lem}
+证明分三步。先在固定小圆上使用原有的算子定义。然后控制两处插入在同一个外圆上的径向范数。
+最后才令围道收缩。第二步需要范数控制，因为第三步有一个随半径增大的算子界。
+
+\subsection{局部近似的两个范数}
+用 $D_0=\max(n,8)$，取固定整数 $L>24D_0$。
+对 $Z=W,J,K$ 中任一个，在足够小的固定盘 $D$ 中，以 $v^D_\lambda(Z)$
+表示含盘内场强 $\lambda$ 的真实插入的径向状态。对多项式 $F$，记
+\[
+ u^D_\lambda(F)=u^D_0(F e^{\lambda\sigma(D)}) .
+\]
+盘内倾斜不作归一化。以 $\|\cdot\|_{p,\lambda}$ 表示平面随机变量的 $L^p$ 范数。
+按 \cite{C} 第 14、15 节，存在支撑在同心缩小盘 $2^{-j}D$ 的多项式 $Z_{\lambda,j}$，满足
+\begin{align}
+ \|u^D_\lambda(Z_{\lambda,j})-v^D_\lambda(Z)\|&\le C 2^{-(L-D_0)j},\label{rad}\\
+ \|Z_{\lambda,j}\|_{p,0}+\|Z_{\lambda,j}\|_{p,\lambda}&\le C_p2^{D_0j}\quad(1\le p<\infty).\label{lp}
+\end{align}
+这两式在 $0\le\lambda\le h$ 一致成立。固定 $L$ 后取小盘，使每一环带的传递与零场传递之差
+在低能块的可逆范围内。真插入在其量纲提出后的一致界来自同心演化。
+每个近似物是固定有限组多项式缩放后的组合，故式 \eqref{lp} 对零场也成立。
+
+\newpage
+\subsection{固定围道上的闭图极限}
+低能块的基底可以用每个单项式内支撑两两分离的测试给出。
+事实上，零场径向反演和 Cauchy 不等式给出
+\begin{equation}\label{cauchy}
+ \|u^D_0(F)\|^2=\langle F^* F\rangle_0\le \|F\|_{2,0}^2 .
+\end{equation}
+星号含圆反演的共形因子及复共轭，等范性来自零场 Möbius 协变。
+对靠近圆心的测试可先去掉小邻域再用矩收敛。
+按 \cite{C} 第 16 节作光滑分片并删去相交的支撑组，临界矩的局部可积性保证 $L^2$ 误差趋零。
+故有限维低能投影仍可取满秩。这样，$W_{h,j}$ 均属于 $Q_7$ 的原始定义域。
+
+任取 $\Gamma_r=\{|z-z_0|=r\}$，$4r<\Re z_0$。各局部盘取到充分小，
+使其固定倍的放大盘不遇其他插入或时间反射后的支撑。
+对 $Z=J,K$，用同一指标近似 $Z_h(z)W_h(z_0)$。相邻两级之差逐处拆开。
+例如 $\Delta Z_j=Z_{h,j+1}-Z_{h,j}$ 时，
+\begin{equation}\label{phys}
+ \|(\Delta Z_j) W_{h,j}\|_{\ph}^2
+ \le C_r 2^{-(L-D_0)j}2^{3D_0 j}
+ =C_r 2^{-(L-4D_0)j}.
+\end{equation}
+以 $\Delta Z_j$ 为内插入，其余三个因子为外多项式。
+由 \cite{C} 第 14 节的外泛函界，外侧只需平面 $L^2$ 范数，再用 Hölder 和式 \eqref{lp}。
+对另一项同样。该界沿圆周一致，平方根可求和。各近似物可随圆周连续平移，
+故极限是连续的物理向量。不同盘、不同逼近序列间同样逐处相减可见极限一致，
+此时可先把两种逼近的径向误差都传到较大的固定局部盘。
+
+对固定 $W_{h,j}$，在围道上仅让 $Z_{h,k}$ 的 $k\to\infty$。
+当 $k\ge j$，式 \eqref{phys} 的右侧以 $k$ 代 $j$ 仍然有效，因为
+$W_{h,j}$ 的代价至多为 $C2^{D_0 k}$。由尾和估计，
+再取 $j\to\infty$ 与同时取对角极限给出同一向量。
+
+\newpage
+对固定且充分大的 $j$，用任一反射侧的多项式配对。
+围道包住 $W_{h,j}$ 中所有支撑。由 \cite{C} 第 11、12 节，
+对每个单项式将围道分到各个分离支撑周围，必要时先分片。
+得到的和正是 $Q_7 W_{h,j}$ 的配对。这给出物理空间中的等式
+\[
+ Q_7 W_{h,j}=\frac1{2\pi\ii}\oint_{\Gamma_r}\omega_h(z) W_{h,j}.
+\]
+取上面的极限，利用 $Q_7$ 闭和 $W_{h,j}\to W_h(z_0)$，得到
+\begin{equation}\label{fixed}
+ W_h(z_0)\in\operatorname{Dom}Q_7,\qquad
+ Q_7W_h(z_0)=\frac1{2\pi\ii}\oint_{\Gamma_r}\omega_h(z) W_h(z_0).
+\end{equation}
+尤其，右侧对每个这样的 $r$ 都是同一个向量。
+迄今没有在两个后裔相乘时直接套用磁化场上的围道公式。
+
+\section{缩小围道时的径向估计}\label{shrink}
+用 $z=z_0+r\zeta$ 的坐标，场强成为 $\lambda=hr^y$。置 $D_*=B(0,4)$，
+$D_1,D_2$ 是分别以 $0,\zeta$ 为心的两个小盘，$|\zeta|=1$，半径固定且足够小。
+对分别在两盘内的 $F,G$，定义
+\[
+ \mathcal B_\lambda(F,G)=u^{D_*}_0(FG e^{\lambda\sigma(D_*)}) .
+\]
+\begin{lem}\label{joint}
+对 $0\le\lambda\le h$ 和所有 $|\zeta|=1$ 有
+\begin{equation}\label{jointbound}
+ \|\mathcal B_\lambda(F,G)\|^2
+ \le C\|u^{D_1}_\lambda(F)\|\,\|F\|_{8,0}\|G\|_{8,0}^{\,2}.
+\end{equation}
+交换两盘的版本也成立。
+\end{lem}
+\begin{proof}
+在零场内积中对 $D_*$ 反演，平方范数等于
+\[
+ \left\langle F e^{\lambda\sigma(D_1)}
+ \,\cdot\, G e^{\lambda\sigma(D_*\setminus D_1)}
+ (FG e^{\lambda\sigma(D_*)})^{*}\right\rangle_0.
+\]
+圆点以右的整体在 $D_1$ 外。沿 $\partial D_1$ 分割，其外泛函范数由
+式 \eqref{cauchy} 的反演版本控制在该随机变量的零场 $L^2$ 范数以内。
+
+\newpage
+给 $G,F^*,G^*$ 各用 $L^8$，两个指数的乘积用 $L^8$，后者由局部指数矩与反演等范性一致控制。
+边界上接触的指示函数可先去掉薄环带，反演后延伸到无穷远的测试可先在反演前挖去圆心。
+两种极限都在每个所用的有限阶矩中成立。再对内外状态用 Cauchy 即得结论。
+\end{proof}
+
+\subsection{两个真插入与零场的比较}
+用 $F_{\lambda,j}=W_{\lambda,j},\ G_{\lambda,j}=Z_{\lambda,j}$，$Z=J$ 或 $K$。
+由引理 \ref{joint}，相邻级差的平方范数仍有式 \eqref{phys} 型上界，常数与 $\zeta,\lambda$ 无关。
+因此得到共同外圆的状态 $\mathcal F_\lambda(W,Z;\zeta)$，并且
+\begin{equation}\label{tail}
+ \|\mathcal F_\lambda-\mathcal B_\lambda(F_{\lambda,j},G_{\lambda,j})\|
+ \le C2^{-(L-4D_0)j/2}.
+\end{equation}
+如第 \ref{local} 节，对一处固定 $j$ 而另一处从 $k=j$ 开始求尾和，证明逐次极限与对角极限一致。
+在固定 $r$ 下与外部多项式配对，有限级时的径向分割等式传到极限，
+因此该状态给出式 \eqref{fixed} 所用的分离乘积。这里在原坐标中取 $rD_i$ 作局部盘，
+运用缩放后的同一组近似物，并恢复两个量纲因子。
+在零场，先固定一处近似物，可由另一处径向收敛取出相应临界后裔，
+再在另一小盘取极限。具体地，外测试可取有限个分离的自旋。
+第一处的临界后裔可用围道上的 $T$ 或其有限次嵌套来取，围道与第二盘保持正距离，
+所得对第二盘的配对连续。这也可由换圆后在各临界插入间留正热时间得到。
+故 $\mathcal F_0$ 是临界态场对应的两点插入在外圆给出的状态。
+外测试稠密，以上识别在径向空间中成立。
+
+我们只需要 $\mathcal F_\lambda$ 在 $\lambda=0$ 的一个正则性指数。
+首先，在固定的第 $j$ 级把外圆倾斜去掉。由式 \eqref{cauchy} 和局部指数矩，
+\[
+ \|(\mathcal B_\lambda-\mathcal B_0)(F_{\lambda,j},G_{\lambda,j})\|
+ \le C\lambda 2^{2D_0j}.
+\]
+对单个小盘同理，去掉倾斜的代价为 $C\lambda 2^{D_0j}$。
+
+\newpage
+真插入的状态 $v^{D_i}_\lambda$ 由 \cite{C} 第 9 节的范数收敛级数在零点解析，故
+\[
+ \|u^{D_1}_0(F_{\lambda,j}-F_{0,j})\|
+ \le C(2^{-(L-D_0)j}+\lambda 2^{D_0j}).
+\]
+$G$ 的估计相同。将两个近似物逐一换成零场近似物，对差使用式 \eqref{jointbound} 在 $\lambda=0$ 时的版本。
+合并两个尾和 \eqref{tail}，在 $0<\lambda<1$ 时得到
+\begin{align}
+ \|\mathcal F_\lambda-\mathcal F_0\|
+ &\le C\left(2^{-(L-4D_0)j/2}+\lambda^{1/2}2^{2D_0j}+\lambda 2^{2D_0j}\right)
+ \notag\\
+ &\le C'\lambda^{2/5},\qquad
+ j=\left\lfloor\frac{\log_2(1/\lambda)}{20D_0}\right\rfloor .\label{holder}
+\end{align}
+常数在圆周上一致。注意如果只控制同真空的配对，就无法用这一估计来作后面的径向演化。
+
+\subsection{围道的角动量和量纲}
+共同旋转给出
+\[
+ \mathcal F_\lambda(W,Z;e^{\ii\phi})=
+ e^{-\ii(n+S_Z)\phi}\mathcal U_\phi\mathcal F_\lambda(W,Z;1),
+\]
+其中 $\mathcal U_\phi$ 是径向旋转。这由各自小盘的旋转协变和上述逼近的独立性得到。
+$J$ 项乘 $\dd z$，$K$ 项乘 $\dd\bar z$，两者都投到角动量 $n+7$。
+$J$ 项提出 $r^{-n-7}$，$K$ 项相对多 $hr^{8-(6+x)}=hr^y$。
+在 $J$ 项取 $\lambda=0$ 后，正向围道积分恰给临界留数。
+换到半径 $4r$ 的标准圆坐标，式 \eqref{fixed} 的内状态因此为
+\begin{equation}\label{critical}
+ (4r)^{-(n+7)}
+ \left(\cD W+O_{\HH}\big((hr^y)^{2/5}\big)\right).
+\end{equation}
+这里 $\HH$ 表示临界径向 Hilbert 空间。误差与主项有相同的自旋，奇偶不要求相同。
+
+\newpage
+取不遇任何外部测试的固定大圆，半径为 $R$。令 $T=\log(R/(4r))$。
+从内圆向大圆按移位能量 $n+7$ 演化，式 \eqref{critical} 中的外因子换成 $R^{-(n+7)}$。
+由 \cite{C} 第 9 节，任意奇偶的误差至多放大 $Ce^{xT}$，因此误差范数至多为
+\[
+ C_{R,h} r^{2y/5-x}=C_{R,h}r^{5/8}\longrightarrow0 .
+\]
+主项演化的极限正是 $(\cD W)_h$。与每个反射侧多项式配对取极限，
+再用式 \eqref{fixed} 左侧与 $r$ 无关和反射侧稠密，即证引理 \ref{domain}。
+
+\section{两个相同自旋的检验场}\label{fields}
+对正偶数 $n$，令 $\mathcal V_n$ 为真空手征模第 $n$ 层，置 $D_1'=L_{-1}$。
+对 $W\in\mathcal V_n$ 定义
+\[
+ U(W)=(D_1')^8 W,\qquad V(W)=-\frac1{128}D_1'\cD W .
+\]
+二者都在 $\mathcal V_{n+8}$。对任一纯手征真空后裔 $Z$，
+有 $\partial Z_h=(L_{-1}Z)_h$。事实上，在 \cite{C} 第 10 节的移动挖孔公式中，
+设 $Z$ 的级数为 $d$，该边界项的缩放指数是 $1-d-x+(d+1+x)=2$。
+故与 \cite{R} 第 6 节相同，边界项消失。时间和空间导数可在正时间内作，
+也可先截到联合谱的紧集上。
+
+记 $\mathsf E_M$ 为质量 $M$ 的联合谱投影。由 \cite{J,H,S} 的联合计数，
+任一有限族定自旋局部插入连同 $\sigma_h,C_h$ 所需的质量方向，
+在 $A,B$ 上各只有一个，且 $(0,8.78]$ 内没有第三个方向。
+这里对任意固定级数都可应用同一结论，因每类近似物的阶数有限，
+将各自旋用 $\bar\partial$ 转成标量不改变正质量原子矩阵的秩。
+于是对 $M=A,B$，
+\begin{equation}\label{Qaction}
+ \mathsf E_M Q_7 W_h=q_M e^{-7\theta}\mathsf E_M W_h.
+\end{equation}
+为说明这一步，先截到有界快度段。在该段上 $\sigma_h$ 的方向生成整个相关的一维纤维，
+$\mathsf E_M C_h$ 的乘子由 \cite{C} 第 17 节与重数一给出。
+
+取一非负、非零、支撑在正时间的小径向平滑自旋测试，
+其在该壳上的谱函数处处非零。由有界联合谱乘子同时作用在闭图的两分量上，
+可生成稠密的壳上向量及其像。在有界快度段上 $q_M e^{-7\theta}$ 有界，
+闭性即将相应等式传到截断后的 $W_h$。再放开截断，结合引理 \ref{domain} 得式 \eqref{Qaction}。
+全程只需该局部场族中的秩结论。
+
+在壳上 $\partial=(\partial_t-\ii\partial_{\rm space})/2$
+作用为 $-M e^{-\theta}/2$。故
+\begin{equation}\label{ratio}
+ \boxed{\mathsf E_M V(W)_h= R_M\,\mathsf E_M U(W)_h,\qquad M=A,B.}
+\end{equation}
+因为 $\partial^7$ 的乘子是 $-M^7 e^{-7\theta}/128$，符号和 $128$ 均已固定。
+这样，高阶荷在两条壳上的特征值进入了两个同自旋向量间的比例。
+无需知道连续谱上的荷乘子，亦无需假设 $Q_7$ 本质自伴。
+
+\newpage
+\section{两个二次型对单个原子的约束}\label{forms}
+在 $\mathcal V_n$ 上用 \cite{H} 第 2 至 4 节的矩阵
+\begin{align}
+ G_n(Z,W)&=\sum_{k=0}^n\frac{\langle L_1^k Z,L_1^k W\rangle}{(k!)^2},\label{G}\\
+ H_n(Z,W)&=4(2n-1)\langle\sigma|Y(W,-1)|B_{n-1}(Z)\rangle .\label{H}
+\end{align}
+$B_{n-1}(Z)$ 是 $\sigma(1)Z$ 的自旋模左层 $n-1$、右层零分量。
+这里 $G_n$ 是平面两点系数，径向 Gram 矩阵只占它的 $k=0$ 一项。
+记 $\mu=\langle\sigma_h\rangle$。相应的正矩阵值质量测度满足
+\begin{equation}\label{mom}
+ \int\Gamma_n=G_n,\qquad \int m^2\Gamma_n=\pi h\mu H_n,\qquad
+ \pi h\mu\le c_*=\frac8{15}\left(11.00112+\frac1{24}\right).
+\end{equation}
+最后一个估计取自 \cite{S} 第 8 节。对实向量只需配对的实部。
+
+\subsection{同一测度中的两个向量}
+设 $a_n=(2n+15)!/(2n-1)!$。导数嵌入保持归一化后的整份质量测度，
+\begin{equation}\label{embed}
+ \Gamma_{n+8}(U(Z),U(W);\dd m)=a_n\Gamma_n(Z,W;\dd m).
+\end{equation}
+的确，从原来的快度密度中提出 $e^{-2n\theta}$ 后，变成 $\Gamma_n$ 时还应乘
+$2^{2n}(2n-1)!\,m^{-2n}$。两边各求八次导数，剥去新的快度因子后增加
+$(m/2)^{16}$。再乘新系数，恰得式 \eqref{embed}。
+定义实矩阵
+\[
+ G=G_n,\quad H=H_n,\qquad
+ Q=a_n^{-1}U^\mathsf t G_{n+8}V,\qquad T=a_n^{-1}V^\mathsf t G_{n+8}V .
+\]
+$Q$ 是混合二次型的矩阵，区别于闭算子 $Q_7$。
+取任一实列向量 $v\ne0$，按 $v^\mathsf tGv$ 除去平方长度。
+对 $U(v),V(v)$ 的两行两列测度再除以 $a_n$，记所得测度为 $\Xi$。
+其第一对角元 $\gamma$ 为概率测度。式 \eqref{ratio} 和式 \eqref{embed} 给出
+\[
+ \Xi(\{M\})=p_M
+ \begin{pmatrix}1&R_M\\R_M&R_M^2\end{pmatrix},
+ \qquad p_M=\gamma(\{M\}),\qquad M=A,B .
+\]
+由式 \eqref{mom}，$\int m^2\dd\gamma\le s=c_*v^\mathsf tHv/(v^\mathsf tGv)$。
+
+\subsection{偏差和平方误差}
+对给定的有理中心 $r$，令
+\begin{equation}\label{deviation}
+ b=\frac{v^\mathsf tQv}{v^\mathsf tGv}-r,\qquad
+ d=\frac{v^\mathsf t(T-2rQ+r^2G)v}{v^\mathsf tGv}.
+\end{equation}
+由 $\Xi$ 的半正定性，$d\ge b^2$。若 $p=p_M>0$，则
+\begin{align}
+ p(R_M-r)^2&\le d,\label{basic}\\
+ |R_M-r-b|&\le\sqrt{\frac{1-p}{p}}\sqrt{d-b^2}.\label{centered}
+\end{align}
+第一式只留 $V-rU$ 在 $\{M\}$ 上的贡献，因而在 $p=0$ 时也成立。
+
+\newpage
+为证第二式，改用 $V-(r+b)U$。与 $U$ 的总内积为零。
+记 $\eta=R_M-r-b$，则 $\{M\}$ 上内积为 $p\eta$，补集上内积为 $-p\eta$。
+对补集应用 Cauchy，
+\[
+ p^2\eta^2\le (1-p)(d-b^2-p\eta^2).
+\]
+移项即得式 \eqref{centered}。该式在 $p$ 非常接近一时尤其有用。
+这里的论证只在一个二乘二的正测度上进行，未把壳外的 $V$ 视为 $U$ 的标量倍。
+
+\section{二十四级的有限计算}\label{matrix}
+取 $n=24$，沿用 \texttt{chiral\_variation.py} 和 \cite{C} 的 Clifford 基底及有理归一化。
+输入空间维数 $87$，输出第 $32$ 层维数 $276$。
+程序 \texttt{shell\_charge.py} 的所有比较以有理数完成。
+以下给出生成矩阵和检验列的具体规则。
+
+\subsection{临界留数矩阵}
+对权为 $d$ 的真空词 $w$，令 $Y_{mn}(w)$ 为 $Y(w,1)$ 从第 $n$ 层到第 $m$ 层的块，
+即一般坐标中 $z^{m-n-d}$ 的系数。真空给出恒等块，且
+\[
+ Y_{mn}(L_{-1}w)=(m-n-d)Y_{mn}(w).
+\]
+对 $k\ge2$，将 $\partial^{k-2}T/(k-2)!$ 与 $Y(w,z)$ 正规排序，得到
+\begin{align}
+ Y_{mn}(L_{-k}w)
+ &=\sum_{j=-m}^{-2}\binom{-j-2}{k-2}L_jY_{m+j,n}(w)\notag\\
+ &\quad+\sum_{j=-1}^{n}\binom{-j-2}{k-2}Y_{m,n-j}(w)L_j .\label{rec}
+\end{align}
+这里使用广义二项式系数。两边界分别来自输出与输入不能到达负层。
+在式 \eqref{current} 上作同一线性组合，取 $m=n+7$，指数恰为 $-1$，
+得到 $\cD$。式 \eqref{G} 给出 $G_{n+8}$，式 \eqref{H} 使用 \cite{H} 第 4 节的有限求和。
+
+\newpage
+程序还检验 $Q=Q^\mathsf t$、$U^\mathsf tG_{n+8}U=a_nG$。
+第一列对应应力张量的导数，得到
+\[
+ \frac{Q_{11}}{G_{11}}=\frac{15773}{23040},\qquad
+ \frac{T_{11}}{G_{11}}=\frac{25107941039}{50606899200}.
+\]
+这与 \cite{R} 第 6 节中由移动挖孔得到的两点系数一致，
+可交叉检查留数的符号和导数的归一化。
+
+\subsection{两个整数列}
+选
+\[
+ r_a=.72478146,\qquad r_b=-.01542786 .
+\]
+给定 $r$，令 $X=T-2rQ+r^2G$，按下式生成一个检验列
+\[
+ z=X^{-1}G e_1,\qquad v_i=\left\lfloor\frac{10^{75}z_i}{\max_j|z_j|}\right\rfloor.
+\]
+基底次序由 \texttt{check\_ising\_currents.py} 的 \texttt{bases("NS",24)} 给出，
+每个词以 $4L_{-k}$ 逐次作用。逆仅用于选择列，最终检验直接把整数列乘回各有理矩阵。
+由式 \eqref{deviation} 与 $s$ 的定义，严格上界为
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+检验列 & $\sqrt d$ & $|b|$ & $\sqrt s$\\
+\midrule
+$v_a$ & $.00003123$ & $.000000013$ & $5.33658$\\
+$v_b$ & $.000002378$ & $.000000006$ & $8.63701$\\
+\bottomrule
+\end{tabular}
+\end{center}
+所有小数均按有理数解释。表中根号用平方比较，记录中的浮点数仅供阅读。
+只需要两组检验列各自给出的单侧质量二阶矩上界，
+不要求这些列是质量算子或荷算子的本征向量。
+
+\section{从质量二阶矩读出两壳的荷}\label{bound}
+记
+\[
+ l=5.32729,\qquad m_0=8.385,\qquad t_0=8.78 .
+\]
+依据 \cite{S} 的谱计数，$A>l$，$B>m_0$，去掉 $A,B$ 后的正质量谱在 $t_0$ 以上。
+这里的谱均指参与相应二点测度的局部场方向。
+
+\newpage
+\subsection{第一个检验列}
+对于 $v_a$，$s_a\ge p_A l^2+(1-p_A)m_0^2$，所以
+\[
+ p_A\ge\frac{m_0^2-s_a}{m_0^2-l^2}>
+ p_*=\frac{m_0^2-5.33658^2}{m_0^2-l^2}>.99763.
+\]
+由式 \eqref{centered}，
+\[
+ |R_A-r_a|<.000000013+.00003123\sqrt{(1-p_*)/p_*}
+ <.0000016 .
+\]
+特别地 $R_A>.72477$。
+
+\subsection{第二个检验列}
+对于 $v_b$，此处 $p_A,p_B$ 均按这个新向量计算。
+第一个检验列已确定 $R_A$ 下界，因而式 \eqref{basic} 给出
+\[
+ p_A\le \frac{d_b}{(R_A-r_b)^2}
+ <e_*=\frac{.000002378^2}{(.72477-r_b)^2}<1.04\cdot10^{-11}.
+\]
+这一步排除了少量第一壳成分显著拉低质量平均值的可能。再由
+\[
+ s_b\ge p_A l^2+p_B m_0^2+(1-p_A-p_B)t_0^2
+\]
+解得
+\[
+ p_B>\frac{t_0^2-8.63701^2-e_*(t_0^2-l^2)}{t_0^2-m_0^2}
+ =q_*>.3673.
+\]
+最后由式 \eqref{centered}，
+\[
+ |R_B-r_b|<.000000006+.000002378\sqrt{(1-q_*)/q_*}
+ <.0000033 .
+\]
+于是 $R_B<0<R_A$，且
+\[
+ .0212816<\frac{-r_b-.0000033}{r_a+.0000016}
+ <-\frac{R_B}{R_A}<
+ \frac{-r_b+.0000033}{r_a-.0000016}<.0212909 .
+\]
+这就证明了定理 \ref{charge}。只使用式 \eqref{basic} 而不用中心化，也足以判定两壳的符号。
+
+\newpage
+\section{单个三重留数的后果}\label{two}
+设 $k=-R_B/R_A$，$T_7(\cos t)=\cos(7t)$。由 \cite{R,B,H} 的壳上 Ward 恒等式，
+对两个不同三重留数分别有
+\begin{align}
+ \cR_{AAB}\ne0&\ \Longrightarrow\ q_B=2T_7(u/2)q_A ,\label{ab}\\
+ \cR_{BBA}\ne0&\ \Longrightarrow\ q_A=2T_7(1/(2u))q_B .\label{ba}
+\end{align}
+将 $q_M=M^7 R_M$ 代入，式 \eqref{ab} 和式 \eqref{ba} 的右侧分别成为
+\begin{align*}
+ k=F(u)&=-1+7u^{-2}-14u^{-4}+7u^{-6},\\
+ k=G_*(u)&=-1/(1-7u^2+14u^4-7u^6).
+\end{align*}
+前稿界为 $1.571<u<1.622$。在这个区间上
+$F'(u)=-14(u^2-1)(u^2-3)/u^7>0$。
+$G_*$ 的分母多项式在左端已负，导数 $-14u(1-u^2)(1-3u^2)<0$，
+因此 $G_*$ 严格递减。端点的有理比较为
+\begin{align*}
+ F(1.618016)&<.0212816<k<.0212909<F(1.618052),\\
+ G_*(1.61809)&<.0212816<k<.0212909<G_*(1.61798).
+\end{align*}
+这给出命题 \ref{imp} 的两个单独结论。若两留数同时非零，
+由 $q_A\ne0$ 消去两个荷并因式分解，
+\begin{align*}
+ 0&=u^6\big(4T_7(u/2)T_7(1/(2u))-1\big)\\
+ &=-7(u^2-1)^2(u^4-3u^2+1)(u^4-4u^2+1).
+\end{align*}
+区间内只可能 $u^2=(3+\sqrt5)/2$，从而 $u=(1+\sqrt5)/2=2\cos(\pi/5)$。
+
+\subsection{还需要的输入}
+由 \cite{M}，两个留数分别对应同一个解析函数 $N$ 在 $u^2/2$ 和 $1/2$ 的值，
+比例因子都非零。定理 \ref{charge} 约束的是二点谱上的乘子。
+即使把两个区间再收紧许多，仍不能据此断言 $N$ 在指定点非零。
+\cite{S} 给出的是若干阈下质量的三点响应的严格正加权和，也未给出这两个点值。
+所以精确黄金比在本稿仍是有条件结论。
+
+\newpage
+\section*{复算与审阅}
+从本目录执行 \texttt{python -B shell\_charge.py}。\par
+脚本依赖同目录的 \texttt{virasoro.py}、\texttt{chiral\_variation.py}、
+\texttt{ratio\_charge.py}，以及相邻目录的 \texttt{check\_ising\_currents.py}。
+复算记录为 \texttt{shell\_charge.log}。
+程序检验的是有限矩阵与标量有理不等式。
+解析部分需另行核查，尤其是第 \ref{local} 节的闭图极限、
+第 \ref{shrink} 节共同外圆上的范数比较和第 \ref{fields} 节的联合谱方向计数。
+对 \cite{P,C,H,S} 的平面构造与有限圆柱误差约定仍有依赖。
+
+\begin{thebibliography}{9}
+\bibitem{P} 本目录 \texttt{m2\_plane.tex}，《从欧氏关联函数检出第二个阈下质量》，研究稿。
+\bibitem{C} 相邻目录 \texttt{ising\_spec/ising\_currents.tex}，第 9 至 18 节，研究稿。
+\bibitem{R} 本目录 \texttt{mass\_ratio.tex}，第 5 至 8 节，研究稿。
+\bibitem{J} 本目录 \texttt{shell\_pairing.tex}，第 2 节，研究稿。
+\bibitem{B} 本目录 \texttt{bba\_strip.tex}，研究稿。
+\bibitem{H} 本目录 \texttt{second\_shell.tex}，第 1 至 4 节及第 8 节，研究稿。
+\bibitem{S} 本目录 \texttt{subthreshold.tex}，第 8 节，研究稿。
+\bibitem{M} 本目录 \texttt{mixed\_shell.tex}，第 1 节，研究稿。
+\end{thebibliography}
+\end{document}
+

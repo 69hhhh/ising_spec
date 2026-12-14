@@ -1,0 +1,496 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿的局部重建与圆柱比较，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}三粒子能区的圆柱变分计数}\par
+\vspace{4pt}{\large 用带相位的离散参照空间拼接局部列，计算卷积对数的一次项}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Linf}{O(L^{-\infty})}
+\newcommand{\B}{\mathcal B}
+\section{能区及相位}
+回到 $w=2\pi,\ h=9/w$ 的单位，$L=2\pi P,\ P=2^k$，
+$A$ 是原单位的第一质量。本文用
+\[
+ \gamma=\pi/30,\quad B=2A\cos(6\gamma),\quad C=2A\cos\gamma
+\]
+作为实际质量。前三壳单重。令 $d$ 为其余物理质量原子的下确界，
+\texttt{vir8.tex} 给 $d>11.84$，第四壳给 $d\le 2B\cos(7\gamma)$。
+取上端
+\begin{equation}\label{band}
+                   b<A+d .
+\end{equation}
+于是 $b<3.405A<B+C<2A+B$。除单粒子外，仅需以下各组
+（每组质量和须严格小于所用上端）：
+\[
+                   AA,\ AB,\ AC,\ BB,\ AAA.
+\]
+用 $p_i=a_i\sinh\theta_i,\ e_i=a_i\cosh\theta_i$，
+$h_n=\sum e_i,\ p=\sum p_i$，$a_i$ 为槽的质量。
+两槽按质量从小到大排列。对 $a\le c$ 用
+\[
+ S_{ac}(u)=s_{ac}(u)^{-1},\quad
+ \phi_{ac}(u)=S'_{ac}(u)/(\ii S_{ac}(u)),\quad u=\theta_a-\theta_c ,
+\]
+这里的 $s_{ac}$ 按 \texttt{smooth4.tex} 第 1 节取空间换序版本。
+反序定义 $S_{ca}(-u)=1/S_{ac}(u)$。相同粒子的 $\phi$ 为偶函数。
+记 $\epsilon_a=S_{aa}(0)\in\{-1,1\}$，已知 $\epsilon_A=-1$。
+
+\newpage
+记 $Z_P$ 为扣真空后只取正能量的圆柱能量与动量联合计数，
+$*$ 同时卷积两坐标。取实测试 $f(E,p)$，为动量有限个实频率的三角和，
+系数为紧支于 $(0,b)$ 的光滑能量函数。写
+\begin{align*}
+ D_P^{(3)}&=P^{-1}(Z_P-Z_P^{*2}/2+Z_P^{*3}/3),\\
+ J_f(m)&=\int_\R f(\sqrt{m^2+p^2},p)\dd p,\\
+ Q_{ac}(f)&=\frac{1}{2\pi(1+\mathbf1_{a=c})}
+    \int_\R\phi_{ac}(u)J_f\!\left(\sqrt{a^2+c^2+2ac\cosh u}\right)\dd u.
+\end{align*}
+\begin{thm}\label{main}
+采用下列研究输入。若 $f$ 在 $E\ge A+B$ 的一个邻域内处处非负
+（包含所有动量），则
+\begin{equation}\label{lower}
+ \liminf_{P\to\infty}D_P^{(3)}[f]\ \ge\
+   \sum_m J_f(m)+\sum_{ac} Q_{ac}(f)
+       +\sum_{a=A,B}\frac{\epsilon_a}{4}J_f(2a)+T(f).
+\end{equation}
+第一和对所有物理原子计重。第二和遍历上页的无序双粒子组。
+$T$ 是第 \ref{triple} 节给出的三项之和，且 $T(f)\ge0$。
+对支撑严格低于 $A+B$ 的任意上述实测试，式中极限为等号，
+误差任意幂下降。
+\end{thm}
+在 $b\le 11.84+A$ 时无需 $BB$ 相位，三个 $A$ 已可进入。
+更高时式 \eqref{lower} 保留真实的 $BB$ 相位，本文不计算它。
+由于圆柱第一正能量下界为 $A-o(1)$，再添 $-Z_P^{*4}/(4P)$
+不改变极限。本文只比较光滑计数，不主张有限圆周能级逐个等于参照值。
+
+\newpage
+\section{平面输入和参照方程}
+使用 \texttt{trace3, triple, virial} 的真空谱分布、位置分组及固定空间平移，
+\texttt{below4, smooth4, frame4} 的完整分解、光滑散射与纯列，
+\texttt{seam2} 的低带计数，以及上述各稿的研究输入。
+第一壳相位用 \texttt{aa\_divisor, phase}。
+所有平台可用有限层严格内带，保证质量和恰在边界的组在测试附近没有贡献。
+选格长 $\ell=2\pi/N_0$ 足够小，$N=L/\ell$，无动量折叠。
+平面单槽测度为 $\ell\dd p_i/(2\pi)$。
+对相同槽，定义相邻换序
+\[
+ (U_{i,i+1}g)({\bf p})=
+ s_{aa}(\theta_i-\theta_{i+1})g(\tau_i{\bf p}),
+\]
+$\tau_i$ 交换两坐标。取对此置换表示的平均投影 $E_n$。
+本篇的混合组只有不等质量的两槽，固定上述物种排列，故取 $E_n=1$。
+单壳的内部标号也固定，每个原子方向各占一份。
+这些参照空间在平面按 \texttt{frame4.tex} 中的酉映射 $W_n$ 进入物理空间。
+
+取实相位 $\delta_{ac}$ 使 $S_{ac}=\exp(\ii\delta_{ac})$。
+可以在所用快度差的稍大区间上取光滑提升，之后延长为全轴导数有界的光滑函数；
+相同种取 $\delta_{aa}(u)+\delta_{aa}(-u)=2\delta_{aa}(0)$，
+不同种取 $\delta_{ca}(-u)=-\delta_{ac}(u)$。
+定义参照网格
+\begin{equation}\label{grid}
+  F_i({\bf p})=L p_i+\sum_{j\ne i}\delta_{a_i a_j}(\theta_i-\theta_j)
+                          =2\pi k_i,\qquad {\bf k}\in\Z^n.
+\end{equation}
+$F/L$ 是恒等加 Lipschitz 常数 $O(L^{-1})$ 的映射。
+对充分大 $L$，由压缩映射定理和反函数定理，这是全局微分同胚。
+令 $D({\bf p})=\det\partial_{\bf p}F>0$。
+
+\newpage
+离散空间用每个网格点权一的计数内积，取与平面相同的 $E_n$。
+它的像在每个相同粒子的自由置换轨道上为一维。
+若有坐标重复，固定该点的置换表示在该纤维为符号表示
+（$\epsilon_a=-1$）或平凡表示（$\epsilon_a=1$）。
+确实可先将相等坐标排到相邻处，两个相同坐标的对换乘 $\epsilon_a$，
+其它对换由这些对换生成。故负号时删掉重复轨道，正号时每个仍只数一次。
+网格及 $D$ 均有相同槽对称性，$\sum_i p_i\in(2\pi/L)\Z$。
+令 $\B_L[f]$ 为对全部组在 $E_n$ 像上取 $f(h_n,p)$ 的迹，
+单槽部分包括所有物理原子。
+\begin{prop}\label{var}
+对处处非负的测试，
+\[
+                         Z_P[f]\ge \B_L[f]-O_K(L^{-K})
+\]
+对每个 $K$ 成立。常数允许依赖测试及所选内带。
+\end{prop}
+\subsection{同一切口的列}
+取实能量平台 $\rho$，在测试支撑的较大邻域为一，
+支撑紧含于所用上端以内。格位置 $x_i\in\Z/N\Z$。
+给定圆周切口 $c$，将 $\ell x_i$ 提至 $(c,c+L)$ 得 $X_i$，置
+\[
+    e_{\bf X}({\bf p})=\exp(\ii\sum_i p_i X_i),\qquad
+    R_{\bf X}=E_n\left[\rho(h_n)\frac{\ell^{n/2}}{\sqrt D}e_{\bf X}\right]
+                    \quad\text{在网格上}.
+\]
+平面列为
+\[
+                         Y_{\bf X}=W_n E_n \rho(h_n)e_{\bf X}.
+\]
+这里含相同槽时已把重建稿的纯列除以 $\sqrt{n!}$。
+不同粒子用固定排列的酉表示，没有该因子。
+
+\newpage
+定义 $Y^L_{\bf X}$ 为 $Y_{\bf X}$ 的局部表示移到圆柱后的列。
+具体取 \texttt{frame4.tex} 最后两节的表示，单槽取纯原子列，
+双槽取两个单端乘积加对相对位置快速下降的局部余项，
+三槽按最大间隔分成单端与纯双列并加局部余项。
+位置未排序时先作换序的快速卷积，内部所有光滑乘子均可带稍宽平台。
+替换时把盘、谱差测试、总能量测试照搬，每个位置按模 $L$ 取值。
+局部余项的系数仍用提升后的位置差。
+\par 记 $g$ 为一或任意上述测试。若两列所有位置距同一切口至少 $\eta L$，
+按该切口提升，$\eta>0$ 固定，则
+\begin{align}
+ \la Y^L_{\bf X},g(H_L,\PP_L)Y^L_{\bf Z}\ra
+ &=\la Y_{\bf X},g(H,\PP)Y_{\bf Z}\ra+\Linf\notag\\
+ &=\la R_{\bf X},g(h,p)R_{\bf Z}\ra+\Linf .\label{same}
+\end{align}
+不同组的右端按直和解释。符号 $\Linf$ 表示对任意幂有界，
+常数与位置无关。
+\par 第一式的证明如下。移位卷积均截到总位移不超过 $\eta L/4$，
+尾部由固定谱测试分布界和快速下降控制。
+固定实空间平移作用到右列，仍留切口余量。
+在每一个真空谱配对中按 \texttt{trace3.tex} 第 3--5 节的连通块展开。
+选 $c_0<\min(\eta/4,1/64)$。圆周直径大于 $c_0L$ 的块在两处均任意幂小；
+较小的块不跨切口，直线位移等于短弧位移，有限圆周与平面差任意幂小。
+固定数量的单端与组合平台可置于同一光滑测试，投影真空按该稿先拆开。
+卷积尾和全部系数的界对原位置一致。
+这也说明两种有同一平面值且只在这些位置附近展开的局部表示，
+在该切口上给出的圆柱列之差为 $\Linf$，只须展开差的平方范数。
+
+\newpage
+第二式按酉表示及置换和逐项证明。对光滑紧支 $a({\bf p})$ 有
+\begin{align}
+ &\sum_{{\bf k}\in\Z^n}\frac{\ell^n}{D({\bf p}_{\bf k})}
+           a({\bf p}_{\bf k})e^{\ii{\bf p}_{\bf k}\cdot{\bf r}}\notag\\
+ &\qquad=\sum_{{\bf m}\in\Z^n}
+   \int_{\R^n} a({\bf p})\exp\{\ii{\bf p}\cdot{\bf r}+\ii{\bf m}\cdot F({\bf p})\}
+                                 \frac{\ell^n\dd^n{\bf p}}{(2\pi)^n} .\label{poisson}
+\end{align}
+由式 \eqref{grid} 换元及 Poisson 求和即得。
+\({\bf r}\) 为一列位置与另一列某个排列的坐标差，故 $|r_i|\le(1-2\eta)L$。
+若 \({\bf m}\ne0\)，取 $|m_i|$ 最大的坐标，
+指数内相位沿此坐标的导数模至少为 $\eta L\|{\bf m}\|_\infty$，
+二阶以上导数是 $O_j(\|{\bf m}\|_\infty)$。
+分部积分给可求和的任意幂小界，零项就是平面值。
+实际振幅含 $\rho^2$ 及换序相位，均在紧带光滑。
+
+\section{跨切口的相位}\label{cuts}
+\begin{lem}
+式 \eqref{same} 中首尾的比较在两列各用自己的切口时仍成立，
+只要每列的各点离自己的切口至少 $\eta L$。
+\end{lem}
+\begin{proof}
+先对一列换切口，要求两切口都与其位置相距至少 $\eta' L$。
+整列提升同时加上 $L$ 时，圆柱列不变，网格列也因总动量量子化不变。
+除去这种变化，可设某些槽 $I$ 从左端加 $L$ 到右端，其余槽 $J$ 不动。
+若两组均非空，则在前一提升中 $J$ 全在 $I$ 的右边，后一提升中次序颠倒。
+两空白间隔的长度都至少为 $2\eta' L$。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+设 \({\bf X}'={\bf X}+L\mathbf1_I\)，定义
+\[
+                     M_I({\bf p})=
+         \prod_{i\in I,j\in J}S_{a_i a_j}(\theta_i-\theta_j).
+\]
+记 $M_I[Z_{{\bf X}'}]$ 为在原槽上对位置作 Fourier 卷积，
+即 $M_I=\sum_{\bf v}c_{\bf v} e^{\ii\ell{\bf p}\cdot{\bf v}}$
+时取 $\sum c_{\bf v} Z_{{\bf X}'+\ell{\bf v}}$。
+先在平台附近延长为动量圆上的光滑函数，所有系数快速下降。
+则两套列有同一规则
+\begin{equation}\label{cut}
+    R_{\bf X}=M_I[R_{{\bf X}'}],\qquad
+    Y^L_{\bf X}=M_I[Y^L_{{\bf X}'}]+\Linf.
+\end{equation}
+第一式直接来自
+$e^{-\ii L\sum_{i\in I}p_i}=M_I$，内部配对的两个相位相消。
+这里乘子在 $E_n$ 之前施行，并未当作对称函数移过投影。
+\par 第二式先在平面将两列改写成按这条大间隔切开的表示。
+按重建稿末节，误差在平面范数任意幂小，
+再按式 \eqref{same} 对各自切口的差取平方，故圆柱上仍成立。
+具体核对次序如下。把输入槽按 $J,I$ 的顺序列出，组内次序固定，
+后一个提升使用 $I,J$。变量始终跟随原位置。
+交换相邻两槽使原来靠左的物理位置 $i$ 移到排列的后面，
+在\emph{交换后}的变量上乘 $s_{a_j a_i}(\theta_j-\theta_i)$。
+按原位置的变量写，这就是 $S_{a_i a_j}(\theta_i-\theta_j)$。
+若初始顺序反过来，则第二个提升多一个逆因子，比例仍相同。
+对不同质量的两槽，这正是 \texttt{multiframe.tex} 末节
+$x<y$ 时施 $s^*$ 的规则。
+
+\newpage
+所以两个排序卷积相差 $M_I$，组内投影允许在各自原序下使用。
+两组的内部位移保持不变，各自整体的 $L$ 平移在圆柱上消失。
+组的物理插入顺序改变按独立化比较：把两种顺序之差的范数平方展开，
+依 \texttt{triple.tex} 的位置分组，跨这两段大空白的连通块任意幂小，
+余下各项是同一对组内配对，能量测试保留总和，故相消。
+在组内由另一组的正能量下界可把较宽的内部平台取为一。
+这里至多一组有两个位置，其局部表示在这些位置附近有统一的位移尾界。
+外层额外卷积也先限制位移小于 $\eta' L/4$，保证切口不变。
+若移位改变组内排序，用原组投影的换序恒等式，
+这正是重建稿末节允许保留组内未排序列的情形。
+同一卷积乘子在保留带外的两种延长之差，在同切口上用式 \eqref{same}
+对平方范数即给任意幂小误差。得式 \eqref{cut}。
+\par 最后对两列合计至多六个位置取共同切口，
+可取与各点距离至少 $L/14$。用 $\eta'=\min(\eta,1/14)$
+对两列都作式 \eqref{cut} 的转换，截断所需移位。
+对全部项用共同切口的式 \eqref{same}，再用网格等式合回即得结论。
+\hfill$\square$
+
+\section{有限圆周的试探子空间}
+以下给出由上述配对到计数下界的步骤。
+仅有每个位置列的一致近似仍需控制列系数，
+特别是 $D$ 与 $L^n$ 之间的一阶相对误差不能直接乘以总维数。
+对每一组，在圆周上取有限个切口 $c$，位置随 $L$ 成比例，
+使任一位置组至少有一个切口离各点均超过 $\eta L$。
+例如取十个等分点、$\eta=1/50$。
+
+取单位圆周的光滑非负单位分解 $\chi_c$，在相同槽之间对称，
+各片支撑于离相应切口大于 $\eta$ 的位置组。下文都在缩放坐标
+\({\bf x}/N\) 上计算 $\chi_c$。提升到切口区间作紧支函数，
+记为 $\widetilde\chi_c$。
+置
+\begin{align*}
+      K&=\sum_{c,{\bf x}}\chi_c({\bf x}/N)
+                    |R_{\bf X}\ra\la R_{\bf X}|,\\
+      V&=\sum_{c,{\bf x}}\chi_c({\bf x}/N)
+                    |Y^L_{\bf X}\ra\la R_{\bf X}|.
+\end{align*}
+位置和参照空间均对各组取直和。每处 $\bf X$ 用本片的提升。
+按第 \ref{cuts} 节，
+\begin{equation}\label{gram}
+      V^*g(H_L,\PP_L)V=K g(h,p) K+\Linf
+\end{equation}
+按算子范数成立，因列数与保留的点数均为 $O(L^3)$。
+
+\newpage
+\subsection{离散矩阵的非对角估计}
+先去掉 $E_n$，在 $\rho=1$ 的稍宽紧带 $J$ 上压缩 $K$，
+记矩阵为 $K_0$。在 $\supp\rho$ 上同样记去掉两个 $\rho$ 因子的核为 $K_0$。
+对网格指标 $k,l$，有
+\begin{equation}\label{near}
+       |(K_0-1)_{kl}|\le C_M L^{-1}(1+|k-l|)^{-M}
+                         \qquad(M>0).
+\end{equation}
+确实，令 $\omega=L({\bf p}_k-{\bf p}_l)$，
+$\widehat\chi_c(t)=\int \widetilde\chi_c(x)e^{\ii t\cdot x}\dd^n x$，
+按格位置 Poisson 求和得到
+\[
+    (K_0)_{kl}=\frac{L^n}{\sqrt{D_kD_l}}
+                   \sum_c\sum_{m\in\Z^n}\widehat\chi_c(\omega+2\pi Nm).
+\]
+因 $\ell$ 充分小，$|\omega_i|\le\pi N$，非零 $m$ 项之和任意幂小。
+前系数为 $1+O(L^{-1})$。而
+\[
+    |\omega-2\pi(k-l)|\le C|k-l|/L,\qquad
+    \sum_c\widehat\chi_c(2\pi(k-l))=\mathbf1_{k=l}.
+\]
+用一阶微分及任意幂衰减就得式 \eqref{near}。
+对相同槽的平均投影只需在两端作压缩，
+即便压缩前矩阵不与该投影对易，带内算子误差仍为 $O(L^{-1})$。
+\par 记 $Q$ 为参照空间中能量在 $J$ 的投影，$Q_0$ 为稍小内带的投影，
+覆盖 $f$ 的支撑且与 $J$ 外有固定距离。
+则 $QKQ$ 在 $Q$ 上可逆，逆范数至多二，且
+\[
+               (1-Q)KQ(QKQ)^{-1}Q_0=\Linf .
+\]
+事实上逆展开为 Neumann 级数，截到任意固定阶后余项有相应的逆幂界。
+每个固定阶乘积中要从内带到 $J$ 外，
+有一步改变能量至少为固定正常数。
+
+\newpage
+置换保持能量，这一步的两个指标在按所用置换对齐后相距至少 $cL$，
+故由式 \eqref{near} 及有限幂计数得任意幂小。
+\begin{proof}[命题 \ref{var} 的证明]
+取 $U=VQ(QKQ)^{-1}Q_0$。按式 \eqref{gram} 有
+\[
+          U^*U=Q_0+\Linf,\qquad
+          U^* f(H_L,\PP_L)U=Q_0 f(h,p) Q_0+\Linf .
+\]
+在 $Q_0$ 上右乘 $(U^*U)^{-1/2}$ 变为等距，误差仍任意幂小。
+这些列没有真空分量。非负算子的迹大于等于等距像上的压缩迹，
+$Q_0$ 的维数至多三次增长，得结论。
+\end{proof}
+
+\section{参照计数的前两阶}\label{pair}
+记 $I_a$ 为 $f\mapsto J_f(a)$ 的测度，$I=\sum_m I_m$。
+在有界测试能区只用有限和。以下卷积均为能量、动量两坐标，
+相位项也按第 1 节公式理解为测度。置
+\[
+        Q_*=\sum_{ac} Q_{ac}+\sum_{a=A,B}\frac{\epsilon_a}{4}I_{2a}.
+\]
+所有渐近式在固定的光滑测试上成立，且允许乘固定有限个动量频率。
+单粒子参照迹为 $P I$ 模任意幂小误差。
+两粒子参照迹为
+\begin{equation}\label{two}
+              \frac{P^2}{2} I*I+P Q_*+\Linf .
+\end{equation}
+先不计重复动量的修正。对 $a,c$ 改用快度，
+网格方程的 Jacobian 为
+\[
+            L^2 e_1e_2+ L \phi_{ac}(u)(e_1+e_2).
+\]
+用式 \eqref{poisson}，位置差取零，乘回行列式后非零项仍任意幂小。
+
+\newpage
+因此用上式乘 $\dd\theta_1\dd\theta_2/(2\pi)^2$，
+相同种另除二。首项给卷积，次项因
+$|\partial(p,u)/\partial(\theta_1,\theta_2)|=e_1+e_2$
+给 $P Q_{ac}$。相同槽再加 $\epsilon_a/2$ 倍两坐标相等的网格和。
+该网格只有常数平移相位，故给
+\[
+                   P\frac{\epsilon_a}2\int f(2e_a(q),2q)\dd q
+                       =P\frac{\epsilon_a}4 J_f(2a)
+\]
+模任意幂小误差，式 \eqref{two} 得证。
+
+\subsection{较低能区的带动量等式}
+对任一测试支撑严格低于 $A+B$，有
+\begin{equation}\label{exact}
+                         Z_P[f]=\B_L[f]+\Linf .
+\end{equation}
+先取只依赖能量的测试。此时仅有 $AA$ 连续通道。
+按 \texttt{seam2.tex} 定理 1，换回原单位得
+\[
+         (Z_P-Z_P^{*2}/2)[f]=P(I+Q_*)[f]+\Linf .
+\]
+确实无量纲长度为 $AL$，动量积分重标度抵去 $A$；
+$\epsilon_A=-1$。卷积只含第一质量，按 \texttt{virial.tex}
+第 2 节逐动量比较就是 $P^2 I_A*I_A$ 模任意幂小误差。
+与式 \eqref{two} 比较即证。
+\par 现在对带动量 $f$，取实光滑紧支能量平台 $a$，
+仍严格低于 $A+B$，且 $a\pm f\ge0$。
+两次用命题 \ref{var}，再用 $a$ 的等式即得式 \eqref{exact}。
+特别地，由于 $b-A<d\le 2B\cos(7\gamma)<A+B$，
+下文的一个正能量卷积因子总能在此低带使用等式。
+
+\newpage
+\section{三粒子参照计数}\label{triple}
+只需考察 $AAA$，置
+\[
+  \Phi_{ij}=\phi_{AA}(\theta_i-\theta_j),\qquad
+  \Sigma=\Phi_{12}\Phi_{13}+\Phi_{12}\Phi_{23}+\Phi_{13}\Phi_{23}.
+\]
+写 $[f]_{123}=f(h_3,p)$；下标 $112$ 指三槽中前两槽快度相同，
+第三槽快度为 $\theta_2$；$111$ 的含义相同。令
+\begin{align}
+ T(f)&=\frac{1}{6(2\pi)^2}
+   \int_{\R^3}[f]_{123}\,(e_1+e_2+e_3)\Sigma\dd^3\theta\notag\\
+ &\quad-\frac{1}{4\pi}\int_{\R^2}[f]_{112}
+                       (2e_1+e_2)\Phi_{12}\dd\theta_1\dd\theta_2
+                       +\frac19 J_f(3A).\label{tree}
+\end{align}
+三粒子参照迹为
+\begin{equation}\label{three}
+             \frac{P^3}{6}I^{*3}+P^2 I*Q_*+P T+\Linf.
+\end{equation}
+证明用 $\epsilon_A=-1$。
+先对所有三槽网格求和，再减三次一对相等的和，
+加两次三槽相等的和，最后除以六。
+相等网格指标与相等动量等价，由式 \eqref{grid} 的置换协变和唯一性即见。
+全网格按快度的 Jacobian 是
+\[
+  L^3 e_1 e_2 e_3+
+  L^2\sum_{\{i,j\}}\Phi_{ij}(e_i+e_j)e_k+
+  L(e_1+e_2+e_3)\Sigma ,
+\]
+其中 $k$ 是余下指标。这由对角阵 $L\,\mathrm{diag}(e_i)$
+加上对角为行和、非对角为 $-\Phi_{ij}$ 的矩阵直接展开。
+积分测度 $\dd^3\theta/(2\pi)^3$，前两项分别给
+$P^3 I_A^{*3}/6$ 和 $P^2 I_A*Q_{AA}$，末项给式 \eqref{tree} 首项。
+
+\newpage
+在 $112$ 网格只解两个方程，相位分别为
+$\delta_{AA}(0)+\delta_{AA}(\theta_1-\theta_2)$ 和
+$2\delta_{AA}(\theta_2-\theta_1)$。
+仍是有界导数扰动，Poisson 公式适用，快度 Jacobian 为
+\[
+         L^2 e_1 e_2+L(2e_1+e_2)\Phi_{12}.
+\]
+乘 $-1/2$ 得 $-P^2 I_{2A}*I_A/4$ 与式 \eqref{tree} 第二项乘 $P$。
+在 $111$ 网格只作常数相移，故 $1/3$ 的权给 $P I_{3A}/9$。
+在本能区 $I^{*3}=I_A^{*3}$，
+$I*Q_*=I_A*(Q_{AA}-I_{2A}/4)$，故式 \eqref{three} 成立。
+
+\subsection{三项的符号}
+三槽总能量 $<b$，任意两槽的不变质量小于 $b-A<2.405 A$，
+故 $|u|<1.3$。写 $s_j=\sin(j\gamma)$。
+由 \texttt{phase.tex} 第 1--2 节，$0\le\lambda<.04$，
+$r=\lambda/(8s_{10})<.006$，
+\[
+ \phi_{AA}(u)=
+ -2\cosh u\sum_{j=2,10,12}\frac{s_j}{\sinh^2 u+s_j^2}
+    +\lambda\cosh u+\sum_{\substack{n\ge5\\n\ {\rm odd}}}
+                     n d_n\cosh(nu),\qquad |d_n|\le\lambda r^{n-1}.
+\]
+在 $|u|\le1.3$，只取 $j=10$ 已使负项绝对值大于 $.4$，
+正误差的上界为
+\[
+ .04\left(\cosh(1.3)+e^{1.3}
+          \sum_{n\ge5} n(.006e^{1.3})^{n-1}\right)<.08 .
+\]
+故 $\Phi_{ij}<0$，$\Sigma\ge0$。能量至少 $3A>A+B$，
+式 \eqref{tree} 的每一项均非负。
+
+\newpage
+\section{卷积的消去}
+\begin{proof}[定理 \ref{main} 的证明]
+将式 \eqref{exact} 用到卷积。单端能量至多 $b-A+o(1)<A+B$。
+每一个动量频率在卷积中用同一个频率分到各端，能量测试可依次处理。
+在固定紧支能量窗内，乘 $L^N$ 后的误差对每个光滑测试有界，
+故由一致有界原理受有限阶半范数控制，对带参数的平移族也一致。
+各端紧能量窗的计数至多多项式增长，因而卷积中替换的累计误差仍任意幂小。
+由式 \eqref{two} 得
+\begin{align*}
+ Z_P^{*2}&=P^2 I^{*2}+2P^2 I*Q_*+P^3 I^{*3}+\Linf,\\
+ Z_P^{*3}&=P^3 I^{*3}+\Linf .
+\end{align*}
+这里的等式指作用于测试。含两个二槽或修正项时总能量至少为 $4A$。
+\par 合并单槽、式 \eqref{two} 和式 \eqref{three}，
+先对非负测试用命题 \ref{var}，相减后 $P^2,P^3$ 项全部消失。
+一般情形在 $A+B$ 以下取紧支非负能量平台 $a$ 使 $a+f\ge0$，
+先用于 $a+f$，再用式 \eqref{exact} 去掉 $a$，即得结论。
+\end{proof}
+
+\subsection{可直接用的相位下界}
+若 $J_f(m)\ge0$ 对 $m\ge2A$ 成立，可逐道用下列估计。
+对 $AC$ 采用 \texttt{ac\_global.tex}，$AB$ 采用 \texttt{ab\_global.tex}。
+记 $[j](u)=(\sinh u+\ii s_j)/(\sinh u-\ii s_j)$，则
+\[
+       \phi_{ac}(u)\ge -2\cosh u
+              \sum_{j\in\mathcal I_{ac}}\frac{s_j}{\sinh^2u+s_j^2}
+       \qquad\left(\sqrt{a^2+c^2+2ac\cosh u}<b\right).
+\]
+
+\newpage
+其中重复下标按重数相加。下表末行需附加右栏的散射等式。
+$S=S_{AA}$，平移数 $k$ 代表乘入 $S(u+\ii k\gamma)$。
+\[
+ \begin{array}{c|l|l}
+        ac&\mathcal I_{ac}&\text{平移数}\\\hline
+        AA&2,10,12&0\\
+        AB&6,8,12,14&6,-6\\
+        AC&1,3,9,11,11,13&1,-1\\
+        BB\ \text{（条件）}&2,6,8,10,12,12,14&12,0,0,-12
+ \end{array}
+\]
+\noindent 对 $BB$ 的条件只需在该能区的实轴开段成立。
+取 $[0]=1$，用
+\[
+ [j](u+\ii k\gamma)[j](u-\ii k\gamma)=[j+k](u)[j-k](u)
+\]
+对前三个基本因子计算即可。末行可先作两次 $6$ 的配对，
+各个单因子在实快度零处若有零极相遇，取乘积的可去延拓。
+\par 对其余因子用上节的级数。因 $b<3.405A$，各对必有 $|u|<2.3$，
+且 $.006 e^{2.3}<.06$。对每个平移，去掉首项后的相位导数误差至多
+\[
+                 \lambda e^{2.3}\sum_{n\ge5} n(.06)^{n-1}<.001\lambda.
+\]
+每行首项之和依次为 $\lambda\cosh u$ 乘 $1,B/A,C/A,(B/A)^2$，
+故均可下估为零。所有数字界用指数的 Taylor 级数或几何级数求导即得。
+\par\noindent{\color{jade}\rule{\linewidth}{.65pt}}
+对 $BB$ 的真实相位，变分计数和消去公式不需要该行的附加条件。
+要用该行计算更高上端的显式界，还须确定相位。
+另外，本文没有给出新计数测试的上界证书，尚未由之扩大原子的排除范围。
+\end{document}

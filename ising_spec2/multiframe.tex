@@ -1,0 +1,366 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={多个两粒子通道的局部列}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}多个两粒子通道的局部列}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用低谱及透射矩阵稿，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}多个两粒子通道的局部列}\par
+\vspace{4pt}{\large 从较低通道的源正则性恢复较高通道的阈值除法}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\F}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\B}{\mathcal B}
+\section{结论与约定}
+单位取 $A=1$。采用 \texttt{below3.tex} 的物理谱分解，
+\texttt{isolated.tex} 的波包与透射定理和 \texttt{smooth.tex} 的光滑接合定理。
+本文把 \texttt{pairframe.tex}（单通道稿）的局部重建推广到能量三以下。
+\par 取 $2<d_0<d_1<d_2<d_3<3$。用有限个通道 $AY$，
+$1\le Y<2$，$1+Y<d_3$，各自取 $Y$ 的全体内部方向。
+以下所称局部列按 \texttt{triple.tex}（三粒子稿）第 2 节，
+包括带光滑谱测试的有序盘列及其快速下降的移位叠加。
+$C^i_x$ 取波包稿的产生列，真空值为
+$\chi_i(p)e^{\ii x\ell p}$ 乘指定单端标架向量。
+取 $\chi_i$ 在所需单端能量 $e_i(p)\le d_3-1$ 上为一，
+格距 $\ell$ 取得充分小，无动量折叠，测度 $\mu(\dd p)=\ell\dd p/(2\pi)$。
+\par 用 $p_1=p/2+k,\ p_2=p/2-k$，能量
+$h_Y=e_1(p_1)+e_Y(p_2)$，
+$e_i(q)=(i^2+q^2)^{1/2}$。固定 $p$，极小点为
+$k_Y(p)=p/(1+Y)-p/2$，阈值为 $\tau_Y(p)=e_{1+Y}(p)$。
+$\theta=\operatorname{arsinh}p_1-\operatorname{arsinh}(p_2/Y)$
+与 $k-k_Y(p)$ 同号。局部可把 $k$ 看成圆变量。
+
+\newpage
+\section{相位表示}
+对 $Y>1$ 写 $s_Y=s_Y(\theta)$ 为光滑接合稿式 (1.1) 的酉矩阵，
+对 $Y=1$ 取 $s_1=\overline{S(\theta)}$。
+在格动量所需区域之外，光滑延长快度差后可再将其值光滑截回已知区间，
+在所需紧集上不改值。$AA$ 取反演下为奇的快度差。
+源表示在 $Y>1$ 为全空间，在 $AA$ 为偶空间，投影记 $E$。
+目标表示在 $Y>1$ 也为全空间，在 $AA$ 为
+$v(k)=s_1(k)v(-k)$ 的空间，投影记 $E_s$。
+从入射表示到目标表示的酉变换 $I$ 在 $\theta>0$ 不变，
+在 $\theta<0$ 乘 $s_Y$。置 $W=W^- I^{-1}$。
+\par 记 $J$ 为双列的合成，单个格 Fourier 基
+$e_{xy}=\exp(\ii\ell(xp_1+yp_2))$ 送到
+\[
+                  (1+\delta_{1Y})^{-1/2} C^A_x C^Y_y\Omega .
+\]
+先限制在 $E$ 的像上。令 $P_\pm$ 取相对格次数的正、负部分，各取零次一半。
+在各通道分别取
+\[
+                     B=(P_++s_Y P_-)|_{\operatorname{ran} E}.
+\]
+\begin{thm}\label{main}
+在 $h<d_3$ 中局部地，从双列到纯连续表示的映射满足
+\[
+                 T=W^* J=B+K,
+\]
+其中 $K$ 在总动量和两个相对动量中联合光滑。
+源、目标允许独立施光滑内截断。$AA$ 奇源的连续核全光滑，
+双列到任一原子标架的核也光滑。
+\end{thm}
+作为推论，在 $0<H\le d_0$ 的每个光滑谱向量可从局部列光滑重建，
+含有限个外参数时也成立。具体形式在第 \ref{loc} 节给出。
+ 
+\newpage
+\section{原有的估计}
+先只证明相对变量导数的估计，在几乎处处的 $p$ 上一致。
+以下内截断可带 $p$，取统一余量。取足够小的 $p$ 邻域逐片处理，
+这里 $p$ 本身可在整个目标紧集内。
+按单通道稿第 2 节及分解稿的四点分解，
+\begin{equation}\label{gram}
+                J^*F(H)J=F(h)+K_F
+\end{equation}
+在源表示中成立，其中 $K_F$ 是全变量光滑核，
+$F$ 取光滑紧支测试或常数。不同 $Y$ 间及同质量不同正交方向之间
+没有真空配对的主项。由平方范数对角元的估计，
+$HJ-Jh$ 的源核光滑，取值在物理 Hilbert 空间中。
+对奇源 $J$ 本身有此估计。
+\par 由上述向量核，在固定 $p$ 截面上相对速度不为零时可用分部积分，
+Cook 尾任意幂小，故得到同一波算子的逐纤维版本。
+由 $P_\pm$ 的非驻相位估计及 $S_Y=(W^+)^* W^-$ 的约定，
+$e^{\ii th}B e^{-\ii th}$ 在负无穷强趋于 $I$，
+正无穷强趋于 $I\Sc^*$，与 $T$ 的两个极限相同。
+例如在 $\theta<0$ 上，负时间取负次数，得到 $s_Y$，
+正时间取正次数，得到 $1=s_Y S_Y^*$（$Y>1$）。
+$AA$ 按单通道稿的相同公式。
+\par 与光滑乘子的交换子 $[P_\pm,f]$ 光滑，故在相应空间内
+$B^*B,BB^*$ 模光滑核等于一，$[h,B]$ 光滑。
+在 $AA$ 段利用 $(P_++s_1 P_-)\RR=s_1\RR(P_++s_1 P_-)$，
+其中 $\RR$ 为相对动量反演。
+这些断言在乘上内截断时按乘子的乘积理解。
+令 $K=T-B$，得
+\begin{equation}\label{D}
+   D=hK-Kh\ \text{的源核光滑},\qquad
+       \operatorname{s-lim}_{t\to\pm\infty} e^{\ii th}K e^{-\ii th}=0 .
+\end{equation}
+
+
+\newpage
+\subsection{原子端与连续 Gram}
+按固定的物理原子质量 $a$ 和内部方向，记对应 $J$ 的行核为 $w$。
+$\lambda=e_a(p)$，有 $(\lambda-h_Y)w$ 光滑且各阶源导数一致有界。
+比较 $a$ 和 $1+Y$，若严格不等，根或者不存在并有正余量，
+或者两根一致分离。若相等则对所有 $p$ 都是二重根。
+在有根处因 $w$ 平方可积，分子消失到所需的阶数，
+故相对变量的各阶导数均有一致界。
+这里可在稍大区间先施光滑截断，按真实色散取根。
+在支撑外的根，分子自动有相应消失。
+\par 因此从式 \eqref{gram} 减去有限重原子，在内截断意义下有
+\begin{equation}\label{cg}
+                        T^*F(h)T=F(h)+\text{光滑核}
+\end{equation}
+对支撑在 $0<H<d_3$ 的 $F$ 成立。此处至第 \ref{p} 节前，
+光滑核只指两个相对变量，带有 $p$ 一致估计。
+\section{在源变量相除}\label{source}
+用 $a$ 记目标两粒子段，$b$ 记源段，各自包含全部内部指标。
+对 $K_{ab}$ 在两端加内截断，$k$ 记目标变量，$l$ 记源变量。
+则 $D_{ab}$ 在几乎每个 $k$ 对 $l$ 光滑，
+其各阶上确界按 $k$ 平方可积且有一致范数界，
+由向量核估计及一维 Sobolev 嵌入得出。
+取源测试 $v$ 避开极小点，由式 \eqref{D}，
+\[
+       \int_{-T_0}^{T_0} e^{\ii t h_a}D_{ab}e^{-\ii t h_b}v\dd t
+                          \longrightarrow 0
+\]
+按目标范数收敛。将源变量分成两支换到能量坐标，
+对几乎每个 $k$ 可直接用 Fourier 反演取极限。
+
+\newpage
+若 $h_a(k)>\tau_b$，该极限是
+\[
+              \ell\sum_{h_b(l)=h_a(k)}
+                       D_{ab}(k,l)v(l)/|h_b'(l)| .
+\]
+以可数个测试分别取两支，并由范数收敛取子列，
+知每个根的分子均为零。$AA$ 源只用偶测试，两项相同，不影响结论。
+\begin{lem}\label{div}
+若在目标支撑内几乎处处有 $h_a(k)>\tau_b$，则 $K_{ab}$
+有光滑的源向量核，界不依赖于 $h_a(k)-\tau_b$ 的正下界。
+若两端能量有固定正距离，也有相同结论。
+\end{lem}
+\begin{proof}
+换光滑坐标 $x=\operatorname{sgn}(l-k_b(p))\sqrt{h_b(l)-\tau_b}$，
+将源密度并入分子。对 $u=\sqrt{h_a(k)-\tau_b}>0$，
+分母为 $u^2-x^2$，分子在 $\pm u$ 为零。
+将分子在局部截断之外延零，商即为负的二阶差商，
+节点为 $x,u,-u$。其 $j$ 阶 $x$ 导数由分子的 $j+2$ 阶导数控制，
+由二阶差商的单纯形积分公式即见。故商为光滑的源向量核。
+两端分离时直接用分母下界即可。
+\par 所得核为 Hilbert--Schmidt 核，因而其共轭时间强极限为零。
+与 $K_{ab}$ 的差交织两能量乘子，由式 \eqref{D} 为零。
+\end{proof}
+特别地，当 $\tau_a\ge\tau_b$ 时引理始终适用。
+若 $\tau_a<\tau_b$，在 $h_a(k)$ 自下趋向 $\tau_b$ 时，
+两个源根已不存在。此处仅靠源导数，无法对趋零的分母作一致估计。
+下一节改用已经开放的目标通道。
+
+
+\newpage
+\section{在目标变量相除}
+设 $\tau_a<\tau_b$。各通道有限，严格不等时在所用紧动量段上
+两阈值间有统一正余量。取能量小区间 $U$ 围住 $\tau_b(p)$，
+闭包在 $\tau_a(p)$ 以上，必要时随 $p$ 光滑移动。
+只在两端都靠近 $\tau_b(p)$ 时尚有问题。
+确实，目标在其上时已由引理 \ref{div} 处理，在其下且有正距离时
+因源能量至少为 $\tau_b$ 已有分母下界。
+\par 取 $F$ 支撑在 $U$，在较小邻域为一。以 $T_a$ 表示从第 $a$ 个源段
+到全部目标段的列，$\iota_a$ 为目标直和的嵌入。由引理 \ref{div}，
+$F(h)K_a$ 在源变量有所有阶向量核估计，
+因为此列的源阈值为 $\tau_a$，所有保留目标能量都严格在它以上。
+从式 \eqref{cg} 得
+\begin{equation}\label{gramtrick}
+ B_a^* F(h_a) K_{ab}
+           =T_a^* F(h) T_b-K_a^*F(h)T_b .
+\end{equation}
+这里 $T_a=\iota_a B_a+K_a$，两边先用源内平台，取为一于 $U$ 附近。
+第一项为光滑核，第二项为左变量光滑、取值在右侧 $L^2$ 中的核，
+因为 $T_b$ 一致有界。故左侧也有全阶左变量导数。
+\par 乘回 $B_a$，在更小邻域用 $B_a B_a^*=1$ 模光滑算子，
+得到 $K_{ab}$ 在目标变量光滑、以源 $L^2$ 为值的核。
+左乘的光滑余项作用在有界算子上也有此性质。
+平台与 $B_a$ 的交换子光滑，$P_\pm$ 在各阶 Sobolev 空间有界，
+故这个步骤不损失所需的阶数。
+于是 $D_{ab}$ 也有全阶目标变量导数。
+与式 \eqref{D} 合用，在更小的两端截断内，$D_{ab}$ 已是联合光滑核。
+例如其 Fourier 系数对两个指标分别任意幂下降，即有联合任意幂下降。
+
+\newpage
+在此处 $h_a'(k)$ 于两支上有一致正的绝对值下界。
+已知 $D_{ab}(k,l)$ 在 $h_a(k)=h_b(l)>\tau_b$ 时为零，
+此时由连续性可逐点使用，令 $l$ 趋向极小点又包括等号。
+故在两支上都可按目标坐标 $h_a(k)$ 作一次差商，
+\[
+             D_{ab}(k,l)/(h_a(k)-h_b(l))
+\]
+为联合光滑函数。再由引理 \ref{div} 末尾的交织论证，
+它给出局部的 $K_{ab}$。
+这样连同其它区域，\emph{每个} $K_{ab}$ 在源变量上都有光滑向量核。
+\subsection{所有目标变量导数}
+用相同的内平台 $c$ 作用于全部源段，较大的平台 $d$ 作用于全部目标段，
+$d=1$ 在 $\supp c$ 的邻域。记下标 $0$ 表示 $d(\cdot)c$ 的双侧限制。
+则
+\[
+   T_0^* T_0=c^2+\text{光滑核},\qquad
+   B_0^* B_0=c^2+\text{光滑核}.
+\]
+已知 $K_0^*K_0$ 光滑，故 $L=B_0^*K_0$ 满足 $L+L^*$ 光滑。
+$L$ 在源变量有全部导数，$L^*$ 在目标变量有全部导数，
+由相加式知 $L$ 在目标也有全部导数，故联合光滑。
+乘回 $B_0$，在平台内部 $B_0 B_0^*$ 模光滑算子为一。
+此时左乘的光滑余项与 $K_0$ 的源正则性合用，就给出联合光滑核。
+两平台可同时覆盖所需的任意两个紧集。这证明了定理的相对变量部分。
+\par $AA$ 奇源已有源正则性，
+与普通源的混合 Gram 无主项。故从 $T_0^*T_{\rm odd}$ 光滑，
+左乘 $T_0$ 再用 $T_0T_0^*=1$ 模光滑算子，
+同样得到奇源的全部目标导数。
+
+
+\newpage
+\section{恢复总动量导数}\label{p}
+取 $v$ 为固定位置的局部列，外加光滑正能量截断。
+由单通道稿第 4 节末的分组证明，$J^*F(H)v$ 在总动量和相对动量上光滑。
+事实上远离测试位置而独立的单端或两个单端净升能，只有连接到测试的项
+需要保留。有限个种类可统一估计。减去原子配对后，
+$T^*F(h)W^*v$ 在相对变量上有一致的所有导数。
+由 $TT^*=1$ 模光滑核，$W^*v$ 也如此。
+\par 以下明确总动量插值时移动的极小点。取目标第 $a$ 段局部坐标
+$u=k-k_a(p)$。在 $u\ge0$ 的一侧，用
+$\delta^{-1}\psi((u'-u)/\delta)$ 逼近求值，$\psi$ 支撑在 $(1,2)$，
+零阶矩为一，一至 $n$ 阶矩为零。在 $u\le0$ 从负侧取同样的测试。
+将此测试按 $I^*$ 换成入射表示，含 $AA$ 时还作偶投影。
+每一片支撑上速度差至少为 $c\delta$，所乘相位为固定的光滑函数。
+用时间 $-\delta^{-4}$ 的 Cook 近似。
+单通道稿第 5 节的分部积分给尾项
+$O_{n,N}(\delta^{2N-4})$，定阶矩的逼近误差为 $O_n(\delta^{n+1})$。
+\par 这些有限时间配对的 $r$ 阶联合导数代价
+$\le C_{n,r}\delta^{-D_r}$，指数与 $n$ 无关。
+这是因为共同格移的次数幂由聚类吸收，
+能量测试导数至多带来时间的固定次幂。
+$k_a(p)$ 的移动也只带来固定阶求导的代价。
+对 $v$ 取截断的双列相对 Fourier 基 $l$ 时，
+上述估计可再乘 $(1+|l|)^{D_r}$，矩逼近误差可乘
+$C_n(1+|l|)^{n+C}$，由显式模型项及相对变量光滑余项即见。
+ 
+\newpage
+沿 $\delta=2^{-j}$ 对相邻差在零阶与 $2r$ 阶之间插值，
+$n>D_{2r}+2$ 即得 $C^r$ 可和性。故两个闭半段各得联合光滑版本，
+在接缝处的 $u$ 导数对几乎处处的 $p$ 相同，由连续性处处相同，
+混合导数再由对接缝迹求导得到。对相对基减去 $B$ 后，
+每列的高阶导数至多按 $|l|$ 多项式增长，
+而零阶范数由相对变量结论任意幂下降，插值后得到联合光滑核。
+\par 对原子，以分解稿定自旋盘的标架配对并用光滑质量乘子隔开其它原子。
+在此配对中减去已知连续谱的光滑积分，得到相应的标架系数光滑。
+积分可在固定相对动量圆上进行，各通道均有内截断，阈值不产生变动端点。
+双列的原子分量再由相对基的快速下降及上述插值处理。
+这完成定理 \ref{main} 的证明。\hfill$\square$
+
+\section{局部重建与有序列}\label{loc}
+采用单通道稿第 6 节的命题，改用本文 $J$ 的全部通道直和。
+为核对其假设，取 $a$ 为稍大于目标紧带的平台，
+在 $(0,d_1)$ 内支撑，给 $J$ 源加更大内截断。
+在连续及原子表示中，
+\[
+                   D_0=a(H)(1-JJ^*)a(H)
+\]
+有光滑核，因 $BB^*=1$ 模光滑算子。
+定自旋盘和谱乘子在每个 $p$ 上的低能空间稠密。
+确实由波包稿共同快度平移的交织，各段避开相同速度时，
+从质量快度标架到这里的标架只有光滑的密度与矩阵因子。
+用通常 $p$ 的稠密盘族，按总快度输运到其它 $p$，
+在各紧质量内段由两边 $L^2$ 连续性使这个输运与光滑版本处处一致。
+有限个阈值由连续谱穷竭略去，原子单独处理。
+
+
+\newpage
+故可按该命题紧性及有限覆盖取有限组局部列 $Z$，
+使 $G=1-D_0+ZZ^*$ 一致正定。
+$G^{-1}-1$ 仍为光滑核。以 $V=(a(H)J,Z)$，
+$a_0$ 在目标上为一，支撑在 $a=1$ 内，则对支撑在目标上的 $v$ 有
+\[
+                     v=a_0(H)VV^*G^{-1}v .
+\]
+$V^*G^{-1}$ 有界且将光滑系数送到光滑系数，
+因 $P_\pm$ 在光滑函数上连续。故任意这样的光滑谱向量均有局部列重建，
+亦可带光滑外参数，系数的格 Fourier 变换在所有位置上快速下降。
+\par 给出一个具体推论。取 $\rho$ 光滑紧支于 $(0,d_0)$，
+$Y>1$，令 $v$ 是 $Y$ 内部方向，记
+\[
+           Y^{AY}_{xy}v=W\rho(h_Y)e_{xy}v .
+\]
+它是纯连续列。若 $x\ge y$，则
+\begin{equation}\label{ordered}
+    Y^{AY}_{xy}v=\rho(H) C^A_x C^Y_y(v)\Omega +L_{xy}v,
+\end{equation}
+其中 $L_{xy}$ 是局部列叠加，系数对 $|x-y|$ 以及所有位置相对 $x$ 的位移
+联合快速下降。若 $x<y$，右端的物理主项需先在自由输入
+$e_{xy}v$ 上乘 $s_Y^*$，即对两个位置作矩阵卷积。
+\par 证明时在 $J$ 的源端插入较大平台，移动平台通过 $P_\pm$ 只产生光滑核。
+$x-y>0$ 时 $B$ 的输出就是 $e_{xy}v$，负时为 $s_Y e_{xy}v$。
+对 $s_Y^*$ 的输入卷积可先移过 $P_\pm$。零次的差为固定的光滑列。
+剩余源端平台外的项按下页说明处理。
+
+\newpage
+\noindent\textbf{源端截断的补充核对。}
+若 $\eta(h)=1$ 在 $\supp\rho$ 附近，
+则 $\rho(H)J(1-\eta(h))$ 的 Gram 无主项，因而其相对基列的范数任意幂下降。
+这里在整个源动量圆使用单端乘子 $\chi_i$ 的真实真空值，
+在色散延长段令 $\chi_i$ 消失，故截断外无额外主项。
+与目标内稍大平台的普通源作混合 Gram 也无主项。
+由已证的 $TT^*$ 公式得目标相对导数一致有界，
+由有限时间插值和原子配对得到高阶联合导数至多多项式增长。
+再以零阶下降插值，即得各阶下降。提出共同平移后只多相对次数的幂。
+现在对式 \eqref{ordered} 的所有余项用上页的精确重建即可。
+\subsection{换序约定}
+若直接按两种空间次序给参照向量，可将 $AY$ 的位置列写成
+\[
+     W\rho(h_Y)e_{xy}v\quad(x\ge y),\qquad
+     W\rho(h_Y)s_Y e_{xy}v\quad(x<y).
+\]
+两者的物理主项都是 $\rho(H) C^A_x C^Y_y(v)\Omega$。
+在分开的位置换插入次序不改变主项到快速误差，
+用三粒子稿引理 1 于平方范数即可。
+这一约定在反向参数化 $YA$ 时尤其方便。
+$AA$ 仍取 $W\sqrt2 E_s\rho(h_1)e_{xy}$，
+与三粒子稿的列完全相同。
+\par 对有速度支撑分开的光滑波包，相位表示也有如下直接用途。
+在大的负时间，物理双列对应的乘子为 $I$，
+正时间为 $I\Sc^*$。用这一相位表示的自由演化穿过两粒子相遇时刻，
+物理向量仍由上式的局部列表示，且其系数只在两个自由位置附近有贡献。
+局部化的定量形式在三粒子散射比较时给出。
+\end{document}
+

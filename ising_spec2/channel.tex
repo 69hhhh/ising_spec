@@ -1,0 +1,469 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第一双粒子阈值两侧的谱}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第一双粒子阈值两侧的谱}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖主稿中的圆柱计数与聚类，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第一双粒子阈值两侧的谱}\par
+\vspace{4pt}{\large 从圆柱计数余项到单通道算子与嵌入本征值的局部有限性}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结论与前提}
+记 $A=m_1,\ B=m_2,\ T=A+B$，采用本目录 \texttt{spectrum.tex}（主稿）
+及相邻目录 \texttt{ising\_spec1} 的物理空间和质量单位。去掉真空。
+用 $\PH,\PP$ 表示平面能量与动量，$\M=\sqrt{\PH^2-\PP^2}$。
+\begin{thm}\label{result}
+在下列输入下，任意 $0<b<T$，在 $0<m\le b$ 中只有有限个质量原子，
+每一个的内部重数有限。这里包括 $m=2A$ 及嵌入连续谱的原子。
+整段的非原子部分对质量绝对连续，在 $m<2A$ 为零，在 $2A<m<T$
+的联合质量、动量谱上几乎处处重数恰为一。对磁化测度 $\nu$，绝对连续部分的密度允许在子集上为零。
+\end{thm}
+
+本结论以以下前稿输入为前提。
+\begin{enumerate}
+\item 采用 \texttt{vertex.tex} 第 2 节的重建。正时间局部多项式在物理空间稠密，
+有能隙、谱锥及强连续的 Lorentz 变换。
+\item 接受主稿第 5--7 节的斜环面谱比较、低能曲线公式与光滑热迹比较。
+使用 \texttt{second\_shell.tex} 第 7 节完整热迹的上界和曲线代价，
+以及平面 $A,B$ 壳的存在与 $B<8.646$。
+\item 接受主稿第 8--10 节的分离插入估计，特别是式 (9.1) 对每一固定光滑
+紧支能量函数的任意幂衰减，以及从圆柱到平面的局部比较。下文会指明需用到这些估计的具体位置。
+\end{enumerate}
+从可数稠密族的平移谱得到的内部重数，是固定质量、动量后的重数，
+不包括沿同一质量双曲线移动所带的自由度。
+
+\noindent\textbf{\color{rust}对八质量问题的作用。}
+第一阈值两边均可用一个有限多项式消去给定紧窗中的全部原子。
+连续谱需单独处理。本稿没有检出第四个指定原子。其余四个更高的目标质量均超过 $T$，
+也不能靠这一定理判断。
+
+\newpage
+\section{计数能达到的上端点}
+\subsection{热迹主项到达下一阈值}
+主稿第 6 节给出 $2A$ 以下完整圆柱热迹的局部有限曲线列 $(c_i)$，重数为整数；
+第 7 节已知 $7.70$ 以下只有一条 $A$。$B$ 也在曲线列中。
+事实上，若 $B$ 附近有空隙，则由主稿的低能光滑检验在一小动量带上无相应圆柱能级，
+与平面 $B$ 壳和局部谱收敛矛盾。
+
+沿用第二质量稿中的正检验 $f B_{P/2}$。当 $L=2\pi P$，$P$ 遍历二次幂，该稿给出
+\[ P^{-1}\Tr'(f B_{P/2})(H_L)<10.37 .\]该稿的曲线下和对 $A$ 给 $9.4116$，
+对每条 $7.70\le c_i\le8.646$ 的曲线给 $.4993$。
+下和只用 $9.8$ 以下的能量，且 $B_{P/2}\ge B_\infty$。
+在有限个格子内先从内侧作光滑逼近，再用低能曲线公式，故这些代价也适用于
+没有磁化权重的完整热迹曲线。由 $9.4116+2\cdot.4993>10.37$ 知
+$8.646$ 以下恰有两条，分别为 $A,B$。
+
+于是对任意 $f\in C_c^\infty((0,T))$，主稿第 7 节的双和只有 $AA$ 贡献主项。
+确实 $\sup\supp f-A<B$，两能量可用固定光滑截断限制在 $B$ 以下；
+圆柱最低正能趋于 $A$，故有严格余量。
+该节的热迹比较对固定紧支检验成立，其中 $13$ 只用于双和内的低能识别。
+故原式 (7.1) 加强为
+\begin{equation}\label{tr}
+ \Tr f(H_L)=\tfrac12 L^2\int_{\R^2} f(e(p)+e(q))\frac{\dd p\,\dd q}{(2\pi)^2}
+                  +O_f(L),\qquad e(p)=\sqrt{A^2+p^2}.
+\end{equation}
+
+\subsection{平面上的分离插入}
+沿用主稿格距 $\ell$，$\pi/\ell>30$，令 $\T=\R/(2\pi/\ell)\mathbb Z$，
+$d\mu(p)=\ell\,\dd p/(2\pi)$。以 $d\ge d_0$ 的无序对 $(i,i+d)$ 为正交基，
+合成算子 $S$ 把它们送到主稿的中心化平面双插入 $\psi_{i,i+d}$。
+它有界，并与同时平移交织。参考向量是
+\[
+ b_{i,i+d}(p_1,p_2)=
+ \frac{e^{\ii\ell(ip_1+(i+d)p_2)}+e^{\ii\ell((i+d)p_1+ip_2)}}{\sqrt2}
+                  \chi(p_1)\chi(p_2).
+\]
+$\chi$ 在 $|p|\le13$ 等于一，在 $|p|\ge14$ 为零。
+式 \eqref{tr} 的积分支撑上两动量均小于 $B$，故仍可用同一个 $\chi$。
+
+\newpage
+\section{沿总动量分解计数不等式}\label{fiber}
+对 $0\le f\le1$，$f\in C_c^\infty((0,T))$，若 $v_1,\ldots,v_n$ 的全部格平移
+$\{e^{\ii k\ell\PP}v_j\}_{k\in\mathbb Z,\,1\le j\le n}$ 的合成算子为压缩，则
+\begin{equation}\label{count}
+ \sum_{j=1}^n\left(\tfrac12\la v_j,f(\PH)v_j\ra-\|S^*v_j\|^2\right)\le C_f ,
+\end{equation}
+常数与向量和 $n$ 无关。为核对，主稿式 (9.4) 由 \eqref{tr} 和原式 (9.1)
+照旧成立。原式 (9.5) 对任意附加列成立。对每一固定有限列组取中心化的局部多项式
+$z_j$，满足 $\sum_j\|z_j-v_j\|^2<\epsilon^2$。
+按主稿式 (10.3)--(10.5)，以 $z_j$ 的全部圆柱格平移为附加列，
+除以格点数后取极限。Gram 超额项上界改为 $\epsilon(2\sqrt n+\epsilon)$，
+只用了平面平移列的压缩性和 $\|v_j\|\le1$。
+最后 $\epsilon\downarrow0$ 即得 \eqref{count}。这一步不用 $v_j$ 由守恒荷产生。
+
+\subsection{动量基测度}
+写平面非真空联合谱为 $(m,\theta)$，即 $(E,p)=(m\cosh\theta,m\sinh\theta)$。
+从可数稠密族取有限控制测度 $\lambda$。因 boost 酉实现快度平移，
+$\lambda$ 的零集类在任一快度平移下不变。对平移量用处处正的可积概率密度平均，
+仍得等价测度，而平均后由 Fubini 与 $\lambda_m(\dd m)\dd\theta$ 等价，
+$\lambda_m$ 为质量边缘。重数也几乎处处只依赖 $m$，因重数函数在每个快度平移下
+几乎处处不变，再对平移量用 Fubini 即得。由 $\dd\theta=\dd p/E$，
+可将格平移按 $p\bmod 2\pi/\ell$ 用 $\mu$ 作基测度分解。
+在 $E<T$ 内无动量折叠。记物理纤维为 $\Hp$，纤维能量为 $H_p$。
+
+\subsection{计数给出有限维例外}
+纤维上的 $S$ 记为 $S_p$。取紧能区 $J\subset(0,T)$，$f$ 在其上为一，置
+$\Pi=\mathbf1_J(H_p)$。在 $\Pi\Hp$ 上令 $D_p=\Pi S_p S_p^*\Pi$。
+从 $D_p\le1/4$ 的谱空间逐点选至多 $n$ 个正交单位向量，不足以零补齐。
+这是可测选择，将可数基本截面投影后依次正交化即可。
+所得 $n$ 列的所有平移满足 \eqref{count} 的条件，因为逐点为压缩而格平移对应 Fourier 基。
+从而
+\[
+ \tfrac14\int \min\big(n,\operatorname{rank}\mathbf1_{[0,1/4]}(D_p)\big)\dd\mu(p)\le C_f .
+\]
+送 $n$ 到无穷，知几乎处处该秩有限。因此在 $\Pi\Hp$ 上，除去有限维空间，
+$\|S_p^*v\|\ge\|v\|/2$。
+
+
+\newpage
+\section{相对动量上的光滑余项}\label{smooth}
+固定一个 $b<T$，可先把 $b$ 略增到大于 $2A$。取
+\[
+ b<d<d_1<d_2<d_3<T .
+\]
+选 $R>0$ 使 $2e(R)\in(d_2,d_3)$。总动量限制在足够小的开段 $|p|<p_0$，
+使 $\sqrt{b^2+p^2}<d$ 且
+$h_p(R):=e(p/2+R)+e(p/2-R)\in(d_2,d_3)$。
+用光滑周期函数延长 $e$，保持 $|q|\le14$ 的值，其余处高于 $14$。在相对动量圆上置
+\[
+ h_p(k)=e(p/2+k)+e(p/2-k),\qquad c_p(k)=\chi(p/2+k)\chi(p/2-k).
+\]
+当 $|k|\le R$ 有 $c_p=1$，外部有 $h_p>d_2$。这是因低能无折叠，且在原实轴区间上
+$h_p$ 偶而严格凸。以下选满足全部有限个几乎处处断言的 $p$，省略下标。
+按第 \ref{fiber} 节，任一这样的纤维均能反映 $m\le b$ 的质量谱和内部重数。
+
+\subsection{补齐有限个相对位置}
+取 $\K=L^2_{\rm even}(\T,\mu)$。在总动量 $p$ 下，对称二次张量用
+$(p_1,p_2)=(p/2-k,p/2+k)$ 表示。固定 $p$ 后，第二个动量对 $k$ 的换元保持 Haar 测度。
+无序对 $(i,i+n)$ 除去 $e^{\ii i\ell p}$ 外，对应
+$e^{\ii n\ell p/2}\sqrt2\cos(n\ell k)$。吸收这个常相位，
+将 $S_p$ 视为 $\K\to\Hp$ 的算子 $S$，在常数和 $1\le n<d_0$ 的余弦基上置零。
+其物理侧的 $SS^*$ 不变。
+
+称一个作用在 $\K$ 上的算子为光滑核算子，若其核在两个变量联合光滑且各自偶。
+由主稿式 (9.1)，对 $F=1$ 或固定光滑紧支能量函数，
+\begin{equation}\label{gram}
+                   S^*F(H_p)S=c^2 F(h)+K_F ,
+\end{equation}
+右侧第一项为乘子，$K_F$ 为光滑核算子。确实，对相对格距 $n,m\ge d_0$，
+以第一对 $(0,n)$ 和第二对 $(i,i+m)$ 作矩阵元。误差为
+$O_N((1+n+m+|i|)^{-N})$，因为四点直径至少为三者最大值。
+对 $i$ 作 Fourier 变换得到关于 $n,m$ 的快速下降。
+补齐的有限行列来自光滑乘子的有限行列，也快速下降。
+这一步只使用乘积估计，尚未假定存在散射等距映射。
+
+\newpage
+\subsection{在一侧得到光滑向量核}
+对于实 $F$ 以及 $F^2$ 使用式 \eqref{gram}。展开
+\[
+ U_F=F(H_p)S-S F(h),\qquad
+ U_F^*U_F=K_{F^2}-K_F F(h)-F(h)K_F+F(h)K_1 F(h).
+\]
+于是 $U_F^*U_F$ 也是光滑核算子。取其余弦基对角元，
+得 $U_F$ 各列在物理范数下快速下降。所以 $U_F$ 由一个 $\Hp$ 值光滑核给出，
+特别地 $U_F^*$ 从 $\Hp$ 有界地映到每一有限阶 $C^k$ 空间。
+这对常数加光滑紧支函数也成立。所有函数都只需选有限个。
+
+\section{化为一个乘子和一个高能块}\label{block}
+写 $\K_0=\mathbf1_{|k|\le R}\K$，$S_0=S|_{\K_0}$。由 \eqref{gram}，
+$S_0^* S_0=I+K$，$K$ 在闭区间上光滑。因此核空间 $N$ 有限维且由光滑函数组成，
+像空间闭。记正交投影 $P_N$，取 $C=(I+K+P_N)^{-1/2}$。
+有 $C-I$ 为光滑核算子，因对 $K'=K+P_N$ 在其谱上有
+\[
+                   C=I-K'/2+K' B K'
+\]
+其中 $B$ 有界，由标量 Taylor 余式得到。两端光滑核夹任意有界算子仍有光滑核，
+只需分别对两端在 $L^2$ 中求导。
+令 $J=S_0C$，则 $J^*J=I-P_N$。记 $\mathcal B=(\operatorname{ran}S_0)^\perp$，
+$Q$ 为投向 $\mathcal B$ 的投影。
+
+\subsection{补空间在低能只有紧误差}
+取 $0\le f\le1$ 支撑在 $(0,d_2)$，在 $[A,d_1]$ 等于一。由上一节，
+\[
+ S^* f(H_p)Q=f(h)S^*Q+U_f^*Q=U_f^*Q ,
+\]
+因为 $f(h)$ 支撑在 $[-R,R]$。故左侧紧。
+将第 \ref{fiber} 节的计数结论用于包含 $\supp f$ 的正能量紧区间，
+得 $f(H_p)Q$ 本身也紧。具体地，有限维例外投影作用在弱零序列上按范数趋于零，
+其余部分由 $S^*$ 的下界控制。
+
+取实光滑函数 $\theta(E)$，在 $[A,d_3]$ 为 $E$，在 $E\ge d_3$ 不低于 $d_3$，
+并且是常数加紧支光滑函数。记 $L=\theta(H_p)$。由谱隙和 $f$ 的选择，
+$L\ge d_1 I-d_1 f(H_p)$。所以 $QLQ$ 限在 $\mathcal B$ 后在
+$(-\infty,(d+d_1)/2]$ 上只有有限秩谱投影。把该有限块提高到 $d_1$，
+得算子 $B_+\ge(d+d_1)/2$，原压缩与它只差有限秩。
+
+\newpage
+\subsection{块分解的精确形式}
+在 $\K_0\oplus\mathcal B$ 上，
+$(u,v)\mapsto Ju+v$ 在 $N^\perp\oplus\mathcal B$ 上酉到 $\Hp$。
+将 $L$ 拉回，并在 $N$ 上直和 $d_1 I$ 得 $\widetilde L$。由
+$L S_0=S_0 h|_{\K_0}+U_\theta|_{\K_0}$，有
+\begin{equation}\label{operator}
+ \widetilde L=
+ \underbrace{\begin{pmatrix}h&0\\0&B_+\end{pmatrix}}_{L_0}
+ +\underbrace{\begin{pmatrix}K_{00}&K_{01}\\K_{10}&K_{11}\end{pmatrix}}_{V}.
+\end{equation}
+$K_{00}$ 有光滑核，$K_{10}=K_{01}^*$ 有 $\mathcal B$ 值光滑核，
+$K_{11}$ 有限秩。第一项的核结论也可直接用 $C S_0^* L S_0 C+d_1P_N-h$ 和
+\eqref{gram} 看出。以下的证明只使用 \eqref{operator}。在 $E\le d$，添入的 $N$ 没有贡献，
+$\theta$ 未改变能谱。
+
+\section{阈值两边的本征值个数}\label{finite}
+写 $e_*=h(0)=\sqrt{4A^2+p^2}$。
+由严格正的二阶导数可得 $h(k)-e_*\ge c k^2$ 于 $[-R,R]$，$c>0$。
+\subsection{阈值以下}
+先限制 $v$ 与 $\operatorname{ran}K_{11}$ 正交，并对 $u$ 加一个条件
+$\int_{-R}^R u(k)\dd\mu(k)=0$。在 $K_{00}$ 的二次型中可将核替换为
+\[
+ K_{00}(k,l)-K_{00}(k,0)-K_{00}(0,l)+K_{00}(0,0)=kl\,D(k,l)
+\]
+其中 $D$ 连续。$K_{10}$ 的核也可减去零点值，写成 $kD_1(k)$。
+以 $w(k)=ku(k)$ 为变量，两个余项在 $(w,v)$ 上构成紧自伴二次型，
+因为 $D$ 和 $\mathcal B$ 值函数 $D_1$ 均平方可积。
+自由项减去 $e_*$ 后至少为
+\[
+ c\|w\|^2+((d+d_1)/2-e_*)\|v\|^2 .
+\]
+故再加有限个关于 $(w,v)$ 的正交条件，整个二次型即非负。
+这些条件拉回 $(u,v)$ 仍是有限个连续线性条件。由变分原理，
+$(-\infty,e_*)$ 的谱投影有限秩。这里允许原先有本征值从下方趋近阈值；
+统一的有限余维估计排除了这一可能。
+
+
+\newpage
+\subsection{阈值及其上的嵌入本征值}
+假设存在无穷个正交归一的本征向量 $u_n\oplus v_n$，本征值
+$\lambda_n\in[e_*,d]$，允许有相同本征值。
+由弱收敛到零和核光滑性，
+\[
+ g_n=K_{00}u_n+K_{01}v_n\longrightarrow0\quad\text{在 }C^2[-R,R],\qquad
+ K_{10}u_n+K_{11}v_n\longrightarrow0\quad\text{在 }\mathcal B .
+\]
+第一项用到有界集的像在 $C^3$ 有界以及紧嵌入，第二项用 Hilbert--Schmidt 性与有限秩。
+因 $B_+-\lambda_n$ 逆一致有界，有 $v_n\to0$。
+令 $t_n\in[0,R)$ 满足 $h(t_n)=\lambda_n$，则
+\[
+                 (h(k)-h(t_n))u_n(k)=-g_n(k) .
+\]
+若 $g_n(t_n)\ne0$，右边除以左侧乘数不平方可积，故 $g_n(t_n)=0$。
+$g_n$ 为偶函数，因而
+\[
+ |g_n(k)|\le \tfrac12\|g_n''\|_\infty\,|k^2-t_n^2|,\qquad
+ |h(k)-h(t_n)|\ge\tfrac12\min_{[-R,R]}h''\,|k^2-t_n^2|.
+\]
+两个式子都从 $0$ 处一阶导数为零出发，先积分一次控制导数，再在 $t_n$ 和 $|k|$ 之间积分。
+因此 $\|u_n\|\to0$，与归一化矛盾。这个除法估计在 $t_n=0$ 仍一致。
+结合上一页，$d$ 以下的全部点谱子空间有限维。
+
+\section{连续谱的类型和重数}
+在区间 $(e_*,d)$ 内避开上述有限个本征值。以下直接给出预解式论证，
+以便同时处理奇异连续谱和重数。置
+\[
+ \mathcal X=C^2_{\rm even}([-R,R])\oplus\mathcal B
+    \ \subset\ \K_0\oplus\mathcal B\ \subset\ \mathcal X^* .
+\]
+用 Hilbert 空间配对作嵌入，$\mathcal X^*$ 取反对偶。
+式 \eqref{operator} 的 $V$ 连续紧致地将 $\mathcal X^*$ 映入 $\mathcal X$，
+并且保持配对下的对称性。对标量核可在两变量及有限阶导数上一致用有限和逼近。
+对向量核，把核及所需导数的紧像集一致投到有限维子空间，再作同样逼近。
+由此也可从有限秩对称核传递该配对恒等式。
+
+\newpage
+\subsection{自由预解式的边界}
+记 $R_0(z)=(L_0-z)^{-1}$。在任一闭子区间 $J'\subset(e_*,d)$，有算子范数极限
+\[
+ R_0^\pm(\lambda)=\lim_{\epsilon\downarrow0} R_0(\lambda\pm\ii\epsilon)
+ \quad\text{于 }\mathcal X\to\mathcal X^*,
+\]
+并随 $\lambda$ 连续。第二块在此全纯。第一块用偶性化到 $k>0$，
+在 $J'$ 附近作 $y=h(k)$ 的变量替换。配对变为
+$\int a(y)/(y-\lambda\mp\ii\epsilon)\dd y$，其中在该邻域
+\[
+ a(y)=\frac{\ell}{\pi h'(t_y)}\,\overline{u(t_y)}\,v(t_y),\qquad h(t_y)=y,\ t_y>0 .
+\]
+取光滑截断后 $a$ 有一致的 $C^2$ 界。对称小区间内减去 $a(\lambda)$，
+差商连续，虚部的常数项直接积分给 $\pm\ii\pi a(\lambda)$。
+余项与边界之差为 $O(\epsilon(1+|\log\epsilon|))$，由
+$|a(y)-a(\lambda)|\le C|y-\lambda|$ 积分即得。
+远离该小区间的部分由分母下界处理，故上述收敛一致。
+特别地
+\begin{equation}\label{jump}
+ \frac{R_0^+(\lambda)-R_0^-(\lambda)}{2\pi\ii}
+ \quad\text{对应秩一正型}\quad
+ \frac{\ell}{\pi h'(t_\lambda)}|u(t_\lambda)|^2 .
+\end{equation}
+
+\subsection{扰动后仍有边界}
+$D^\pm=I+V R_0^\pm$ 是 $\mathcal X$ 上恒等加紧算子。若 $D^\pm x=0$，置
+$y=R_0^\pm x$，则 $x=-V y$，故 $\la x,y\ra$ 为实。由 \eqref{jump}，
+$x$ 的第一分量在 $t_\lambda$ 为零。因此 $y$ 第一分量就是普通函数
+$x_0(k)/(h(k)-\lambda)$，可去掉两个一阶零点，故 $y$ 属于 Hilbert 空间。
+从 $(L_0-\lambda)y=x=-Vy$ 得本征方程。在所考察的非本征值处只能 $y=x=0$。
+由 Fredholm 择一定理，$D^\pm$ 可逆。逆的连续性给出实际预解式边界
+\[
+ R^\pm=R_0^\pm(D^\pm)^{-1},\qquad
+ R^+-R^-=\big((D^+)^{-1}\big)^*(R_0^+-R_0^-)(D^+)^{-1}.
+\]
+第二式可先在非实点及其共轭点作预解式恒等变换，再取极限。
+故实际跳跃除以 $2\pi\ii$ 也是连续的秩一正型，且逐点非零。
+
+\newpage
+\subsection{从配对回到联合谱}
+对任意支撑在上述非本征值开区间内的光滑函数，把预解式差除以
+$2\pi\ii$ 作积分。按自伴谱定理，这等于先以 Poisson 核卷积测试函数再对谱测度积分。
+取极限，得到对任意 $x,y\in\mathcal X$，谱测度在该开区间内绝对连续，
+密度正是上页的边界差配对。由稠密性，该区间内任一 Lebesgue 零集的谱投影为零。
+
+取在 $\mathcal X$ 范数稠密的可数向量族。由于密度型逐点非零且秩一，
+这族的矩阵密度几乎处处也非零且秩一。由谱表示，矩阵密度为该族纤维值的 Gram 矩阵。
+这些纤维值几乎处处张成稠密子空间，否则可在正测度集上选可测的正交补单位向量，
+与原族的稠密性矛盾。故连续谱的测度类为 Lebesgue 类，重数为一。
+去掉的有限个点及阈值本身不支撑任何非原子测度。
+
+由第 \ref{fiber} 节的联合谱测度类，回到固定小 $p$ 上的
+$E=\sqrt{m^2+p^2}$。对 $A\le m\le b$ 这是导数有正下界的光滑换元，
+且 $E\le d$。内部重数不依赖快度，所以该纤维的结论正给出定理 \ref{result}。
+最后取可数个 $b\uparrow T$。\hfill$\square$
+
+\section{对荷与磁化谱的推论}
+\subsection{一个紧质量窗内的消去式}
+取 $2A<b<T$。以 $\mathcal A_b$ 记 $(0,b]$ 中全部质量原子，包括磁化不可见者。
+定义有限多项式
+\[
+                 P_b(t)=\prod_{m\in\mathcal A_b}(t-m^2).
+\]
+采用主稿式 (8.1) 的记号
+\[
+ \mathcal D_*=\frac{Q_7}{(\PH-\PP)^7}-R_A
+              \left(1-\frac{7A^2}{\M^2}+\frac{14A^4}{\M^4}-\frac{7A^6}{\M^6}\right).
+\]
+主稿第 10 节对每个手征词 $W$ 的非原子消去结论成立至 $T$：
+其计数一步可用式 \eqref{count}，其余的荷缺陷平方和估计和光滑乘子逼近均在正质量紧窗上进行。
+因而对任意有限动量带，按联合谱投影的意义有
+\[
+              \mathbf1_{0<\M\le b}\,P_b(\M^2)\mathcal D_* W=0 .
+\]
+这同时处理了任意多重的原子与双粒子部分。可乘 $(\PH-\PP)^7\M^6$ 清去负幂。
+本式没有将连续谱上的关系强加给单个嵌入本征向量。
+
+
+\newpage
+\subsection{分离插入给出的两个等距极限}
+这里补充一个可直接核查的单通道解释。仍固定上述纤维，
+在 $e_*<h(k)<d$ 内选光滑紧支能量截断 $a$，取支撑在 $a(h)=1$ 的开集内、
+避开 $k=0$ 的光滑偶波包 $u$。设
+\[
+ W_tu=e^{\ii t H_p}\,a(H_p)S_0\,e^{-\ii th}u .
+\]
+由第 \ref{smooth} 节的结果，
+\[
+ H_p a(H_p) S_0-a(H_p)S_0 h
+       =U_{Ea(E)}|_{\K_0}-U_a|_{\K_0}\,h
+\]
+有光滑向量核。故 $\|\partial_t W_tu\|=O_N((1+|t|)^{-N})$，
+因为在波包支撑上 $|h'|$ 有正下界，可在相对动量中反复分部积分。
+两端强极限均存在。由式 \eqref{gram} 用 $a^2$，极限的平方范数均为 $\|u\|^2$，
+因为光滑核余项同样趋于零。更换截断不改变极限，
+对截断差的平方应用同一论证即可。取可数个固定平台和相应波包稠密集，
+可在共同满测度的纤维上进行。
+
+两个极限经等距延拓，均交织能量演化，这由固定时间平移后改写极限参数直接得到。
+它们从自由相对动量中 $e_*<h<d$ 的部分映到物理绝对连续子空间。
+由于自由侧和物理侧都是同一能量区间内的单重 Lebesgue 谱，
+交织等距映射在该绝对连续子空间上满射。事实上每个能量纤维上是两个一维空间之间的等距映射。
+两极限之间的变换由模为一的可测函数给出。这里只针对本稿定义的 $S_0$，
+没有使用散射振幅的最小性或关于其极点的假设。
+
+\subsection{要把结论用于更高混合通道还缺什么}
+按 $A$ 的单位，$r_4<1+r_2$，故若第四个指定原子存在，它在本稿的范围内。
+第一阈值以上单重的绝对连续谱允许与有限重的原子共存。
+计数得出的有限性没有给出这些点的位置，也没有给出某点必须出现的下界。
+
+特别地，不能在 \texttt{continuation.tex} 的两盘证明中直接以本稿的带荷消去式
+替代原有的纯质量多项式。那里需在两条外壳处消去简单因子后保留相应留数，
+还需控制荷替换后的配对。一个在连续谱上为零的联合乘子可能同时消去所需外壳。
+若要在 $T$ 以上继续上述计数，式 \eqref{tr} 还须加入其它双粒子曲线，
+在三粒子阈值以上还要处理新的主项及余项。
+
+\noindent\textbf{复核重点。}
+本稿新增的是从主稿估计到纤维算子分解、阈值处一致除法及谱密度的论证。
+需独立检查主稿第 6--10 节的输入、式 \eqref{count} 中常数的一致性和
+式 \eqref{gram} 在动量纤维上的快速下降。程序只复核前稿的有限算术。
+
+\newpage
+\section{小总动量带上整个连续子空间的荷}
+还能在一个固定的总动量带上去掉第 8.1 节对手征词的限制。
+在第 \ref{smooth} 节选定的 $b,p_0$ 下，取
+\[
+ \Pi_b=\mathbf1_{\{2A\le\M\le b,\ |\PP|<p_0\}},\qquad
+ \Pi_b^{\,c}=\Pi_b\mathbf1_{\{\M\notin\mathcal A_b\}} .
+\]
+此处上标 $c$ 指去原子。则在主稿式 (9.2) 的前提下，
+\begin{equation}\label{charge-strong}
+ \operatorname{ran}\Pi_b^{\,c}\subset\operatorname{Dom}Q_7,\qquad
+ Q_7\Pi_b^{\,c}=R_A(\PH-\PP)^7 P_7(A^2/\M^2)\Pi_b^{\,c}.
+\end{equation}
+这里 $P_7(x)=1-7x+14x^2-7x^3$。右侧为有界算子。这个结论不需要
+假设荷在整个物理空间自伴。
+
+\begin{proof}
+令 $a$ 为上一页用的实截断，支撑在 $(0,d)$。取正质量紧窗和有限动量带的联合投影
+$\Pi'$，使 $\Pi'a(\PH)$ 在 $|p|<p_0$ 的纤维上等于 $a(H_p)$，
+并在带外为零。可用第一质量隙与无折叠性。
+对任一 $n\ge d_0$，用主稿式 (9.2) 取
+\[
+         b_n=\Pi'\mathcal D_*\psi_{0n},\qquad
+         \sum_{n\ge d_0}\|b_n\|^2<\infty .
+\]
+按格平移分解后，以 $b_n(p)$ 为列（补相同的相位并将缺少的列置零），
+可得几乎处处 Hilbert--Schmidt 的算子 $B_p:\K\to\Hp$，
+且 $\int\|B_p\|_{\rm HS}^2\dd\mu(p)<\infty$。
+由闭图及联合谱投影对易，对任意具有本质有界纤维范数的波包 $u$，有
+\[
+ \mathcal D_*\Pi' a(\PH) S u
+             =\int^\oplus a(H_p) B_p u(p)\dd\mu(p) .
+\]
+先在有限列上对有界动量乘子使用图对易性，再将余弦展开截断。
+右侧以 $\|B_p\|_{\rm HS}\|u(p)\|$ 支配，在 $L^2$ 中收敛。左侧在紧窗中
+用 $Q_7$ 的闭性，因分母及其倒数均有界。
+
+取上一页的包，支撑在小总动量带内，在每一纤维上把 $u(p)$ 换为 $e^{-\ii th_p}u(p)$ 并在左侧作共同实时间平移。
+这些参照包由变量替换和 Riemann--Lebesgue 引理弱趋零。
+故 $B_p$ 作用后的范数逐点趋零，支配收敛给出 $\mathcal D_* W_tu\to0$。
+另一方面，$W_tu$ 在直积分空间按范数收敛，由闭性得极限被 $\mathcal D_*$ 消去。
+可用可数个平台函数和光滑偶波包，允许乘任意有界的总动量函数。
+上一页的满射性保证这些极限张成所需的连续子空间，具体地，与所有这类极限正交
+就等价于几乎处处与相应可数族正交。再投到 $\Pi_b^{\,c}$，右侧乘子有界，
+取闭包即得 \eqref{charge-strong}。
+\end{proof}
+
+
+\end{document}
+
+
+
+

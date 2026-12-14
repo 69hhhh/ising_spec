@@ -1,0 +1,326 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖两通道谱及散射构造，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第一粒子散射在虚轴上的全部零极点}\par
+\vspace{4pt}{\large 混合散射的正则区、移位的重数约束及第二壳留数下界}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\res}{\operatorname{Res}}
+\section{结论与所需输入}
+令 $A=1,\ \gamma=\pi/30,\ B=2\cos(6\gamma)$。
+沿用 \texttt{ab\_no\_pole.tex}（选角稿）及所引诸稿的研究输入。
+$S$ 为 $AA$ 散射振幅，$S_{AB}(w)=S(w+6\ii\gamma)S(w-6\ii\gamma)$。
+用 $p(t)$ 表示 $S$ 在 $\ii t\gamma$ 处的极点阶，零点以负阶计，
+正常非零点取零。记
+\[
+   [t](w)=\frac{\sinh w+\ii\sin(t\gamma)}{\sinh w-\ii\sin(t\gamma)},
+               \qquad S_*(w)=[2](w)[10](w)[12](w).
+\]
+\begin{thm}\label{main}
+$S$ 在物理条带 $0<\im w<\pi$ 的极点恰为
+\[
+                   w=\ii t\gamma,\qquad t=2,10,12,18,20,28 ,
+\]
+均为一阶。物理条带虚轴上没有零点。商 $I=S/S_*$ 在带内全纯有界，
+$|I|\le1$，且在虚轴上严格为正。特别地 $S$ 在
+$4,6,8,14,16$ 这些角度均取有限严格正值。
+\end{thm}
+本结论不排除带内虚轴以外的零点，也不要求 $I$ 为有理函数。
+它确定了原八质量稿第 3 节各个融合串第二列以后用到的有限因子的符号。
+即使知道这些符号，要得到实际磁化原子仍需把组合留数与物理谱投影联系起来。
+
+\par 将用到阈下稿 \texttt{aa\_poles.tex} 第 7 节的独立下界
+$|\res_{12\ii\gamma}S|>148$。以下证明给出较大的余量，
+下界只要达到 $111$ 就够了。
+
+\newpage
+\section{在两侧同时提高间隙}
+\begin{lem}\label{open}
+$S_{AB}$ 在 $\ii t\gamma$，$0<t\le15$，$t\notin\{6,8,12,14\}$
+均正则。
+\end{lem}
+\begin{proof}
+取选角稿的 $B$ 外态及它的静止系。
+$k=(\lambda,p)$，$x=\lambda-p,\ y=\lambda+p,\ T_\epsilon=B+\epsilon x$，
+$U_\epsilon=B+\epsilon y,\ s_\epsilon=T_\epsilon U_\epsilon$，
+$\epsilon=\pm1$。本篇不再用选角稿式 (4.3) 的不对称基础因子。
+取一个固定的 $l=7$ 或 $11$，写 $q_l=2\cos(6l\gamma)$。
+令 $P_l$ 为选角稿引理 2 在 $0<m\le d=11/4$ 给出的
+$Q_l/(H-\PP)^l$ 的全部不同特征值的首一消去多项式，$n=\deg P_l$。
+使用同稿式 (4.1)、(4.2) 的 $A_{\epsilon,j},H_{\epsilon,j}$，取
+\begin{equation}\label{test}
+ V=s_+s_-\prod_{\epsilon=\pm1}
+  \left[A_{\epsilon,l}(Z_l)\,T_\epsilon^{ln}
+       P_l\left(\frac{q_l+\epsilon Z_l}{T_\epsilon^l}\right)\right].
+\end{equation}
+$A_{\epsilon,l}$ 的荷根来自两个 $A$，$H_{\epsilon,j}$ 的两个荷根来自
+$AB$ 的两种方向。$Z_l$ 是替换变量，在实际排序中给
+$\epsilon(Q_l-q_l)$。同一个 $V$ 稍后同时配 $j=7,11$ 的两个结式。
+无论 $l$ 取哪个值，均令 $Z_l$ 的幂先作用在被替换的向量上，
+选角稿第 3 节的证明只用到固定次序。
+在此处制备的因果核中 $V$ 先消去两侧正原子、真空及 $AA$。
+于是对任意多项式 $R$，两种核的间隙为
+\[
+ \begin{array}{lcc}
+        &+&-\\ \midrule
+  \mathcal R[V H_{+,j}R]&d&1+B\\
+  \mathcal R[V H_{-,j}R]&1+B&d .
+ \end{array}
+\]
+各因子作用在真空减项上的解释同选角稿第 4 节。
+在要求 $d$ 的那一侧，$H$ 也消去减项中唯一较低的 $A$ 与外 $B$ 的组合。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{open} 的证明续。}
+两种中心取 $\lambda_0=\pm1/20$，符号对应被提高到 $d$ 的一侧。
+零动量半宽均取 $1+1/20$，因 $d>B+1+2/20$。
+令 $k=\tau(\cosh w,\sinh w)$，$w=u+\ii h$。
+选角稿第 5 节的辅助核在虚部为零时，实部下界为
+\[
+     (1+1/20)^2-1/400-\tau^2+2\tau\lambda_0\cos h/\cosh u .
+\]
+关于 $\tau$ 为凹函数。在零点严格为正，在 $\tau=1$ 为
+$(1\pm\cos h/\cosh u)/10$，对整个开带严格为正。
+故对 $0\le\tau\le1$ 的共同路径均可延拓，在每个紧子段取离壳邻域。
+同样的正性在 $h=0,\ u>0$ 成立，
+选角稿第 5 节末的两类取边界方向完全适用。
+
+\subsection*{两变量的公因子}
+对 $j=7,11$ 令
+\[
+ D_j=\operatorname{Res}_Z(H_{+,j}(Z),H_{-,j}(Z)),\qquad
+ G_j=\frac{D_j}{(xy-1)^2(U_+U_-)^{2j}} .
+\]
+在 $xy=1$ 的一般点，$H$ 两个同向荷根的一阶离壳展开相同，
+故有 $(xy-1)^2$，见选角稿第 6 节。
+各 $H_{\epsilon,j}$ 的所有系数均含 $U_\epsilon^j$。
+事实上在 $U_\epsilon\to0$ 时，足份额变量 $a$ 满足
+\[
+   U_\epsilon a^2-(T_\epsilon U_\epsilon+1-B^2)a+T_\epsilon=0.
+\]
+一根保持有界，另一根为 $O(U_\epsilon^{-1})$。
+由 $H$ 定义中的 $U_\epsilon^{2j}$ 即知其各项均为 $O(U_\epsilon^j)$，
+先固定一般 $x$ 即足够。结式对两方系数各为二次齐次，故 $G_j$ 是多项式。
+\par 这些除法在 $\mathbb Z[e^{\ii\gamma}]$ 上成立。
+两个 $U_\epsilon$ 关于 $y$ 的首项系数为单位，$(xy-1)^2$ 同样可用首项作除法。
+
+\newpage
+\subsection*{最大公因子核算}
+选角稿第 6 节给出 $\deg_x D_j\le4j-2$。
+固定一般 $x$ 而令 $y\to\infty$，两根均为 $O(1)$，
+故每个 $H$ 关于 $y$ 次数至多 $2j$，结式至多 $8j$。
+所以
+\[
+               \deg_xG_j\le4j-4,\qquad
+               \deg_yG_j\le4j-2 .
+\]
+取与选角稿相同的模素数 $1000081$ 及第六十次单位根 $860013$，
+脚本 \texttt{aa\_divisor.py} 得
+\[
+ \begin{array}{c|rr}
+       j&\deg_xG_j&\deg_yG_j\\\midrule
+       7&24&26\\
+       11&40&42
+ \end{array}
+ \qquad \gcd(G_7,G_{11})=1\quad\text{在模素数的二元环中}.
+\]
+两变量的次数分别达到上界。
+因此按 $x$ 和按 $y$ 的两个 Sylvester 行列式降模均保持原尺寸且非零。
+特征零的两个结式也不恒零，共同零集有限。
+脚本另验各 $G_j$ 在壳上不恒零。
+
+\par 用 Bézout 等式乘 $V$，如选角稿式 (6.1)，
+$D_j\mathcal R[V]$ 为前述两种因果核的和，记为 $\mathcal U_j$。
+两种 $j$ 在同一离壳开集上交叉相乘给出同一商。
+由于所需壳点均有 $|y|=1$，$U_\pm\ne0$。
+故
+\[
+                  \mathcal T_V=\frac{\mathcal U_j}{(U_+U_-)^{2j}G_j}
+\]
+在这些点的共同邻域全纯。这里先补掉两个复维度的有限共同零点，
+用的是 Hartogs 定理。再限制到壳。沿路径的其它位置只需亚纯。
+在原始推迟区，$\mathcal T_V=(xy-1)^2\mathcal R[V]$，
+所以物理边界的计算仍是双壳极限。
+\par 这一步不声称 $\mathcal T_V$ 在所有点都能再除以 $V$ 的壳上值。
+下页单独处理此事。
+
+\newpage
+\subsection*{同时避开两种排序的实荷}
+在小正实段取壳，$Z_l=e^{-lw}$，记式 \eqref{test} 的值为 $V_{\rm on}(w)$。
+按选角稿第 7 节，局部避开离散例外点后
+\[
+ \mathcal T_V(P_w)=-4\ii f_A^2 B\sinh w\,V_{\rm on}(w)(S_{AB}(w)-1).
+\]
+证明仅在第一排序的实紧窗内用到 $V$，
+本篇仍只是一个固定荷的多项式，连续谱上是有界乘子。
+第二排序的支撑远离所取实段，$l=11$ 时同理。
+两个 $V_{\rm on}$ 都不恒零，见下面的有限例外列表。
+故由边界唯一性与亚纯延拓，该等式沿上述整个开带成立。
+
+置 $a=e^{-\ii t\gamma}$，$0<t<30$。此时 $s_\pm=1+B^2\pm2B\cos(t\gamma)>0$，
+归一化荷为
+\[
+           Y_{\pm,l}=\frac{q_l\pm a^l}{(B\pm a)^l}.
+\]
+若某个 $l$ 同时使两个 $Y$ 非实，则 $P_l$ 在两处均不为零。
+两个 $A$ 的总荷除以相应 $T_\epsilon^l$ 也是 $1/s_\epsilon$ 的实系数多项式，
+故两个 $A_{\epsilon,l}$ 均不消去该点。
+
+\par 设 $W_l(s)$ 是 \texttt{ward\_pairs.py} 的 \texttt{ward(1,2,l)}。
+在上述角度开段，
+$\im Y_{\pm,l}=0$ 等价于 $W_l(s_\pm)=0$。
+事实上两腿相对总方向成非退化三角形，去掉总相位，
+虚部条件为 $\sin(l\alpha)-q_l\sin(l\beta)=0$，
+其中 $\sin\alpha=B\sin\beta$，负号排序可将两腿整体反射。
+除去公共非零的正弦和质量幂，正是该稿的幂差多项式。
+为防止两种排序分别使不同的荷失效，
+取 $W_l(s)W_l(2+2B^2-s)$ 再对 $l=7,11$ 求最大公因子。
+脚本在分圆域上验证所得首一式恰为
+\[
+             \prod_{k\in J}(s-1-B^2-2B\cos(k\gamma)),\qquad
+             J=\{2,4,6,8,12,14,16,18,22,24,26,28\}.
+\]
+每个单独乘积也非零。由此在 $J$ 外总能选择一个可用的 $l$。
+角度 $2,4$ 另由选角稿给出，故引理 \ref{open} 得证。\hfill$\square$
+
+\newpage
+\section{零极点的整数关系}
+只需讨论 $0<t\le15$，因 $p(30-t)=p(t)$。
+由自融合稿 \texttt{aa\_fusion.tex}，
+\begin{equation}\label{self}
+        p(10+t)=p(t)+p(10-t),\qquad p(-t)=-p(t).
+\end{equation}
+已知 $p(10)=p(12)=p(2)=1,\ p(8)=0$。
+阈下稿使所有带内极点均在虚轴，均简单。
+除 $10,12$ 两角外，其余在半带的极点角都严格小于 $10$，
+因为其直接道质量严格大于 $\sqrt3$，交叉角大于 $20$。
+引理 \ref{open} 给出
+\begin{equation}\label{ab}
+          p(u+6)+p(u-6)\le0\qquad
+       (0<u\le15,\ u\notin\{6,8,12,14\}).
+\end{equation}
+由交叉，这也适用于 $15<u<16$。
+取 $u=2$，有 $p(4)\ge p(8)=0$，从而
+$p(6)=p(14)-p(4)\le0$。
+
+\par 令 $e(t)=p(t)-p_*(t)$，其中 $p_*$ 是 $S_*$ 的极点阶。
+在 $0<v\le5$ 定义非负整数
+\[
+         d(v)=\begin{cases}
+               -e(10+v),&v<5,\\
+               -e(15)/2,&v=5 .
+              \end{cases}
+\]
+式 \eqref{self} 在 $0<t\le5$ 也适用于 $e$，
+所以 $v=5$ 的定义即 $d(5)=-e(5)$。特别地 $d(2)=0$。
+下列函数的支撑都是有限的，因 $S$ 在全平面亚纯且在实轴正则非零。
+
+\begin{lem}\label{assign}
+令 $D=\sum_{0<v\le5}d(v)$。
+在 $5<t<10$ 每个 $e(t)>0$ 的位置可单射到 $d(v)>0$ 的位置。
+若 $D=0$，则 $e$ 在整个物理带虚轴恒零。
+\end{lem}
+
+\newpage
+\begin{proof}
+正的 $e(t)$ 必为一，$t=6,8$ 已被排除。
+若 $5<t<8$，式 \eqref{ab} 取 $u=6+t$，得
+$p(12+t)\le-1$。交叉给 $p(10+8-t)\le-1$。
+故取 $v=8-t\in(0,3)$ 即可。这里 $v\ne2$。
+
+\par 若 $8<t<10$，式 \eqref{ab} 取 $u=t-6$，得 $p(12-t)\ge p(t)=1$。
+再取 $u=18-t\in(8,10)$，得
+\[
+                  p(24-t)\le-p(12-t)\le-1 .
+\]
+取 $v=\min(14-t,t-4)\in(4,5]$，交叉给 $p(10+v)\le-1$，
+即使 $v=5$ 也得到 $d(v)\ge1$。两个不同的 $t,t'$ 若送到同一个 $v$，
+只能 $t+t'=18$。但取 $u=6+t\in(14,16)$ 有
+\[
+                    p(t)+p(18-t)\le0
+\]
+因 $p(12+t)=p(18-t)$。所以二者不能同时为正。
+两个区间的 $v$ 互不相交，单射成立。
+
+\par 若 $D=0$，则还需排除 $0<t<5$，$t\ne2$ 的额外正阶。
+再取 $u=6+t$，则 $p(12+t)\le-1$，但该处及其交叉点在 $D=0$
+时的阶都为零。故所有额外正阶均排除。
+由 $e(v)+e(10-v)=0$ 和 $e(5)=0$，也无任何额外负阶。
+\end{proof}
+
+\section{留数代价}
+设 $s(t)=\sin(t\gamma),\ h=s(12)$，并令
+\[
+            L(t)=\log\frac{h+s(t)}{|h-s(t)|}\qquad
+                 (0<t\le15,\ t\ne12).
+\]
+在 $(0,10]$ 该函数从零递增。在 $(10,15]$ 去掉 $12$ 后，
+$L(t)\ge\min(L(10),L(15))=L(10)$。
+为得到严格统一的余量，下页对 $t$ 的范围稍加细分。
+
+\newpage
+\noindent 由散射稿 \texttt{aa\_scat.tex} 第 7 节及阈下稿第 9 节，
+扣除全部极点的带内有界函数，还可除去虚轴全部零点的 Blaschke 因子，
+模仍至多一。这也可由圆盘 Schwarz 引理逐点得到。
+$t=15$ 时 $[15]$ 有二阶极点，故应取一半的阶。
+在 $12\ii\gamma$ 计算，写 $R_*=|\res_{12\ii\gamma}S_*|$，得
+\begin{align}
+ \log\frac{|\res_{12\ii\gamma} S|}{R_*}
+ &\le \sum_{0<t<10}e(t)L(t)
+          -\sum_{\substack{0<v\le5\\v\ne2}}d(v)L(10+v) .\label{price}
+\end{align}
+没有计算虚轴外零点，它们只能减小此上界。
+
+\par 第一和中将 $v,10-v$ 配对，$0<v<5$。
+按式 \eqref{self}，两项之和为
+\[
+    e(10-v)(L(10-v)-L(v))-d(v)L(v).
+\]
+单独的 $e(5)L(5)$ 也非正。因此只需计入引理 \ref{assign} 中
+$5<t<10$ 的各个正项，每项至多 $L(t)$。
+若 $5<t<8$，其对应 $v$ 在 $(0,3)$，可用
+\[
+       L(10+v)-L(t)\ge L(10)-L(8)>L(15)-L(10).
+\]
+若 $8<t<10$，其 $v$ 在 $(4,5]$，有
+$L(10+v)-L(t)\ge L(15)-L(10)$。
+余下未被配对的每一单位 $d(v)$ 也贡献至少 $L(10)>L(15)-L(10)$。
+从而式 \eqref{price} 的右端至多为 $-D(L(15)-L(10))$。
+这里用到 $L(8)<2.10$，$3.06<L(10)<3.07$，$3.68<L(15)<3.69$。
+
+\newpage
+\section{与第二壳比较}
+脚本的 Arb 有向舍入给出
+\begin{align*}
+        R_*&=2\tan(12\gamma)\exp(L(10)+L(2))<206,\\
+        \exp(L(10)-L(15))&<.537,\\
+        R_*\exp(L(10)-L(15))&<111 .
+\end{align*}
+一旦 $D\ge1$，式 \eqref{price} 给出 $|\res_{12\ii\gamma}S|<111$，
+与阈下稿第 7 节结论矛盾。故 $D=0$，引理 \ref{assign} 给虚轴全部零极点阶。
+带内其它位置无极点已由阈下稿得到。
+取消三个已知块的极点后，散射稿的模界给 $|I|\le1$。
+两振幅在零点的值均为 $-1$，故 $I(0)=1$。
+由实性和沿虚轴非零，$I$ 在整条带内虚轴取正实值。
+代入三个块的分母符号，得到定理 \ref{main} 的所有断言。\hfill$\square$
+
+\subsection{能推出哪些乘积的非消失}
+沿用相邻目录 \texttt{ising\_spec/ising\_e8.tex} 的有序列表 $I_j$。
+令 $\mathcal S_j(w)=\prod_{k\in I_j}S(w-\ii k\gamma)$。
+下表以 $\gamma$ 为单位，末列给各个因子的角度。
+\[
+ \begin{array}{c|c|c|l}
+      j&\text{目标质量编号}&\text{乘积极点角}&\text{因子}\\\midrule
+      2&4&8&2,14\\
+      3&5&3&2,4\\
+      4&6&7&2,4,16\\
+      5&7&4&2,4,6\\
+      7&8&5&2,4,6,8
+ \end{array}
+\]
+故每行乘积都有简单极点且 $-\ii$ 乘留数严格为正，
+因为 $2$ 处有此性质，其余因子在相应点有限严格正。
+这些乘积中，$j=2$ 已在物理实开段与真实散射识别。
+其余各行在这里仅有函数论意义。特别需要核实后续各道的物理解释与磁化场的重叠。
+
+\par 复核应侧重第 2 节的双侧消去及离壳邻域，和阈下稿的留数归一化、下界。
+\texttt{python -B aa\_divisor.py} 复算模素数结式、两个方向的荷多项式及标量界。
+\end{document}

@@ -1,0 +1,421 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第二、第四粒子的四点延拓}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第二、第四粒子的四点延拓}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖三粒子支的延拓，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第二、第四粒子的四点延拓}\par
+\vspace{4pt}{\large 两种中间谱隙和六组外腿条件，含 276 个有理数证书}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{动量与间隙}
+使用本目录区域稿 \texttt{ad4\_region.tex}、第六质量稿 \texttt{physical6.tex}、
+高段稿 \texttt{bdhigh.tex}、闭图稿 \texttt{five\_graph.tex}、
+双种稿 \texttt{colors.tex} 及各稿的研究输入。
+令
+\[
+ A=1,\quad B=2\cos(6\gamma),\quad D=2B\cos(7\gamma),\quad
+       \gamma=\pi/30,\quad H_7=BD,\quad \delta=(D^2-B^2)/H_7 .
+\]
+在 $2.4\le m\le H_7$ 上取
+\begin{align*}
+ a&=(m-\delta)/2,\qquad f=(m+\delta)/2,\qquad k=1/2,\\
+ q_1&=(a,k),\quad q_2=(f,-k),\quad q_3=(-a,k),\quad q_4=(-f,-k).
+\end{align*}
+两两分割 $S,T,U$ 分别对应 $12,13,14$，
+其动量平方 $s=m^2,t=1,u=\delta^2$。
+用 $X_B,Y',X_B,Y$ 四个盘，$Y',Y$ 取第六质量稿式 (6.1)
+所述有非零 $ADD$ 值的方向，具体以该稿第 6 节末段
+角度 $(0,17,34)$ 的次序为准。
+各盘在 $3.50$ 以下的原子中只保留自身的指定方向。
+对原有代表只须再消去其它质量，可将所施多项式在指定壳归一为一。
+两个第四端在 $3.50$ 以下也消去 $AA$，
+仍用第六质量稿第 2 节的 $R_7$。
+\par
+所有中心距离的截断按区域稿，放大到适合这四个复合盘的共同宽度。
+荷的归一化和自旋约定同该稿。设
+\[
+ b=2,\quad c=2.618,\quad d=2.752,\quad e=2.998,\quad l=3.50 .
+\]
+
+\newpage
+\section{保留的因子与待消去的因子}
+记 $L_a(v)=v\prod_{0<\mu<a}(v-\mu^2)$，每个不同物理原子只用一次。
+四腿的质量 $M_i$ 依次为 $B,D,B,D$。永久保留
+\[
+ \mathcal P=\left(\prod_i P_i\right)L_l(\Delta_S)L_b(\Delta_T)L_b(\Delta_U),
+                          \qquad P_i=\Delta_i-M_i^2 .
+\]
+单端初始谱隙为 $b,c,b,c$。另永久保留 $S$ 分割的同自旋标量多项式 $R$，
+使它在 $H_7$ 及七个 $\sigma_j(H_7)$ 处非零，
+并在低于 $l$ 的所有以下非原子通道上为零：
+\begin{enumerate}
+\item $AA,AB,BB,AAA$；
+\item $MX$ 中 $M=A,B$，$X$ 不是前两种，
+其静止荷 $\xi_{11}$ 为零的方向。
+\end{enumerate}
+这里 $X$ 只取 $M+X<l$，$X\ge M$。双种稿保证列表有限。
+\begin{lem}\label{perm}
+存在这样的 $R$。
+\end{lem}
+\begin{proof}
+用归一化组荷 $C_{j,S}$ 及光锥微分，
+代入时用分割静止标架。
+对两粒子通道，在 $s=H_7^2$ 处，
+因 $H_7>l>M+X$，两个速度取向都为实快度。
+第十一阶总荷为两静止值乘各自严格正快度幂之和。
+$A,B$ 的第十一阶均为正，所列两粒子通道至少有一个严格正项，
+故总和正。而 $\sigma_{11}(H_7)<0$。
+因此两根各取一次差再相乘的消去式在此处非零。
+在 $AAA$ 上用闭图稿第 3 节三个分量的 Newton 递推，
+取 $b_0=c_0=H_7$。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{perm} 的证明续。}
+在第六十分圆域中，$n_7(v)-\sigma_7(H_7)$ 与
+$n_{11}(v)-\sigma_{11}(H_7)$ 的最大公因式为一。
+脚本 \texttt{bd\_values.py} 按欧几里得算法验证。
+两个首项系数不为零，故这两式的结式可作所需因子。
+还原到一般分割动量时，可以先用组负光锥分量除各阶荷，
+令三分量之和为一，倒数和为 $s$，
+把 $v$ 也按三次归一化。清去分母、乘回自旋补偿因子，
+如高段稿第 5 节所用的标量微分组合。
+在目标点光锥分量和质量均非零。将上述因子相乘即得 $R$。\hfill$\square$
+
+对 $S$ 再消去剩余的 $AX,BX$ 可把该分割的间隙从 $d$ 提至 $l$。
+不要求这些附加因子在目标点非零。
+在单端提高间隙时消去该端在相应上界以下还可能有的全部非原子支，
+按内部方向取实际的静止荷，可用每支消去多项式的任意乘积。
+表中的 $T,U$ 间隙一律为 $b$。
+\[
+\begin{array}{c|cccc|c|l}
+       &1&2&3&4&S&\text{用途}\\\hline
+ 0&b&c&b&c&d& m=2.4\\
+ 1&d&c&d&c&d& \text{两对均提高}\\
+ 2&d&c&b&e&d& \text{两对均提高}\\
+ 3&b&e&b&e&d& \text{两对均提高}\\
+ 4&3.40&c&b&c&l& \text{仅左对提高}\\
+ 5&b&3.10&b&c&l& \text{仅左对提高}\\
+ 6&c&e&b&c&l& \text{仅左对提高}
+\end{array}
+\]
+允许同时交换 $1,3$ 和 $2,4$ 并反射时间。
+单端滤波后再作任意有限次荷替换与中心微分。
+记各行处理后的四点变换为 $\widehat W$，空间 Fourier--Laplace 符号同区域稿。
+表中所有行满足区域稿第 3 节各分割的低能消失，
+其证明只需将低能通道换为双种稿的表示。
+
+\newpage
+\begin{thm}\label{main}
+第 0 行及全部加强行在 $m=2.4$ 的复邻域绝对收敛。
+第 1 至 6 行在整段上沿 $\im m>0$ 延拓，允许四动量在总和零下独立复微扰。
+在终点附近，模穿过实轴的全纯项，其值为第 7 节的局部谱积分。
+\end{thm}
+第 0 行的变换在终点的延拓还需要另外的代数除法。
+本文只处理表中加强行的解析估计。
+
+\section{一对提高间隙后的时间下限}
+用 $r=(\tau,x)$ 暂记一对位置的差，取各对自身的正时间方向。
+令 $R_0=|r|$，以 $(i,j)$ 记两间隙，
+相对动量 $p_0=(-\delta,1)/2$。
+在表内任何提高了间隙的一对，置
+\[
+       v_{ij}=\frac{(-\delta-i+j,1)}{i+j-H_7},
+   \qquad L_{ij}(r)=\max\{|\tau|,v_{ij}\cdot r\}+\eta R_0,
+\]
+其中 $\eta>0$ 可任意小。$\ |v_{ij}|<.991$ 由 \texttt{bd\_values.py} 核对。
+取共同正时间 $\lambda+L_{ij}/2$，
+$\lambda$ 固定且远大于各盘半径和中心距离截断的外半径。
+按区域稿记号，$V_\rho(r)$ 为平均时间 $\rho$ 的向量；
+这里单腿消去操作先整体放在该端。
+\begin{lem}\label{time}
+在整个实路径，$e^{m L_{ij}/2+p_0\cdot r} V_{\lambda+L_{ij}/2}(r)$
+按物理范数对 $R_0$ 指数下降，允许加任意固定次能量幂和小复微扰。
+\end{lem}
+\begin{proof}
+令 $\delta_{ij}=(i-j)/2$。先证对 $|\tau|\le L\le R_0$，
+\[
+  \|V_{\lambda+L/2}(r)\|\le
+       C_\epsilon \exp(-\delta_{ij}\tau-(i+j)L/2+\epsilon R_0).
+\]
+\renewcommand{\qedsymbol}{}\end{proof}
+
+
+\newpage
+\noindent\textbf{引理 \ref{time} 的证明续。}
+在 $L=R_0$ 这是区域稿第 6 节的全能量估计。
+在 $L=|\tau|$，对两个时间次序分别用远端的单腿谱隙，
+$\tau>0$ 时给 $e^{-i\tau}$（这里 $i$ 为实间隙），
+$\tau<0$ 时给 $e^{-j|\tau|}$，恰为同一公式。
+当两时间相差有界时用固定正时间余量的反射配对。
+也可在大间隔时按区域稿的径向逼近，先使最远端投影下的误差
+为任意指定的指数小，再用另一端的有界逼近及收缩传递。
+在两端之间，由 $V_{\lambda+L/2}$ 是同一向量的半群平移，
+用谱 Hölder 不等式作对数凸插值。
+能量幂直接用一小部分 $\lambda$ 吸收。
+
+先将 $\eta$ 项截于 $R_0$，写
+$L=\min(L_{ij},R_0)$。若 $L_{ij}\le R_0$，有
+\[
+       p_0\cdot r-\delta_{ij}\tau-(i+j-m)L/2
+                    \le -(i+j-H_7)\eta R_0/2 .
+\]
+若 $L_{ij}>R_0$，按 $R_0$ 处界再作半群收缩，
+乘入外部指数后至多为
+\[
+          -(i+j-H_7)(1-|v_{ij}|)R_0/2+H_7\eta R_0/2
+\]
+的指数，省略任意小损失。
+先取共同的 $\eta$ 充分小，再取 $\epsilon$ 更小即得结论。\hfill$\square$
+
+\subsection{未提高的一对}
+记 $Q(m)=1.001(-\delta-b+c,1)/(b+c-m)$，
+即第一分量分子为 $1.001(-\delta-b+c)$。
+对未提高的右对，令
+\[
+              L_{bc}(r)=\max(R_0,Q(m)\cdot r).
+\]
+当 $m\le3.59$，$|Q(m)|<1$，
+且 $|(-\delta-b+c,1)|<b+c-3.59$。
+因此用 $R_0$ 的全能量估计也有严格余量。
+较大的 $m$ 要用闭图稿。
+
+\newpage
+\section{短时间检验}
+令 $S_0=(x_1+x_2-x_3-x_4)/2$，
+$r=x_1-x_2,\ r'=x_3-x_4,\ \theta(\tau,x)=(-\tau,x)$。
+用对应行的两对下限，取
+\[
+             T_*=2\lambda+(L_1(r)+L_2(\theta r'))/2 .
+\]
+$S_0$ 的时间分量小于等于 $T_*$ 时用区域稿的加权四点估计。
+以该稿的 $\Lambda_g$ 为记号，表中每个间隙都是实数，且至少为二。
+脚本 \texttt{bd\_geometry.py} 验证下表。
+\[
+\begin{array}{c|r|c}
+ \text{行}&\text{证书数}&\sum q_i\cdot x_i/\Lambda_g\ \text{上界}\\\hline
+ 0&6& .872094\\
+ 1&54& .997380\\
+ 2&54& .995816\\
+ 3&54& .990177\\
+ 4&36& .998829\\
+ 5&36& .995616\\
+ 6&36& .988557
+\end{array}
+\]
+第 0 行在 $m=2.4$ 不加任何时间限制。
+其它行在 $H_7$ 取 $\lambda=\eta=0$ 的齐次短时间限制，
+各个斜率坐标暂用舍入至 $10^{-9}$ 的有理数。
+对两个提高的端对，各枚举三个线性式。
+未提高的一对取距离或线性式。
+在每种组合再按三组对边和的六种次序各检验一次。
+具体使用区域稿第 5 节的同一个整数和分数验证器，
+读取 \texttt{data/bd\_geometry.json}。
+搜寻证书时对线性与锥约束所加的数值余量在验证器中均未使用。
+各叶只检验非负对偶组合、运输费用和向上舍入的欧氏范数。
+动量常数用原验证器的三十次 Taylor 值，
+原有的 $10^{-11}$ 目标误差已覆盖这里的余弦乘积误差。
+
+\newpage
+\subsection{从舍入值到真实斜率}
+固定非零构形并归一化 $\Lambda_g(x)=1$。
+令 $Y$ 为 $2(S_0)_t$ 减去所用两个齐次下限之和。
+若真实斜率给 $Y\le0$，用舍入斜率时右边至多损失 $10^{-8}$
+（六段距离均不超过 $1/2$）。
+可将 $x_1,x_2$ 同时沿负时间移 $10^{-8}$，
+保持两组内部变量不变，故满足舍入的限制。
+说明此移位对 $\Lambda_g$ 的代价。
+由实一阶 Lipschitz 函数的延拓，
+对移动后任一可行的四个辅助值，
+用同一函数取移动前的四个值，相应误差不超过 $10^{-8}$。
+投影坐标也变化至多 $10^{-8}$。
+排序加权和 $B_g$ 为连续分片线性式，
+每一片四个系数绝对值之和至多 $14$。
+因此 $\Lambda_g$ 增加不超过 $28\cdot10^{-8}$，
+目标变化不超过 $4\cdot10^{-8}$。
+故仍有统一的严格余量。
+同一估计允许 $\eta$ 一致充分小，以及在大直径极限加入固定 $\lambda$。
+
+对中间 $m$，未提高端的 $\max$ 只会减小，因为斜率与终点同向，
+且倍数不超过一。因此用终点的短时间条件即可。
+目标是 $m$ 的仿射式，在 $2.4$ 用第 0 行，
+因提高间隙不减小 $\Lambda_g$。
+由凸性整段均有严格余量。
+于是区域稿第 4 节给出短时间积分的局部绝对收敛。
+这里旋转后的小总动量和各腿独立复微扰仍允许，
+因为严格余量与归一化构形无关。
+
+\section{长时间的初始公式}
+当 $(S_0)_t>T_*$，全部跨两对的距离截断恒为一。
+在 $m=2.4$ 邻域按区域稿第 6 节作共同旋转和总动量平均，
+记 $p$ 为小带动量，$z=\sqrt{m^2+p^2}$。
+
+
+\newpage
+以 $\beta(p)$ 记积分为一的平滑平均权，
+$\rho_p=((z-p)/m)^n$ 为相应总自旋因子。
+在固定总自旋 $n$ 的项中，记 $p_1,p_2$ 为两侧的相对动量，
+在长时间公式内已经作
+$m^{-1}\left(\begin{smallmatrix}z&\ii p\\-\ii p&z\end{smallmatrix}\right)$
+的小复旋转，右端按反射之前的原坐标取值。
+沿用区域稿的谱配对 $\dd\mathcal K$（能量记作 $h$），有
+\begin{equation}\label{long}
+  2\pi\int\dd^2 r\dd^2r'\int \frac{\beta(p)}{\rho_p}
+       \frac{\exp(zT_*+p_1\cdot r+p_2\cdot r')}{h-z}
+                                      \,\dd\mathcal K .
+\end{equation}
+按该稿的约定，单端因子保留在端内，包括它们对同侧截断的导数。
+共同微分在选平均时间之前作用。
+中间质量 $<g_S$ 的配对总和为零，先限制到其余谱再展开。
+在初始邻域，$m<g_S$，两侧各用第 3 节的估计，
+对谱测度用 Cauchy 不等式，即得时间积分、空间 Fourier 反演和去截断。
+$x_4=0$ 固定的四点变换采用区域稿相同的平移约定，
+第一次共同旋转的非零因子已提出。
+
+当两对都提高时，式 \eqref{long} 的分母在 $\im m>0$ 不为零，
+第 3 节直接给出全程延拓。
+只提高一对时，同一论证先到 $3.59$，
+超过 $3.50$ 的一段要在实轴上侧取值。
+以下处理未提高端，关键在于此时有 $g_S=l=3.50$。
+
+\section{未提高端的高能尾和中段}
+转到未提高端自己的正时间坐标。
+对 $3.59\le m\le H_7$，置 $h_*=4.617$，
+\[
+        p_h=p_0+(m-h)Q(m)/2,\qquad
+        G(h)=\frac{b+c-h}{2}-|p_h-(b-c)(1,0)/2|.
+\]
+
+\newpage
+由高段稿引理 2，$G(h_*)>0$；
+当 $m=3.59$，整个 $[3.50,h_*]$ 都有 $G(h)>0$，
+还用了闭图稿第 2 节端点检验及凹性。
+故区域稿第 7、8 节的斜截面步骤可用。具体如下。
+\begin{enumerate}
+\item $h>h_*$ 时，从 $|r|/2$ 再传播
+$(Q(m)\cdot r-|r|)_+/2$，由 $G(h_*)$ 得指数余量。
+由于另一对已用引理 \ref{time}，两侧可独立估计。
+\item 中间能量 $3.50\le h\le h_*$ 先将时间下限改用线性式
+$Q(m)\cdot r/2$，仅对去共同平移且在有界能量的向量这样做。
+在 $Q(m)\cdot r\le |r|$ 扣回两指数之差。
+此处两指数均由 $p_{h_*}\cdot r+h_* |r|/2$ 所控制，
+差在 $h=z$ 消失，除以分母后仍全纯。
+\item 线性下限给出的相对积分正是闭图稿定理 1 的积分。
+由于按 $S$ 的间隙先限制质量，实际能量确实不小于 $3.50$。
+复旋转及 $z$ 进入相对坐标，只需在闭图稿构造的两个全纯变量里代入。
+在 $3.59$ 附近该式与普通积分相等。
+内环带的额外项整，先在有界窗内相加即可。
+\end{enumerate}
+
+斜率随 $m$ 改变时，在中心 $m_0$ 固定角域
+$Q(m_0)\cdot r>(1+\xi)|r|$，只在其中采用变化的线性下限。
+补集和不同角域的差上，余量损失 $O(\xi |r|)$ 可由 $G(h_*)$ 吸收。
+角域内的下限变动给短时间部分的有向积分，
+与区域稿第 8 节完全相同。
+这里即使另一端的 $L_{ij}$ 小于自身距离，
+它也不小于时间差的绝对值。故复化两侧共同时间时，
+仍有固定量加 $\xi |r|/2$ 的传播余量。
+
+\newpage
+在下限的实邻域，先用第 4 节短时间几何的严格余量，
+再用两常数定理扩到小复圆盘。
+调和测度只依赖所选的半径比例，
+粗界可由两端有界能量配对及剩余共同时间上的收缩取得。
+相邻角域在其对称差上作有向积分，
+短时和长时两部分的差恰相消。
+在需要时可把路径变量与独立四动量扰动先一同复化，
+由初始区域变换与辅助斜率无关及唯一性，所得是动量本身的函数。
+这些论证对 $\im m>0$ 的共同小邻域使用。
+至此已证定理 \ref{main} 的延拓。
+
+\section{终点的局部谱项}
+取 $H_7$ 附近小闭质量窗 $I$，与全部低间隙相隔。
+将式 \eqref{long} 的分母写成
+\[
+            \frac{1}{h-z}=\frac{h+z}{\mu+m}\frac1{\mu-m},
+                   \qquad \mu=\sqrt{h^2-p^2}.
+\]
+按区域稿第 9 节，在 $I$ 内的分子以 $m=\mu$ 代入，
+差商全纯，窗外部分也全纯。
+上述代入在相对坐标和质量的共同小邻域以范数收敛幂级数实施。
+此时 $h=z$，所有时间下限因子消失。
+两端可都用高段稿的延拓向量。
+对早先用提高间隙后直接收敛的一侧，
+须验证在终点取同一个解析芽。
+在 $m=\mu$ 的相对变换中，
+沿高段稿从 $m=3.59$ 至终点的路径，
+若用提高的间隙则直接满足收敛条件。
+确实在 $h=H_7$ 处，
+$(c,c)$ 和 $(b,e)$ 已由高段稿给出，
+所有表中提高的间隙都逐项支配其中一种。
+其它谱中心在缩窗后相同。故从初始区到终点得到同一取值，
+对高段稿的额外中心微分与单端消去按线性组合处理。
+
+\newpage
+以 $P$ 记包括各行附加因子的多项式。
+用 $W_R[P]$ 记保留 $\mathcal P,R$ 后的变换。
+以 $J_R[P]$ 记区域稿式 (9.1) 的以下版本，
+只取 $I$ 内谱，按两端展开 $P$ 和 $R$：
+\begin{equation}\label{JR}
+ J_R[P]= 2\pi L_b(t)L_b(u)
+       \sum_{\rm terms}\left\langle V_{\rm right},
+       \frac{\beta(\PP)}{\rho_{\PP}}\frac{H}{\M}
+       \frac{L_l(\M^2)\,N}{\M-m} V_{\rm left}\right\rangle .
+\end{equation}
+$N$ 表示该项的数值系数及其它动量符号。
+相对向量均保留 $P_i$ 对内侧截断的微分，
+在右槽和左槽用前述反射与共轭参数约定。
+普通微分的符号可以取在外部动量，
+其与 $m=\M$ 代入的差给全纯项。
+两侧总荷之和为零，由高段稿的闭图及两侧移动荷得到。
+因此 $J_R[P]$ 即使对不含附加因子的任意 $P$ 也有定义，
+在商去各阶总荷关系后仍为关于 $P$ 的线性式。
+对表内的每一种附加因子，$W_R[P]-J_R[P]$ 在整个终点邻域全纯。
+该断言包括表内行的任意额外替换。
+这就完成定理 \ref{main}。
+
+\subsection{端上撤因子}
+在表内的任一行，给某腿再加
+$C_{j,i}-\sigma_j(M_i)M_i^{-j}(-2\partial_i)^j$
+后，可先去掉该腿的 $P_i$，该行的全部估计仍成立。
+因为这项已使所留原子消失，其余低能非原子仍被表内因子消去。
+式 \eqref{JR} 使用的两端余项在这种替换后也属高段稿所允许的范围。
+故由初始区分部积分再延拓，在单个外壳上可把该额外替换取为零。
+这条规则只用于保留该行因子的表达式。
+去掉各行附加因子以及证明第七投影非零尚需另证。
+\end{document}
+
+

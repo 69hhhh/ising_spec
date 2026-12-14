@@ -1,0 +1,607 @@
+﻿% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{143255}\definecolor{teal}{HTML}{00675E}
+\usepackage[unicode,colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal,pdftitle={混合三点响应与割平面估计}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{navy},beforeskip=.95em,afterskip=.45em},subsection={format=\normalsize\bfseries\color{teal},beforeskip=.75em,afterskip=.28em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{navy}混合三点响应与割平面估计}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\newcommand{\F}{\mathcal F}\newcommand{\HH}{\mathcal H}
+\newcommand{\ve}{\varepsilon}\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.18em}
+\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+
+
+\newcommand{\cD}{\mathcal D}\newcommand{\cR}{\mathcal R}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\ph}{\mathrm{ph}}
+\begin{document}
+{\color{teal}\small\bfseries 第二质量比研究补稿 \quad / \quad 计算机辅助论证，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{navy}混合三点响应与割平面估计}\par
+\vspace{4pt}{\large 平面三点系数的定量下界与迫使两组极点同时出现的条件}\par
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}
+\newcommand{\sT}{\mathsf T}\newcommand{\sP}{\mathsf P}\newcommand{\bD}{\mathbb D}
+\newcommand{\pp}{\varphi}\newcommand{\cL}{\mathcal L}\newcommand{\cB}{\mathcal B}
+\section{数值分离}
+沿用 \cite{P,R,T,Q,W,S,I,F,C} 的研究稿输入、有限矩阵误差假设及临界归一。
+取 $w=2\pi,\ h=9/w,\ A=m_1,\ B=m_2,\ u=B/A$。令 $\nu$ 为 \cite{P} 的平面零动量测度，
+$\nu_A,\nu_B$ 为两原子权重。记 $\F(s)$ 为 \cite{I} 第 8 节的混合双壳函数。
+置
+\[
+ T=(A+B)^2,\quad s_0=(B-A)^2,\qquad
+ \cL(s)=\frac{\F(s)}{4ABw^2\sqrt{\nu_A\nu_B}} .
+\]
+按 \cite{C}，它在 $[0,T)$ 的开邻域单值亚纯，在零点为零，只有以下四个可能的简单极点
+\[
+ A^2,\quad B^2,\quad C^2,\quad D^2,\qquad
+ 1.9778<C/A<1.993,\quad 2.396<D/A<2.409.
+\]
+后两者均不预设存在。由 \cite{C} 的精确消元，只需证明两组 $\{A,C\},\{B,D\}$ 各有一个实际极点。
+\begin{thm}\label{value}
+不加三点留数或散射假设，有
+\[
+ \boxed{\cL(s_0)=a_B/\sqrt{\nu_A\nu_B}>.082.}
+\]
+这里 $a_B$ 是 \cite{I} 中将一个外腿投到第一壳后，另一外腿的 $e^{-Bs}$ 系数。
+\end{thm}
+\begin{thm}\label{compare}
+在第 2 节的割平面和边界条件下，如果缺少第二组，则 $|\cL(s_0)|<.0712$。
+如果缺少第一组，则 $|\cL(s_0)|<.0081$。所以这些条件将推出 $u=(1+\sqrt5)/2$。
+\end{thm}
+本稿只在定理 \ref{compare} 中引入这些额外条件。定理 \ref{value} 是对前稿欧氏估计的改进。
+两个条件的证明分别见本目录 \texttt{vertex.tex} 及 \texttt{golden.tex}。
+
+\section{边界条件和积分上界}\label{hyp}
+设
+\[
+ z(s)=\frac{1-\sqrt{1-s/T}}{1+\sqrt{1-s/T}},\qquad
+ s(z)=\frac{4Tz}{(1+z)^2},\qquad z_0=z(s_0).
+\]
+平方根在零点取正。以 $\cB$ 记各实际极点的 Blaschke 因子之积，
+每项取 $(z-z(M^2))/(1-z(M^2)z)$。本稿使用的额外条件如下。
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $\cL$ 在 $\mathbb C\setminus[T,\infty)$ 上单值亚纯，除所列极点外处处全纯。
+$G(z)=\cB(z)\cL(s(z))$ 有不超过 $C(1-|z|)^{-N}$ 的增长。
+\item 在去掉 $\pm1$ 的开弧上，$G$ 的径向分布边界由局部平方可积函数表示。
+除去 $\cB$ 的边界相位，记上岸函数为 $\cL_+(s)$。对
+$S(\theta)=A^2+B^2+2AB\cosh\theta$，要求
+\begin{equation}\label{bdry}
+ \frac{wAB}{\pi}\int_0^\infty \frac{1-B^2/S(\theta)}{S(\theta)}
+ |\cL_+(S(\theta))|^2\dd\theta
+ \le J:=\int_{(B,\infty)} (1-B^2/m^2)\frac{\nu(\dd m)}m .
+\end{equation}
+\end{enumerate}
+按实轴上的实性，两岸互为共轭。只给出几乎处处径向值而未证明分布边界的识别时，
+不能直接使用这里的 Hardy 空间推导。
+
+\subsection{常数的来源}
+若采用快度态内积 $2\pi\delta(\theta-\theta')$，磁化单粒子系数取正时为 $f_M=\sqrt{Mw\nu_M}$。
+若过割线得到的真空到 $AB$ 两粒子矩阵元是 $w\sqrt{AB}\cL_+$，且这对渐近态等距嵌入，
+则它们在零动量测度中贡献
+\[
+ \frac{\dd\theta}{2\pi w\sqrt{S(\theta)}}\,w^2AB|\cL_+(S(\theta))|^2
+\]
+向 $m=\sqrt{S(\theta)}$ 的推前。这里 $\theta$ 是快度差，积分取全实轴，两种粒子不同。
+共同快度的积分在总动量为零时给出 $1/\sqrt S$。乘以权函数并用反射对称性就得到 \eqref{bdry}。
+这段说明归一化，尚不构成对条件的证明。
+
+\subsection{去掉第二个原子的权重}
+设 $D_*=675\cdot81/8$。由 \cite{W}，$\omega=D_*m^{-3}\nu$ 为概率。
+先将逆矩界略作改进。记 $G_L(\alpha)$ 为场强 $\alpha h$ 时每单位时间的圆柱压力，$L=Pw$。
+沿用 \cite{T} 第 2 节，由真空二阶变分及 GHS，$0<d<1/4$ 时
+\[
+ 162P\int \frac{\nu_P(\dd E)}{E}
+ =G_L''(1)
+ \le\frac{G_L(1)-2G_L(1-d)+G_L(1-2d)}{d^2}.
+\]
+$\nu_P$ 为第 \ref{two} 节的圆柱测度。先沿二次幂令 $P\to\infty$。左侧除以 $P$ 后
+用非负 Laplace 核和 Fatou 引理。右侧用 $G_L(\alpha)/P\to\alpha^{16/15}wB_{\rm bulk}$。
+再令 $d\downarrow0$，由 $wB_{\rm bulk}<11.045$ 得
+\begin{equation}\label{inverse}
+ \int\frac{\nu(\dd m)}m\le\frac{16\cdot11.045}{225\cdot162}<.004849 .
+\end{equation}
+由 \cite{Q} 第七阶荷的平方矩及 \cite{W}，$p_A=\omega(\{A\})$ 满足
+\[
+ p_A(.7247799)^2\le\frac{25107941039}{50606899200},\qquad p_A<.94448 .
+\]
+利用 $A,B$ 以下的谱限制，得到
+\[
+ J=\int\frac{\nu(\dd m)}m-\frac{p_A A^2+(1-p_A)B^2}{D_*}
+ <.004849-\frac{.94448\cdot5.32729^2+.05552\cdot8.583^2}{D_*}
+ <.000329 .
+\]
+这里保留了第一原子的负扣除量，第二原子的权重恰为零。
+
+\subsection{边界的圆盘权重}
+在上半圆写 $z=e^{\ii t},\ 0<t<\pi$，$c=\cos(t/2)$。
+则 $S=T/c^2$，$\dd\theta/\dd t=1/(c\sqrt{1-(s_0/T)c^2})$。
+式 \eqref{bdry} 左边成为圆周归一平均，乘 $|\cL_+|^2$ 的权为
+\[
+ W(t)=\frac{wu}{(1+u)^2}\frac{c(1-d_0^2 c^2)}{\sqrt{1-(s_0/T)c^2}},
+ \qquad d_0=u/(1+u).
+\]
+
+\section{从边界得到极点}
+取 $j_0=(1-\sqrt{1-d_0^2})/(1+\sqrt{1-d_0^2})$，令
+\[
+ O(z)=\sqrt{\frac{wu}{2(1+u)^2}}(1+z)^{1/2}\frac{1-j_0z}{1+j_0}.
+\]
+因为 $4j_0/(1+j_0)^2=d_0^2$，有 $|O(e^{\ii t})|^2\le W(t)$。
+由 $\cL(0)=0$，$U(z)=O(z)G(z)/z$ 在圆盘内全纯且仍为多项式增长。
+开弧上的分布边界 $b$ 由平方可积函数表示，归一平方积分不超过 $J$。
+
+现说明 $U\in H^2$。其 Taylor 系数由半径 $1-1/n$ 上的 Cauchy 界知至多按幂增长，
+故在整圆有分布边界，与 $b$ 之差支撑在 $\{-1,1\}$。
+这个差是两点上有限阶 Dirac 导数的线性组合，负 Fourier 系数具有 $P(n)+(-1)^n Q(n)$ 的形式。
+因为 $U$ 的负频部分为零、$b$ 的负频部分平方可和，沿两个奇偶子列分别可见两多项式均为零。
+所以整个分布就是 $b$。由 Parseval 恒等式和 Cauchy 不等式
+\begin{equation}\label{disc}
+ |\cL(s_0)|\le \frac{z_0}{|\cB(z_0)|}
+ \sqrt{\frac{.000329}{(1-z_0^2)|O(z_0)|^2}} .
+\end{equation}
+注意此处 $z_0$ 在分子，来自应力张量零点。
+
+由 $1.6083<u<1.6213$，有 $z_0<.01446,\ |O(z_0)|^2>.588$。
+若只允许某一组中的极点，每个因子的模小于一，按两个均有来估计最不利。
+置 $Z(y)=(1-\sqrt{1-y})/(1+\sqrt{1-y})$。
+对两组分别取 $(m,n)=(1,1.9778),(1.6083,2.396)$，则
+\[
+ |\cB(z_0)|\ge\prod_{r=m,n}
+ \frac{Z((r/2.6213)^2)-z_0}{1-z_0 Z((r/2.6213)^2)} .
+\]
+代入式 \eqref{disc}，$z_0$ 用 $u=1.6213$ 时的上端点，得到 $.0712,.0081$ 两个上界。
+若有定理 \ref{value}，这就证明定理 \ref{compare}。
+
+
+\section{中间圆周的谱输入}\label{two}
+回到实欧氏问题。记 $L=Pw$，$H_L$ 为真空能归零的圆柱 Hamiltonian，
+$V_L$ 为空间平均磁化减其真空均值。定义
+\begin{align*}
+ \nu_P &= P\sum_{i\ge1}|\langle i|V_L|0\rangle|^2\delta_{d_i},\\
+ K_P(f,r)&=P^2\langle 0|V_L f(H_L)V_L r(H_L)V_L|0\rangle .
+\end{align*}
+这里只需零动量空间，$d_i$ 是其正能级。用实数时间作参数表示相应的指数函数。
+记 $\beta(P)=.09P+1000/9$，并置
+\[
+ Y_P(E)=.09P+1000\sinh(E/1000)/9,\quad W_P(E)=\sqrt{E Y_P(E)},\quad
+ \|f\|_{P,*}^2=\int (.09P+E/9)|f|^2\dd\nu_P.
+\]
+由 \cite{I} 第 2、3 节，
+\[
+ |K_P(f,r)|\le\|f\|_{P,*}\|r\|_{P,*},\quad
+ \pm (V_L+\mu_L-1.30)\le H_L/(9P)+.09.
+\]
+对于 $p=1.55$ 和 $P=p,2p,\ldots$，$t,s\ge .04,\ t+s\le 3P$ 时
+\[
+ |K_{2P}(t,s)-K_P(t,s)|<
+ \begin{cases}4\cdot10^{-18}& P=p,\\ e^{-27P}&P\ge2p.\end{cases}
+\]
+二点 Laplace 变换与平面之差在 $[.04,3P]$ 依次小于 $2.3\cdot10^{-19},e^{-26P}$。
+若二点误差为 $\delta_P$，指数多项式 $v$ 中的时间均在
+$[.05,1.5P-.001]$，则
+\begin{equation}\label{switch}
+ \|v\|_{P,*}^2\le \int Y_P |v|^2\dd\nu+2\beta(P)|v|_1^2\delta_P .
+\end{equation}
+这里 $|\cdot|_1$ 为指数系数绝对和。
+以下 $P=p$ 时用 $\nu_i^*=\nu_p(\{d_i\})$。由 \cite{I}，
+\[
+ |A-d_1|<10^{-6},\qquad 8.54<d_2<8.693,\qquad d_3>10.475,
+ \qquad .0205<\nu_1^*<.0224 .
+\]
+
+\section{定向混合矩阵元}
+\begin{prop}\label{cyl}
+在 $P=p$，选择前两个激发的符号使 $\langle0|V_L|i\rangle>0$，则
+\[
+                    \langle1|V_L|2\rangle>.092.
+\]
+\end{prop}
+\subsection{截断和余空间}
+使用 \cite{I} 第 4 节的 $N=30$、4076 维零动量截断 $\sP$，令 $\mathsf Q=1-\sP$。
+未减真空的无量纲算子是 $H=D_0-gV,\ g=9p^{15/8}$，
+$H_L=(H-\lambda_0)/p$。$p^{-1/8} V$ 是未中心化的物理磁化。
+设 $H_0=\sP H\sP$，$U=g\sP V\mathsf Q$。
+以 $e_i,u_i$ 表示截断的 Ritz 数据，$\lambda_i$ 是实际能量，$i=0,1,2$。
+真空能界和上述 $d_i$ 界给出
+\[
+ 0\le e_i-\lambda_i<d_i^*,\qquad
+ (d_i^*)=(.041,.076,.237).
+\]
+由 \cite{I} 的 $\pm gV\le .07D_0+31.683$，令
+\[
+ c_i=(5.24,13.54,18.68)_i,\quad W_i=\mathsf Q(.93D_0-c_i)\mathsf Q,
+ \quad S_i=UW_i^{-1}U^* .
+\]
+余空间上 $D_0\ge31$，$W_i\ge w_i=.93\cdot31-c_i>0$，且
+\[
+ W_i\le \mathsf Q(H-\lambda_i)\mathsf Q\le W_i/\alpha_i,\qquad
+ \alpha_i=\frac{w_i}{1.07\cdot31+31.683-e_i+d_i^*}.
+\]
+右侧使用分子和分母关于 $D_0$ 的一次式之比在 $31$ 取最小值。
+以 $G_i$ 表示 $H_0-e_i$ 在 $u_i^\perp$ 上的逆，令 $G_iu_i=0$。
+以 $\widetilde G_i$ 表示仅在分母将 $e_i$ 换成 $\lambda_i$ 的版本。
+
+\subsection{需要复算的有限数据}
+选 $u_1,u_2$ 使 $u_0$ 到它们的矩阵元为正，记 $V'=V-1.30p^{1/8}$，
+$h_{ij}=G_i V'u_j+u_j/g$，其中约化逆在余空间上作零。
+\texttt{response\_cylinder.py} 的有限矩阵检验见下表。除第一列能量为绝对误差
+$<.000003$ 的近似值外，各列给出上界。
+\[
+\begin{array}{c|r|ccc}
+i&e_i&S_i[u_i]& K_i & N_i\\\hline
+0&-26.453886&.0394&.112&.060\\
+1&-18.161839&.0832&.215&.107\\
+2&-13.020643&.1586&.397&.190
+\end{array}
+\]
+这里 $S[v]=\langle v,Sv\rangle$，$K_i$ 控制 $\|S_i^{1/2}|G_i|S_i^{1/2}\|$，
+$N_i$ 控制 $\|G_i S_i^{1/2}\|$。又有 $e_3>-9.965$ 且
+\[
+ (V'_{01},V'_{02},V'_{12})>(.1210,.0494,.1301).
+\]
+下一表前两列数值为上界，最后一列为下界，空格不使用。
+\[
+\begin{array}{c|ccc}
+ ij&\|G_i V'u_j\|& S_i[h_{ij}]^{1/2}&
+        \langle h_{ij},S_i u_i\rangle \\\hline
+01&.0293&.0112&\\
+02&.0328&.0142&\\
+10&.0111&.0150&\\
+12&.0722&.0085&.00038\\
+20&.0264&.0158&\\
+21&.0614&.0488&.00980
+\end{array}
+\]
+置 $a_0=1,\ a_i=(1-d_i^*/5.14)^{-1}$ 对 $i>0$。
+在比 $e_i$ 低的 Ritz 谱上，分母绝对值的缩小至多引入因子 $a_i$。
+较高处只会减小逆。于是对 $\widetilde G_i$ 可分别使用 $k_i=a_i K_i,\ m_i=a_i N_i$。
+
+\subsection{有限数据的误差放宽}
+沿用 \cite{P} 第 10 节及 \cite{I} 第 4 节的 binary64 假定，取 $g$ 的输入误差 $<10^{-14}$。
+生成函数给出的 $\widehat S_i$ 与 $S_i$ 的误差小于 $.00044$，
+$\widehat H_0$ 的误差小于 $10^{-8}$。同上文，正交化后 $\widehat H_0$ 的谱分解与
+$H_0$ 相差小于 $10^{-6}$。以下说明新增的矩阵检验如何留余量。
+\begin{enumerate}[leftmargin=1.7em]
+\item 取 $S^+=\widehat S_i+.00055 I$，则 $0\le S^+-S_i\le .001 I$。
+程序对上界 $b$ 用 $bI-M$ 的 Cholesky 分解并回验，残差计算行和小于 $10^{-8}$，
+$\|L\|_F^2<20\cdot4076$。点积误差至多
+$\gamma_{8152}\|L\|_F^2<8\cdot10^{-8}$。
+对 $V,S^+$ 先验算，得 $\|\sP V\sP\|<1.86,\ \|S^+\|<12$。
+\item 所用前三个 Ritz 值与其余各值的间距大于 $3.05$，前三列向量按符号对齐后误差小于 $10^{-6}$。
+约化逆用 $(H_0-e_i+u_i u_i^*)^{-1}-u_i u_i^*$，
+逆恒等式给出 $G_i$ 误差小于 $7\cdot10^{-6}$。
+将至多两个低列反号恢复绝对值，$|G_i|$ 误差小于 $1.2\cdot10^{-5}$。
+$K_i$ 和 $N_i^2$ 分别以 $|G_i|^{1/2}S^+|G_i|^{1/2}$ 和 $G_i S^+G_i$ 检验，
+扰动时改看 $S^{+1/2}|G_i|S^{+1/2}$ 和 $S^{+1/2}G_i^2S^{+1/2}$。
+\item 旋转 $S^+$ 的两次积，每次用
+$\gamma_{8152}\||U_0|\|_F\||S^+|\|_F$ 或将后者换成中间积的 Frobenius 范数。
+$U_0$ 是数值正交基。合计再计入正交化误差，算子误差小于 $4\cdot10^{-7}$。
+连同上两项，$K_i$ 放宽 $.0003$、$N_i^2$ 放宽 $.0001$ 已足够。
+三条实际比较对 $K_i$ 用 $.1104,.2128,.3950$，对 $N_i$ 用 $.059,.1056,.188$。
+\end{enumerate}
+
+\noindent 最后两表中，$S_i[u_i]$ 在程序通过条件上放宽 $.0001$，
+$h_{ij}$ 的向量误差小于 $2.8\cdot10^{-5}$。后一误差用 $\|V'\|_{\sP}<3.24$
+及 $G_i$ 的误差得到。计算 $h_{ij}$ 的二次型时，先将数值向量转回原基。
+数值 $h_{ij}$ 的范数小于 $.123$。矩阵旋转误差对平方根的影响可用
+$\sqrt{4\cdot10^{-7}}\cdot .123$，向量误差乘 $\sqrt{12}$。
+总放宽 $.0002$。在最后一列，用 $h_{ij}\perp u_i$ 可直接去掉 $.00055 I$。
+$\widehat S_i$ 自身误差至多贡献 $.00044\cdot .123$。
+向量变化时，$\|S_i u_i\|\le\sqrt{12\cdot .1586}$，故放宽 $.00023$ 足够。
+这些估计在复核时允许直接以更高精度重作有限矩阵部分。
+
+\subsection{线性项的定向估计}
+将实际特征向量写为 $u_i+\eta_i$，其中 $\eta_i=\delta_i+z_i$，
+$\delta_i\in\sP\cap u_i^\perp$，$z_i\in\mathsf Q$。两投影方程给出
+\[
+ \delta_i=\widetilde G_i U z_i,\qquad
+ Z_i z_i=U^*u_i,\qquad
+ Z_i=\mathsf Q(H-\lambda_i)\mathsf Q-U^*\widetilde G_i U.
+\]
+上述形式在 $W_i$ 的型空间上使用。
+$Z_i\ge (1-k_i)W_i>0$，故特征向量在 $u_i$ 上的系数不能为零，这也说明所用归一化合法。
+按 $u_i$ 的投影方程，$\langle U^*u_i,z_i\rangle=e_i-\lambda_i$，因而
+\[
+ \|W_i^{1/2}z_i\|\le t_i:=\sqrt{d_i^*/(1-k_i)},\qquad
+ \|\delta_i\|\le m_it_i,\quad
+ \|\eta_i\|^2\le \epsilon_i^2:=t_i^2(m_i^2+1/w_i).
+\]
+又有 $Z_i\le(\alpha_i^{-1}+k_i)W_i$。令
+$\ell_i=1/(1-k_i),\ b_i=1/(\alpha_i^{-1}+k_i)$。取逆并作压缩得
+\[
+       b_i S_i\le UZ_i^{-1}U^*\le\ell_i S_i .
+\]
+
+由约化逆恒等式
+\[
+ \langle\eta_i,V'u_j\rangle
+ =\langle h_{ij},UZ_i^{-1}U^*u_i\rangle
+      +(\lambda_i-e_i)\langle G_iV'u_j,\delta_i\rangle .
+\]
+故 $\langle\eta_i,V'u_j\rangle$ 的下界是 $-E_{ij}$，其中
+\[
+ E_{ij}=
+ \frac{\ell_i-b_i}{2}\sqrt{S_i[h_{ij}]S_i[u_i]}
+ -\frac{\ell_i+b_i}{2}\langle h_{ij},S_i u_i\rangle
+ +d_i^*\|G_iV'u_j\|m_i t_i .
+\]
+这是在序区间中减去中点后作 Cauchy 估计。与真空配对时改用
+$t_i\sqrt{S_i[h_{ij}]}$ 代替最初两项。
+对混合元保留中间项的符号有助于减少损失。
+
+\subsection{二次项}
+由特征方程有精确等式
+$\langle\eta_i,(H-\lambda_i)\eta_i\rangle=e_i-\lambda_i$。
+用第 \ref{two} 节的型界，令
+\[
+ y_i^2=d_i^*/(9p^2)+(.09+d_i/(9p))\epsilon_i^2,\qquad d_0=0 .
+\]
+则 $|\langle\eta_i,V'\eta_j\rangle|\le p^{1/8}y_i y_j$。
+这是对两侧完整误差的一次估计。将未归一化的三项损失加在一起后得到
+\[
+\begin{array}{c|cc}
+ij&E_{ij}+E_{ji}+p^{1/8}y_i y_j\text{ 的上界}
+ & \langle i|V_L|j\rangle\text{ 的下界}\\\hline
+01&.011184&.1034\\
+02&.024825&.0226\\
+12&.029599&.0922
+\end{array}
+\]
+末列用各 Ritz 下界减去损失，再除以 $p^{1/8}\sqrt{(1+\epsilon_i^2)(1+\epsilon_j^2)}$。
+两条真空元都严格为正，因而第三条的符号与真空选向一致。命题 \ref{cyl} 得证。
+下文只取 $.092$。
+
+
+\section{二点比较同时控制第二壳权重和余谱}\label{tests}
+在 $x=e^{-E/40}$ 下，令 $f,r_0,S_0,M_0,J_0$ 为
+\texttt{response\_filters.json} 的五个系数表，依次为
+\texttt{f,r,sq,major,first}。键为 $x$ 的幂，十进制数取精确值。
+\[
+\begin{array}{c|ccccc}
+ &f&r_0&S_0&M_0&J_0\\\hline
+\text{最低幂}&2&2&2&2&2\\
+\text{最高幂}&38&86&94&70&114\\
+\text{系数绝对和上界}&405&1.54\cdot10^{10}&1.115\cdot10^{13}&5.13\cdot10^8&2.6\cdot10^7
+\end{array}
+\]
+令 $L_E(a)=1-e^{.2(a-E)}$，定义
+\begin{align*}
+ r(E)&=r_0(E)-r_0(A)e^{1.78(A-E)}
+       \left(\frac{L_E(9.46)}{L_A(9.46)}\right)^4,\\
+ S(E)&=L_E(A)L_E(d_1) S_0(E),\\
+ M(E)&=L_E(A)L_E(d_1)L_E(B)L_E(d_2) M_0(E),\\
+ J(E)&=(1-e^{.25(d_1-E)})J_0(E).
+\end{align*}
+于是 $r(A)=0$，$M$ 在两边的四个指定位置都为零。
+$r$ 的修正项系数绝对和小于 $10^9$，故 $|r|_1<1.64\cdot10^{10}$。
+这五个检验的时间全在 $[.05,3p]$。由前稿和式 \eqref{inverse}，
+\begin{align*}
+ \int_{[B,\infty)}m^{-1}\dd\nu &<.00111,\quad
+ \int_{(B,\infty)}m^{-1}\dd\nu<.00078,\\
+ \int_{[d_2,\infty)}E^{-1}\dd\nu_p &<.00114,\quad
+ .02056<\nu_A<.0223,\quad \nu_B>.001915 .
+\end{align*}
+其中第二条先减去 $.02056/5.33658$ 和 $.001915/8.638$。
+
+\subsection{首项对齐}
+在 $[5.32728,5.33659]$ 上，
+\[
+ |f-1|<.006,\quad |f'|<1.26,\quad J_0>.99999,\quad
+ |r_0|<56,\quad |r'_0|<11720.
+\]
+在 $A,d_1$ 之间由修正项求导得 $|r'|<12000$。在 $[8.54,\infty)$ 上有
+$E|J(E)|<2.82\cdot10^{-8}$。对 $J$ 比较平面与 $p$ 圆周，因 $J(d_1)=0$，
+\[
+ |A-d_1|\le
+ \frac{2\cdot.00114\cdot2.82\cdot10^{-8}
+    +2.3\cdot10^{-19}\cdot2.6\cdot10^7(1+e^{.25\cdot5.337})}
+ {.02056\cdot.249}<1.83\cdot10^{-8}.
+\]
+在时间 3 再比一次，得
+\[
+ \nu_1^*\ge\nu_A e^{-3|A-d_1|}
+ -.00496\cdot8.54e^{-3(8.54-5.337)}-2.3\cdot10^{-19}e^{3\cdot5.337}.
+\]
+所以
+\begin{equation}\label{A}
+ \sqrt{\nu_1^*/\nu_A}>.999,\quad f(d_1)/f(A)>.99999,\quad |r(d_1)|<.00022 .
+\end{equation}
+
+\subsection{其余一致界}
+复算采用第 \ref{two} 节和上述区间。下表在给定集合上均为严格上界。
+\[
+\begin{array}{c|c|r}
+\text{量}&\text{范围}&\text{上界}\\\hline
+W_{3.1}|f|&[8.54,\infty)&.0056\\
+W_{3.1}|r|&[9.11,\infty)&.101\\
+W_p|r|&[10.475,\infty)&.0172\\
+-E S(E)&[9.11,\infty)&.0631\\
+ E S(E)&[10.475,\infty)&.000051\\
+ E(Y_4(E)r(E)^2-M(E)) &[9.11,\infty)&.000701\\
+ E M(E)&[10.475,\infty)&.0000053
+\end{array}
+\]
+另有 $.734<r(d_2)<1.564,\ .978<r(B)<1.279$，
+$S(d_2)<1.014r(d_2)^2,\ 0<r(B)^2<1.002 S(B)$。
+
+\subsection{比较的方向}
+记 $\eta=2.3\cdot10^{-19}$。对 $S$ 和 $M$ 分别用第 \ref{two} 节的二点估计，
+将高能误差用前述单侧估计控制。先得
+\begin{align*}
+ \nu_B S(B)&\le \nu_2^* S(d_2)+e_S,\\
+ e_S&=.0631\cdot.00078+.000051\cdot.00114\\
+ &\qquad +\eta\cdot 1.115\cdot10^{13}(1+e^{.2\cdot5.337})^2<.000089.
+\end{align*}
+所以
+\begin{equation}\label{B}
+ \frac{\sqrt{\nu_2^*}r(d_2)}{\sqrt{\nu_B}r(B)}
+ >\sqrt{\frac{1/1.002-e_S/(.001915\cdot.978^2)}{1.014}}>.967 .
+\end{equation}
+这里无需定出 $d_2-B$ 的符号或把两点设成同一点。
+然后利用 $M$ 的四个零点，得到
+\begin{align}
+ \int_{(B,\infty)}Y_4 |r|^2\dd\nu
+ &\le .000701\cdot .00078+.0000053\cdot.00114 +\eta |M|_1\notag\\
+ &<6.36\cdot10^{-7} .\label{tail}
+\end{align}
+取 $|M|_1\le5.13\cdot10^8(1+e^{.2\cdot5.337})^2(1+e^{.2\cdot8.693})^2$。
+这个证明用到的是积分上界。直接用 $W_4 |r|$ 的最大值会损失较多。
+
+\subsection{区间核算}
+各多项式先移到 $x$ 区间中点再代入。各低能小区间取步长 $.0001$。\par
+用 $8.54,9.11,10.475,16,40,160,500$ 分成六段，
+依次取步长 $.002,.001,.001,.005,.025,.25$。
+$d_1,A$ 用相同的外包区间，$E\ge8.54$ 时两个 $L$ 因子同为正，可用同一个区间的平方。
+从 $500$ 起，用最小时间 $.05$、其余时间至少 $.10$，各二次幂系数模小于一，
+$J_0,M_0$ 的二次幂系数模还分别小于 $10^{-6},.001$。
+代入系数绝对和及 $W_P(E)\le E e^{.001E}$（$P\le8$）即可。
+修正项的指数从 $1.78$ 起，$E\ge500$ 时其模小于 $10^{-300}e^{-(E-500)}$。
+
+\section{由圆柱到平面}
+令 $\Lambda(v)=f(A)D_A(v)$，其中
+$D_A(v)=\sum v_jD_A(t_j)$ 对 $v(E)=\sum v_j e^{-t_jE}$。
+\subsection{第一步的信号}
+在 $K_p(f,r)$ 中左侧取 $d_1$、右侧取 $d_2$，由命题 \ref{cyl} 得到主项下界
+\[
+ p\cdot.092\sqrt{\nu_1^*\nu_2^*}\,f(d_1)r(d_2).
+\]
+令
+\[
+ \begin{gathered}a=\sqrt{.0224Y_p(5.34)},\quad h=.0056\sqrt{.00114},\\
+ b=.00022 a,\quad c=.0172\sqrt{.00114},\quad
+ d=1.564 W_p(8.693)\sqrt{.00114}.\end{gathered}
+\]
+左侧其余谱的加权范数至多 $h$，右侧的 $d_1,d_2$ 和其余谱分别至多为 $b,d,c$。
+第 \ref{two} 节的双线性界给出
+\[
+ K_p(f,r)>p\cdot.092\sqrt{\nu_1^*\nu_2^*}\,f(d_1)r(d_2)
+   -\big(1.006 a(b+c)+h(b+c+d)\big),
+\]
+括号小于 $.000114$。
+
+\subsection{把左端投到第一壳}
+对 $P=p,2p,\ldots$，取 $\tau_P=.8(P-p)$，$f_P(E)=f(E)e^{-\tau_P(E-A)}$。
+按 \cite{I} 第 6 节，$\lim_P K_P(f_P,r)=\Lambda(r)$。
+这里最大时间为 $.95+\tau_P$ 和 $2.58$，其和小于 $3P$。
+从 $K_P(f_P,r)$ 到 $K_{2P}(f_P,r)$，首步热迹代价不超过
+\[
+               405\cdot1.64\cdot10^{10}\cdot 4\cdot10^{-18}<.000027,
+\]
+之后各步之和小于 $10^{-10}$，用
+$405\cdot1.64\cdot10^{10} e^{5.34\tau_P-27P}$ 求和。
+这里和下文都只使用在各自允许时间段内的比较。
+
+从 $f_P$ 改到 $f_{2P}$ 时，应用式 \eqref{switch}，两测试在 $A$ 处为零。
+写 $m=P/p$，$d=2\beta(2P)e^{-52P}$。因
+$Y_{2P}\le mY_{3.1}$，$W_{3.1}(B)r(B)<4.19$，此次损失至多 $\sqrt{FG}$，其中
+\begin{align*}
+ F&=.00111\,m\cdot.0056^2 e^{-2\cdot3.24\tau_P}
+   +d\left(810 e^{5.34\tau_{2P}}\right)^2,\\
+ G&=.00111\,m\cdot 4.19^2+d(1.64\cdot10^{10})^2 .
+\end{align*}
+这里 $2\max(.95+\tau_{2P},2.58)+.001\le 6P$。
+$m=1,2,4,8$ 时损失之和小于 $.0000271$。
+$m\ge16$ 时 $\sqrt{FG}<P e^{-2P}$，在 $m=16$ 验证一次，
+再用 $e^{4P}F/P,\ G/P$ 各项不增。故后续热迹和全体调整合计少于 $.000028$。
+由式 \eqref{A}、\eqref{B}，
+\begin{equation}\label{response}
+ D_A(r)>p\cdot.092\cdot .99999\cdot.999\cdot.967
+       \sqrt{\nu_A\nu_B}\,r(B) -\frac{.000169}{.994}.
+\end{equation}
+
+\section{把右端投到第二壳}
+这里切换到 $P=8,16,\ldots$。用 \cite{I} 第 7 节的局部估计，
+该文的左端多项式记为 $f_{\rm old}$，$f_{\rm old}(A)>.985$。
+若 $v(A)=v(B)=0$，时间在 $[.05,1.5P-.001]$，$|v|_1\le e^{10.65P}$，则
+\[
+ |D_A(v)|\le L_P\sqrt{\int Y_P |v|^2\dd\nu+2\beta(P)e^{-4.7P}}+\epsilon_P,\qquad
+ L_P=\frac{1.015\sqrt{.023Y_P(5.34)}+.00001}{.985}.
+\]
+该式取原证明中的 \eqref{switch} 一步，保留积分本身，且除去 $f_{\rm old}(A)$。
+往后各步 $Y_{2Q}\le (2Q/P)Y_P$ 的论证未变，$\sum_P \epsilon_P<2\cdot10^{-9}$。
+使用这个估计可避免直接把新的 $f$ 代入旧稿的逐项误差常数。
+
+\subsection{指数多项式插值}
+置 $C_0=9.11$，记 $T_{28}$ 为 Chebyshev 多项式。令
+\begin{align*}
+ r_8(E)&=r(B)e^{-.15(E-B)}
+ \frac{1-e^{-.35(E-A)}}{1-e^{-.35(B-A)}}
+ \frac{T_{28}(2e^{.19(C_0-E)}-1)}{T_{28}(2e^{.19(C_0-B)}-1)},\\
+ r_P(E)&=e^{-.8(P-8)(E-B)}r_8(E),\quad
+ v_8=r-r_8,\quad v_P=r_{P/2}-r_P\quad(P\ge16).
+\end{align*}
+这使 $v_P(A)=v_P(B)=0$，最大时间 $5.82+.8(P-8)$ 在允许范围内。
+由 \cite{I} 中系数交错的计算，取 $b_*=8.638,\ d_*=1-e^{-.35\cdot3.24}$，
+\[
+ \kappa=\operatorname{arcosh}(2e^{.19(C_0-b_*)}-1),\qquad
+ \beta_*=\operatorname{arcosh}(2e^{.19 C_0}+1).
+\]
+则
+\[
+ |r_8|_1\le\frac{1.28 e^{.15 b_*}(1+e^{.35\cdot5.34})\cosh(28\beta_*)}
+ {d_*\cosh(28\kappa)}<\tfrac12 e^{78},
+ \qquad \sup_{E\ge C_0} W_8 |r_8|<7.5\cdot10^{-7}.
+\]
+后一式把分子的 $1+e^{.35\cdot5.34}$ 和 $\cosh(28\beta_*)$
+替换成 $W_8(C_0)e^{-.15C_0}$。用 $(\log W_8)'<.15$。
+因此 $|v_P|_1\le e^{10.65P}$。
+在 $E\ge C_0$ 时 $Y_8\le1.27Y_4$，由 \eqref{tail} 和三角不等式
+\[
+ \left(\int Y_8|v_8|^2\dd\nu\right)^{1/2}\le
+ \sqrt{1.27\cdot6.36\cdot10^{-7}}+\sqrt{.00089}\cdot 7.5\cdot10^{-7}.
+\]
+在 $P\ge16$ 时两项同号，故
+\[
+ \left(\int Y_P|v_P|^2\dd\nu\right)^{1/2}\le
+ \sqrt{.00089 P/8}\cdot7.5\cdot10^{-7} e^{-.8(C_0-b_*)(P/2-8)} .
+\]
+
+\subsection{合并}
+代入上节的不等式，$8\le P\le256$ 的主误差和小于 $.000161$。
+在 $P\ge512$ 时，$L_P<.051\sqrt P$，两个根号项对总误差的贡献至多 $P e^{-.18P}$。
+计入全部 $\epsilon_P$ 后，得到
+\[
+ \sum_P |D_A(v_P)|<.000164 .
+\]
+对固定的 $r_8$，由 \cite{I} 的长时间展开和 $r_8(A)=0$，
+$D_A(r_P)\to r(B)a_B$。结合 \eqref{response}，得
+\[
+ \frac{a_B}{\sqrt{\nu_A\nu_B}}>
+ 1.55\cdot.092\cdot.99999\cdot.999\cdot.967
+ -\frac{.000169/.994+.000164}{.978\sqrt{.02056\cdot.001915}}
+ >.082 .
+\]
+这证明定理 \ref{value}。
+
+\section{与另外两稿的关系和复算}
+第 \ref{hyp} 节的条件 (i) 由 \texttt{vertex.tex} 将 \cite{C} 的实区间亚纯延拓推广到整个割平面得到。
+条件 (ii) 由该文的单壳公式和 \texttt{golden.tex} 第 3 至 5 节的散射极限、正谱比较得到。
+该主稿也利用了更强的单个极点判据。
+本稿不以精确散射矩阵或任何已知熔合规则作为输入。
+
+复算使用 \texttt{response\_filters.json} 和前稿环境。
+\begin{verbatim}
+$env:OPENBLAS_NUM_THREADS='5'
+python -B response_cylinder.py
+python -B response.py
+\end{verbatim}
+前者依赖 \texttt{isolate\_cylinder.py} 的有限矩阵生成，后者使用 192 位 Arb 球算术。
+数值检验不验证解析假设、连续极限及浮点误差证明本身。
+
+\begin{thebibliography}{9}\small
+\bibitem{P} 本目录 \texttt{m2\_plane.tex}。
+\bibitem{R} 本目录 \texttt{mass\_ratio.tex}。
+\bibitem{T} 本目录 \texttt{transition.tex}。
+\bibitem{Q} 本目录 \texttt{shell\_charge.tex}。
+\bibitem{W} 本目录 \texttt{twist.tex}。
+\bibitem{S} 本目录 \texttt{subthreshold.tex}。
+\bibitem{I} 本目录 \texttt{isolate.tex}。
+\bibitem{F} 本目录 \texttt{fusion.tex}。
+\bibitem{C} 本目录 \texttt{continuation.tex}。
+\end{thebibliography}
+\end{document}
+
+

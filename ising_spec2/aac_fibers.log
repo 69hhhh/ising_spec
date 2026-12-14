@@ -1,0 +1,8 @@
+AAB pair gcd Poly(x - 3/2 + sqrt(5)/2, x, domain='QQ<sqrt(5)>')
+AAAB gcd Poly(x**4 - 2*x**3 + (1/2 + sqrt(5)/2)*x**2 + (1/2 - sqrt(5)/2)*x - 11/2 + 5*sqrt(5)/2, x, domain='QQ<sqrt(5)>')
+ x restriction b + x - 2 y 0
+ x restriction -b + x + 1 y 2*b - 3
+ Jacobian divided by 7*11*13 75025*b - 121393
+ x restriction -b + x**2 - x + 2 y x*(2 - b)
+ Jacobian divided by 7*11*13 -10946*b*x - 46368*b + 17711*x + 75025
+PASS

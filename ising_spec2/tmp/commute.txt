@@ -1,0 +1,17 @@
+7 11 weight 19 dim 37 projection zero 0.03
+7 13 weight 21 dim 52 projection zero 0.08
+7 17 weight 25 dim 98 projection zero 0.19
+7 19 weight 27 dim 133 projection zero 0.39
+7 23 weight 31 dim 236 projection zero 0.91
+7 29 weight 37 dim 530 projection zero 2.7
+11 13 weight 25 dim 98 projection zero 2.86
+11 17 weight 29 dim 178 projection zero 3.31
+11 19 weight 31 dim 236 projection zero 4.01
+11 23 weight 35 dim 408 projection zero 5.83
+11 29 weight 41 dim 881 projection zero 14.23
+13 17 weight 31 dim 236 projection zero 18.47
+13 19 weight 33 dim 312 projection zero 24.17
+13 23 weight 37 dim 530 projection zero 36.2
+13 29 weight 43 dim 1126 projection zero 85.09
+17 19 weight 37 dim 530 projection zero 107.61
+17 23 weight 41 dim 881 projection zero 164.19

@@ -1,0 +1,702 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{143255}\definecolor{teal}{HTML}{00675E}
+\usepackage[unicode,colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal,pdftitle={跨越第一双粒子阈值的混合三点函数}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{navy},beforeskip=.95em,afterskip=.45em},subsection={format=\normalsize\bfseries\color{teal},beforeskip=.75em,afterskip=.28em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{navy}跨越第一双粒子阈值的混合三点函数}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\newcommand{\F}{\mathcal F}\newcommand{\HH}{\mathcal H}
+\newcommand{\ve}{\varepsilon}\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.18em}
+\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+
+
+\newcommand{\cD}{\mathcal D}\newcommand{\cR}{\mathcal R}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\ph}{\mathrm{ph}}
+\begin{document}
+{\color{teal}\small\bfseries 第二质量比研究补稿 \quad / \quad 计算机辅助论证，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{navy}跨越第一双粒子阈值的混合三点函数}\par
+\vspace{4pt}{\large 两插入向量的衰减、连续谱上的荷作用与四个候选极点}\par
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\pp}{\varphi}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sM}{\mathsf M}\newcommand{\sP}{\mathsf P}
+\newcommand{\cP}{\mathcal P}
+\section{结果与输入}
+沿用 \cite{P,C,S,J,M,W,I,F} 的平面构造、谱计数与局部荷作用，取 $h=9/(2\pi)$，
+$A=m_1,\ B=m_2,\ u=B/A,\ \pp=(1+\sqrt5)/2$。
+令 $\F(s)$ 为 \cite{I} 第 8 节的混合双壳函数，前两腿取 $A,B$ 的留数，第三腿的动量平方为 $s$。
+\begin{thm}\label{main}
+在上述输入下，$\F$ 可单值亚纯延拓到实区间 $0\le s<(A+B)^2$ 的一个开邻域。
+其中只有以下简单极点的可能性，表中按质量而非质量平方列出。
+\[
+\begin{array}{c|c|c}
+\text{记号}&\text{极点位置}&\text{质量范围}\\\hline
+ A&A^2& A=m_1\\
+ B&B^2& B=m_2\\
+ C&C^2&1.9778<C/A<1.993\\
+ D&D^2&2.396<D/A<2.409
+\end{array}
+\]
+后两行各至多一个。若 $D^2$ 为极点，则 $D$ 为磁化测度的原子，且
+\[
+ |u-\pp|<7\cdot10^{-10},\qquad
+ |D/A-2\pp\cos(7\pi/30)|<1.09\cdot10^{-9}.
+\]
+\end{thm}
+\begin{thm}\label{ratio}
+若两组 $\{A,C\}$ 和 $\{B,D\}$ 中各有至少一个实际极点，则
+\[
+ \boxed{\dfrac{m_2}{m_1}=2\cos\dfrac{\pi}{5}=\dfrac{1+\sqrt5}{2}.}
+\]
+\end{thm}
+上述两组的非空性尚待证明。本文不在磁化二点谱中假设 $2A$ 以上仍然离散。
+
+\newpage
+\subsection{需要跨过的障碍}
+\cite{M} 对三条腿都消去 $b<2A$ 以下的壳后，利用半周长衰减给出 $s<4A^2$ 的延拓。
+超过 $4A^2$ 时，第三腿的实指数增长可能快于该估计。
+本文保留第三腿的能量谱积分，证明其在壳上能产生奇性的那部分受荷的实性约束。
+这一点须对整个谱作，不能先将它写成离散质量之和。
+
+写 $H,\sP$ 为物理空间的能量、空间动量，平移乘子为 $e^{-tH+\ii x\sP}$。
+按 \cite{C} 第 16 节，$Q_j$ 是闭对称算子，与 $(H,\sP)$ 的联合谱投影对易，取
+$\calS=\{7,11,13,17,19,23,29\}$ 中的 $j$。
+记 $X$ 为半径 $<1/10$ 的中心化平滑磁化测试，平滑核非负、径向且不恒为零。
+用 $X^{[j]}$ 表示荷替换的局部插入。由 \cite{F}，$Q_j$ 在质量 $M=A,B$ 的相应单重方向上乘以
+$q_{j,M} e^{-j\theta}$，$R_{j,M}=q_{j,M}/M^j$ 两者均非零。
+\begin{equation}\label{initial}
+ 1.6083<u<1.6213,\quad
+ .0212850<-R_{7,B}/R_{7,A}<.02128745,\quad
+ \sqrt{A^2+B^2}<1.91 A .
+\end{equation}
+固定 $b=1.95A$。设 $P(l)$ 是对 $X,X^{[j]}$ 全部所需质量中 $b$ 以下的不同正质量平方各取一次的首一多项式，
+并含 $A^2,B^2$。由 \cite{J,M} 可取此有限集。令
+\[
+ Y=P(\Delta)X,\qquad P_M(l)=P(l)/(l-M^2),\qquad
+ Z_{j,M}=P_M(\Delta)\big(X^{[j]}-q_{j,M}(-2\partial/M)^j X\big).
+\]
+$Y,Z_{j,M}$ 的正时间向量均无 $H<b$ 的分量。在后一式中，$P_M$ 留下的 $M$ 壳已被括号消去，
+因为 $\partial=(\partial_t-\ii\partial_x)/2$ 的乘子为 $-Me^{-\theta}/2$。真空分量也为零。
+
+\newpage
+\section{两个局部插入的向量估计}\label{pair}
+设 $F,G$ 为 $Y$ 或上一节的 $Z_{j,M}$，至多一个为荷替换的组合。
+记 $r=(\tau,x)\in\R^2,\ R=|r|$，取固定截面余量 $a=1$。
+对 $t\ge|\tau|/2+a$，令
+\[
+ v_t(r)=\big[F(t+\tau/2,x/2)G(t-\tau/2,-x/2)\big]_{\rm ph}.
+\]
+若有荷替换，只在 $R>3$ 使用。对于普通测试允许重合。两个时刻 $t'>t$ 给出
+$v_{t'}=e^{-(t'-t)H}v_t$。定义
+\[
+ U_h(r)=\mathbf 1_{H\le h} e^{tH}v_t(r)\qquad(0\le h\le2b),
+\]
+与可取的 $t$ 无关。
+\begin{lem}\label{dec}
+对任意 $\epsilon>0$，存在常数 $K_\epsilon$ 使得
+\begin{align}
+ \|U_h(r)\|&\le K_\epsilon e^{-(b-h/2)R+\epsilon R},\label{low}\\
+ \|v_{R/2+a}(r)\|&\le K_\epsilon e^{-bR+\epsilon R}.\label{full}
+\end{align}
+时间或空间的固定阶中心导数若以插入的导数代替原插入，并且仍有同样的单端能隙，也有相同结论。
+\end{lem}
+
+\subsection{有界逼近}
+只需考虑 $R$ 充分大。取小量 $\delta>0$ 和任意大的常数 $K$。
+按 \cite{S} 第 2 节，以同一组有界插入 $F_0,G_0$ 逼近，满足
+\begin{enumerate}[leftmargin=1.6em]
+\item 两个上确界均不超过 $e^{\delta R}$，支撑在半径 $<1/4$ 的盘内。
+\item 单端物理向量在 $H<b$ 上的范数不超过 $e^{-KR}$，参考距离可取 $1/2$。
+\item 在所求实构形、任一上述截面余量下，$v_t$ 与相应有界乘积向量之差的范数不超过 $e^{-KR}$。
+\end{enumerate}
+第三项的范数要求比标量配对略强，下一页给出理由。全纯估计只对已经固定的有界插入使用。
+
+\newpage
+普通测试及其有限次平移导数有任意固定阶矩，按模截断的 $L^4$ 误差可用更高阶矩任意压小。
+有荷替换时用 \cite{C} 第 15 节的局部逼近，设量纲上界为 $d$、径向截断级为 $N$。
+第 $k$ 级近似物的固定阶矩范数至多 $C_p2^{dk}$。在配有另一普通盘的物理平方范数中，
+对相邻级差的一个因子用径向误差 $C2^{-(N-d)k}$，另一个反射后的因子用 $C2^{dk}$，
+其余两盘用固定矩。于是平方范数为 $O(2^{-(N-2d)k})$。
+常数与 $R$ 无关，因为反射后同盘之间留有固定余量，异盘间的反射距离至少为原距离。
+取 $k=\lceil\delta R/(8d\log2)\rceil$，再取 $N$ 足够大，平方根求和即可。
+截断有界化时使用足够高阶矩，和 \cite{S} 的单端估计一致。
+单端低能泄漏由与真向量的范数误差控制。对任意固定 $K$，这些误差可先做到 $e^{-(K+1)R}$。
+
+\subsection{从两个实排序出发}
+固定 $x,R$ 及上述逼近物，改用复变量 $z$ 代替相对时间 $\tau$。
+令 $U(z)$ 为有界逼近的去平移投影向量的延拓。先在 $\re z>1$ 上，
+用时间转移写出它。以距盘心 $1/2$ 的两截面定义靠近反射面的盘的有界算子 $T_{G_0}$，
+另一端的参考向量为 $v(F_0)$，距离同为 $1/2$。略去左右两端固定的空间平移，其形式为
+\[
+ \mathbf 1_{H\le h} e^{(z/2+1/2)H}\, T_{G_0}
+      e^{-(z-1)H+\ii x\sP}v(F_0).
+\]
+被略去的平移为酉算子。相反排序给出 $\re z<-1$ 的公式。
+由 \cite{S} 的两截面界 $\|T_{G_0}\|\le e^{\delta R}$ 和低能泄漏估计，在
+$1<|\re z|\le LR$ 上有
+\begin{equation}\label{half}
+ \|U(z)\|\le C_b e^{2\delta R-(b-h/2)|\re z|},
+\end{equation}
+其中 $L>2$ 固定，先取 $K>bL+2b+2$。虚时间不改变这一界。
+
+\newpage
+\subsection{跨过排序变化的向量全纯性}\label{glue}
+设 $|x|\ge\eta R$，其中 $0<\eta<1/4$ 固定。必要时反转空间坐标。
+取 $0<\lambda<\eta/20$，令 $a_1=\sqrt{1-\lambda^2}$，$t_0=2\lambda R$。
+以下补上
+\begin{equation}\label{rect}
+ |\re z|\le\lambda R,\qquad |\im z|\le |x|-\lambda R
+\end{equation}
+的一个邻域。先不去掉共同时间平移，令 $v(z)$ 是 $v_{t_0}(z,x)$ 的有界逼近。
+对实 $z,z'$，$\langle v(z'),v(z)\rangle$ 是四点函数。
+以独立变量 $w$ 取代第一位置中的 $z'$，反射后四个中心的时间分别为
+\[
+ t_0+z/2,\quad t_0-z/2,\quad -t_0-w/2,\quad -t_0+w/2.
+\]
+空间坐标依次为 $x/2,-x/2,x/2,-x/2$。反射共轭已作用在内积第一变量对应的后两个插入上，
+此处只延拓中心。
+
+以单位向量 $(\lambda,a_1\operatorname{sgn}x)$ 为新时间方向。
+两列按空间坐标分组，每列内由反射点在前。取 $w=\bar z$。
+同列两点的虚时间完全相同，因此在新坐标中没有虚空间差，实时间差至少 $3\lambda^2 R$。
+在两列之间，实时间差减去虚空间差的绝对值至少为
+\[
+  a_1(|x|-|\im z|)-5\lambda^2 R\ \ge\ (a_1-5\lambda)\lambda R .
+\]
+故三段都有超过 $1$ 的余量，且在 $(\bar z,z)$ 的开邻域保持。
+用两端向量和两个有界中间算子作四点转移，得到全纯核 $K(w,z)$，
+在这些点有
+\begin{equation}\label{diag}
+ |K(\bar z,z)|\le e^{4\delta R}.
+\end{equation}
+这里使用 $H\ge|\sP|$。对整空间，此式由 \cite{S} 第 2 节的盘向量谱锥
+和这些向量的稠密性得到。具体地，对正时间紧支测试多项式用一个平移后的大盘包住，
+按该盘作旋转分解；有界截断在物理范数中逼近原向量。
+
+
+\newpage
+\subsection{从核到物理向量}
+在实轴附近，以实差商取导数。两个差商的内积由 $K$ 给出，
+全纯性表明每个固定阶的差商在物理范数中为 Cauchy 列。
+以某个实点 $z_0$ 为中心，所得第 $n$ 阶 Taylor 向量的范数平方是
+$K$ 的 $(n,n)$ 次 Taylor 系数。
+用双圆盘 Cauchy 界可见，该向量级数在缩小圆盘中范数收敛。
+它和实轴上的 $v$ 一致，因为差的平方范数由同一核的 Taylor 展开给出零。
+
+在已有延拓的复中心 $z_0$ 上同样有
+$\langle v(z'),v(z)\rangle=K(\overline{z'},z)$ 的局部恒等式，
+以此将级数继续到由核的双圆盘决定的半径。式 \eqref{rect} 的共轭对角是紧集，
+上述三段余量保证可取公共正半径。沿任一路径有限次传递，且矩形单连通，故延拓单值。
+结合 \eqref{diag} 得 $\|v(z)\|\le e^{2\delta R}$。乘以 $\mathbf 1_{H\le h}e^{t_0 H}$ 后，
+得到
+\begin{equation}\label{cross}
+ \|U(z)\|\le e^{2\delta R+2\lambda Rh}.
+\end{equation}
+在与左右半平面公式相交的部分，两定义分别在实开段上一致，故由唯一性拼接。
+这里的倾斜只用于有界插入。没有把相互重叠的场直接当作有界算子。
+
+\subsection{开缝圆盘上的最大模估计}
+令 $d=|x|-2\lambda R>0$，$\gamma=b-h/2\ge0$。
+在 $|z|<LR$ 中删去 $|\re z|\le2,\ |\im z|\ge d$ 的两条闭带。
+取 $\sqrt{z^2+d^2}$ 在实轴上为正的分支，考虑
+\[
+ U(z)\exp\big(\gamma\sqrt{z^2+d^2}\big).
+\]
+在外圆上，$|\re z|>2$，且
+$\re\sqrt{z^2+d^2}\le|\re z|+2R/L$。
+这由按半圆分别写成 $\pm z\sqrt{1+d^2/z^2}$ 得到。
+在两条闭带的边上，$|\re z|\le2,\ |\im z|\ge d$，
+故根号的实部至多 $\sqrt{4+2LR}$，用平方根实部公式即可。
+
+\newpage
+外圆使用 \eqref{half}，闭带水平边用 \eqref{cross}，竖边用 \eqref{half}。
+对任意单位向量的配对应用最大模原理，再取上确界，得到
+\[
+ \|U(\tau)\|\le C_b\exp\left(
+  -\gamma\sqrt{\tau^2+d^2}+(2\delta+4b\lambda+2b/L)R
+  +b\sqrt{4+2LR}\right).
+\]
+其中 $\sqrt{\tau^2+d^2}\ge R-2\lambda R$。
+若 $|x|<\eta R$，直接由 \eqref{half}，利用 $|\tau|\ge (1-\eta^2)R$。
+先取 $L$ 足够大，再取 $\eta,\lambda,\delta$ 足够小。
+在原实点用 $t=R/2+a$ 比较真向量和逼近向量，去阻尼的代价至多为 $e^{2b(R/2+a)}$，
+可被 $e^{-KR}$ 吸收。由此得到 \eqref{low}。
+
+\subsection{恢复共同时间平移}
+对能量 $0\le H\le2b$ 以宽度不超过 $\epsilon$ 分成有限个小段 $[h_1,h_2]$。
+在该段上把 \eqref{low} 中的 $h$ 取为 $h_2$，再乘 $e^{-h_1(R/2+a)}$，
+代价仅为 $e^{\epsilon R/2}$。对 $H>2b$，由实时间的两盘转移和单端能隙，
+\[
+ \|v_{|\tau|/2+a}(r)\|\le K_\epsilon e^{-b|\tau|+\epsilon R}.
+\]
+当 $|\tau|\le 2$ 时使用实构形的矩界或分离的荷逼近即可，其余情形用与 \eqref{half} 同一个有界化。
+再传播 $(R-|\tau|)/2$，在 $H>2b$ 上增添 $e^{-b(R-|\tau|)}$。
+合并有限个分量，缩小起始的 $\epsilon$ 即得 \eqref{full}。
+对于固定有限阶导数，只要相应的单端低谱仍为零，证明完全相同。
+这完成引理 \ref{dec}。
+
+\noindent 这一估计的用途是把第三腿的长时间积分写成一个解算子。
+在下文使用 \eqref{full} 时无需预先限制第三腿的能量，
+使用 \eqref{low} 时则可在任意固定的小谱窗内去掉共同时间平移。
+
+\newpage
+\section{第三腿谱参数的局部延拓}\label{disp}
+下文 $v_t$ 原则上取两个 $Y$。以 $m$ 表示复的质量变量，$s=m^2$。
+从实区间
+\[
+ \mathcal I=(1.92 A,A+B)
+\]
+出发。令
+\begin{align*}
+ E_1&=(m^2+A^2-B^2)/(2m),&E_2&=m-E_1,\\
+ \rho&=(E_1-E_2)/2,&
+ \kappa&=\sqrt{A^2-E_1^2}.
+\end{align*}
+在 $\mathcal I$ 上 $\kappa>0$。静止坐标中的两腿为 $(E_1,\kappa),(E_2,-\kappa)$。
+引入小的实总动量 $p$，并令
+\[
+ z=\sqrt{m^2+p^2},\qquad
+ S(m,p)=\frac1m\begin{pmatrix}z&\ii p\\-\ii p&z\end{pmatrix},
+ \qquad \ell(m,p)=S(m,p)(\rho,\kappa)^{\mathsf t} .
+\]
+$S$ 为复正交矩阵，$k_1,k_2$ 是静止两腿经 $S$ 的像，和为 $(z,-\ii p)$，半差为 $\ell$。
+对实 $m$ 及 $p=0$，有
+\begin{equation}\label{margin}
+ \frac m2+|\ell(m,0)|\le\sqrt{A^2+B^2}<b,
+\end{equation}
+因为 $\rho^2+\kappa^2=(A^2+B^2)/2-m^2/4$。
+所以对任一实紧子段，可把 $m$ 放在该段的复邻域内，$p$ 放在 $0$ 的小实邻域内，
+保持
+\[
+ \re z>0,\qquad \frac{\re z}{2}+|\re\ell|<b-\epsilon
+\]
+且 $\epsilon>0$ 固定。以下对包含 $1.93 A$ 的紧子段工作，最后向右增加终点。
+
+\subsection{总动量平均}
+取 $\chi\in C_c^\infty(\R)$ 非负，支撑在上面的小动量段中，且 $\int\chi(p)\dd p=1$。
+这样可以直接使用 Hilbert 空间谱投影，避免在连续谱上选取 $p=0$ 的逐点纤维。
+
+\newpage
+将第三点固定在原点，前两点取 $(T,X_0)\pm r/2$。
+记三个 $Y$ 的普通配对为 $W(T,X_0,r)$，即 \cite{M} 的全施微分配对。
+在 $m=1.93 A$ 处静止三角形为钝角，最长边 $m<b$。
+按 \cite{M} 第 3 节，原积分在其邻域以及 $p$ 充分小时绝对收敛。因此考察
+\begin{equation}\label{aver}
+ \int \chi(p)\dd p\int_{\R^4}
+ e^{zT-\ii pX_0+\ell\cdot r}W(T,X_0,r)\dd T\dd X_0\dd^2r .
+\end{equation}
+实旋转下该变换不变，故在初始邻域用旋转参数的解析性可作靠近恒等的复旋转 $S$。
+因此 \eqref{aver} 与 $p=0$ 的原积分相等。由 \cite{I} 的归一化，
+它等于
+\begin{equation}\label{normalize}
+ P'(A^2)P'(B^2)P(m^2)\phi(A^2)\phi(B^2)\phi(m^2)\F(m^2),
+\end{equation}
+其中 $\phi$ 是 $X$ 的平滑核的径向 Laplace 因子。
+$\phi(t)>0$ 对一切实 $t\ge0$ 成立。若 $m\ge b$，$P(m^2)$ 也不为零。
+
+\subsection{分开长时间积分}
+令 $T_0(r)=R/2+2a$。$T\le T_0$ 时 \eqref{aver} 在上述整段的复邻域绝对收敛。
+事实上三个实点的半周长 $L$ 至少为 $R$，也至少为 $\sqrt{T^2+X_0^2}$，
+直径至多为 $L$。由 \cite{M} 第 2 节，$|W|\le C_\epsilon e^{-(b-\epsilon/4)L}$。
+指数核的实部指数至多
+$(\re z/2+|\re\ell|)R+2a\re z$。
+故还留下至少 $\epsilon L/2$ 的指数衰减，可积且局部一致。
+
+当 $T>T_0$，令 $w$ 为第三盘从左侧反射后距截面 $a$ 的向量。则
+\[
+ W(T,X_0,r)=\langle w,e^{-(T-T_0)H+\ii X_0\sP}v_{R/2+a}(r)\rangle.
+\]
+此等式也覆盖前两盘重合。第三盘已与其余两盘有严格时间分离。
+
+\newpage
+在初始邻域有 $\re z<b$，且 $w$ 无 $H<b$ 的分量。
+先对 $p$ 的光滑紧支测试作 Fourier 反演，再积分 $T$，长时间部分等于
+\begin{equation}\label{resolvent}
+ 2\pi\int_{\R^2}
+ \left\langle w,\chi(\sP)
+ \frac{e^{z(m,\sP)T_0+\ell(m,\sP)\cdot r}}{H-z(m,\sP)}v_{R/2+a}(r)\right\rangle\dd^2 r .
+\end{equation}
+谱乘子均限于 $\chi$ 的支撑及 $H\ge b$ 上。严格地说，可先把 $T,r$ 限在紧集，
+按有限谱测度与 Schwartz 反演作 $X_0,p$ 积分。
+再由 \eqref{full}、\eqref{margin} 的严格余量及 $b-\re z>0$ 去掉截断。
+在延拓邻域内，$\im m\ne0$ 时分母不为零，且在此类点的任一紧集上一致有正下界，
+故 \eqref{resolvent} 在实段上下两边都全纯。
+
+\subsection{实段上唯一可能的奇性}
+在 $\chi$ 的支撑和 $H\ge b$ 上定义 $\sM=\sqrt{H^2-\sP^2}$。
+取定 $m_0\in\mathcal I$，取小的紧区间 $I$，使 $m_0\in\operatorname{int} I\subset I\subset\mathcal I$。
+在 $\sM\notin I$ 上，分母的倒数在 $m_0$ 附近一致有界。
+在 $\sM\in I$ 上有
+\[
+ \frac1{H-z}=\frac{H+z}{\sM+m}\,\frac1{\sM-m}.
+\]
+将光滑谱截断和 $\mathbf 1_{\sM\in I}$ 以外的分子记为
+\[
+ N(m;H,p,r)=\frac{H+z(m,p)}{\sM+m}
+      e^{z(m,p)T_0+\ell(m,p)\cdot r}.
+\]
+在 $m=\sM$ 把 $N$ 的值分出。差商项穿过实轴全纯，因为
+\eqref{full} 和严格余量使得一次乃至任意固定阶 $m$ 导数乘向量后均有可积上界。
+为此将 $I$ 和 $p$ 支撑取得充分小即可。
+
+\newpage
+记 $\Pi$ 为 $H\ge b,\ |\sP|\le p_0,\ \sM\in I$ 的谱投影，$p_0$ 覆盖 $\chi$ 的支撑且足够小。
+对任意两盘 $F,G$ 记
+\[
+ U_{F,G}(r)=\Pi e^{tH}[F(t+\tau/2,x/2)G(t-\tau/2,-x/2)]_{\rm ph},
+ \qquad t\ge |\tau|/2+a .
+\]
+$\Pi$ 上能量有界。下文只在这个投影上使用
+\[
+ \ell_0=\ell(\sM,\sP),\qquad
+ \mathcal V=\int_{\R^2}e^{\ell_0\cdot r}\, U_{Y,Y}(r)\dd^2r .
+\]
+因为 $z(\sM,\sP)=H$，$T_0=R/2+2a$，代入后的奇性部分恰为
+\begin{equation}\label{cut}
+ \boxed{2\pi\left\langle w,
+ \chi(\sP)\frac{H e^{aH}}{\sM}\,\frac{1}{\sM-m}\,\mathcal V\right\rangle .}
+\end{equation}
+$\mathcal V$ 的积分在物理范数下绝对收敛。
+事实上可取 $\Pi$ 上的能量上界 $h<2b$ 使
+\[
+ \sup_{\Pi}|\re\ell_0|<b-h/2-\epsilon'
+\]
+对某个 $\epsilon'>0$ 成立。这由 \eqref{margin} 和小谱窗得到。
+应用引理 \ref{dec} 的 \eqref{low} 即可。含有一个 $Z_{j,M}$ 的配对也有相同的远距离可积性。
+
+式 \eqref{cut} 是有限复测度的 Cauchy 变换。到这里仍然容许连续谱贡献。
+下面证明 $\mathcal V$ 只可能支撑在满足实特征值条件的有限多个质量上。
+这个论证只需要紧谱窗上的向量，以及 $Q_j$ 与谱投影的图对易性。
+
+
+\newpage
+\section{在第三腿的整个谱窗上使用荷}\label{ward}
+在 $\Pi$ 上，两个盘的中心导数作用于去平移向量时分别对应
+\[
+ D_1=(-H/2+\partial_\tau,\ \ii\sP/2+\partial_x),\qquad
+ D_2=(-H/2-\partial_\tau,\ \ii\sP/2-\partial_x).
+\]
+这是将每一个盘心的位移拆成共同平移与相对位移。
+这里对普通平滑盘可以任意次求导，因为紧支测试的导数仍是平滑测试，
+局部矩界保证了物理范数下的微分。对含一次荷的乘积在分离区域同理，
+用局部逼近的导数一致收敛。用 $D_i^2$ 表示两分量的平方和。
+记 $D_i^\natural$ 为只对 $r$ 分部积分的形式转置，在 $\Pi$ 上保留谱乘子原样，不作复共轭。
+
+将 $k_1,k_2$ 取在 $(m,p)=(\sM,\sP)$ 上，则
+\begin{equation}\label{shell}
+ D_i^\natural e^{\ell_0\cdot r}=-k_i e^{\ell_0\cdot r},
+ \qquad k_1^2=A^2,\quad k_2^2=B^2 .
+\end{equation}
+在此处以及下面，带谱乘子的分部积分可由与向量配对并在紧谱集上一致逼近乘子得到。
+置 $M_1=A,M_2=B$。
+\begin{lem}\label{eigen}
+对各 $j\in\calS$，$\mathcal V$ 属于 $Q_j$ 的定义域，且
+\[
+ Q_j\mathcal V=
+ \left(\sum_{i=1}^2 R_{j,M_i}(k_{i,t}-\ii k_{i,x})^j\right)\mathcal V.
+\]
+\end{lem}
+\begin{proof}
+取光滑截断 $\chi_N(r)$ 在 $R\le N$ 为一，在 $R\ge2N$ 为零，
+由固定截断缩放得到。令 $f_N=\chi_N e^{\ell_0\cdot r}$，
+$\mathcal V_N=\int f_N U_{Y,Y}\dd^2r$。由绝对收敛 $\mathcal V_N\to\mathcal V$。
+为处理支撑重叠，先把两个多项式全部分部积分
+\[
+ \mathcal V_N=\int \left[P((D_1^\natural)^2)P((D_2^\natural)^2)f_N\right]
+ U_{X,X}(r)\dd^2r.
+\]
+
+\newpage
+式 \eqref{shell} 表明方括号内的系数支撑在 $N\le R\le2N$。
+当 $N$ 足够大时两个盘的支撑分离。故可在积分内使用 \cite{C} 的一次荷作用公式。
+严格地说，紧环带内所有乘积可使用同一足够大的 $t$，
+局部逼近给出图范数连续性；去平移及紧谱乘子有界且保持闭图。
+先作 Riemann 和再用闭性，即知 $\mathcal V_N\in\operatorname{Dom}Q_j$，
+$Q_j\mathcal V_N$ 为两项积分，各把对应盘换成 $X^{[j]}$。
+
+以第一项为例，将 $X^{[j]}$ 写成
+\[
+ q_{j,A}(-2\partial/A)^j X + L_{j,A},\qquad
+ L_{j,A}=X^{[j]}-q_{j,A}(-2\partial/A)^j X .
+\]
+第二部分的积分可写成
+\begin{equation}\label{annulus}
+ \int \left[((D_1^\natural)^2-A^2)f_N\right] U_{Z_{j,A},Y}(r)\dd^2r .
+\end{equation}
+为此，把 $P_A((D_1^\natural)^2)$ 和整个 $P((D_2^\natural)^2)$ 移回两个盘。
+留下的因子已经使测试支撑在环带，所以移回的过程只涉及分离构形。
+由 \eqref{low} 和 $\sup_\Pi|\re\ell_0|<b-h/2-\epsilon'$，
+式 \eqref{annulus} 为 $O(N^2e^{-\epsilon' N/2})$。
+这里正用到了 $Z_{j,A}$ 的低谱消失，只靠 $L_{j,A}$ 本身在 $A$ 壳为零不足以估计整个环带。
+
+第一部分只含普通盘的中心导数，可把两个 $P$ 同时移回去，再把 $j$ 阶微分式移向 $f_N$。
+由 \eqref{shell}，没有导数击中 $\chi_N$ 的项为
+\[
+ R_{j,A}(k_{1,t}-\ii k_{1,x})^j\mathcal V_N .
+\]
+其余项均在环带，乘 $U_{Y,Y}$ 后由同一估计趋于零。
+对第二项改留 $((D_2^\natural)^2-B^2)$，得到 $R_{j,B}(k_{2,t}-\ii k_{2,x})^j\mathcal V_N+o(1)$。
+故 $Q_j\mathcal V_N$ 在物理范数中收敛，闭性给出结论。
+\end{proof}
+
+\newpage
+\subsection{排除连续谱的贡献}
+将 $k_i$ 先写回静止坐标。式 \eqref{shell} 中
+\[
+ k_{1,t}-\ii k_{1,x}=\frac{H-\sP}{\sM}(E_1-\ii\kappa),\qquad
+ k_{2,t}-\ii k_{2,x}=\frac{H-\sP}{\sM}(E_2+\ii\kappa).
+\]
+置 $E_1-\ii\kappa=A e^{-\ii\alpha}$，$E_2+\ii\kappa=B e^{\ii\beta}$。
+引理 \ref{eigen} 的乘子因此为
+\[
+ L_j=\left(\frac{H-\sP}{\sM}\right)^j
+ (q_{j,A} e^{-\ii j\alpha}+q_{j,B}e^{\ii j\beta}).
+\]
+对任一联合谱投影 $E$，$E\mathcal V$ 也在定义域且有同一乘子。
+由对称性，$\langle E\mathcal V,Q_j E\mathcal V\rangle$ 为实数。取 $E$ 遍历所有谱子集，
+可见 $\im L_j=0$ 对 $\mathcal V$ 的谱测度几乎处处成立。
+$(H-\sP)/\sM$ 在窗上严格正。故 $\mathcal V$ 的谱测度支撑在
+\begin{equation}\label{condition}
+ q_{j,A}\sin(j\alpha)=q_{j,B}\sin(j\beta),\qquad j\in\calS .
+\end{equation}
+这一步无需在连续谱纤维上定义 $Q_j$ 的自伴延拓。
+
+取 $j=7$，写 $X_1=u^2,\ Y_1=(\sM/A)^2,\ k=-R_{7,B}/R_{7,A}$。
+按 \cite{M} 第 4、5 节，式 \eqref{condition} 给出
+\begin{align}
+ f(Y_1)+k g(Y_1)&=0,\label{poly}\\
+ f(Y_1)&=p(Y_1+1-X_1,Y_1),\quad
+ g(Y_1)=p(Y_1-1+X_1,X_1Y_1),\notag\\
+ p(t,d)&=t^6-5dt^4+6d^2t^2-d^3 .\notag
+\end{align}
+这里的 $p(t,d)$ 只是多项式。角的虚部因子来自 $\kappa>0$，即 $m<A+B$ 的严格不等式。
+多项式首项系数 $1+k$，有限个根已经足以排除式 \eqref{cut} 中的非原子部分。
+
+\newpage
+\subsection{亚纯延拓和第四个候选极点}
+由 \cite{M} 的六个根分离和 \cite{W} 的改进，$\sM/A\in\mathcal I/A$ 时，
+式 \eqref{poly} 只可能有两个不同的根所对应的质量
+\[
+   1.9778<C/A<1.993,\qquad 2.360<D/A<2.420 .
+\]
+对后一根以 \eqref{initial} 的 $k$ 区间两端代入式 \eqref{poly}，关于 $X_1$ 作 Bernstein 比较。
+在 $\sqrt{Y_1}=2.396,2.409$ 两处，分别乘 $-1,1$ 后，全部系数分别大于 $4,6$。
+故 $2.396<D/A<2.409$。
+
+因为 $\mathcal V$ 仅支撑在这些质量上，式 \eqref{cut} 成为简单分式之和。
+于是 \eqref{aver} 在实段两边的全纯延拓经由同一亚纯函数拼接。
+局部谱窗、平均函数 $\chi$ 或小动量支撑的选择不影响结果。
+对任一包含起始点的紧子段，可共用足够小的动量支撑和同一个 $\chi$，
+每个小窗上的分解是同一对上下半邻域函数的延拓。换一紧子段时两结果在起始点附近相等，
+沿共同实段应用唯一性。取沿实轴的圆盘邻域之并即可。
+除去 \eqref{normalize} 的因子，在 $m<b$ 附近与 \cite{M} 一致，
+在 $m\ge b$ 的实点不添奇性。由于 $s=m^2$ 在正实轴局部可逆，
+这给出定理 \ref{main} 所述的亚纯性。
+
+若 $D^2$ 确为极点，式 \eqref{cut} 的相应系数不为零，故
+$\mathbf 1_{\sM=D}w\ne0$。$w$ 由 $P(\Delta)X$ 经固定时间余量得到，
+$P(D^2)\phi(D^2)\ne0$，所以磁化二点函数在 $D$ 处有正质量原子。
+这一结论不排除在相同质量附近还存在别的谱。
+同理，对 $C,D$ 的每个实际极点，式 \eqref{condition} 都确实成立。
+该论证没有将满足多项式必要条件的质量自动计为极点。
+
+\newpage
+\section{第四个可能极点的精确定位}\label{D}
+本节假设 $D^2$ 是实际极点。令 $\alpha_D,\beta_D$ 为上一节在 $m=D$ 时的两角。
+由正弦定理及 \eqref{condition}，
+\[
+ u=\frac{\sin\alpha_D}{\sin\beta_D},\qquad
+ \frac DA=\frac{\sin(\alpha_D+\beta_D)}{\sin\beta_D},\qquad
+ \frac{R_{j,B}}{R_{j,A}}=
+ \frac{\sin(j\alpha_D)}{\sin^j\alpha_D}
+ \frac{\sin^j\beta_D}{\sin(j\beta_D)} .
+\]
+取中心 $\alpha_0=\pi/6,\ \beta_0=\pi/10$。在中心有
+\[
+ \frac{\sin\alpha_0}{\sin\beta_0}=\pp,\qquad
+ \frac{\sin(\alpha_0+\beta_0)}{\sin\beta_0}=2\pp\cos(7\pi/30).
+\]
+对每个 $j\in\calS$，中心处第三式的右边为
+$2\cos(j\pi/5)/\pp^j$。这是因为
+$2\cos(j\pi/5)\sin(j\pi/10)=\sin(3j\pi/10)-\sin(j\pi/10)=\sin(j\pi/6)$。
+最后一步对 $j$ 为奇数且不被 $3,5$ 整除成立，可逐一按模 $60$ 检查。
+
+\subsection{初始框的缩小}
+置 $x=\alpha_D-\alpha_0,\ y=\beta_D-\beta_0$。
+与 \cite{F} 第 6 节同样，余弦公式在质量矩形上关于 $u$ 递减、关于 $D/A$ 递增。
+以 $2.396<D/A<2.409$ 与 \eqref{initial} 的四个角点得
+\[
+ |x|<.019,\qquad |y|<.009 .
+\]
+在此框上对所有 $j\in\calS$ 有 $|\sin(j\beta_D)|>1/30$。
+取 $j=7,11$，对归一化荷比的绝对值取对数。两角偏导分别为
+\[
+ j(\cot(j\alpha_D)-\cot\alpha_D),\qquad
+ j(\cot\beta_D-\cot(j\beta_D)).
+\]
+由 \cite{F} 第 4 节的逐项比较，上述对数相对中心的变化分别小于 $.000056,.00241$。
+
+
+\newpage
+每次将两个坐标各等分成 80 格，对小格与中心所张成的最小矩形，用上页的导数区间和均值公式求出对数变化的区间。
+若其中一个变化的绝对值下界超过所列上界，就丢弃该格。
+取保留格的最小中心对称坐标框继续。
+前三次所得半宽分别小于
+\[
+ (.000476,.000226),\qquad (.0000713,.00000563),\qquad
+ (.0000642,.00000226).
+\]
+复算程序执行六次，最后统一放宽到 $(.00008,.000003)$。
+
+\subsection{使用联合荷的 49 维检验}
+应用 \cite{F} 第 6 节的两角计算。为明确替换范围，在该文的第三种情形中
+只把角的展开中心 $(3\pi/10,\pi/6)$ 换成 $(\pi/6,\pi/10)$，
+把初始半宽换成上面这组半宽。词的顺序、各自的缩放、第一壳的 $c,d,E$ 和第二壳的概率下界不变。
+检验行和 Taylor 多项式按新中心重新生成。
+各分母 $\sin(j\beta_0)$ 非零，在新的区间上 $\sin(j\beta_D)/\sin(j\beta_0)$ 严格为正。
+逐项合并的临界 Gram 约束仍是同一矩阵不等式。
+以下列出向上取整的结果。
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+更新次数& $|x|$ 上界 & $|y|$ 上界\\\midrule
+1&$3.970\cdot10^{-8}$&$3.643\cdot10^{-8}$\\
+2&$1.119\cdot10^{-10}$&$1.393\cdot10^{-10}$\\
+7&$1.115\cdot10^{-10}$&$1.388\cdot10^{-10}$\\
+9&$7.68\cdot10^{-11}$&$9.54\cdot10^{-11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+在最后未取整的区间上代入正弦定理，得到
+\[
+ |u-\pp|<7\cdot10^{-10},\qquad
+ |D/A-2\pp\cos(7\pi/30)|<1.09\cdot10^{-9}.
+\]
+这完成定理 \ref{main}。高精度区间不用于把近似值直接识别成精确值。
+下一节分别用两个方程组在小框内的唯一性。
+
+\newpage
+\section{两组极点与精确质量比}\label{two}
+记 $r_M$ 为 $\F(s)$ 在 $s=M^2$ 的留数，不存在时记为零。
+由 \cite{F} 第 5 节，若 $r_B\ne0$，则 $r_A,r_C$ 中任意一个非零，就能推出 $u=\pp$。
+故只需考虑 $r_D\ne0$。
+
+\subsection{第一质量和第四个候选质量}
+设 $r_A r_D\ne0$，记 $\alpha=\alpha_D,\ \beta=\beta_D$。
+$A$ 极点给出 $q_{j,B}/q_{j,A}=2\cos(j\delta)$，其中 $\delta=\arccos(u/2)$。
+由 \eqref{condition}，下面两个函数在真解处为零
+\[
+ H_j(\alpha,\beta)=\log|\sin(j\alpha)|-\log|\sin(j\beta)|
+           -\log|2\cos(j\delta)|,\qquad j=7,11.
+\]
+其中 $u=\sin\alpha/\sin\beta$。第 \ref{D} 节的三角恒等式说明
+$(\pi/6,\pi/10)$ 也是零点。
+令 $h_j=\tan(j\delta)/(2\sin\delta)$，两行梯度为
+\[
+ \left(
+ j\left(\cot(j\alpha)-h_j\frac{\cos\alpha}{\sin\beta}\right),\quad
+ j\left(-\cot(j\beta)+h_j u\cot\beta\right)
+ \right).
+\]
+在中心两侧各 $10^{-8}$ 的方框将每个分量作区间代入，所有分母均远离零，
+且所得区间矩阵的行列式严格大于 $3671$。
+所以从中心到真解沿线段积分所得的平均 Jacobian 也可逆。
+零点之差被该平均矩阵消去，因而真解必须是中心。这证明 $u=\pp$。
+
+\subsection{第三和第四个候选质量}
+设 $r_C r_D\ne0$。对 $M=C,D$ 使用各自的角 $\alpha_M,\beta_M$。
+由 \cite{F} 第 6 节和上节，四角与下列中心的误差分别小于
+\[
+ \begin{array}{c|cccc}
+ &\alpha_C&\beta_C&\alpha_D&\beta_D\\\hline
+ \text{中心}&3\pi/10&\pi/6&\pi/6&\pi/10\\
+ \text{误差}&8.70\cdot10^{-9}&6.30\cdot10^{-11}&7.68\cdot10^{-11}&9.54\cdot10^{-11}
+ \end{array}
+\]
+
+\newpage
+对 $j=7,11,29$，两条 \eqref{condition} 消去非零的前两壳荷。
+再加入正弦定理给出的 $j=1$，得到
+\[
+ \sin(j\alpha_C)\sin(j\beta_D)=\sin(j\beta_C)\sin(j\alpha_D)
+       \qquad (j=1,7,11,29).
+\]
+因为 $\beta_C,\alpha_D$ 的中心相同，直接使用四角时两列导数在中心相等。
+改用下列四个变量
+\[
+ \begin{array}{ll}
+ t_1=\cos(\alpha_C-\beta_D),&t_2=\cos(\alpha_C+\beta_D),\\
+ t_3=\cos(\beta_C-\alpha_D),&t_4=\cos(\beta_C+\alpha_D).
+ \end{array}
+\]
+上式等价于四个多项式方程
+\begin{equation}\label{equal}
+ T_j(t_1)-T_j(t_2)-T_j(t_3)+T_j(t_4)=0,
+\end{equation}
+这里 $T_j$ 表示 Chebyshev 多项式。
+中心 $t^*=(\cos(\pi/5),\cos(2\pi/5),1,1/2)$ 是精确零点。
+由余弦的 Lipschitz 界，真解与它的各坐标差小于 $10^{-8}$。
+
+连接真解和中心的线段完全在 $[-1,1]^4$ 中。对奇数 $j$，
+\[
+ T'_j(t)=j\left(1+2\sum_{l=1}^{(j-1)/2}T_{2l}(t)\right),\qquad
+ |T''_j(t)|\le j^2(j^2-1)/3 .
+\]
+第一式来自正弦商，第二式用 $|T'_k(t)|\le k^2$ 逐项求和。因此线段上每个 $T'_j(t_i)$
+均落在 $T'_j(t_i^*)\pm10^{-8}j^2(j^2-1)/3$。
+将这些区间按行列式计算，严格下界为 $299000$，
+第二、三列同时取负不改变行列式。故式 \eqref{equal} 的平均 Jacobian 可逆，得 $t=t^*$。
+由 $t_1,t_2$ 在选定角窗上确定 $\alpha_C,\beta_D$，
+$t_3=1$ 给出 $\beta_C=\alpha_D$，$t_4=1/2$ 给出两者均为 $\pi/6$。
+正弦定理给出 $u=\pp$，定理 \ref{ratio} 证毕。
+
+\newpage
+\section{剩余的非零性与复算}
+以上推导在前述输入下得到
+\begin{equation}\label{criterion}
+ \boxed{\big(|r_A|^2+|r_C|^2\big)\big(|r_B|^2+|r_D|^2\big)>0
+       \ \Longrightarrow\ \frac{m_2}{m_1}=\pp .}
+\end{equation}
+两组的划分也可直接从三角恒等式理解。\cite{F} 第 7 节给出 $A,C$ 两个候选耦合的连续代数族。
+对 $B,D$，取 $\gamma=\arccos(1/(2u))$，设
+\[
+ \alpha_D=\pi/6,\qquad \beta_D=\pi/2-\gamma,\qquad
+ q_{j,A}=2\cos(j\gamma)q_{j,B}.
+\]
+由于 $\cos(j\pi/2)=0$ 且 $\sin(j\pi/2)=2\sin(j\pi/6)$，
+$j\in\calS$ 时同样满足 \eqref{condition}，而 $u$ 可以在 $\pp$ 附近连续变化。
+仅有同一组内的相容方程不够。
+\cite{I} 的 $\F((B-A)^2)>.36$ 保证函数非零，但未给出 \eqref{criterion} 的严格不等式。
+
+\subsection{复核说明}
+在本目录执行下列命令。第一行在已有相同的 \texttt{tmp/fusion\_gram.json} 时可省略。
+\begin{verbatim}
+python -B fusion_gram.py
+python -B fusion_bounds.py
+python -B next_pole.py
+\end{verbatim}
+末行使用前稿的矩阵生成结果和 512 位 Arb 区间运算。
+数值检查只覆盖第六个根的定位、角度区间、联合荷约束与两个 Jacobian 的验证。
+应另行复核第 \ref{glue} 节的核延拓、式 \eqref{cut} 的谱积分分离及式 \eqref{annulus} 的定义域处理。
+
+\begin{thebibliography}{9}\small
+\bibitem{P} 本目录 \texttt{m2\_plane.tex}，平面第二个可见质量，研究稿。
+\bibitem{C} 相邻目录 \texttt{ising\_spec/ising\_currents.tex}，尤其第 14 至 17 节。
+\bibitem{S} 本目录 \texttt{bba\_strip.tex}，有界盘插入的谱锥与转移。
+\bibitem{J} 本目录 \texttt{shell\_pairing.tex}，质量方向与荷替换。
+\bibitem{M} 本目录 \texttt{mixed\_poles.tex}，半周长衰减和混合极点。
+\bibitem{W} 本目录 \texttt{twist.tex}，斜环面热迹和极点区间。
+\bibitem{I} 本目录 \texttt{isolate.tex}，两质量壳之间的三点响应。
+\bibitem{F} 本目录 \texttt{fusion.tex}，联合守恒荷与混合三点留数。
+\end{thebibliography}
+\end{document}
+
+
+

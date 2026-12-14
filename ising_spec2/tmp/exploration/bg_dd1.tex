@@ -1,0 +1,425 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前述研究输入，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第八质量的两条融合路径}\par
+\vspace{4pt}{\large 三条不等质量输入的收敛区与磁化投影的一个判据}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\jj}{\mathcal J}
+\section{结论}
+沿用前稿 $A=1,\ B=2\cos6\gamma,\ C=2\cos\gamma,\ D=2B\cos7\gamma$，
+$G=BC,\ J=DC$，$\gamma=\pi/30,\ b=\ii\gamma$。
+下标表示角度除以 $\gamma$，留数按正的角差，以弧度计算。
+对固定标量输出盘 $O$ 定义
+\[
+ b_O=\res_{3\gamma}\BB^O_{BG}(B_2,G_{-1}),\qquad
+ d_O=\res_{2\gamma}\BB^O_{DD}(D_1,D_{-1}).
+\]
+第一条 $D$ 腿指角度较大的一条。
+用 \texttt{bd\_local}（小角稿）的 $\kappa,v_D,K(w)$ 与
+\texttt{bb\_g} 的 $N,v_G$，设
+\[
+           m=\sqrt{-\ii\res_{12b}S},\qquad
+           T=S_{AB}(-4b),\qquad a=-\frac{mN}{T\kappa}.
+\]
+\begin{thm}\label{main}
+在下列研究输入下，两留数均至多来自简单极点，且满足
+\begin{equation}\label{final}
+                  a b_O=\kappa K(b)d_O .
+\end{equation}
+系数均非零。若 $O$ 在 $J$ 处的物理投影为零，必有 $b_O=0$。
+\end{thm}
+
+\newpage
+取 $O$ 为磁化场的径向小平滑，变换 $\phi(J^2)\ne0$。
+按 \texttt{bg\_angles}（实角表稿），
+\[
+      b_O=\phi(J^2)b_*,\qquad b_*=\res_{\theta=3\gamma} T_{BG}(\theta),
+\]
+$T_{BG}$ 是该稿从反向处磁化矩阵元延拓的函数。
+故有
+\begin{equation}\label{imp}
+             b_*\ne0\quad\Longrightarrow\quad \nu(\{a_*J\})>0,
+\end{equation}
+$a_*$ 为原质量单位下的第一质量。这里用
+\texttt{dd\_eight}（双第四腿稿）定理 1，及磁化投影为零时
+其平滑在该壳投影也为零。本篇不以物理谱中已构造出的第八壳
+推断磁化必与它耦合。
+
+\subsection{两个交点}
+还用 \texttt{aac\_angles, f3\_all}（实角稿、全角稿）、
+\texttt{af\_global} 第 2 节的不等间隙截面，
+\texttt{heavy} 的低通道判别，
+\texttt{adb\_fibers}（交点稿）的三腿代数结论以及所引各稿的输入。
+均用实角稿第 2 节固定盘商的归一化，每条输入施
+$(\Delta_i-M_i^2)/(-2)$，分割多项式除以壳上符号。
+使用的构形依次是
+\begin{align}
+       A_6,\ A_{-6},\ B_2
+        &\ \longrightarrow\ (B_0,B_2)\ \text{或}\ (A_6,D_{-1})
+          \ \longrightarrow\ G_1,\label{first}\\
+       A_{-6},\ B_2,\ D_1
+        &\ \longrightarrow\ (G_{-1},B_2)\ \text{或}\ (D_{-1},D_1)
+          \ \longrightarrow\ J_0 .\label{second}
+\end{align}
+各箭头均为两光锥分量及七荷相加的分圆等式。
+每行有一条路径需要先把长弧公式延到短弧，分别带来 $T$ 与 $K(b)$。
+
+\newpage
+\section{第一与第四腿的固定盘融合}
+\begin{lem}\label{ad}
+对一般固定盘 $O$，$AD$ 在角差 $7\gamma$ 至多简单，
+\begin{equation}\label{adres}
+      \res_{7\gamma}\BB^O_{AD}(A_6,D_{-1})
+                            =a\,\BB^O_G(G_1).
+\end{equation}
+允许反射及同时旋转。
+\end{lem}
+\begin{proof}
+$AD$ 的总间隙用 $1+D$。按 \texttt{heavy} 第 2--3 节，
+三粒子只须考虑 $AAA$，第七静止荷 $\sigma_7(D)<0$，
+排除两个相对运动的 $A$ 带有 $D$ 的全部荷。
+故存在正手征消去多项式在 $AD$ 上非恒零。
+单端间隙取 $2,c$，$c=2.618$。三边权
+$\lambda=(1+c-D)/2,2-\lambda,c-\lambda$ 满足
+$0<1-\lambda<\lambda$，给出两方向相异处的严格余量。
+在角差 $27\gamma$ 附近，输出只用
+$P(s)=s(s-1)(s-B^2)(s-C^2)$ 即可。
+确实改取 $\lambda=c/2$ 后
+\[
+             |n_{27}+(D-c/2)e|<2-c/2,\qquad 0<D-c/2<c/2,
+\]
+其中 $e=(1,0),\ n_h=(\cos h\gamma,\sin h\gamma)$。
+
+在式 \eqref{first} 中按列次序记角为 $\theta_1,\theta_2,\theta_3$，
+取两个坐标
+\[
+      r=\theta_1-\theta_2-12\gamma,\qquad
+      t=\theta_3-\theta_2-8\gamma .
+\]
+实角表稿第 3--5 节给出 $AAB$ 商在此处乘 $rt$ 全纯。
+第三对差 $4\gamma$ 正则。总与各对动量平方均非零。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+先取 $r=0$ 的留数。旁观 $B$ 位于两条第一腿之间。
+由 \texttt{bb\_phase} 第 4 节的长弧限制、换序和实角表稿的
+一般盘比较，留数为
+\[
+             \frac{m}{S_{AB}(w-6b)}\BB_{BB}^O(B_0,B_{w/b}),
+             \qquad w=\ii(2\gamma+t).
+\]
+因为从上面越过第一腿，长弧留数等于中间支留数乘 $S_{AB}(w-6b)$。
+取 $t=0$ 的留数，按 \texttt{bb\_g} 得 $-mN\BB_G^O(G_1)/T$。
+
+反过来取 $t=0$ 的留数，先令第一条 $A$ 与 $B_2$ 反向。
+这在实角表稿第 4 节的普通开集中，第四端只须 $P$，
+融合后 $AD$ 的角差折回即 $27\gamma$。
+按小角稿定理 1 及实角表稿第 5 节固定旁观位置取系数的方法，
+留数为 $\kappa\BB^O_{AD}$。沿长弧移到式 \eqref{first}，
+第一条 $A$ 未越过另两腿，此时 $AD$ 差为 $7\gamma+r$。
+由 $rt$ 乘积的全纯性得至多简单，并比较原点值即得式 \eqref{adres}。
+$v_D,v_G$ 均为偶，对反射盘同样计算即可。\hfill$\square$
+
+\section{三个不等质量的收敛区}
+取输入 $1,2,3$ 分别为 $A,B,D$，$x_4=0$。用间隙
+\begin{gather*}
+ g_1=g_2=2,\qquad g_3=c,\qquad g_4=L=4.989,\\
+                    g_{ik}=M_i+M_k\qquad(1\le i<k\le3).
+\end{gather*}
+各对乘子由小角稿及引理 \ref{ad}，总乘子由交点稿。
+全部只用正手征。相应割均在五以下。
+由实角稿第 2--3 节，分离盘逼近和分割的保持性给出以下衰减率，
+且在绝对收敛开集不同选择的商一致。
+
+\newpage
+\subsection{弥补总间隙的差额}
+写 $q_i=M_i n_i$，$n_i$ 是各自的单位方向。
+$B_g(v)$ 是四投影降序后各相邻差乘相应割间隙的和，
+补割取相同间隙。实角稿给出的衰减率可取
+\[
+ \Lambda=\frac12\sup_{e,z}\left\{B_g(z+p)+B_g(z-p)\right\},\quad
+ p_i=e\cdot x_i,\quad |e|=1,\quad |z_i-z_k|\le|x_i-x_k|
+\]
+减任意小倍直径。与各对总和恰好可用的情形相比，损失量为
+$\delta=1+B+D-L\in(.03390,.03391)$ 乘相应投影差。
+\begin{lem}\label{margin}
+设
+\[
+       \min(|n_1-n_2|,|n_1-n_3|)\ge q=2\sin(7\gamma/2).
+\]
+非零构形上有 $\Lambda>\sum q_i\cdot x_i$，唯一可能的例外是
+$n_2=n_3$ 且 $x_1=0,\ x_2=x_3$ 同在该正射线上。
+\end{lem}
+\begin{proof}
+取 $z_i=r_i=|x_i|$。对 $v=z\pm p$，前三项排序 $a\ge a'\ge a''$，
+最高项标为 $l$，有
+\begin{equation}\label{order}
+   B_g(v)=\sum M_i v_i+(g_l-M_l)(a-a')-\delta a'' .
+\end{equation}
+设 $\Lambda\le\sum q_i\cdot x_i$。若 $r_*=\min_{1\le i\le3}r_i=0$，
+所有非零位置均在对应正射线上，且每一轴每列最高均有并列。
+取轴沿最长位置即得引理的例外。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+设 $r_*>0$，记 $a_i=x_i/r_i$，
+\[
+          t=\frac{\sum M_i r_i|a_i-n_i|^2}{2r_*}.
+\]
+两列末项之和至多 $2r_*$，因可用同一个最短位置作比较。
+故 $0\le t\le\delta$，对任一列均有
+\[
+                 (g_l-M_l)(a-a')\le 2r_*(\delta-t).
+\]
+从 $a_1$ 到 $a_2,a_3$ 的有向角记为 $u,v\in(0,2\pi)$，
+$d_x=1-\cos x$。由加权 Cauchy 不等式，
+$|a_1-n_1|+|a_i-n_i|\le\sqrt{2(1+1/M_i)t}$，$i=2,3$。
+因此
+\[
+       \min(d_u,d_v)\ge d_*=\tfrac12(q-\sqrt{3.237t})^2>0 .
+\]
+令 $E=.213<\min_i(g_i-M_i)$。在轴 $-a_3,-a_2$ 的正列分别得到
+\[
+ r_2d_{v-u}\le r_1 d_v+2r_*(\delta-t)/E,\qquad
+ r_3d_{v-u}\le r_1 d_u+2r_*(\delta-t)/E .
+\]
+再取轴沿相对 $a_1$ 的角 $\pi+(u+v)/2$，令
+$R=1/(4\cos^2((v-u)/4))\ge1/4$。
+前三投影恰为
+\[
+        Rr_1(\sqrt{d_u}+\sqrt{d_v})^2,\qquad
+                         Rr_2d_{v-u},\qquad Rr_3d_{v-u}.
+\]
+第一项超出另两项最大值至少
+$Rr_*[3d_*-2(\delta-t)/E]$。而
+\[
+             3d_*-(8+2/E)(\delta-t)>.0128 ,
+\]
+将左端视为 $\sqrt t$ 的二次式取全局最小值即得。
+所以超出量严格大于 $2r_*(\delta-t)$，
+与 $g_1-M_1=1$ 矛盾。引理得证。\hfill$\square$
+
+\newpage
+\section{第二、第四腿相遇}
+引理 \ref{margin} 经过直径归一与紧性给出严格开邻域。
+沿后面用到的路径，至多遇到 $n_2=n_3$。
+用 $w=w_B-w_D$ 为差变量，$q_B+q_D=\mu e$，
+$\mu^2=B^2+D^2+2BD\cosh w$。取相对位置
+$r=x_2-x_3,\ r'=x_1$，两组中心时间差 $T_0=e\cdot(x_2+x_3-x_1)/2$。
+在 $T_0\le(|r|+|r'|)/2+C_0$ 的短时间部分，
+归一后的极限不含例外构形，因而仍有严格余量。
+$C_0$ 取到足以容纳盘宽与截面余量。
+
+长时间部分写
+\[
+        \eta=(c-2)/2,\qquad \eta'=(L-2)/2,\qquad
+        U=(q_B-q_D)/2,\quad U'=q_A+\mu e/2 .
+\]
+按 \texttt{af\_global} 第 2 节与实角稿第 4 节，
+两相对截面向量连同固定能量幂和有限阶导数的界分别为常数乘
+\[
+   e^{-(2+\eta-\eps)|r|+\eta e\cdot r},\qquad
+   e^{-(2+\eta'-\eps)|r'|-\eta'e\cdot r'} .
+\]
+第一组未反射且较重位置在相对向量的减项，第二组已反射。
+在 $w=0$，$\mu=B+D$ 时，
+\begin{align*}
+      \mu/2+|U+\eta e|&<2+\eta,\\
+      \mu/2+|U'-\eta'e|
+      &\le\mu/2+|n_7+(\mu/2-\eta')e|<3.439<2+\eta' .
+\end{align*}
+这里 $n_7$ 指相对 $e$ 成 $7\gamma$ 的单位向量。
+故可保留小复邻域与微小总动量平均。中间谱从 $B+D$ 起。
+
+\newpage
+\subsection{只需亚纯拼接}
+记一套固定分割操作的分子为 $N_R$。
+与实角稿第 4 节相同，长时间按总动量平均后用单个 Cauchy 核，
+在非零实小段有分布边界，并有
+\[
+           |N_R(w)|\le C(1+|\re w\,\im w|^{-1}) .
+\]
+这里及以下，第三腿的方向可在相应的小复邻域中变动。
+只需证明上、下岸满足小角稿的 $K(w)$ 等式。
+具体说明为何不需要先证明全轴的 $BD$ 散射。
+
+在 $r'$ 上外乘一个紧支测试，固定 $r'$，
+将第一腿与输出合成一大盘。
+在纯虚 $w\ne0$ 处，按实角稿第 6 节，把相遇对以外的操作展开，
+其中在 $B,D$ 上的额外操作换成壳符号。
+相遇对自身的完整乘子可保留或作用在大盘上。
+因此两支为同一组有限个固定盘 $BD$ 商乘以两岸相同的解析因子，
+含旁观指数。小角稿给出它们跨过零的亚纯关系。
+对紧支测试可先在盘内积分。为明确参数依赖，
+小角稿的证明只用 $ABB$ 沿固定融合面取一次 Laurent 系数；
+在零附近，分母及其横向第一非恒零系数的选择与输出盘无关。
+固定盘族共用有限半径和分离余量时，分子在紧角集的界、
+所需有限个导数界可共同取得。故清去固定有限阶的分母后，
+盘内的测试及依赖参数的指数可逐项积分。
+于是紧支情形在非零实小段上给同一换序，必要时先缩小圆盘，
+避开从固定分母产生的其余离散零点。
+
+撤去大截断时，短时间用引理 \ref{margin}，长时间用上页两个严格界。
+在非零实紧段，Cauchy 核在测试后的估计只含有限阶半范数，
+对相对位置增加的固定次多项式由指数余量吸收。
+
+\newpage
+若使用总动量平均，应在同一共同微小旋转下取紧支的另一组，
+相对坐标在该截面中固定。等价地，先在实欧氏角旋转并按大盘
+绕心 Fourier 分量配平，再如实角稿第 4 节在小窗上平均，
+因为相遇组质量离零。截断只用于边界等式，
+两支的全变换已在纯虚开段由原积分识别。
+所以 $N_R^+=K N_R^-$ 作为边界分布成立。
+由于 $K$ 是全纯单位，在零以外按该式拼接。
+用面积 $L^{4/5}$ 次平均，如全角稿第 4 节，至多有二阶负项。
+这已足够，系数对剩余参数全纯。
+除去分母得到四点商 $\mathcal G=\BB^O_{ABD}$ 的亚纯拼接
+\begin{equation}\label{glue}
+               \mathcal G^+(w)=K(w)\mathcal G^-(w).
+\end{equation}
+不要求相遇点上分子或商本身正则。
+
+\section{三条面的普通起点}
+为使用固定盘投影，把输出间隙降到 $l=3.40$，
+各对间隙不变。若 $A$ 与某一腿 $X=B$ 或 $D$ 反向，
+令余腿 $Y$ 非共线，则仍有严格余量。确实
+\[
+ B_g(v)\ge|v_A-v_X|+(X-1)|v_X-v_4|+Y|v_Y-v_4| .
+\]
+逐割比较，各单割及反向对的割均严格，
+用到 $B+D-1<l$。偏移取各位置模长，轴沿 $A$。
+若实际指数取等，$x_X,x_Y$ 各沿自身正射线或为零。
+如小角稿第 5 节，微旋转轴后两列首尾差均为 $O(\tau^2)$，
+横向坐标两两相同，且 $x_A-x_X$ 无横向分量。
+于是 $x_Y$ 横向为零，故 $x_Y=0$，剩余反向对的割严格。
+由此排除非零构形。
+
+\newpage
+\subsection{输出乘子在各面上的选择}
+在 $AB,AD$ 两个融合面，输出乘子用双第四腿稿引理 1 的 $R$，
+它在第八质量的目标荷点非零，因而在两面及各自融合后的
+$DD,BG$ 曲线上都不恒零。
+在 $BD$ 差为 $\gamma$ 的面，合动量质量
+$p=|D+B\zeta|>4$，合静止荷记为 $c_j$。
+因 $|c_7|\le |\sigma_7(D)|+|\sigma_7(B)|\le5$，
+而质量 $p$ 的两条 $A$ 的正实分量有第七次和
+$\ge 2(p/2)^7>256$，故可在 $A$ 与该合腿的曲线上
+取 $l$ 以下的正手征消去式非恒零。
+确实，低端连续道为 $AA,AB,AC,BB,AAA$。
+任一双支用 \texttt{heavy} 第 2 节的二次分支点即排除。
+$AAA$ 用该稿第 3 节，四项和中取定腿 $p$，
+移项后四个变量均为 $A$。相反对抵消后，要么余两项固定了旁观腿，
+要么两条 $A$ 带有 $p$ 的第七荷，已排除。
+边界结论也只用了 $p>2$ 和两值不恒同。
+这个应用只对上述五类低端作代数判别，不把 $p$ 视作物理原子。
+单壳与真空由总质量平方非常数排除。
+
+\subsection{融合后同一表示}
+取 $A_{-6},B_2$，第三腿从 $D_{24}$ 出发，
+或取 $A_{-6},D_1$，第三腿从 $B_{24}$ 出发。
+这两种安排都将旁观腿置于 $A$ 的反向。
+两种融合后的角差均为 $25\gamma$。
+单端间隙 $(d_1,d_2)$ 分别为 $(c,c),(2,2B)$。
+令 $\lambda=(d_1+d_2-l)/2$。
+对质量对 $(X,Y)=(D,D),(B,G)$ 都有
+\[
+    .91<\lambda,\quad |X n_{25}+.91 e|<d_1-\lambda,\quad
+                            Y-.91<d_2-\lambda .
+\]
+
+\newpage
+故用同一输出 $R$ 就能在普通开集比较融合前后的积分。
+说明 $BG$ 与实角表稿的混合手征表示的关系。
+可把 $R$ 放在输出最内层，另在外层施该稿的全间隙混合词。
+在上述普通开集，逐个把外层荷移到 $B,G$，扣除单腿壳微分；
+此时 $R$ 一直保留，故在低间隙表示中可直接代值。
+而在带全间隙的变换里，先对固定盘 $RO$ 使用实角表稿第 2 节，
+得 $RO$ 的商。该商等于 $R_*$ 乘 $O$ 的商，
+因为在反向处只需 $P$，可把 $R$ 当作额外操作，再沿相异方向继续。
+在低间隙比较时，按该稿第 2 节的有序词约定，
+共同荷在紧带保持质量窗及已消去的谱，
+在两输入取壳时 $B,G$ 各自是两手征的特征向量。
+故一般点约去符号就得到同一 $BG$ 商。
+$DD$ 只用正手征，直接增乘即可。
+
+\section{取系数与证明定理}
+以式 \eqref{second} 的三个角为中心，取横向参数
+\[
+       r=\theta_B-\theta_A-8\gamma,\qquad
+       t=\theta_D-\theta_A-7\gamma .
+\]
+交点稿定理 1 说明，总分母选择的公共零曲线只能是
+$r=0,t=0,r=t$。各对乘子只依赖该对的相对角，
+故不会增加其它通过原点的曲线。
+先在上一节的普通开集，对各面用实角稿第 6 节的固定位置 Taylor 系数。
+说明三次使用的范围。
+\begin{enumerate}
+ \item 在 $r=t$ 即 $BD$ 差为 $\gamma$ 时把 $A$ 置于 $B$ 反向，
+ 固定旁观位置。小角稿定理 1 使分子在该面至少消去
+ 该对分母的全部零阶，第四端及其余各对在一般点可不除零。
+\end{enumerate}
+
+\newpage
+\noindent 2. 在 $t=0$ 固定 $B$ 位置用引理 \ref{ad}，
+在 $r=0$ 固定 $D$ 位置用小角稿的 $AB$ 公式。两者至多简单。
+若所取对的分母首项为 $c_0 u^k$，其中 $u=t$ 或 $r$，
+可补乘融合因子使 $k\ge1$。在 $k-1$ 阶，
+大盘中的融合公式给 $c_0$ 乘相应的单腿投影及融合常数。
+其余二对的额外操作在被融合对上用壳值；
+在旁观腿上则于回到三点积分后代值。
+相应符号及总乘子一般点可约。
+支撑变更、有限截面导数和先取系数再积分的依据
+同实角表稿第 5 节，这里所有普通位置都已证明严格余量。
+
+\subsection{移到交点}
+沿 $BD$ 差为 $\gamma$，让 $A$ 由 $-28$ 移至 $-6$，
+$B_2,D_1$ 不动。沿 $t=0$ 让 $B$ 由 $24$ 移至 $2$，
+$A_{-6},D_1$ 不动。两条路均满足引理 \ref{margin}，
+且无相遇。所以 $r=t$ 一般点正则，$t=0$ 一般点至多简单，有
+\begin{equation}\label{tres}
+             \res_{t=0}\mathcal G=a\BB^O_{BG}(B_{2+r/\gamma},G_{-1}).
+\end{equation}
+式中 $\theta_A$ 固定为 $-6\gamma$。
+沿 $r=0$，$A_{-6},B_2$ 不动，$D$ 由 $24$ 移至 $1$。
+先在 $D$ 高于 $B$ 的长弧上得
+\[
+      \res_{r=0}\mathcal G^-=\kappa\BB^O_{DD}(D_{1+t/\gamma},D_{-1}).
+\]
+在 $D_2$ 处用式 \eqref{glue}，此时 $w=w_B-w_D$ 从负虚变正虚。
+在一般点的简单极面上，换序因子只须限制到该面。
+
+\newpage
+故在目标附近仍至多简单，且实际短弧的留数为
+\begin{equation}\label{rres}
+    \res_{r=0}\mathcal G=\kappa K(b-\ii t)\BB^O_{DD}(D_{1+t/\gamma},D_{-1}) .
+\end{equation}
+交叉处允许有额外亚纯因子，系数沿各条面作为一元亚纯函数继续，
+不把相遇处的商直接代入目标。
+$K$ 在 $b$ 附近可逆由小角稿给出。
+在移动过程中只需每条面一般点的阶数，
+原商的其它分母在路径上的孤立零点不妨碍亚纯继续。
+
+现在 $rt\mathcal G$ 在交点邻域除余维二外全纯，
+由 Hartogs 定理补上原点。
+沿 $t=0$ 再沿 $r=0$ 取系数，由式 \eqref{tres} 得
+\[
+                  (rt\mathcal G)(0,0)=a b_O .
+\]
+沿 $r=0$ 再沿 $t=0$，式 \eqref{rres} 给
+\[
+                  (rt\mathcal G)(0,0)=\kappa K(b)d_O .
+\]
+两次限制中，最后一对的正角差分别为 $3\gamma+r,2\gamma+t$，
+故没有附加导数因子。结合双第四腿稿定理 1 和实角表稿，
+得到定理 \ref{main} 与式 \eqref{imp}。\hfill$\square$
+
+\section{复核范围}
+\texttt{python -B bg\_dd.py} 用分圆域运算检查两个交点、
+各手征的分量相加与三角关系，用实球运算检查各普通起点、
+二次式最小值与相遇余量。算法不检查围道运算及解析拼接。
+尤其须独立复核第 4 节撤去紧支测试和第 5 节比较混合词的步骤。
+\par 现在从 $BG$ 的 $3\gamma$ 留数到第八壳磁化权重已有条件推论。
+仍须独立排除这个留数为零。
+\end{document}

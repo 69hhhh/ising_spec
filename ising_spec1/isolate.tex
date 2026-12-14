@@ -1,0 +1,682 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{143255}\definecolor{teal}{HTML}{00675E}
+\usepackage[unicode,colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal,pdftitle={第一壳与第二壳之间的严格正响应}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{navy},beforeskip=.95em,afterskip=.45em},subsection={format=\normalsize\bfseries\color{teal},beforeskip=.75em,afterskip=.28em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{navy}第一、第二壳的三点响应}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\newcommand{\F}{\mathcal F}\newcommand{\HH}{\mathcal H}
+\newcommand{\ve}{\varepsilon}\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.18em}
+\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+
+
+\newcommand{\cR}{\mathcal R}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\begin{document}
+{\color{teal}\small\bfseries 第二质量比研究补稿 \quad / \quad 计算机辅助论证，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{navy}第一壳与第二壳之间的严格正响应}\par
+\vspace{4pt}{\large 借助中间圆周分离混合三点函数的双壳系数}\par
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}
+\section{结论}
+采用 \cite{P,T,S,Q,W} 的分析输入、临界场归一化及有限矩阵误差约定。
+取 $w=2\pi,\ h=9/w,\ A=m_1,\ B=m_2,\ u=B/A$。记
+\begin{align*}
+ K(t,s)&=\frac1{w^2}\int_{\R^2}
+ \langle\sigma_h(-t,x)\sigma_h(0,0)\sigma_h(s,y)\rangle_c\dd x\dd y,\\
+ D_A(s)&=\lim_{t\to\infty}e^{At}K(t,s).
+\end{align*}
+由 \cite{T} 第 7 节，存在实数 $a_A,a_B$ 使
+\[
+ D_A(s)=a_Ae^{-As}+a_Be^{-Bs}+O(e^{-8.66s})\qquad(s\to\infty).
+\]
+沿用这个定义，第二项现在可以单独估计。
+
+\begin{thm}\label{main}
+在上述输入下，
+\[
+                          \boxed{a_B>.000050 .}
+\]
+因而 \cite{X} 的混合三点解析分子满足 $N(u)\ne0$。
+\end{thm}
+\noindent
+\cite{S} 得到的是 $B\le M<10.55$ 内若干 $a_M$ 的正权和。
+本稿用两次不同的谱比较去掉 $M>B$ 的全部贡献，允许区间内存在其他可见质量。
+第一次比较在圆周 $1.55w$ 上进行，在该圆周的实际第二能级处精确消去两个检验函数的差。
+第二次比较在平面支撑上进行，改在 $B$ 处精确相等。两步不要求圆柱第二能级等于 $B$。
+
+\medskip
+\noindent\textbf{与精确质量比的关系。}
+此次得到的取值对应第三腿平方 $(B-A)^2$。精确质量比所需的两项留数对应
+$A^2,B^2$，本稿最后说明还缺少的论证。
+
+\newpage
+\section{两类圆周的公共记号}
+记 $L=Pw$，$H_L$ 为真空能归零的能量，$V_L$ 为空间平均磁化减去该圆柱的真空均值。
+以 $E_i$ 为零动量能量，令
+\begin{align*}
+ \nu_P&=P\sum_{i\ge1}|\langle i|V_L|0\rangle|^2\delta_{E_i},
+ & k_P(t)&=\int e^{-tE}\nu_P(\dd E),\\
+ K_P(f,v)&=P^2\langle0|V_L f(H_L)V_L v(H_L)V_L|0\rangle .
+\end{align*}
+写 $K_P(t,s)$ 表示两个参数均对应指数函数。以 $\nu,k$ 记平面的二点测度及其 Laplace 变换。
+对 $v=\sum v_j e^{-s_j E}$，令 $|v|_1=\sum|v_j|$，
+$D_A(v)=\sum v_j D_A(s_j)$。本文使用 $P=b,2b,4b,\ldots$ 两列圆周，
+其中 $b=1$ 或 $b=p_0=1.55$。
+
+由 \cite{T} 第 2 节的压力变化和型界，对所有 $P\ge1$ 有
+\begin{align}
+ &\int E^{-1}\nu_P(\dd E)<.00496,\qquad
+ |K_P(f,v)|\le\|f\|_{P,*}\|v\|_{P,*},\label{pair}\\
+ &\|v\|_{P,*}^2=\int(.09P+E/9)|v(E)|^2\nu_P(\dd E).\notag
+\end{align}
+这里不需要 $P$ 是二次幂。压力余项只用到实周长上的单调性，
+以及场强 $8.8/w$ 到 $9/w$ 在最小周长 $w$ 上的界。记
+\[
+ Y_P(E)=.09P+1000\sinh(E/1000)/9,\qquad W_P(E)=\sqrt{E Y_P(E)}.
+\]
+若 $|k_P(t)-k(t)|<\delta$ 在 $[.04,3P]$ 上成立且
+$2\min s_j-.001\ge .04,\ 2\max s_j+.001\le3P$，
+则用 $E\le1000\sinh(E/1000)$ 后逐项比较得
+\begin{equation}\label{switch}
+ \|v\|_{P,*}^2\le\int Y_P |v|^2\dd\nu+2(.09P+1000/9)\delta |v|_1^2 .
+\end{equation}
+因 $\int Y_P|v|^2\dd\nu=\int W_P^2|v|^2 E^{-1}\dd\nu$，
+在每个已消去的原子之外只需要相应的逆矩上界。
+
+\newpage
+\subsection{平面中去掉前两点后的逆矩}
+由 \cite{W} 第 1、6 节，
+\begin{align*}
+ &5.32729<A<5.33658,\qquad 8.583<B<8.63702,\\
+ &\supp\nu\setminus\{A,B\}\subset(9.11,\infty),\qquad \nu(\{B\})>.001915 .
+\end{align*}
+先补充一个第一点的概率下界。
+用该文的实部内积和分解 $T_*=\alpha v_a+\beta v_b+e$，有
+\[
+ .9716<\alpha<.9717,\quad .1961<\beta<.1962,\quad
+ \|e\|<.133,\quad |(e,v_a)|<10^{-8}.
+\]
+令 $q=\|\mathsf E_Av_a\|^2>.99781$，
+$u_a=\mathsf E_A v_a/\sqrt q$。由 $\|u_a-\sqrt q\,v_a\|=\sqrt{1-q}$ 和
+$\|\mathsf E_Av_b\|^2<1.04\cdot10^{-11}$，
+\begin{align*}
+ \|\mathsf E_A T_*\|&\ge (T_*,u_a)\\
+ &>.9716\sqrt{.99781}-.133\sqrt{.00219}-.1962\sqrt{1.04\cdot10^{-11}}-10^{-8}.
+\end{align*}
+因 $T_*$ 的质量概率为 $(675\cdot81/8)m^{-3}\nu(\dd m)$，
+结合概率至多为一，得到
+\[
+                         .02056<\nu(\{A\})<.0223.
+\]
+用 \cite{R} 第 6 节的 $\int E^{-1}\nu(\dd E)<.004955$，
+\begin{equation}\label{mom}
+ \boxed{\int_{[B,\infty)}E^{-1}\dd\nu<.00111,\qquad
+        \int_{(B,\infty)}E^{-1}\dd\nu<.00089 .}
+\end{equation}
+这两个不同的界会分别用于只消去 $A$ 和同时消去 $A,B$ 的检验。
+第二个界中去掉 $B$ 本身很重要。
+
+\section{中间圆周的热迹比较}\label{thermal}
+\begin{prop}
+设 $t,s\ge.04,\ t+s\le3P$。对 $P=p_0,2p_0,4p_0,\ldots$，有
+\[
+ |K_{2P}(t,s)-K_P(t,s)|<
+ \begin{cases}4\cdot10^{-18},&P=p_0,\\ e^{-27P},&P\ge 2p_0.\end{cases}
+\]
+对 $.04\le t\le3P$，$|k_P(t)-k(t)|$ 在两种情形分别小于
+$2.3\cdot10^{-19},e^{-26P}$。
+\end{prop}
+
+\newpage
+\subsection{实倍数的热迹起点}
+写 $R_D(t)=\Tr e^{-tH_D}$，$F(D)$ 为 \cite{P} 的压力余项。
+置 $s_0=w-.7,\ p=p_0,\ Z=2.15\cdot10^{-19}$。
+由 \cite{S} 第 3 节、\cite{R} 第 2、3 节，
+\begin{align*}
+ R_w(s_0)-1,\ R_{2w}(s_0)-1&<6.8\cdot10^{-13},\\
+ F(w)&<3.6\cdot10^{-15},\qquad F(2w)<1.1\cdot10^{-24}.
+\end{align*}
+对任意 $D,t>0,\ \alpha\ge1$，热迹幂和与换轴给出
+\begin{align*}
+ R_D(\alpha t)-1&\le(R_D(t)-1)^\alpha,\\
+ R_{\alpha D}(t)&\le\big(R_D(t)e^{tF(D)}\big)^\alpha,\qquad
+ D F(t)\le\log R_D(t)+tF(D).
+\end{align*}
+令 $x=(6.8\cdot10^{-13})^p$。较长圆周上
+$R_{2pw}(ps_0)\le e^{p^2s_0F(2w)}(1+x)^p<1+Z$。
+较短圆周上先用 $2w$ 控制 $F(ps_0)$，再用 $w$ 控制 $R_{ps_0}(w)$，
+\[
+ R_{pw}(ps_0)\le e^{p(\log(1+x)+ps_0 F(2w))/2}
+ \left[1+\big(e^{ps_0F(w)}(1+x)-1\big)^p\right]<1+Z .
+\]
+
+对 $a_P=R_{2Pw}(P s_0)-1$，有
+\[
+ 1+a_{2P}\le (1+a_P^2)^2 e^{2(2Pw) F(2Pw)},\qquad
+ (2Pw) F(2Pw)\le a_{2P}^{w/s_0}.
+\]
+这里后一式用 \cite{P} 第 3 节和热迹幂和。为保证可吸收误差，先由
+$F$ 的单调性与 \cite{R} 在不超过 $2P$ 的最大二次幂 $d$ 上的界得
+\[
+ (2Pw)F(2Pw)\le .016(4\cdot10^{-11})^d,\qquad d\ge2.
+\]
+若 $a_P\le Z$，则第一式先给 $a_{2P}<10^{-20}$。代回并取对数得
+$a_{2P}\le 2.1 a_P^2$，因为 $\log(1+y)\ge y-y^2/2$ 且
+$2(10^{-20})^{w/s_0-1}<.005$。
+
+
+\newpage
+因为 $2.1 Z<4.6\cdot10^{-19}$，递推给 $P\ge 2p$ 时
+\[
+ R_{Pw}(P s_0)-1,\ R_{2Pw}(P s_0)-1 < e^{-27.2P}.
+\]
+较短圆周用 $a_{P/2}^2$。这些界连同首步的 $Z$ 均推出相应圆柱能隙 $>4.8$。
+
+\subsection{外场微扰及常数}
+沿用 \cite{T} 第 3 节的有序展开、有限能量截断与归一化。
+为核对非整数倍数和能隙的变化，列出估计。取时间周期 $2Pw$，
+两条空间圆周为 $Pw,2Pw$。记上段两热迹的余项上界为 $Z_P$，
+即首步取 $Z$，后续取 $e^{-27.2P}$。用真空投影替换最长热区间，
+留出 $.1$ 的热时间，二、三阶累积量的误差均至多
+\[
+                 2000 P^2 Z_P^{(2w-3.1)/s_0}.
+\]
+这是因为其余时间间隔均至少 $.04$，
+\cite{T} 的夹热算子范数界只使用式 \eqref{pair} 前的型界和 $P\ge1$。
+
+换轴后空间周长为 $D=2Pw$，热时间为 $Pw,2Pw$。沿 \cite{T} 取积分为一的非负
+平滑空间核 $v$，记 $U_v=\int v(x)(\sigma_h(0,x)-\mu_D)\dd x$。有
+\[
+ \pm U_v\le H_D/2+c_P,\qquad c_P=3.5+.01P .
+\]
+确实 $b_0=1.25$ 时，实倍数的热迹界仍给
+$\log R_D(b_0)\le.0164P$。零场临界积分协方差界 $2.13$ 不变，
+恒场均值仍小于 $2.5$。对正源用 GHS，对负源用随机序，
+按 \cite{T} 的证明即得。令 $H_+$ 为非真空限制，$\Pi_+$ 为相应投影，另有
+\[
+ \|H_+^{-1/2}\Pi_+U_v|0\rangle\|^2
+ \le\frac{2.13 e^{.0164P}}{2(1-e^{-6})}.
+\]
+指数中的 $6$ 为 $4.8b_0$。在 $P=p$，范数上界取 $K_0=1.11$；
+在 $P=3.1,6.2,12.4$，取 $K_0=1.15$。
+
+\newpage
+取复源 $\sum_{j=1}^n z_j U_{v_j}$，$\sum|z_j|\le r$。
+在 $P=p$，令 $n=2,3$ 时 $r=.043,.065$，且 $c=3.52>c_p$，
+\[
+ L_0=\frac{K_0}{1-r(1/2+c/4.8)-1.6r^2/4.8},\qquad K_0 L_0<1.6 .
+\]
+按 \cite{S} 第 3 节，简单最低延拓根的模至多为 $K_0L_0r^2$，
+单位右本征向量的 $H_D^{1/2}$ 范数至多为 $L_0r$。
+在 $z_j=(r/n)e^{\ii\theta_j}$ 上，实部的型界用
+$a_\theta=(r/n)\sum_j|\cos\theta_j|$ 代替 $r$。
+由以最低根为首项的 Schur 三角化及其余本征值实部的部分和比较，
+去掉最低根后的相对热迹绝对值至多为 $Q\prod_j e^{v_0|\cos\theta_j|}$，其中
+\[
+ Q=Z^{w/s_0} e^{pw(L_0^2+K_0L_0)r^2},\qquad
+ v_0=\left(c-\frac{\log Z}{2p s_0}\right)\frac{pwr}{n}.
+\]
+在两倍时间可用右侧平方。由于 $Q e^{n v_0}<10^{-10}$，
+按相位平均后的对数热迹导数比较，计入未换轴误差后的界为
+\[
+ 1.00000001\,\frac Qp
+ \left(\frac{2n}{\pi w r}\int_0^{\pi/2}e^{v_0\cos t}\dd t\right)^n
+   +2000p^2 Z^{(2w-3.1)/s_0}.
+\]
+积分用 $2048$ 格左端上和。二、三阶依次小于 $2.1\cdot10^{-19}$、
+$4\cdot10^{-18}$。
+
+在 $3.1\le P\le12.4$ 取 $r=.075/P$，上述 $L_0$ 中改用 $c_P$ 和
+$1.5r^2$，则 $L_0<1.3,\ K_0L_0<1.5$。取 $\eta=rc_P+3.5r^2$。
+在 $P\ge24.8$ 取 $r=.03/P$，因 $2rc_P<.011$ 及
+$r(2.4+c_P)<4.8-2rc_P$，用 \cite{T} 的全空间预解式估计，可取
+$\eta=4rc_P$。两种情况下，直接取相位最坏值给出总上界
+\[
+ \frac{1.00001}{P}\left(\frac n{wr}\right)^n
+ e^{Pw(\eta-27.2(1-r/2)/s_0)}
+ +2000P^2 Z_P^{(2w-3.1)/s_0}<e^{-27P}.
+\]
+
+\newpage
+对 $P\ge24.8$ 第一项中的指数不大于 $-30P$，除以 $e^{-27P}$
+后两项的上界递减。撤掉能量截断及空间平滑、识别平面极限的步骤与 \cite{T} 相同。
+具体而言，比较只用两时间周期的最低根抵消和在实源上的型收敛，
+极限由统一的全纯界给出。平面识别使用局部磁化矩与远块协方差的可和界，
+两者都只要求物理周长趋于无穷。在二点情形对后续误差求和即得命题。
+
+\section{中间圆周的低能谱}
+只在 $P=p_0=1.55$，以 $d_i$ 记零动量第 $i$ 个正能量。
+本节证明
+\begin{equation}\label{bands}
+      5.29<d_1<5.376,\qquad 8.54<d_2<8.693,\qquad d_3>10.475.
+\end{equation}
+这些记号不与 \cite{S} 里圆周 $w$ 上的能量混用。
+
+\subsection{截断和压力}
+写 $p=p_0,\ g_*=9p^{15/8}$，令 $\lambda_i$ 是 $D_0-g_*V$ 的本征值，
+从真空 $i=0$ 起，物理能隙为 $d_i=(\lambda_i-\lambda_0)/p$。
+由 \cite{T} 中的 $11.033<wB_{\rm bulk}<11.045$，
+\[
+ \ell=11.033p^2-1/24<-\lambda_0<
+ H=11.045p^2-1/24+10^{-12}.
+\]
+这里 $pF(pw)\le pF(w)$。依 \cite{P} 第 6 节的压力单调性，
+将耦合取为 $g_*/.07$ 并使用自旋翻转，得到
+\[
+ \pm g_* V\le .07D_0+C,\qquad
+ C=11.045p^2\, .07^{-1/15}<31.683 .
+\]
+这是用 $P_{\rm vac}(g)/g^{16/15}$ 在 $g\ge9$ 不增及
+$P_{\rm vac}(9)<11.045$，其中
+$P_{\rm vac}(g)=1/24-\inf\operatorname{spec}(D_0-gV)$。
+
+\newpage
+取零动量 $N=30$ 截断 $\mathcal P$，$\mathcal Q=1-\mathcal P$，
+$H_0=\mathcal P(D_0-g_*V)\mathcal P$，
+$U=g_*\mathcal P V\mathcal Q$，
+$S_c=U(\mathcal Q(.93D_0-c)\mathcal Q)^{-1}U^*$，逆在补空间取。
+由 \cite{P} 的配方和极小极大原理，
+\[
+ \frac{\min(\lambda_i(H_0-S_c),c-C)+\ell}{p}
+ \le d_i\le\frac{\lambda_i(H_0)+H}{p}.
+\]
+\texttt{isolate\_cylinder.py} 中的比较如下，其中下界的两列均已加入 $\ell$ 后除以 $p$，
+上界已加入 $H$ 后除以 $p$。取两下界中较小的一列。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$i$ & $c$ & 有限 Schur 下界 & 补空间下界 & Ritz 上界\\
+\midrule
+$1$ & $13.43$ & $5.2966$ & $5.2983$ & $5.3756$\\
+$2$ & $18.46$ & $8.5457$ & $8.5434$ & $8.6925$\\
+$3$ & $21.46$ & $10.4812$ & $10.4789$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{扩大截断所需的误差放宽}
+保留 \cite{P} 第 10 节的 binary64 约定。手征矩阵维数仍不超过 $300$，
+多项式次数至多 $60$，分母大于 $3$。生成函数计算保持
+$M=65536$，行绝对和检验改为 $900$。有限和的每元误差在乘 $g_*^2$ 前
+仍小于 $1.3\cdot10^{-10}$。有限维数为 $4076$，$g_*<21$，故计入余尾的
+算子范数误差至多
+\[
+   441\cdot4076\cdot1.3\cdot10^{-10}
+   +8\cdot10^{-6}\frac{441}{81}\frac{901}{201}<.00044.
+\]
+$H_0$ 的矩阵误差小于 $10^{-8}$，已包括 $g_*$ 的 $10^{-14}$ 近似误差。
+
+
+\newpage
+程序验证候选特征向量矩阵 $U_0$ 的正交缺陷与分解残差，计算的最大绝对行和
+分别小于 $2\cdot10^{-10}$ 和 $2\cdot10^{-8}$，特征值模小于 $80$。
+如 \cite{P} 第 10 节，点积误差用 $\gamma_{8152}\|U_0\|_F^2$ 控制，
+$\|U_0\|_F^2<4077$。故精确正交缺陷小于 $4\cdot10^{-9}$，
+分解误差小于 $4\cdot10^{-7}$。以正交极因子替换后谱误差小于
+$10^{-6}$。Schur 下界统一减去 $.0008$，Ritz 上界加 $.00001$。
+这证明了式 \eqref{bands}。
+
+\subsection{对齐第一点}
+对两点热迹应用第 \ref{thermal} 节。用指数多项式
+\[
+ L(E)=e^{-3(E-5.337)}
+       (1-e^{-.36(E-d_1)})(1-e^{-.30(E-8.61)})^2 .
+\]
+圆柱首项为零，平面首项绝对值不小于
+\[
+ .02056\cdot.35(e^{.3\cdot3.27}-1)^2 |A-d_1| .
+\]
+这里 $|A-d_1|<.05$，$A<5.337$。在两边的其余支撑，
+只需覆盖 $[8.54,8.693]\cup[9.11,\infty)$。在该集合上
+\[
+ E e^{-3(E-5.337)}(1-e^{-.30(E-8.61)})^2<2.3\cdot10^{-6}.
+\]
+到 $20$ 按 $.001$ 分格，再用 $20e^{-3(20-5.337)}$。
+由式 \eqref{mom} 和 \eqref{pair}，其余贡献之和至多为
+$(.00111+.00496)\cdot2.3\cdot10^{-6}$。最大时间 $3.96<3p_0$，
+两点热迹比较的代价至多
+\[
+ 2.3\cdot10^{-19}e^{3\cdot5.337}(1+e^{.36\cdot5.376})(1+e^{.3\cdot8.61})^2 .
+\]
+相加再除以上述首项系数，得 $|A-d_1|<10^{-6}$。
+
+在时间 $3$ 再比较一次。以
+$D=.00496\cdot8.54e^{-3(8.54-5.337)}+2.3\cdot10^{-19} e^{3\cdot5.337}$
+控制单侧余项及误差，可得
+\[
+ .0205<.02056e^{-.000003}-D<\nu_{p_0}(\{d_1\})
+ <.0223e^{.000003}+D<.0224 .
+\]
+故 $\nu_{p_0}$ 去掉 $d_1$ 后的逆矩小于 $.00114$。
+
+\newpage
+\section{两种检验之差}\label{two}
+取 $z=e^{-E/40}$。在 \texttt{subthreshold.py} 中取
+\texttt{F,G} 两个按 $z$ 的幂次编排的有理系数表，分别定义 $f,g_0$。
+对 \texttt{isolate.py} 的表 \texttt{R} 同样定义 $r_0$。
+令
+\begin{align*}
+ g(E)&=g_0(E)-g_0(A) f(E)e^{.8(A-E)}/f(A),\\
+ r(E)&=r_0(E)-r_0(A)e^{2.5(A-E)},\\
+ \gamma&=g(d_2)/r(d_2),\qquad H_*(E)=g(E)-\gamma r(E).
+\end{align*}
+于是 $g(A)=r(A)=0$，且 $H_*(d_2)=0$。
+用圆柱未知的准确值 $d_2$ 定义比例，实际计算中只需要它的包围区间。
+依 \cite{S} 第 4 节和本稿复算，
+\begin{align*}
+ .985<f(A)<1.015,\qquad
+ &|f|_1<148,\quad |g|_1<143000,\\
+ .74<\gamma<1.25,\qquad
+ &|r|_1<9.6\cdot10^{10},\quad |H_*|_1<1.21\cdot10^{11},\\
+ 0<r(B)<1.264,\qquad
+ &|H_*(d_1)|<.00010.
+\end{align*}
+并有以下一致界，最后一列均为严格上界。
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+函数 & 范围 & 上界\\
+\midrule
+$W_2|f|$ & $E\ge8.33$ & $.026$\\
+$W_{3.1}|f|$ & $E\ge8.583$ & $.0272$\\
+$W_2|g|$ & $E\ge8.583$ & $3.35$\\
+$W_{3.1}|H_*|$ & $E\ge8.583$ & $1.76$\\
+$W_{p_0}|H_*|$ & $E\ge10.475$ & $.0187$\\
+$W_4|r|$ & $E\ge9.11$ & $.0687$\\
+\bottomrule
+\end{tabular}
+\end{center}
+第一行取自 \cite{S}，第二行用 $Y_{3.1}/Y_2$ 在左端的值。
+最后两行分别用在中间圆周和去掉平面前两壳以后。
+
+\newpage
+\subsection{区间检验细节}
+各多项式先在 $z$ 区间的中点平移，再代入围绕零的小区间。
+在 $5.3272\le E\le5.3368$，每 $.0001$ 一格，得
+$|r_0|<.113,\ |r_0'|<47.3$，所以 $|r'|<48$。
+又 $|g'|<32$，故 $|H_*(d_1)|<(32+1.25\cdot48)10^{-6}$。
+在 $[8.54,8.693]$ 每 $.0001$ 一格验证 $r>0$、$g/r$ 的两端界，
+并在 $[8.583,8.6371]$ 验证 $r<1.264$。其中 $|g_0(A)/f(A)|<.42$。
+
+对表中新增的高能部分，到 $16$ 用 $.001$，到 $40$ 用 $.004$，到 $150$
+用 $.02$，到 $500$ 用 $.5$。其后对于 $P\le4$ 用 $W_P(E)\le E e^{.001E}$，
+$z^2$ 的系数模小于 $2$，其余次数至少为三，故可统一用
+\[
+ 2\cdot500 e^{-.049\cdot500}(1+1.21\cdot10^{11}e^{-.025\cdot500})<.0187 .
+\]
+
+\section{左侧取出第一壳}\label{left}
+定义 $\Lambda(v)=f(A)D_A(v)$，对 $P=b,2b,\ldots$ 置
+\[
+ \tau_P=.8(P-b),\qquad f_P(E)=f(E)e^{-\tau_P(E-A)}.
+\]
+对固定指数多项式 $v$，最小时间至少为 $.05$ 时，
+\begin{equation}\label{limit}
+ \lim_{P\to\infty} K_P(f_P,v)=\Lambda(v).
+\end{equation}
+实际只需在 $P$ 足够大时比较。此时 $.775+\tau_P+\max s_j<3P$。
+第 \ref{thermal} 节或 \cite{T} 第 3 节给出的后续比较误差乘
+$148e^{5.34\tau_P}|v|_1$ 后趋于零，另一边逐项使用 $D_A$ 的定义。
+此论证也适用于任一固定的正时间偏移，不要求 $P$ 为整数。
+
+
+\newpage
+\subsection{两列的调整误差}
+分别处理下面两列，令 $m=P/b$，$J=.00111$。
+\[
+\begin{array}{cccccc}
+ b & v & c_f & c_v & N_v & \max s_j\\\hline
+ 1&g&.026&3.35&143000&1.575\\
+ p_0&H_*&.0272&1.76&1.21\cdot10^{11}&2.5
+\end{array}
+\]
+这里 $c_f,c_v$ 是 $W_{2b}$ 乘以相应函数绝对值在 $[8.583,\infty)$ 上的上界，
+$N_v$ 为 $|v|_1$ 上界。
+从 $K_b(f,v)$ 开始，先将 $K_P(f_P,v)$ 换成 $K_{2P}(f_P,v)$，
+再将 $f_P$ 改为 $f_{2P}$。第二步在 $2P$ 上用式 \eqref{switch}。
+两因子 $f_{2P}-f_P,v$ 均在 $A$ 为零，且 $Y_{2P}\le mY_{2b}$。
+令 $\beta(P)=.09P+1000/9$，则该步误差至多为 $\sqrt{L_P R_P}$，其中
+\begin{align*}
+ L_P &= J c_f^2 m e^{-2\cdot3.24\,\tau_P}
+        +2\beta(2P)(296e^{5.34\tau_{2P}})^2 e^{-52P},\\
+ R_P &= J c_v^2 m+2\beta(2P)N_v^2e^{-52P}.
+\end{align*}
+这是因为 $E-A>3.24$ 于余下支撑，因而
+$|f_{2P}-f_P|\le |f|e^{-3.24\tau_P}$。
+表中时间均满足 $.775+\tau_P+\max s_j\le3P$，且
+$2\max(.775+\tau_{2P},\max s_j)+.001\le6P$。
+
+在 $m=1,2,4,8$ 四次，$\sqrt{L_P R_P}$ 的和依次小于
+$.0001114$ 和 $.000056$。从 $m=16$ 开始都小于 $P e^{-2P}$：
+代入 $P=16b$，其后 $e^{4P}L_P/P$ 与 $R_P/P$ 逐项不增。
+余和小于 $10^{-9}$。三点换柱从第二次起，两列各自总计小于 $10^{-10}$，
+第一列采用 \cite{S} 的原界，第二列采用
+$2\cdot148\, e^{5.34\cdot.8 p_0} N_v e^{-54p_0}$。
+
+\newpage
+\subsection{第一列的信号}
+在圆周 $w$ 处由 \cite{S} 第 4 节的低能矩阵元、对角误差及高能误差得
+\[
+ K_1(f,g)>.001349\cdot.985\cdot.976-.0000555-.0001023 .
+\]
+首次换柱损失小于 $.0002561$。结合上段的调整和式 \eqref{limit}，
+\begin{align}
+ \Lambda(g)&>.001349\cdot.985\cdot.976-.0000555-.0001023\notag\\
+   &\hspace{17mm}-.0002561-.0001114-2\cdot10^{-9}>.000771.\label{signal}
+\end{align}
+相较 \cite{S} 的同一多项式，这里使用了式 \eqref{mom} 中较小的逆矩和改进的质量下界。
+
+\subsection{第二列的差}
+在中间圆周，写 $Y=Y_{p_0}(5.34)$。用式 \eqref{pair}，
+\begin{align*}
+ \|f\|_{p_0,*}^2
+    &\le .0224\cdot1.015^2 Y+.00114\cdot.026^2,\\
+ \|H_*\|_{p_0,*}^2
+    &\le .0224\cdot.00010^2 Y+.00114\cdot.0187^2 .
+\end{align*}
+第一式在 $d_1$ 用 \cite{S} 的 $|f|<1.015$，其余部分用 $d_2>8.54$。
+第二式的 $d_2$ 项严格为零，从 $d_3$ 起使用式 \eqref{bands}。
+于是 $|K_{p_0}(f,H_*)|<.000083$。最初三点换柱的代价至多为
+$148\cdot1.21\cdot10^{11}\cdot4\cdot10^{-18}<.000072$。
+前述调整和后续换柱给出
+\begin{equation}\label{difference}
+ |\Lambda(g)-\gamma\Lambda(r)|=|\Lambda(H_*)|<.000211 .
+\end{equation}
+最后一项用未放宽的数值相加，三个主要上界依次为
+$.000082128,.000071632,.000055052$，余项不足 $2\cdot10^{-9}$。
+选用中间圆周的原因正在这里。系数绝对和较大的 $r$ 若在 $w$ 处直接换柱，
+按同样误差界无法得到式 \eqref{difference}。
+
+\newpage
+\section{右侧取出第二壳}
+余下问题是在 $\Lambda(r)$ 中去掉所有 $E>B$ 的贡献。
+从这里起只使用 $P=4,8,16,\ldots$，即第一列圆周的子列。
+先记下 \cite{S} 第 5 节局部估计在两处消失时的版本。
+
+\begin{lem}
+设 $v(A)=v(B)=0$，时间均在 $[.05,1.5P-.001]$ 中，
+$|v|_1\le e^{l_P}$，$l_4=38,\ l_P=10.65P$（$P\ge8$），且
+$\sup_{E\ge9.11}W_P(E)|v(E)|\le b_P$。则
+\begin{align}
+ |\Lambda(v)|&\le
+ \left(1.015\sqrt{.023 Y_P(5.34)}+.00001\right)
+ \sqrt{.00089 b_P^2+2\beta(P)e^{2l_P-26P}}+\epsilon_P ,\label{local}\\
+ &\hspace{18mm}\sum_{P\ge4}\epsilon_P<10^{-9} .\notag
+\end{align}
+\end{lem}
+\begin{proof}
+由式 \eqref{switch}，右边第二个平方根控制 $\|v\|_{P,*}$。
+相较 \cite{S}，这里只在积分中将式 \eqref{mom} 的第二项代替原先的逆矩；
+这利用了两个消失条件。到 $2Q\ge2P$ 时，同一上界乘 $\sqrt{2Q/P}$ 仍成立。
+左端用 $b=1$ 的 $f_P$。初值范数在 $A$ 之外以及后续各次左侧调整的误差
+依 \cite{S} 分别用 $D_P=.0011\sqrt P e^{-2.39(P-1)}$ 和 $D_Q$。
+因 $D_P+\sum_{Q\ge P}\sqrt{2Q/P}D_Q<.00001$，得到第一因子。
+换柱误差由 $\sum_{Q\ge P}148e^{5.34\cdot.8(Q-1)+l_P-27Q}$ 控制。
+这正是原引理的可和误差。
+\end{proof}
+
+\subsection{在平面第二质量处插值}
+记 $C=9.11$，$T_{13}$ 是第十三次 Chebyshev 多项式。取
+\begin{align*}
+ D(E)&=e^{-.15(E-B)}
+      \frac{1-e^{-.35(E-A)}}{1-e^{-.35(B-A)}},\\
+ r_4(E)&=r(B)D(E)
+      \frac{T_{13}(2e^{-.19(E-C)}-1)}{T_{13}(2e^{-.19(B-C)}-1)},\\
+ r_P(E)&=e^{-.8(P-4)(E-B)}r_4(E).
+\end{align*}
+特别地 $r_P(A)=0,\ r_P(B)=r(B)$。
+
+
+\newpage
+置
+\[
+ d=1-e^{-.35\cdot3.24},\quad
+ \kappa=\operatorname{arcosh}(2e^{.19(C-8.638)}-1),\quad
+ \beta_*=\operatorname{arcosh}(2e^{.19 C}+1).
+\]
+平移后的多项式 $T_{13}(2x-1)$ 所有根都在 $(0,1)$，故幂次系数交错。
+对 $x=e^{.19C} e^{-.19E}$ 计算系数绝对和，相当于代入 $x=-e^{.19C}$ 后取绝对值。
+由 $B<8.638$ 得
+\[
+ |r_4|_1\le N_*=
+ \frac{1.264 e^{.15\cdot8.638}(1+e^{.35\cdot5.34})\cosh(13\beta_*)}
+      {d\cosh(13\kappa)},\qquad
+ \log N_*<37.692 .
+\]
+对 $E\ge C$，Chebyshev 分子的模不超过一，且
+$(\log W_4)'\le 1/E+.0005<.15$。故
+\[
+ W_4(E)|r_4(E)|\le
+ \frac{1.264 e^{-.15(C-8.638)}W_4(C)}{d\cosh(13\kappa)}<.0049 .
+\]
+定义 $v_4=r-r_4$，$v_P=r_{P/2}-r_P$（$P\ge8$）。
+这些差在 $A,B$ 同时为零。由 $N_*+9.6\cdot10^{10}<e^{38}$，
+$2N_*e^{.8(P-4)8.638}<e^{10.65P}$（$P\ge8$），满足引理的系数条件。
+最大时间不超过 $2.97+.8(P-4)$，也满足条件。
+当 $P\ge8$，在 $E\ge C$ 上，
+两项中较小者与较大者同号，且 $W_P\le\sqrt{P/4}\,W_4$。所以引理中可取
+\[
+ b_4=.0687+.0049,\qquad
+ b_P=.0049\sqrt{P/4}\ e^{-.8(C-8.638)(P/2-4)}\quad(P\ge8).
+\]
+由此得到一列系数虽在增长、而平面余谱上的范数迅速下降的检验函数。
+
+\newpage
+\subsection{累积误差及极限}
+在式 \eqref{local} 中，不含 $\epsilon_P$ 的各项如下。
+\begin{center}
+\begin{tabular}{cr}
+\toprule
+$P$ & 误差上界\\
+\midrule
+4 & $.000330037$\\
+8 & $.000036472$\\
+16 & $.000014172$\\
+32 & $.000001278$\\
+64 & $.000000006$\\
+128 & $7\cdot10^{-14}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+在 $P\ge256$ 时 $b_P\le .012\sqrt P e^{-.18P}$，
+第一因子不超过 $.05\sqrt P$，$\beta(P)<P$，
+$2l_P-26P<-4P$，乘积小于 $P e^{-.18P}$，故余尾小于 $10^{-10}$。
+把引理中的 $\epsilon_P$ 加回，得到
+\[
+                   \sum_P|\Lambda(v_P)|<.000383 .
+\]
+对 $r_4=\sum_j q_j e^{-t_j E}$，直接代入长时间展开，
+\begin{align*}
+ \Lambda(r_P)
+ &= f(A)e^{.8(P-4)B}\sum_j q_j D_A(t_j+.8(P-4))\\
+ &= f(A)a_B r(B)+O(e^{-.8(P-4)(8.66-B)}).
+\end{align*}
+第一壳贡献因 $r_4(A)=0$ 精确消去。这里只在最后对固定的有限和使用渐近展开。
+因此
+\begin{equation}\label{right}
+                 |\Lambda(r)-f(A)r(B)a_B|<.000383.
+\end{equation}
+合并式 \eqref{signal}、\eqref{difference} 和 \eqref{right}，
+\[
+ \gamma f(A)r(B)a_B>
+ .000771-.000211-1.25\cdot.000383=.00008125 .
+\]
+左侧三个乘子均为正，乘积小于 $1.25\cdot1.015\cdot1.264$，故
+\[
+                           \boxed{a_B>.000050 .}
+\]
+这就在前稿输入下证明了定理 \ref{main} 的第一项。
+
+\newpage
+\section{对混合三点函数的意义}
+令 $\psi$ 为 \cite{X} 的非负径向平滑核，
+$\phi(k^2)=\int e^{k\cdot z}\psi(z)\dd^2z$。取接近 $2A$ 的谱截断，
+$\mathcal P$ 为该文消去质量壳分母所用的首一多项式。
+由 \cite{T} 第 7 节的双边 Laplace 变换与移线，
+\begin{align*}
+ N(u)&=4ABw^2\mathcal P'(A^2)\mathcal P'(B^2)\mathcal P((B-A)^2)\\
+ &\hspace{12mm}\cdot\phi(A^2)\phi(B^2)\phi((B-A)^2)a_B .
+\end{align*}
+因 $0<B-A<A$，各因子均非零。故 $N(u)\ne0$。
+两次移线的负号相消；将第三腿留作未取留数的解析变量后，定义
+\[
+ \mathcal F(s)=
+ \frac{N((1+u^2-s/A^2)/2)}
+ {\mathcal P'(A^2)\mathcal P'(B^2)\mathcal P(s)\phi(A^2)\phi(B^2)\phi(s)} .
+\]
+在 $s\ge0$ 的实区间上 $\phi(s)>0$。
+这给出与平滑核无关的归一化，以及
+\[
+             \boxed{\mathcal F((B-A)^2)=4AB w^2 a_B>.36 .}
+\]
+此处的数值下界由 $A>5.32729,\ B>8.583$ 直接得到。
+由 \cite{X} 的应力张量零点 $\mathcal F(0)=0$ 和 \cite{W} 的极点限制，
+$\mathcal F$ 在 $[0,(B-A)^2]$ 上实解析。特别地，至少有一点
+$s_0\in(0,(B-A)^2)$ 使
+$\mathcal F'(s_0)>.36/(8.638-5.32729)^2>.032$。
+
+\subsection{还需要的非零性}
+在 $0\le s\le10.55^2$ 中只允许两个极点，分别是 $A^2$ 与 $B^2$。
+$\mathcal F((B-A)^2)>0$ 已排除该函数恒零，但仍允许一个或两个极点可去。
+例如只给定零点和一个正值，线性整函数也能满足这两条插值条件。
+若能另外证明 $N(u^2/2)N(1/2)\ne0$，则由 \cite{Q} 第 8 节
+\[
+ (u^2-1)^2(u^4-3u^2+1)(u^4-4u^2+1)=0 .
+\]
+区间 $1.6083<u<1.6213$ 内只剩 $u=2\cos(\pi/5)$。此步仍有条件。
+
+\newpage
+\section*{复算与审阅}
+在本目录及先前各稿的 Python 环境中运行
+\begin{verbatim}
+$env:OPENBLAS_NUM_THREADS='4'
+python -B isolate_cylinder.py
+python -B isolate.py
+\end{verbatim}
+第一项复算中间圆周的零动量矩阵，第二项复算热迹比较、质量对齐、
+多项式界与全部误差和。两者的记录分别为 \texttt{isolate\_cylinder.log}、
+\texttt{isolate.log}。各表中的系数为确定的十进制有理数。
+有限矩阵部分采用 \cite{P} 第 10 节的浮点模型并扩大误差裕量；
+标量部分使用 Arb 区间运算。
+
+前稿的假设和分析输入未在本稿中全部重证。独立审阅应特别检查
+\cite{T} 的热迹变分和移线识别、\cite{S} 的单边估计、
+\cite{W} 的斜环面极限与谱方向计数，以及本稿第 \ref{thermal} 节
+对非整数倍数的误差估计。有限计算的通过不等同于对这些分析步骤的形式化验证。
+
+\begin{thebibliography}{9}
+\bibitem{P} 本目录 \texttt{m2\_plane.tex}，尤其第 3、5 至 10 节。
+\bibitem{R} 本目录 \texttt{mass\_ratio.tex}，第 2、3、6 节。
+\bibitem{X} 本目录 \texttt{mixed\_shell.tex}，第 1、4 节。
+\bibitem{T} 本目录 \texttt{transition.tex}，第 2 至 7 节。
+\bibitem{S} 本目录 \texttt{subthreshold.tex}，第 2 至 5 节。
+\bibitem{Q} 本目录 \texttt{shell\_charge.tex}，第 5 至 8 节。
+\bibitem{W} 本目录 \texttt{twist.tex}，第 1、6、7 节。
+\end{thebibliography}
+\end{document}
+

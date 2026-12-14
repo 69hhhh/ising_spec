@@ -1,0 +1,4 @@
+triangle cover, nodes, depth 1975 17
+PASS: large ellipse, shifted causal split and negative edge.
+PASS: nonempty common collar at 1.93.
+PASS: charts on the three-variable box, nodes, depth 119059 23

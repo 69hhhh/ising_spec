@@ -1,0 +1,350 @@
+level 32 size 25 rate 19.23105 mass < 10.64242 LDL --++++++++++++++++++++++-
+level 40 size 49 rate 4.83482 mass < 5.33617 LDL +++++++++++++++++++++++++++++++++++++++++++++++-+
+level 40 size 49 rate 12.66316 mass < 8.63595 LDL -+++++++++++++++++++++++++++++++++++++++++++++++-
+level 40 size 49 rate 19.16133 mass < 10.62311 LDL --++++++++++++++++++++++++++++++++++++++++++++++-
+mass window (9.11,10.652), normalized weight > 10^-104, LDL --++++++++++++++++++++++++++++++++++++++++++++-++
+joint test at 13, scale 36239073/50000000 shift 1/500 penalty 180000, dimension 27 LDL ++++-++++++++++-++++++++-++
+All rational comparisons passed.
+center 0.0121 coefficient 700000 bound 113.46728915138797 < 113.47 mass < 10.653 deviation < 0.00661
+center -0.0010805 coefficient 100000000 bound 165.9455147828701 < 165.95 mass < 12.883 deviation < 0.000912
+center -0.0010805 coefficient 1000000000 bound 166.48970733631836 < 166.5 mass < 12.904 deviation < 0.00029
+center -0.0010805 coefficient 10000000000 bound 168.82298881113113 < 168.84 mass < 12.994 deviation < 9.3e-05
+All four integer witnesses passed.
+Total budget [0.9990042791 +/- 1.86e-11]
+Polynomial charts ready 0.09
+Cells 4096 maximum relative error at most [0.0380030527 +/- 4.36e-11]
+Residue coefficients [3.00859920 +/- 4.38e-9] [13.5780956 +/- 4.48e-8]
+Poisson upper [8.95785777 +/- 6.57e-10]
+Residue lower [0.0200311277 +/- 2.88e-11]
+Poisson log mean >= [8.953568593 +/- 2.32e-10]
+Upper if both higher poles are absent [0.06154619280 +/- 4.50e-12]
+Upper if the B pole is absent [0.07772348623 +/- 2.58e-12]
+Hardy extrema if C, respectively D, is missing [0.146 +/- 3.76e-4] [0.310 +/- 4.81e-4]
+Pole, residue and one-pole comparisons passed.
+Total budget [0.9990042791 +/- 1.86e-11]
+PASS: direct charge products agree with both moment polynomials at eight interior points.
+coefficient, e, w, spread, mass upper [0.196121323418 +/- 1.96e-13] [0.000166124324794 +/- 4.47e-16] [158.388354007 +/- 4.29e-10] [3.72510171462e-6 +/- 3.59e-18] [8.63794980357 +/- 2.6e-14]
+q, projection, magnetic lower [0.9636695534 +/- 4.93e-11] [0.1922233296 +/- 4.30e-11] [0.003462500457 +/- 2.98e-13]
+Ritz data [-26.45388649 -18.16183936 -13.0206432   -9.96308316] [[1.37859444 0.12106616 0.04948305]
+ [0.12106616 1.1585022  0.13017671]
+ [0.04948305 0.13017671 1.01911264]]
+S checks 1 0.08308312381836072
+S checks 2 0.15846624401409737
+grid maximum loss, gradient, b, Gb, w, linear [9.31584004e-03 7.02410335e-05 4.92052175e-01 2.45792433e-02
+ 6.78995569e-01 1.60729093e-01]
+All grid comparisons passed.
+cross and gap [0.1193411581 +/- 2.74e-11] [0.01023229046 +/- 3.97e-12]
+cost, per-column gradient change [3.185645643e-5 +/- 3.34e-15] [0.0002549976340 +/- 3.62e-15]
+loss and normalized bound [0.009440533333 +/- 3.34e-13] [0.1142273073 +/- 3.99e-11]
+f 2 38 [404.8373008 +/- 2.21e-8]
+r 2 86 [1.589178454e+10 +/- 3.73]
+sq 2 92 [6.180894311e+12 +/- 4.85e+2]
+major 2 70 [732026002.7 +/- 0.0277]
+first 2 114 [25922577.56 +/- 4.92e-3]
+f-1 [0.005996013010 +/- 4.63e-13]
+fprime [1.252595870 +/- 4.74e-10]
+1-J 0
+r0(A) [53.57143373 +/- 6.87e-10]
+rprime [11292.30553 +/- 8.49e-7]
+1-rD [0.2711534851 +/- 1.43e-11]
+rD [1.527416155 +/- 3.97e-10]
+d ratio [1.003824634 +/- 4.54e-10]
+1-rB [0.02086163653 +/- 1.43e-12]
+rB [1.051889841 +/- 2.52e-10]
+b ratio [1.002834155 +/- 2.25e-10]
+f-1 [0.005996013010 +/- 4.63e-13]
+fprime [1.252595870 +/- 4.74e-10]
+1-J 0
+r0(A) [53.57143373 +/- 6.87e-10]
+rprime [11292.30553 +/- 8.49e-7]
+1-rD [0.2711534851 +/- 1.43e-11]
+rD [1.527416155 +/- 3.97e-10]
+d ratio [1.003824634 +/- 4.54e-10]
+1-rB [0.02086163653 +/- 1.43e-12]
+rB [1.051889841 +/- 2.52e-10]
+b ratio [1.002834155 +/- 2.25e-10]
+suppression J [2.812044039e-8 +/- 2.81e-18]
+tail f [0.005595502110 +/- 2.85e-13]
+S neg [0.06101462856 +/- 2.74e-12]
+M gap [0.0006651304262 +/- 3.69e-14]
+r times W3 [0.1146564964 +/- 5.00e-11]
+S pos [0.002339945434 +/- 3.48e-13]
+M pos [2.829935118e-6 +/- 1.54e-16]
+r high [0.01208007678 +/- 3.15e-12]
+alignment, S, M, second ratio [1.81627168532668113836585504753184798846366812050285380103e-8 +/- 3.43e-65] [6.1037274745073274508928660177669800763880482785903390713e-5 +/- 2.64e-61] [5.18042071986647766078043482081713163658436862112262805067e-7 +/- 7.78e-64] [0.987271188595710598770671344847133366548049720151745368858 +/- 9.01e-58]
+cylinder, transfer [5.6373523865221758996877752640281119809809125315033385307e-5 +/- 3.43e-61] [2.73780000000000000000000000000000000000000000000000000000e-5 +/- 9.02e-63]
+first-shell adjustment [2.22819587646807396761307323882749270478611180268208944736e-5 +/- 8.41e-62]
+second-shell adjustment for D_A [0.000129165715501066191126417531674748594734323262218304135101 +/- 8.23e-61]
+response ratio [0.144069640499151053910672188767156197684596737941847112701 +/- 7.37e-58]
+Total budget [0.9990042791 +/- 1.86e-11]
+Polynomial charts ready 0.12
+Cells 8192 maximum relative error at most [0.0379115312 +/- 3.78e-11]
+Poisson log mean >= [9.034022740 +/- 1.94e-10]
+Upper if both higher poles are absent [0.05911950587 +/- 4.04e-12]
+Upper if the B pole is absent [0.07465894963 +/- 3.40e-12]
+Upper without C [0.14018323342 +/- 3.16e-12]
+Total budget [0.9990042791 +/- 1.86e-11]
+Polynomial charts ready 0.14
+Cells 8192 maximum relative error at most [0.0379115312 +/- 3.78e-11]
+poles allowed 4 normalized evaluation lower [0.203625751 +/- 3.81e-10]
+residue 1 min signed, max absolute [0.31769444 +/- 4.03e-9] [1.7786844 +/- 4.60e-8]
+residue 2 min signed, max absolute [0.84854447 +/- 9.07e-10] [8.5781392 +/- 2.98e-8]
+residue 3 min signed, max absolute [0.035667228 +/- 4.37e-10] [6.4870460 +/- 2.19e-8]
+residue 4 min signed, max absolute [-0.14272504 +/- 4.59e-10] [0.62526672 +/- 1.75e-9]
+poles allowed 3 normalized evaluation lower [0.482834144 +/- 4.00e-10]
+residue 1 min signed, max absolute [0.32779706 +/- 3.97e-9] [0.71304914 +/- 2.22e-9]
+residue 2 min signed, max absolute [1.0981076 +/- 8.31e-9] [2.8384179 +/- 3.96e-8]
+residue 3 min signed, max absolute [0.47313241 +/- 3.54e-9] [1.5821299 +/- 2.82e-8]
+spacelike 4 [0.0424987180 +/- 1.13e-11]
+spacelike 6 [0.0318243828 +/- 3.53e-11]
+spacelike 9 [0.0221841018 +/- 4.33e-11]
+spacelike 12 [0.0164390810 +/- 1.74e-11]
+q=8 [-8.8 +/- 0.0586] [-0.204 +/- 6.06e-4] [0.64 +/- 3.07e-3] [0.022309780 +/- 4.54e-10] [0.014209809 +/- 3.83e-10]
+Ritz first four [-1.37512508  0.77885443  2.29358556  2.44654989]
+Transition [[ 0.00143367  0.00922048]
+ [ 0.00922048 -0.01548608]]
+tail 0 0 96.03671780567305 0.07380941367099388
+tail 1 0 323.4297740823096 0.08714779284862813
+Schur first four [-1.38684716  0.76708721  2.28236722  2.43552895] loss [0.01172208 0.01176721]
+tail 0 1 51.626350936473344 0.07380941367099388
+tail 1 1 188.37134943365834 0.08714779284862813
+tail 0 2 96.03671780567305 0.07380941367099388
+tail 1 2 323.4297740823096 0.08714779284862813
+column 0 h 0.00960110513068592
+sign 1 squared linear norm 0.00043271885845035514
+sign -1 squared linear norm 0.0003905780486858451
+column 1 h 0.012811854968925816
+sign 1 squared linear norm 0.0004335867590267065
+sign -1 squared linear norm 0.00040954015819576656
+All finite momentum comparisons passed.
+pressure constant [13.86263000 +/- 1.44e-9]
+Gram tail, coefficient and summed error [1.400520202e-5 +/- 4.20e-15] [4.110400000e-11 +/- 3e-25] [2.628744715e-5 +/- 1.81e-15]
+coercivity [0.10310926880 +/- 1.11e-12]
+linear bound [0.02116002777 +/- 4.41e-12]
+uniform cylinder bound [0.01149490196 +/- 7.85e-13]
+P 1.000 index 1 two and three [3.149558513e-13 +/- 4.16e-23] [5.453711947e-13 +/- 3.50e-23]
+P 1.000 index 3 two and three [1.091551263e-13 +/- 2.99e-23] [6.799570915e-14 +/- 3.42e-24]
+P 1.000 index 5 two and three [7.016827738e-14 +/- 4.54e-24] [2.959793694e-14 +/- 4.27e-24]
+P 1.000 index 8 two and three [5.016842650e-14 +/- 3.28e-24] [1.625461443e-14 +/- 2.85e-24]
+later 2.0000 [1.4655200e-26 +/- 4.91e-34] [2.5279463e-26 +/- 1.90e-34]
+later 4.0000 [3.2124336e-53 +/- 1.33e-61] [5.5441782e-53 +/- 3.37e-61]
+later 8.0000 [1.5529785e-106 +/- 1.67e-114] [2.6940163e-106 +/- 6.55e-116]
+P [1.550 +/- 3e-8] index 1 two and three [2.346628432e-20 +/- 3.87e-31] [6.238497929e-20 +/- 3.87e-30]
+P [1.550 +/- 3e-8] index 3 two and three [7.954650633e-21 +/- 4.90e-31] [7.294569626e-21 +/- 1.88e-31]
+P [1.550 +/- 3e-8] index 5 two and three [4.926976559e-21 +/- 3.06e-31] [2.880887328e-21 +/- 2.51e-31]
+P [1.550 +/- 3e-8] index 8 two and three [3.299995774e-21 +/- 2.55e-31] [1.359974756e-21 +/- 2.20e-31]
+later [3.1000 +/- 3e-9] [5.3133586e-41 +/- 1.54e-49] [1.4111145e-40 +/- 2.81e-48]
+later [6.2000 +/- 3e-9] [2.7457911e-82 +/- 1.33e-90] [7.3165196e-82 +/- 1.57e-90]
+later [12.400 +/- 3e-8] [7.3606000e-165 +/- 3.92e-173] [1.9796220e-164 +/- 2.11e-172]
+Nonzero-frequency scalar checks passed.
+f(a), f(b), log norm, tail
+  [0.991881308146 +/- 1.79e-13] [1.00815567281 +/- 9.72e-13]
+  [-6.89614862104e-7 +/- 1.63e-19] [6.90394860392e-7 +/- 1.85e-20]
+  [23.7097522234 +/- 3.16e-11] [23.7097522234 +/- 3.16e-11]
+  [7.28953143870e-5 +/- 2.44e-17] [7.28953143870e-5 +/- 2.44e-17]
+max |r(a)|, r(b), log norm, tail, series error, divisor
+  [1.23332476454e-7 +/- 2.04e-19] [1.23332476454e-7 +/- 2.04e-19]
+  [0.926282828674 +/- 2.80e-13] [1.07377580553 +/- 2.94e-12]
+  [85.8015310649 +/- 2.62e-11] [85.8015310649 +/- 2.62e-11]
+  [0.000581037565306 +/- 3.40e-16] [0.000581037565306 +/- 3.40e-16]
+  [3.13141482170e-6 +/- 1.62e-18] [3.13141482170e-6 +/- 1.62e-18]
+  [9583.18196404 +/- 2.89e-9] [9583.18196404 +/- 2.89e-9]
+alpha gamma upper, sqrt product lower [0.01238070846 +/- 1.25e-12] [0.007036510002 +/- 3.75e-14] [0.005372073361 +/- 1.93e-13]
+full norms, difference norms at P=16 [0.1778161536 +/- 4.14e-11] [0.1494811633 +/- 6.82e-12] [1.790774807e-6 +/- 3.72e-16] [1.425603053e-5 +/- 1.70e-15]
+norm loss for heat transfer at 16 [2.22911421e-13 +/- 3.44e-22]
+initial, correction, first shift, all errors, pole-free separation [6.0819065958e-7 +/- 4.78e-18] [8.3472480000e-9 +/- 3e-23] [5.7452000000e-6 +/- 3e-21] [6.7906571703e-6 +/- 3.43e-17] [6.9995161149e-5 +/- 4.51e-16]
+Conditional test on the exact cylinder K4: K4 >= -0.0000630 suffices.
+This script does not evaluate K4.
+Circle and ray majorants 688.0000000 [1218.566809 +/- 3.92e-7]
+Projection and heat kernel [211.0718492 +/- 3.44e-8] [17119.44528 +/- 4.58e-7]
+Uniform per-time bound [8.4480000e+9 +/- 3e-3]
+Physical cutoff 2^288, radius [1.298074215e+33 +/- 3.67e+23] error [1.95692924e-9 +/- 4.58e-18]
+The cutoff is enormous. This does not test the finite matrix inequality.
+12 6 5,3:4 9,5:3 12,6:2 18,6:1 21,5:6-4 25,3:7-6
+13 6 2,1:5 9,4:4 14,5:8-5 16,5:2 21,4:6-3 28,1:1
+14 6 5,2:6 8,3:5 13,4:4 17,4:3 22,3:2 25,2:7-4
+15 4 3,1:7 11,3:6 19,3:4 27,1:3
+16 4 7,2:7 14,3:8-2 16,3:5 23,2:4
+17 4 4,1:8 9,2:4+3 21,2:6 26,1:5
+18 4 5,1:6+4 14,2:8 16,2:5+2 25,1:7
+23 6 5,4:6 11,8:3 14,9:5-2 16,9:1 19,8:7-6 25,4:4-3
+24 6 3,2:7 8,5:8-2 14,7:5-1 16,7:2 22,5:1 27,2:6-4
+25 4 8,4:8-1 11,5:6 19,5:7-3 22,4:2
+26 6 2,1:8 9,4:7 14,5:5 16,5:2+1 21,4:3 28,1:2
+27 6 5,2:6+3 8,3:8 13,4:7 17,4:6 22,3:2+1 25,2:4
+28 4 3,1:7+4 11,3:6+3 19,3:7 27,1:6
+34 4 9,7:5 13,9:8-5 17,9:1 21,7:2-1
+35 6 3,2:8 8,5:7 14,7:4 16,7:3 22,5:6-3 27,2:1
+36 6 5,3:8 9,5:5+1 12,6:6 18,6:3 21,5:2 25,3:5-2
+37 4 4,2:6+4 13,5:8-1 17,5:5 26,2:3
+38 6 5,2:8+2 8,3:7+3 13,4:8 17,4:5+1 22,3:6 25,2:5
+45 6 5,4:8 11,8:5 14,9:3 16,9:7-4 19,8:1 25,4:2-1
+46 4 7,5:5+2 14,8:4 16,8:7-3 23,5:1
+47 6 5,3:8+1 9,5:8 12,6:7 18,6:4 21,5:5-1 25,3:2
+48 6 2,1:7+6 9,4:8+1 14,5:4+3 16,5:7 21,4:5 28,1:4
+56 4 9,8:7 14,11:2 16,11:1 21,8:4-3
+57 4 4,3:8+2 13,8:6 17,8:3 26,3:1
+58 6 5,3:7+6 9,5:7+3 12,6:8 18,6:5 21,5:4 25,3:3
+67 4 9,7:8 13,9:5 17,9:2 21,7:1
+68 6 3,2:8+5 8,5:7+4 14,7:7 16,7:6 22,5:3 27,2:2
+78 6 5,4:8+5 11,8:8 14,9:6 16,9:4 19,8:2 25,4:1
+Degrees {6: 16, 4: 12} distinct masses 32 all solutions 144
+Verified under the charge equations only. No nonvanishing test.
+Virasoro / Wick cross-checks passed
+7 11 weight 19 dim 37 projection zero 0.28
+7 13 weight 21 dim 52 projection zero 0.28
+7 17 weight 25 dim 98 projection zero 0.3
+7 19 weight 27 dim 133 projection zero 0.33
+7 23 weight 31 dim 236 projection zero 0.36
+7 29 weight 37 dim 530 projection zero 0.5
+11 13 weight 25 dim 98 projection zero 0.52
+11 17 weight 29 dim 178 projection zero 0.56
+11 19 weight 31 dim 236 projection zero 0.62
+11 23 weight 35 dim 408 projection zero 0.72
+11 29 weight 41 dim 881 projection zero 0.94
+13 17 weight 31 dim 236 projection zero 1.03
+13 19 weight 33 dim 312 projection zero 1.12
+13 23 weight 37 dim 530 projection zero 1.31
+13 29 weight 43 dim 1126 projection zero 1.73
+17 19 weight 37 dim 530 projection zero 2.56
+17 23 weight 41 dim 881 projection zero 3.81
+17 29 weight 47 dim 1814 projection zero 6.67
+19 23 weight 43 dim 1126 projection zero 9.14
+19 29 weight 49 dim 2286 projection zero 14.52
+23 29 weight 53 dim 3590 projection zero 33.95
+verified 21 pairs
+resid finished 0.9219999999913853
+norm 2.613000645052357e+114 center -4.317784490670502e-05 std 2.843949495831098e-06
+m2 upper, rms7, rms11 166.517 1.519e-05 2.844e-06
+residual and w norm 0.12343926035680608 245.85545921466695
+L, half widths, v projection, polynomial, verified weight 13.94 .00010 .000040 [0.47078112 +/- 3.57e-9] [33.869353 +/- 4.05e-7] [0.01002068 +/- 4.58e-9] [0.0001004139 +/- 3.60e-11]
+L, half widths, v projection, polynomial, verified weight 13.40 .00010 .000040 [0.32701132 +/- 1.69e-9] [33.869353 +/- 4.05e-7] [0.005672809 +/- 1.50e-10] [3.218076e-5 +/- 3.65e-12]
+L, half widths, v projection, polynomial, verified weight 13.05 .00024 .00010 [0.19632049 +/- 4.83e-9] [45.569430 +/- 7.82e-9] [0.001181420 +/- 3.82e-10] [1.395752e-6 +/- 3.15e-13]
+L, half widths, v projection, polynomial, verified weight 13.00 .00030 .00012 [0.16044816 +/- 3.97e-9] [49.775401 +/- 1.32e-7] [0.0002754124 +/- 2.88e-11] [7.585201e-8 +/- 4.11e-15]
+Joint ellipsoid and exclusion of the algebraic AA curve checked.
+A+D, window, min margin [0.02247767343 +/- 4.71e-12]
+A+M to B, min margin [0.0005116915758 +/- 5.57e-15]
+masses 3,4,6 [1.98904379074 +/- 3.46e-12] [2.40486717237 +/- 2.07e-12] [3.21834045852 +/- 3.67e-12]
+A+y -> m, necessary second gap when b1=2 [1.9890438 +/- 9.27e-9] [2.9562952 +/- 1.47e-9] [2.02045045309 +/- 2.67e-12]
+A+y -> m, necessary second gap when b1=2 [1.6180340 +/- 1.13e-8] [2.4048672 +/- 2.77e-8] [1.75930526119 +/- 3.58e-12]
+A+y -> m, necessary second gap when b1=2 [2.4048672 +/- 2.77e-8] [3.2183405 +/- 4.15e-8] [2.57277854734 +/- 1.98e-12]
+index 0 mass squared 28.479055509561608 rms 3.12238765531544e-05
+index 1 mass squared 74.59780283068477 rms 2.3769919071997166e-06
+test 24 18 f [0.656655666 +/- 1.05e-10] square 0.43141993074022544 0.8827638472214533
+residual, preimage 0 [0.000155802505 +/- 2.90e-13] [0.487267857 +/- 1.75e-10]
+residual, preimage 1 [0.000460123274 +/- 2.00e-13] [3.24474583 +/- 5.87e-10]
+A B deviations [0.04259133 +/- 4.76e-9] [0.1851852 +/- 3.55e-9] cost [1.669721 +/- 4.29e-7] operator [3.007717 +/- 1.12e-7]
+linear,quadratic [0.0001262645 +/- 2.94e-11] [0.02372272 +/- 2.88e-10] interval [0.6208633693 +/- 4.81e-11] [0.6805046509 +/- 2.07e-11]
+test 5 35 f [0.248386307 +/- 2.89e-10] square 0.0627056957969314 2.55284858445997
+residual, preimage 0 [0.000176427651 +/- 1.94e-13] [0.552847360 +/- 1.88e-10]
+residual, preimage 1 [0.00991638480 +/- 1.63e-12] [58.6523055 +/- 6.76e-9]
+A B deviations [0.04259133 +/- 4.76e-9] [0.1851852 +/- 3.55e-9] cost [4.368337 +/- 3.53e-7] operator [5.950747 +/- 3.44e-7]
+linear,quadratic [0.002195060 +/- 2.04e-10] [0.04693523 +/- 4.83e-9] interval [0.1947383397 +/- 4.82e-11] [0.2975166013 +/- 2.98e-11]
+Total budget [0.9990042791 +/- 1.86e-11]
+log coefficients [9.722 +/- 6.42e-4] [-0.20 +/- 4.53e-3] [0.05 +/- 5.51e-3] [0.18 +/- 6.26e-3] [-0.21 +/- 3.62e-3] [0.24 +/- 5.25e-3]
+test 24 18 small tail [1.097956e-56 +/- 5.58e-64] bound [0.5902452551 +/- 1.06e-11]
+test 5 35 small tail [0.0001361453 +/- 2.32e-11] bound [0.3223333680 +/- 4.85e-11]
+[21] [22] [23] [24] [25] [26] [27] [28] [29] [30] [31] [32] [33] [34] [35]
+[36] [37] (tmp/pdfs/spectrum.aux) )
+Output written on tmp/pdfs/spectrum.pdf (37 pages).
+Transcript written on tmp/pdfs/spectrum.log.
+[21] [22] [23] [24] [25] [26] [27] [28] [29] [30] [31] [32] [33] [34] [35]
+[36] [37] (tmp/pdfs/spectrum.aux) )
+Output written on tmp/pdfs/spectrum.pdf (37 pages).
+Transcript written on tmp/pdfs/spectrum.log.
+[6] [7] [8] [9] [10] [11] [12] [13] (tmp/pdfs/third_pole.aux) )
+(see the transcript file for additional information)
+Output written on tmp/pdfs/third_pole.pdf (13 pages).
+Transcript written on tmp/pdfs/third_pole.log.
+[6] [7] [8] [9] [10] [11] [12] [13] (tmp/pdfs/third_pole.aux) )
+(see the transcript file for additional information)
+Output written on tmp/pdfs/third_pole.pdf (13 pages).
+Transcript written on tmp/pdfs/third_pole.log.
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2] [3] [4]
+[5] (tmp/pdfs/q8.aux) )
+Output written on tmp/pdfs/q8.pdf (5 pages).
+Transcript written on tmp/pdfs/q8.log.
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2] [3] [4]
+[5] (tmp/pdfs/q8.aux) )
+Output written on tmp/pdfs/q8.pdf (5 pages).
+Transcript written on tmp/pdfs/q8.log.
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2] [3] [4]
+[5] [6] [7] [8] [9] [10] [11] [12] [13] (tmp/pdfs/boost.aux) )
+Output written on tmp/pdfs/boost.pdf (13 pages).
+Transcript written on tmp/pdfs/boost.log.
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2] [3] [4]
+[5] [6] [7] [8] [9] [10] [11] [12] [13] (tmp/pdfs/boost.aux) )
+Output written on tmp/pdfs/boost.pdf (13 pages).
+Transcript written on tmp/pdfs/boost.log.
+[2] [3] [4] [5] (tmp/pdfs/ward_pairs.aux) )
+(see the transcript file for additional information)
+Output written on tmp/pdfs/ward_pairs.pdf (5 pages).
+Transcript written on tmp/pdfs/ward_pairs.log.
+[2] [3] [4] [5] (tmp/pdfs/ward_pairs.aux) )
+(see the transcript file for additional information)
+Output written on tmp/pdfs/ward_pairs.pdf (5 pages).
+Transcript written on tmp/pdfs/ward_pairs.log.
+
+[1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] (tmp/pdfs/channel.aux) )
+Output written on tmp/pdfs/channel.pdf (11 pages).
+Transcript written on tmp/pdfs/channel.log.
+
+[1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] (tmp/pdfs/channel.aux) )
+Output written on tmp/pdfs/channel.pdf (11 pages).
+Transcript written on tmp/pdfs/channel.log.
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2] [3] [4]
+[5] [6] [7] [8] [9] (tmp/pdfs/commute.aux) )
+Output written on tmp/pdfs/commute.pdf (9 pages).
+Transcript written on tmp/pdfs/commute.log.
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2] [3] [4]
+[5] [6] [7] [8] [9] (tmp/pdfs/commute.aux) )
+Output written on tmp/pdfs/commute.pdf (9 pages).
+Transcript written on tmp/pdfs/commute.log.
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2] [3] [4]
+[5] [6] [7] [8] [9] (tmp/pdfs/annulus.aux) )
+Output written on tmp/pdfs/annulus.pdf (9 pages).
+Transcript written on tmp/pdfs/annulus.log.
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2] [3] [4]
+[5] [6] [7] [8] [9] (tmp/pdfs/annulus.aux) )
+Output written on tmp/pdfs/annulus.pdf (9 pages).
+Transcript written on tmp/pdfs/annulus.log.
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2] [3] [4]
+[5] [6] [7] [8] [9] [10] [11] [12] [13] (tmp/pdfs/four.aux) )
+Output written on tmp/pdfs/four.pdf (13 pages).
+Transcript written on tmp/pdfs/four.log.
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2] [3] [4]
+[5] [6] [7] [8] [9] [10] [11] [12] [13] (tmp/pdfs/four.aux) )
+Output written on tmp/pdfs/four.pdf (13 pages).
+Transcript written on tmp/pdfs/four.log.
+
+[1] [2] [3] [4] [5] [6] [7] [8] (tmp/pdfs/aaa.aux) )
+Output written on tmp/pdfs/aaa.pdf (8 pages).
+Transcript written on tmp/pdfs/aaa.log.
+
+[1] [2] [3] [4] [5] [6] [7] [8] (tmp/pdfs/aaa.aux) )
+Output written on tmp/pdfs/aaa.pdf (8 pages).
+Transcript written on tmp/pdfs/aaa.log.
+
+[1] [2] [3] [4] [5] [6] [7] [8] [9] [10] (tmp/pdfs/fourth.aux) )
+Output written on tmp/pdfs/fourth.pdf (10 pages).
+Transcript written on tmp/pdfs/fourth.log.
+
+[1] [2] [3] [4] [5] [6] [7] [8] [9] [10] (tmp/pdfs/fourth.aux) )
+Output written on tmp/pdfs/fourth.pdf (10 pages).
+Transcript written on tmp/pdfs/fourth.log.
+[7] [8] [9] [10] [11] [12] [13] [14] [15] [16] (tmp/pdfs/energy.aux) )
+(see the transcript file for additional information)
+Output written on tmp/pdfs/energy.pdf (16 pages).
+Transcript written on tmp/pdfs/energy.log.
+[7] [8] [9] [10] [11] [12] [13] [14] [15] [16] (tmp/pdfs/energy.aux) )
+(see the transcript file for additional information)
+Output written on tmp/pdfs/energy.pdf (16 pages).
+Transcript written on tmp/pdfs/energy.log.
+
+[1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] (tmp/pdfs/visible4.aux) )
+Output written on tmp/pdfs/visible4.pdf (12 pages).
+Transcript written on tmp/pdfs/visible4.log.
+
+[1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] (tmp/pdfs/visible4.aux) )
+Output written on tmp/pdfs/visible4.pdf (12 pages).
+Transcript written on tmp/pdfs/visible4.log.

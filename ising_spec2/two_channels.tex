@@ -1,0 +1,371 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第二双粒子阈值两侧的谱}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第二双粒子阈值两侧的谱}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用前稿的热迹与平面比较，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第二双粒子阈值两侧的谱}\par
+\vspace{4pt}{\large 两个通道的计数，阈值下方的嵌入本征值和荷的加法}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结果}
+采用 \texttt{channel.tex}（单通道稿）第 1 节的输入及该稿已经得到的结论。
+再用 \texttt{ising\_spec1} 的 \texttt{subthreshold.tex}、\texttt{twist.tex}
+两份计数估计和前两条质量壳的荷公式。令
+\[
+ A=m_1,\quad B=2A\cos(\pi/5),\quad T=A+B,\quad U=A+9.11.
+\]
+上式中 $9.11$ 对应前稿 $w=2\pi,\ h=9/w$ 的固定单位。
+有 $2.706A<U<3A$。
+\begin{thm}\label{main}
+在这些输入下，对任意 $b<U$，完整物理空间在 $0<m\le b$ 上的质量原子
+按内部重数计只有有限个。去掉这些原子后，谱按质量绝对连续，
+在 $(0,2A),(2A,T),(T,U)$ 上的重数依次为 $0,1,3$（几乎处处）。
+\end{thm}
+后一个重数由 $AA$ 的一支和 $AB$ 的两支给出。两条不同质量有两种
+相对动量方向，不能将它们再作偶化。
+第 7 节还会证明，在小总动量带上的整个非原子谱中，
+七个荷可在同一表示中按两条入腿相加。
+\par 核心困难在 $T$ 的下方。此时 $AA$ 已经开放，
+$AB$ 仍然关闭，故单通道稿第 6 节在最低阈值下方使用的变分原理不再直接适用。
+本文改用归一化后两个本征向量的正交性，见第 5 节。
+\par\noindent\textbf{\color{rust}范围。} 该结论未达到第五个指定质量 $2.95629\ldots A$。
+它控制的是形成三角形时单腿的谱隙，以及需要消去的连续曲线。
+
+\newpage
+\section{热迹中哪些曲线必须扣除}
+\subsection{完整曲线的上限}
+主稿 \texttt{spectrum.tex} 第 6 节在 $2A$ 以下给出完整大圆柱的整数重数曲线列。
+单通道稿第 2 节已知其中 $8.646$ 以下只有两条，分别为 $A,B$。
+把上界推进到 $9.11$。对整条曲线应用带总动量的非负检验，做法如下。
+
+固定能量截断 $E<9.8$，故在两粒子阈值以下。
+前稿各检验在充分大二倍圆周上的非真空迹除以 $P=L/(2\pi)$ 有统一上界，
+极限中的单条代价为
+\[
+ \int_{\sqrt{c^2+p^2}<9.8}
+ f(\sqrt{c^2+p^2},p)\,B_\infty(\sqrt{c^2+p^2})\dd p .
+\]
+作为下界只需从内部用光滑函数逼近，再对有限条曲线求和。
+事实上 $B_{P/2}\ge B_\infty$，后者在此紧段上连续，
+因二项偏差的余项一致可和。主稿的逐动量公式对紧带上的固定光滑二变量检验
+误差一致，格距为 $1/P$。因此这些代价对没有磁化重叠的圆柱曲线也适用。
+前稿第一壳若先按全轴求和再扣尾，其截断代价中已将 $E>9.8$ 部分的
+$B_\infty$ 下界取为零。其它曲线使用相同的截断，故可沿用原下和。
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+检验来源&总上界& $A$ 下界& $B$ 下界&额外一条的下界\\\midrule
+\texttt{subthreshold.tex} &10.279&9.41278&.50617&.36377\\
+\texttt{twist.tex} 中 $C$ &1722.837&1718.221&3.839&.796\\\bottomrule
+\end{tabular}
+\end{center}
+第一行检验额外曲线在 $[8.646,8.780]$，第二行检验 $[8.780,9.110]$。
+两行的三个下界之和都超过各自总上界。
+这里 $5.32729<A<5.33658$，故 $8.583<B<8.638$。
+由此在 $9.11$ 以下确实只需 $A,B$，均为单重。
+
+\newpage
+\subsection{两个二次主项}
+令 $e_i(q)=\sqrt{i^2+q^2}$，$i=A,B$。对 $f\in C^\infty_c((0,U))$ 记
+\[
+ I_{ij}(f)=\int f(e_i(q)+e_j(q'))\,\frac{\dd q\,\dd q'}{(2\pi)^2}.
+\]
+沿用主稿第 7 节的多项式比较。双和中每个单端能量严格小于 $9.11$，
+因为另一端的最低正能量趋于 $A$，在支撑上有固定余量。
+而 $2B>U$，故只有 $AA,AB,BA$。沿二倍圆周
+\[
+ \Tr f(H_{2L})=2\Tr f(H_L)+L^2(I_{AA}(f)+2I_{AB}(f))+O_f(L^{-2}).
+\]
+扣除二次项并迭代即得
+\begin{equation}\label{trace}
+        \Tr f(H_L)=L^2\big(\tfrac12 I_{AA}(f)+I_{AB}(f)\big)+O_f(L).
+\end{equation}
+\section{分离插入和相对动量}
+取主稿第 8 节的格距 $\ell$，可令 $\pi/\ell>50$。把单端截断 $\chi$ 改为
+在 $[-16,16]$ 等于一，在 $[-17,17]$ 外等于零。
+对 $i=A,B$ 分别从同一个磁化盘构造单端滤波 $Y^i_d$，
+使极限 $Y^i$ 的动量测度均为 $\ell\chi^2\dd q/(2\pi)$。
+两壳均与其它磁化谱隔开且磁化权重为正，故相应的 $g_i$ 可以选光滑，
+取支撑在 $E<22$ 并使两者的支撑不交。沿用同阶的有限平移逼近。
+\par 现在用两类相对格距至少 $d_0$ 的列。第一类是原来的无序对 $AA$。
+第二类是有序对 $AB$，$A$ 放在第 $j$ 个位置，$B$ 放在第 $j+n$ 个位置，
+$n$ 可正可负。圆周上每个有序对只取一次。两类都减去真空。
+参照空间是对称平方与普通张量积的正交直和。第二类的参照列为
+\[
+            e^{\ii\ell(jq+(j+n)q')}\chi(q)\chi(q') .
+\]
+这里 $q$ 对应 $A$，$q'$ 对应 $B$。
+
+\newpage
+\subsection{计数及光滑余项}
+主稿式 (9.1) 的四点聚类估计对任两列仍成立。具体地，若四点分为两个跨侧近对，
+恢复总能量测试后再去单端滤波误差，每条边给相应极限的二点配对。
+不同质量的边配对为零。于是两类之间参照核为零，第二类内部只剩同种质量
+相连的配对，其它分组和减真空项照旧。每行和及总迹范数的计数至多多一个固定因子。
+补齐短相对格距后，第二类的参照迹恰好多出 $L^2 I_{AB}(f)+O_f(L)$。
+这与式 \eqref{trace} 一致。故单通道稿第 3 节的计数不等式对直和合成算子 $S$ 成立，
+并给 $S_p^*$ 在低能子空间上除有限维例外外有统一下界。
+
+固定 $T<b<d<d_1<d_2<d_3<U$，取总动量 $p$ 充分小，
+使 $\sqrt{b^2+p^2}<d$。在一个同时满足上述计数和单通道稿第 4 节
+光滑核式的满测度集合中固定 $p$。用
+\[
+ q=p/2-k,\quad q'=p/2+k,\qquad h_{ij}(k)=e_i(q)+e_j(q')
+\]
+作相对坐标。高能处光滑周期延伸，保持 $|q|,|q'|\le16$ 的原色散。
+对 $AA$ 用偶子空间，对 $AB$ 用整个圆的 $L^2$，后者的基为 $e^{\ii n\ell k}$，
+已去公共相位。各取 $h_{ij}\le d_*$ 的闭区间，其中 $d_2<d_*<d_3$。
+在两段中乘子 $\chi(q)\chi(q')$ 为一。
+误差核对两变量光滑，包括两个不同区间之间的核，因为相应 Fourier 矩阵元
+在 $|n|+|n'|$ 上快速下降。有限行列按单通道稿补零。
+\par 单通道稿第 4、5 节的 Gram 分解、有限核空间和补空间的证明只用到
+光滑核及刚才的下界，故逐项在这一直和上成立。所得压缩后能量算子为
+\begin{equation}\label{block}
+     L=L_0+V,\qquad L_0=h_{AA}\oplus h_{AB}\oplus B_+,
+            \qquad B_+\ge(d+d_1)/2 .
+\end{equation}
+在 $d$ 以下保留全部物理谱。$V$ 在前两段间为光滑核，与末块间为
+Hilbert 空间值光滑核，末块内部为有限秩。
+
+\newpage
+\section{阈值附近的坐标和简单情形}
+在两条低能区间上 $h_{ij}''>0$，唯一的极小值在两速度相等处取得，值为
+$\sqrt{(i+j)^2+p^2}$。记两个极小值为 $\tau_1<\tau_2$。取
+\[
+ x=\operatorname{sgn}(k-k_*)\sqrt{h_{ij}(k)-\tau_j'}
+\]
+其中 $k_*$ 为极小点，$\tau_j'$ 为该段极小值。
+这是到某 $[-R_j,R_j]$ 的光滑微分同胚，对第一段保持奇偶性。
+吸收正密度的平方根后两个空间为偶 $L^2$ 与全 $L^2$，均用 $\dd x$，
+乘子写为 $\tau_j+x^2$，$j=1,2$。式 \eqref{block} 中扰动的性质不变。
+以下 $w=(u_1,u_2,v)$，$v$ 在高能空间 $\mathcal B$。
+\subsection{离开第二阈值的下侧}
+对 $\lambda\in[\tau_1,d]$，若 $\lambda\ge\tau_j$，令 $t=\sqrt{\lambda-\tau_j}$。
+本征方程给 $(x^2-t^2)u_j=-(Vw)_j$。右端在 $\pm t$ 都为零，
+$t=0$ 时一阶导数也为零，否则不可平方积。因二阶差商受二阶导数控制，
+\[
+                  \|u_j\|_\infty\le\tfrac12\|(Vw)_j''\|_\infty .
+\]
+这一估计不要求第二段的函数有偶性。它对复值函数也成立，
+可用二阶差商在单纯形上的积分公式。若 $\lambda\le\tau_j-\epsilon$，
+可用分母下界 $\epsilon$。高能块总可用定量下界。
+故除 $\lambda$ 从下侧趋于某一阈值的情形外，
+无穷个标准正交本征向量将因 $V$ 的紧性而在范数下趋零，矛盾。
+对最低阈值下方，第二段连同高能块可合为有严格下界的部分。
+单通道稿第 6 节减去核的零点值所得紧型证明仍适用，因第二段上的扰动为紧算子，
+不必有限秩。也可用下一节的同一论证。
+
+\newpage
+\section{从下方趋近第二阈值}
+假设有一列本征值 $\lambda_n=\tau_2-\epsilon_n^2$，
+$\epsilon_n>0$ 递减到零，可取互异。令
+\[
+ \mathcal X=C^2_{\rm even}([-R_1,R_1])\oplus C^2([-R_2,R_2])\oplus\mathcal B.
+\]
+按 $\mathcal X^*$ 范数把每个本征向量 $w_n$ 归一，仍两两正交。
+由光滑性，$V$ 将 $\mathcal X^*$ 单位球映到前两段各固定 $C^j$ 内的相对紧集，
+在末块中也相对紧。对含高能空间的项，可将其向量值核连同有限阶导数
+在紧区间上一致投影到有限维，再用紧嵌入。
+于是取子列使 $g_n=-Vw_n$ 在前两段 $C^4$ 及高能空间收敛。
+\par 高能分量 $v_n$ 收敛。第一段的两个根趋于两个不同的内点，
+以二阶差商除掉两根得 $u_{1,n}$ 在 $C^2$ 收敛。对第二段写
+\[
+ g_{2,n}(x)=a_n+b_n x+x^2 d_n(x),\qquad d_n\to d_0\quad\text{于 }C^2 .
+\]
+取常数测试配对，因 $\|w_n\|_{\mathcal X^*}=1$ 且奇项消失，
+得 $a_n=O(\epsilon_n)$。取子列使 $a_n/\epsilon_n\to a,\ b_n\to b'$。
+于是
+\begin{equation}\label{sing}
+ u_{2,n}(x)=
+ \frac{\epsilon_n A_n+B_nx}{x^2+\epsilon_n^2}
+       +\frac{x^2d_n(x)}{x^2+\epsilon_n^2},\qquad
+         (A_n,B_n)\longrightarrow(a,b').
+\end{equation}
+最后一项一致有界，并在 $L^2$ 中趋于 $d_0$。前两个分量的
+$L^2$ 范数则未必有界，不能直接作紧性推断。
+\par 以下用正交性检验两个系数。注意 $\mathcal X^*$ 归一改变的只是每个向量的长度。
+使用任意两项 $n\ne m$，不需要相邻本征值具有一致比率。
+
+\newpage
+\subsection{两个系数同时消失}
+记 $s=\epsilon_n,\ t=\epsilon_m$。有
+\begin{equation}\label{int}
+  \int_\R\frac{st\,\dd x}{(x^2+s^2)(x^2+t^2)}
+  =\int_\R\frac{x^2\dd x}{(x^2+s^2)(x^2+t^2)}
+  =\frac{\pi}{s+t}.
+\end{equation}
+这是部分分式积分。换成第二段闭区间的积分均只差 $O(1)$，混合奇项为零。
+还要控制式 \eqref{sing} 中一边取最后一项、另一边取奇项的配对。
+若直接按绝对值积分，会出现不受另一参数控制的对数。
+先从 $d_n(x)$ 减去 $d_n(0)$，常数部分因对称区间积分为零。
+余项有一致 $O(|x|)$ 界，故配对一致有界。其余误差
+由 $s/(x^2+s^2)$ 的一致 $L^1$ 范数及有界项控制。
+于是
+\[
+ 0=(s+t)\la w_n,w_m\ra
+   =\pi(\overline A_n A_m+\overline B_n B_m)+O(s+t).
+\]
+取 $n,m\to\infty$ 且 $n\ne m$，得到 $a=b'=0$。
+\subsection{极限仍不能是阈值本征态}
+式 \eqref{sing} 的第一项在 $(C^2)^*$ 中趋零。
+偶分量用 $L^1$ 范数，奇分量用测试减去在零处的值。
+故 $w_n$ 在 $\mathcal X^*$ 范数下趋于
+\[
+            w=(\lim u_{1,n},d_0,\lim v_n)\in\mathcal X,\qquad
+            \|w\|_{\mathcal X^*}=1.
+\]
+由乘子的连续性及 $V$ 的映射性质，$(L-\tau_2)w=0$ 先在反对偶中成立，
+因 $w$ 本身属于 Hilbert 空间，亦为实际本征方程。
+但 $\la w_n,w\ra=0$，在反对偶配对中取极限得到 $\|w\|^2=0$，
+矛盾。这排除了从下方积聚在第二阈值的最后一种情形。
+配合第 4 节，$d$ 以下点谱子空间有限维。
+
+\newpage
+\section{连续谱及两种相对方向}
+在 $(\tau_1,d)$ 的任一紧区间上避开两阈值和有限个本征值。
+单通道稿第 7 节关于自由预解式 $R_0^\pm$ 的边界估计仍逐段成立，
+取第 5 节的 $\mathcal X$。相应跳跃除以 $2\pi\ii$ 为
+\begin{equation}\label{jump}
+   \frac{|u_1(t_1)|^2}{t_1}
+      +\mathbf1_{\lambda>\tau_2}
+      \frac{|u_2(t_2)|^2+|u_2(-t_2)|^2}{2t_2},
+       \quad t_j=\sqrt{\lambda-\tau_j}\quad(\lambda>\tau_j).
+\end{equation}
+第二段未开放时整段为解析项。式 \eqref{jump} 由
+$y=\tau_j+x^2$ 逐半区间换元得到。三个取值泛函在都出现时线性独立。
+
+为验证 $D^\pm=1+VR_0^\pm$ 的可逆性，若 $D^\pm u=0$，
+则 $\la u,R_0^\pm u\ra$ 由对称性为实，故式 \eqref{jump} 的所有平方都为零。
+于是 $R_0^\pm u$ 由普通除法给出，位于 Hilbert 空间。
+它满足实际本征方程，所以为零，从而 $u=0$。
+由 $V:\mathcal X^*\to\mathcal X$ 紧，逆存在且随 $\lambda$ 连续。
+扰动后的预解式跳跃为原跳跃在 $(D^+)^{-1}$ 下的合同变换，秩保持。
+在 $\mathcal X$ 中取可数稠密测试族，用 Poisson 核反演，其矩阵谱测度密度
+几乎处处的秩即上述秩。这给出绝对连续性与所述重数，去掉的有限个点不支撑非原子测度。
+由单通道稿第 3 节的快度输运回到质量变量，得到定理 \ref{main}。
+\subsection{分离列的时间极限}
+在两段中分别取避开临界点和端点的光滑波包，及等于一的紧支能量平台 $a$。
+按单通道稿第 8 节，
+\[
+       W^\pm u=\lim_{t\to\pm\infty} e^{\ii t H_p}a(H_p)S_p e^{-\ii t h}u
+\]
+存在。此处 $h$ 是两段乘子，$S_p$ 取原合成算子在这两段上的限制。
+
+\newpage
+极限的证明在两段上均只需一次光滑核恒等式和非定常相位分部积分。
+不同段的内积趋零，因其 Gram 核全为光滑余项。
+因而两种符号各自给出一个交织等距映射。
+式 \eqref{jump} 及实际重数表明它们都满射到相应的绝对连续子空间，
+因为纤维上源和目标维数相等。以下只取一种符号。
+\section{七个荷在同一表示中相加}
+以 $q_{s,i}$ 表示静止荷。在 $ij=AA,AB$ 两段上定义
+\[
+ b_s^{ij}(p,k)=q_{s,i}\left(\frac{e_i(q)-q}{i}\right)^s+
+               q_{s,j}\left(\frac{e_j(q')-q'}{j}\right)^s ,
+ \qquad s\in\{7,11,13,17,19,23,29\}.
+\]
+此式在 $AA$ 段为偶。记 $b_s$ 为相应直和乘子。
+\begin{prop}\label{charge}
+在 $|\PP|<p_0$ 及 $\M\le b<U$ 的非原子谱上，$p_0$ 充分小时，
+七个闭荷均在整个子空间有定义且有界，并满足 $Q_s W^\pm=W^\pm b_s$。
+\end{prop}
+\begin{proof}
+在 $AB$ 段不能把 $b_s$ 换成仅依赖总能量和动量的标量。
+为此把荷直接和参照空间的乘子比较。先在 $p$ 的紧带内把 $b_s$ 光滑延伸到
+整个相对动量圆，使之在两单端截断之积的支撑上保持原值。
+可先分别延伸两个单端，再限制到小总动量带。
+令 $\Pi$ 为这个带中含 $a$ 支撑的紧能量投影，$\Pi=\Pi(H,\PP)$。
+写 $S$ 为直积分中未限制到低能段的合成算子。需要下式的列平方和估计：
+\begin{equation}\label{error}
+         \Pi(Q_s S-S b_s)=\int^\oplus D_s(p)\dd\mu(p),\qquad
+       \int\|D_s(p)\|_{\rm HS}^2\dd\mu(p)<\infty .
+\end{equation}
+此式先对有限列定义。下页给出其证明。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{命题 \ref{charge} 的证明续。}
+另取合成列 $S^{[s]}$，把每个分离对换成单次荷作用，亦即两处局部替换之和。
+在 $\{S,S^{[s]}\}$ 的四种 Gram 配对中重复第 3 节的聚类论证。
+每一侧至多一处替换，正是主稿第 8 节的误差类型，任意固定 $s$ 的局部逼近见
+圆环稿第 4 节。具体地，未滤波单盘的替换有有限真空向量范数，单端滤波
+和荷在平移投影上对易，故 $Q_sY_d^i$ 收敛到 $Q_sY^i$ 时仍有任意幂精度。
+在分离对平方范数里出现的两次替换在反射面两侧，正时间余量固定。
+取高阶径向逼近吸收系数增长后，两组间指数聚类仍给任意幂精度。
+大直径中有一端孤立时该端中心化。若按各自原对分组，
+一侧的替换和真空配对为零，因为 $Q_s\Omega=0$。
+两条跨侧短边的情形正给参照乘子 $b_s$，因 $A,B$ 都具有指定的静止荷。
+\par 于是和第 3 节一样，两个合成算子均有界，且 $p$ 纤维上的
+\[
+       (S^{[s]}-S b_s)^*(S^{[s]}-S b_s)
+\]
+有光滑核，任意固定阶的核上界在小总动量带一致。四项依次为
+$c^2 b_s^2,-c^2 b_s^2,-c^2 b_s^2,c^2 b_s^2$，其中 $c=\chi(q)\chi(q')$。
+有限个未用的相对位置补零，所添有限行列快速下降。
+由对角元求和得式 \eqref{error}。闭图性允许先作有限列的共同格平移组合，
+再取有界总动量乘子及列的极限。
+\par 对第 6 节的时间极限，取相对波包 $e^{-\ii t h}u$，
+在各纤维上弱趋零，故紧误差作用后强趋零。按式 \eqref{error} 及有界纤维范数作支配收敛，
+再用 $Q_s$ 的闭性即得交织关系。平台和波包由可数族取稠密闭包，
+在所取能量紧窗 $b_s$ 一致有界，故结论延伸至全部非原子子空间。\hfill$\square$
+
+\newpage
+\section{两支 AB 的实多项式及其用途}
+写 $u=B/A,\ t=\M^2/A^2,\ Z_s=A^s Q_s/(q_{s,A}(H-\PP)^s)$，
+$\beta_s=q_{s,B}/q_{s,A}=2\cos(s\pi/5)$。
+在 $AB$ 通道取 $A$ 的光锥动量份额 $y$，有
+\[
+      t=\frac1y+\frac{u^2}{1-y},\qquad
+      t y^2-(t+1-u^2)y+1=0,\qquad
+      Z_s=y^s+\beta_s u^{-s}(1-y)^s.
+\]
+以 $y_1,y_2$ 表示两个根。对任意实向量 $c=(c_s)$，设
+\[
+  R_c(t,Z)=\prod_{j=1}^2
+  \left(\sum_s c_s\left[Z_s-y_j^s-\beta_s u^{-s}(1-y_j)^s\right]\right).
+\]
+因交换两根不改变该式，乘以充分高次 $t$ 就是实多项式。
+第一通道的对应关系为 $Z_s=P_s(1/t)$，见圆环稿。
+因而对 $b<U$，乘以
+\[
+                 \prod_{m\le b,\ {\rm atom}}(\M^2-m^2)
+\]
+及任一 $Z_s-P_s(1/t)$、任一 $R_c$，便同时消去该窗中全部正谱。
+这里对固定级手征词使用，正质量及有界动量带上按命题 \ref{charge} 和交换稿的
+共同特征空间分解成立。去分母并用同自旋输运即可用于局部插入，真空另乘 $\M^2$。
+\par 对第五个质量的意义可在 $A=1$ 单位看清。通道 $14\to5$的
+$E_1=\cos(8\pi/30)$，$E_4=r_4\cos(3\pi/30)$，$\kappa=\sin(8\pi/30)$。
+圆环估计在第一端间隙取 $2$ 时要求
+\[
+              b_4>E_4+\kappa^2/(2-E_1)=2.7021296\ldots <2.706 .
+\]
+然而 $D$ 本身满足 $AB$ 两根之一的荷关系，因为它来自 $AB$ 的极点。
+因此 $R_c$ 也消去该方向。本稿可用于估计带有 $R_c$ 的余项，
+尚不能把已消去的 $D$ 直接当作第二入腿。需要继续处理这一步和留数的非消失。
+\end{document}
+

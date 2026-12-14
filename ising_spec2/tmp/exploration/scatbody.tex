@@ -1,0 +1,305 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用前向因果延拓，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}前向散射的双壳边界}\par
+\vspace{4pt}{\large 以两个波包的初始间距积分恢复静止对角}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{要识别的函数}
+使用 \texttt{aa\_causal.tex}（因果稿）及其全部输入，$A=1$。
+第一质量壳用 $2\pi\delta$ 归一，$f=\la A,0|X(0)|\Omega\ra>0$。
+取该稿的 $N,\mathcal T,L$，置
+\begin{equation}\label{def}
+       S(\zeta)=1+\frac{\ii\,\mathcal T(\cosh\zeta)}{4 f^2\sinh\zeta}.
+\end{equation}
+令 $I_{\rm in},I_{\rm out}$ 为两个第一壳的入射、出射等距嵌入，
+参数取 $\alpha>\theta$，不重复计数。
+\begin{thm}\label{main}
+在上述输入下，$S$ 在 $0<\im\zeta<\pi$ 亚纯且
+$S(\ii\pi-\zeta)=S(\zeta)$。
+在下边界的正实半轴有乘子等式
+\[
+       I_{\rm out}^*I_{\rm in}=S(\alpha-\theta+\ii0) .
+\]
+右端几乎处处模不超过一，在
+$2\cosh((\alpha-\theta)/2)<1+r_2$ 时几乎处处模为一。
+以有限条带 Blaschke 积消去带内可能极点，乘积的模在带内不超过一。
+\end{thm}
+这里的等式先在避开有限多个点的开集作分布识别，
+第 7 节再处理有限例外点。不用散射完备性假设。
+条带内的可能极点来自质量低于 $2$ 的实际原子及其交叉位置。
+极点的精确列表及散射融合公式仍须另证。
+\par 证明的主要问题是两条外快度取相等以后才作双壳极限。
+我们把这一对角化为波包的相对平移积分。其一阶增长给出散射乘子，
+速度区间端点的误差由与波包宽度无关的能量截断算子范数控制。
+
+\newpage
+\section{在紧能量段上的产生算子}
+设 $e(p)=\sqrt{1+p^2}$，$v(p)=p/e(p)$，
+$\alpha(p)=\operatorname{arsinh}p$，
+$\dd\mu(\alpha)=\dd\alpha/(2\pi)$。
+取固定紧快度段，选时空 Schwartz 核 $h$，
+Fourier 乘子 $\widehat h$ 紧支于能量至少 $\kappa>0$，
+在所需第一壳段附近为一，避开真空其余谱。
+按相邻目录黄金比稿第 3 节取
+\[
+ \begin{split}
+   C_r(g)&=\frac1f\int G_r(x) X_h(r,x)\dd x,\\
+   G_r(x)&=\int g(\alpha(p))e^{-\ii r e(p)+\ii px}\frac{\dd p}{2\pi}.
+ \end{split}
+\]
+取 $X_h(y)=\int h(z)X(y+z)\dd^2z$，
+$\widehat h(k)=\int h(z)e^{\ii k\cdot z}\dd^2z$。
+则 $C_r(g)\Omega=|A,g\ra$，任意 $r$ 都成立。
+\begin{lem}\label{bounded}
+对 $\Pi_b=\mathbf1_{H\le b}$，有
+$\|C_r(g)\Pi_b\|\le K_b\|g\|_{L^2(\dd\mu)}$。
+常数在所取紧段上不依赖波包宽度、位置和 $r$。
+\end{lem}
+\begin{proof}
+外腿稿第 2 节的能量型界给出
+\[
+     \|(1+H)^n X(a)\Pi_b\|\le K_{b,n} \mathfrak p_{b,n}(a)
+\]
+对任意时空 Schwartz 测试 $a$ 成立，$\mathfrak p$ 是有限阶半范数。
+确实按输出能量的单位块分割，先付出能量的平方根，
+再把任意次 $\operatorname{ad}H$ 移到时间测试，以远端能量差的幂相除。
+相除可在输出块起点 $m>2b+2$ 用逆算子级数
+$\sum_{j\ge0}H_{\rm out}^{-1-j}(\cdot)H_{\rm in}^j$，
+范数至多 $(m-b)^{-1}$。这也适用于伴随场。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+
+\newpage
+\noindent\textbf{引理 \ref{bounded} 的证明续。}
+在 $\Pi_b$ 两侧，
+$[X_h(r,x)^*,X_h(r,y)]$ 的范数为 $O_N((1+|x-y|)^{-N})$。
+将两核的实际时空平移分别截到半径 $|x-y|/5$，
+局域性使两截断项的交换子为零。
+余项用上页 $n=0$ 的估计，中间态的内积只要求两个向量的范数。
+实际截断用平滑函数，在距离小于一时直接用未截断界。
+局域性可先用于重建的多项式域再作能量逼近；
+具体地，在两外向量上先用固定欧氏正时间阻尼，
+由稠密性和能量型界延至所有阻尼向量，
+然后在 $\Pi_b$ 上除去阻尼。
+\par 由卷积不等式和 Plancherel，
+$\|\Pi_b[C_r(g)^*,C_r(g)]\Pi_b\|\le K'_b\|g\|_2^2$。
+能量转移给 $C_r(g)^*\Pi_b=\Pi_{b-\kappa}C_r(g)^*\Pi_b$。
+于是
+\[
+   \|C_r(g)\Pi_b\|^2\le K'_b\|g\|_2^2+\|C_r(g)\Pi_{b-\kappa}\|^2.
+\]
+从负能量投影为零出发有限次迭代即得引理。\hfill$\square$
+
+\section{改变初始间距}
+取 $g,l$ 为紧支光滑波包，第一包的速度严格大于第二包。
+令 $l_a(\theta)=e^{-\ii a\sinh\theta}l(\theta)$，
+\[
+   \Psi_r(a)=C_r(g)|A,l_a\ra,\qquad
+   0<d_-\le \tanh\alpha-\tanh\theta\le d_+
+\]
+在支撑矩形上成立。可取实际最小、最大值。
+固定 $a$ 时，$r\to-\infty,+\infty$ 的极限分别是
+$I_{\rm in}(g\otimes l_a)$ 和 $I_{\rm out}(g\otimes l_a)$。
+这些等距由黄金比稿第 3 节或边界稿第 6 节构造。
+因为只选 $\alpha>\theta$，在任意两个矩形间，
+两对速度按反向配对不可能同时成立，故内积是普通张量内积。
+在同一区域总能量动量坐标一一确定有序快度对，故平移等变性给
+\[
+                      I_{\rm out}^* I_{\rm in}=S_0(\alpha,\theta)
+\]
+为可测乘子，模几乎处处至多一。
+
+\newpage
+\subsection{一致的导数估计}
+对任意 $\eta>0$，若
+\[
+       \min_{d\in[d_-,d_+]}|rd-a|\ge\eta(|r|+|a|),
+\]
+则 $\|\partial_r\Psi_r(a)\|=O_{\eta,N}((1+|r|+|a|)^{-N})$。
+此处常数允许依赖 $g,l$ 的光滑半范数。
+将第二向量写成 $C_r(l_a)\Omega$，
+导数只留下 $[\partial_r C_r(g),C_r(l_a)]\Omega$。
+两个空间波的速度锥截面分别为 $r\tanh(\supp g)$ 与
+$a+r\tanh(\supp l)$。在其宽 $\eta(|r|+|a|)/5$ 的邻域之外，
+用空间波积分分部得任意阶衰减，包括有限次导数及空间矩。
+再将时空平滑核截在半径 $\eta(|r|+|a|)/10$ 内，
+剩下的两支撑类空分离，交换子为零。
+截断误差按黄金比稿的四点温和性估计，所得界一致。
+\par 固定 $T>0$，写
+\[
+ J_T(a)=\la\Psi_{T/2}(a),\Psi_{-T/2}(a)\ra-\|g\|_2^2\|l\|_2^2 .
+\]
+对 $0<\epsilon<d_-/2$，上面估计的三个用法为
+\begin{enumerate}
+ \item 当 $|a|\le(d_-/2-\epsilon)T$ 时，
+ 在 $r\ge T/2$ 和 $r\le-T/2$ 分别积分到相应无穷，
+ 得到
+ \[
+ J_T(a)=\int |g(\alpha)l(\theta)|^2(S_0(\alpha,\theta)-1)
+                   \dd\mu(\alpha)\dd\mu(\theta)+O_N((1+T)^{-N}).
+ \]
+ 这里用乘子性消去 $l_a$ 中的相位。
+ \item 当 $a\ge(d_+/2+\epsilon)T$ 时，
+ 对两个端点都沿 $r\le T/2$ 积分至负无穷，两极限相同。
+ $a\le-(d_+/2+\epsilon)T$ 时反向积分，
+ 故两处 $J_T(a)=O_N((1+T+|a|)^{-N})$。
+ \item 其余位置用引理 \ref{bounded}，
+ 得 $|J_T(a)|\le C\|g\|_2^2\|l\|_2^2$，$C$ 在固定紧段上一致。
+\end{enumerate}
+前两项的 $\eta$ 都可取决于速度支撑和 $\epsilon$，不依赖 $a,T$。
+
+
+\newpage
+\section{对角与长度因子}
+令 $a_\theta^h(T,z)$ 表示
+\[
+       \la A,\theta|X_h(T,z)^* X_h(0)|A,\theta\ra_{\rm sub}
+\]
+的对角值，减项和快度正则性用因果稿引理 2。
+固定 $T$ 后有恒等式
+\begin{equation}\label{trace}
+\begin{split}
+ \int_\R J_T(a)\dd a
+ &=\frac{1}{f^2}\int\frac{|l(\theta)|^2}{\cosh\theta}\dd\mu(\theta)
+      \int |g(\alpha(p))|^2\,\frac{\dd p}{2\pi}\\
+ &\qquad\qquad\cdot e^{\ii e(p)T}\int e^{-\ii pz}a_\theta^h(T,z)\dd z .
+\end{split}
+\end{equation}
+右边内层可按 Fourier 分布配对。
+事实上减项在波包内积中正是两个单粒子范数的乘积。
+对其余项，外快度核光滑且波包紧支，$a$ 积分取出
+$2\pi\delta(\sinh\theta'-\sinh\theta)$。
+在该对角上可用共同平移把两个内点的坐标差写成 $(T,z)$。
+对共同空间位置积分将 $G_{T/2}$ 与 $G_{-T/2}$ 的 Fourier 变量取同一值，
+相位相乘正是 $e^{\ii e(p)T}$。两次 Fourier 反演均可先对紧段加光滑截断，
+再按上面的分布正则性取极限。
+
+\begin{prop}\label{flux}
+有
+\[
+ \lim_{T\to\infty}\frac1T\int_\R J_T(a)\dd a=
+ \int |g(\alpha)l(\theta)|^2(\tanh\alpha-\tanh\theta)(S_0-1)
+                             \dd\mu(\alpha)\dd\mu(\theta).
+\]
+\end{prop}
+\begin{proof}
+在固定矩形上由第 3 节三项估计，
+左端与右端的差的模的上极限至多
+$C'(d_+-d_-+\epsilon)\|g\|_2^2\|l\|_2^2$。
+令 $\epsilon$ 趋于零。
+由式 \eqref{trace}，积分后只依赖 $|g|^2,|l|^2$ 且分别线性。
+在两轴上各取平方和为一的有限光滑分割，细分至速度宽度至多 $\eta$。
+对所有矩形求和，上界不超过 $2C'\eta\|g\|_2^2\|l\|_2^2$。
+先取 $T$ 的极限再令 $\eta\to0$ 即得结论。
+\end{proof}
+
+
+\newpage
+\section{与推迟变换的比较}
+在支撑矩形上 $\alpha>\theta$，并令
+$2+2\cosh(\alpha-\theta)$ 避开因果稿的 $L$ 的有限个零点。
+取 $k_\epsilon=(e(p)+\ii\epsilon,p)$，$\alpha=\alpha(p)$，
+$R_\theta$ 由静止推迟函数作逆 boost 得到。
+因果稿式 (7.1) 在这些矩形上给出
+\begin{equation}\label{lim}
+ \lim_{\epsilon\downarrow0}(k_\epsilon^2-1)^2 R_\theta(k_\epsilon)
+       =\mathcal T(\cosh(\alpha-\theta)+\ii0) .
+\end{equation}
+说明其协变性。真实 $XX$ 有序配对由重建及标量协变性在波包上按
+共同 boost 输运，减项亦然。由因果稿的光滑性可取外快度对角。
+因此 $R_\theta$ 的确给相应推迟分解。
+逆 boost 后，原来实壳切向的空间微分得静止系切向的正倍数
+$\cosh(\alpha-\theta)/\cosh\alpha$。
+原 $\epsilon$ 方向变为未来类时，在因果稿第 7 节的零分母处，
+$(\lambda-\lambda_0,p-v)$ 未来类时，故沿新方向分母虚部导数仍严格负。
+该节的证明遂给同一局部分布结论。
+因 $W$ 的边界值非零，可局部除去。
+
+\subsection{长时间一侧}
+取光滑 $\chi$ 在 $T\le0$ 为零，在 $T\ge1$ 为一。
+推迟分解与 $\ii\chi$ 乘交换子之差紧支，乘双壳因子后不贡献。
+第二排序只在 $k'$ 满足 $P_\theta-k'$ 属于闭未来锥处有谱，
+其中 $P_\theta=(\cosh\theta,\sinh\theta)$。
+在 $k'=(e(p),p)$，差向量严格类空，因此第二排序与该紧段一致分离。
+对第一排序可在长时间项将两个 $X$ 换为式 \eqref{trace} 中的平滑场，
+因乘子 $|\widehat h(k')|^2$ 在所需段的邻域等于一。
+\par 上述频率分离后的余项是 $O(\epsilon^2)$。
+用 $\chi$ 的指数阻尼变换，在距离壳面固定正数外，
+$\int_0^1\chi'(T)e^{-(\epsilon+\ii u)T}\dd T/(\epsilon+\ii u)$
+及各固定阶导数一致迅速衰减，$u=k'^0-e(p)$。
+乘上矩形测试及壳面外光滑截断后，按因果稿的温和界即得。
+
+\newpage
+\subsection{系数的计算}
+两边测试取
+\[
+       \frac{|l(\theta)|^2}{\cosh\theta}\dd\mu(\theta)\,
+       |g(\alpha(p))|^2\frac{\dd p}{2\pi} .
+\]
+因 $(k_\epsilon^2-1)^2=-4 e(p)^2\epsilon^2-4\ii e(p)\epsilon^3+\epsilon^4$，
+按式 \eqref{trace}，左边的主项是
+\[
+     -4\ii f^2\epsilon^2\int_0^\infty
+         e^{-\epsilon T}\chi(T)
+         \int_\R J_T(a;\cosh(\cdot)\, g,l)\dd a\,\dd T .
+\]
+其余两项分别将 $g$ 换成 $\sqrt{\cosh(\cdot)}\,g$ 和 $g$，
+外面是 $O(\epsilon^3)$ 与 $O(\epsilon^4)$ 的常数。
+命题 \ref{flux} 给 $O(1+T)$ 界，故两余项都趋于零。
+对主项用 $\epsilon^2\int_0^\infty T e^{-\epsilon T}\dd T=1$，
+得极限
+\[
+ -4\ii f^2\int |g(\alpha)l(\theta)|^2\cosh^2\alpha
+   (\tanh\alpha-\tanh\theta)(S_0-1)\dd\mu(\alpha)\dd\mu(\theta).
+\]
+而式 \eqref{lim} 右端在快度测度下的额外乘子为
+$\cosh\alpha/\cosh\theta$。由极化及乘积测试的稠密性，
+\[
+  \mathcal T(\cosh(\alpha-\theta)+\ii0)
+            =-4\ii f^2\sinh(\alpha-\theta)(S_0-1).
+\]
+故式 \eqref{def} 的归一化给出所需散射乘子。
+这里对初始间距积分后才令时间无穷大。若对每一固定间距先取极限，
+命题 \ref{flux} 中携带相对速度的长度因子就无法直接读出。
+
+\section{弹性区间}
+在 $2<2\cosh((\alpha-\theta)/2)<1+B$ 上，
+单通道稿给出绝对连续单重谱及局部有限的原子。
+两个等距的像在该开集上都没有原子分量，
+因为总质量以快度差为变量的导数非零。
+总快度与快度差给出了等价于 Lebesgue 测度的完整连续测度类。
+由单重性，两个像在这里相同，故 $|S_0|=1$ 几乎处处。
+
+
+\newpage
+\section{带内模界}
+因果稿给出的 $N$ 在 $\zeta\mapsto\ii\pi-\zeta$ 下不变，
+式 \eqref{def} 分母也不变。还可取
+$R(-\bar k)=\overline{R(k)}$，因 $\ii$ 乘交换子在等外态时为实分布，
+接触项自由度不改变壳值。空间反射给相同对角。
+由从管域起始的亚纯延拓及相应的动量变换
+$(\lambda,p)\mapsto(\bar\lambda,-\bar p)$，
+或先作中心反演再用交叉，可得
+\[
+          S(-\bar\zeta)=\overline{S(\zeta)} .
+\]
+具体地 $-\bar k$ 在壳上对应 $\zeta\mapsto\ii\pi+\bar\zeta$，
+再用交叉即得上述等式。故两条边界除有限点外均有模至多一的有界分布代表。
+
+\par 令 $\xi=(e^\zeta-\ii)/(e^\zeta+\ii)$。
+每个 $0<m<2$ 原子给 $\cosh\zeta=\pm(m^2/2-1)$ 的可能位置，
+按两因子的消失次数各列一次，在圆盘上作相应有限 Blaschke 积 $B_0$。
+$V=B_0S$ 在圆盘全纯，至多按 $(1-|\xi|)^{-1}$ 的幂增长。
+后一说法由因果稿第 6 节及 $e^\zeta$ 是 $\xi$ 的分式线性函数得到。
+具体地，$\sin(\im\zeta)=(1-|\xi|^2)/(|1-\xi||1+\xi|)$，
+$\cosh(\re\zeta)$ 至多为 $C/(1-|\xi|)$。
+第七阶荷商在两手征中至少有一个非零，靠近无穷端取
+$|e^{\pm\zeta}|$ 较大的一支，中间紧段用有理函数的无公共零点。
+其余有限个边界分母均为有理函数。
+\par 因此 $V$ 有圆周分布边界。除有限点外，边界由模不超过一的函数给出，
+局部坐标变换对分布的相容性由因果稿同样的几乎解析延拓得到。
+差分布若支撑在有限点，则其负 Fourier 系数为
+$\sum P_j(n)e^{\ii n t_j}$，其中 $t_j$ 互异，$P_j$ 为多项式。
+该列平方可和，除以最高幂取平方的 Cesàro 平均，
+得到最高次系数的模平方和为零。递降即得差分布为零。
+由 Poisson 积分 $|V|\le1$，在有限点外所得散射乘子给出几乎处处边界。
+定理 \ref{main} 得证。
+\end{document}

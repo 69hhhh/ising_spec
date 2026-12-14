@@ -1,0 +1,335 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{143255}\definecolor{teal}{HTML}{00675E}
+\usepackage[unicode,colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal,pdftitle={磁性 Ising 模型的 BBA 三点延拓}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{navy},beforeskip=.95em,afterskip=.45em},subsection={format=\normalsize\bfseries\color{teal},beforeskip=.75em,afterskip=.28em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{navy}三点函数与复平移}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\newcommand{\F}{\mathcal F}\newcommand{\HH}{\mathcal H}
+\newcommand{\ve}{\varepsilon}\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.18em}
+\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+{\color{teal}\small\bfseries 第二质量比研究补稿 \quad / \quad 供独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{navy}从实时间直径界到 $BBA$ 三点延拓}\par
+\vspace{4pt}{\large 欧氏复平移、条带调和测度与自旋荷的留数关系}\par
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}
+
+\section{结果与依赖}
+沿用 \cite{R} 的归一化及其第 7 节的场。简记
+\[
+ A=m_1,\quad B=m_2,\quad u=B/A,\qquad 1.43<u<1.724 .
+\]
+令 $X$ 为磁化场的中心化径向平滑，测试非负非零、半径小于 $1/20$。
+$C$ 为自旋 $s$ 的荷作用插入，用同一测试平滑。记 $G$ 为三个 $X$ 的期望，
+$G_j$ 为只将第 $j$ 个 $X$ 换成 $C$ 的配对，碰撞处按 \cite{R} 第 7 节的规则延展，
+故 $\sum G_j=0$。双边 Laplace 变换采用核 $\exp(\sum k_j\cdot z_j)$，
+固定一点为原点，$\sum k_j=0$，平方为双线性平方。令
+\[
+ c=\sqrt{u^2-1/4}<1.650,\quad
+ q_1=A(-1/2,c),\qquad q_2=A(-1/2,-c),\qquad q_3=A(1,0).
+\]
+\begin{thm}\label{main}
+在 \cite{P,M,C,R} 的输入下，$G,G_j$ 的变换由虚动量延拓至 $q$ 的邻域，
+至多带三个简单壳因子 $k_1^2-B^2,k_2^2-B^2,k_3^2-A^2$ 作分母。
+记三重留数为 $\mathcal R_{BBA},\mathcal R_j$，则
+\[
+ \mathcal R_1+\mathcal R_2=-a_s(A)\mathcal R_{BBA}.
+\]
+若第二壳上的荷作用也为相同意义的标量乘子 $a_s(B)e^{-s\theta}$，
+则对奇数 $s$，令 $\beta=\arccos(1/(2u))$，有
+\[
+ \boxed{\big(a_s(A)-2\cos(s\beta)a_s(B)\big)\mathcal R_{BBA}=0 .}
+\]
+\end{thm}
+
+此处不对三重留数作非零假设。新步骤是对消去低质量极点后的三点配对改进指数衰减。
+只沿最远点对传播，所得指数最高接近 $2A$ 乘直径，不能覆盖上述 $q$。
+我们将第三点沿基边方向作复平移。虚平移的允许宽度接近三角形的高。
+取对数后平均条带两边的估计，可利用移动点越过基边端部时增加的传播长度。
+
+\newpage
+\section{复平移所需的局部谱条件}
+取 $B<b<2A$，稍后把 $b$ 取到充分接近 $2A$。置
+\[
+ P(l)=\prod_{m<b}(l-m^2),\qquad Y=P(\Delta)X,\qquad Z=P(\Delta)C .
+\]
+乘积取磁化及荷作用点向量两种谱中出现的不同正质量。有限性、时间谱隙和
+两种插入在任意时间方向均无质量低于 $b$ 的分量，见 \cite{R} 第 5、7 节。
+写 $\mathcal G$ 为 $G$ 或一个 $G_j$，$W=\prod_i P(\Delta_i)\mathcal G$。
+在点间距均大于 $2$ 时，$W$ 就是三个 $Y$ 或两个 $Y$ 与一个 $Z$ 的配对。
+
+\subsection{有界局部插入的谱锥}
+设 $F$ 为固定位于半径 $r$ 盘内的有界局部随机变量，取平滑磁化测试的有界连续函数、
+旋转平均及其 $L^2$ 极限。记 $\Theta$ 为时间反射与复共轭。
+对离截面距离 $r_0>r$ 的相应物理向量，平移生成元记作 $(H,P_1)$。
+该向量的联合谱满足
+\begin{equation}\label{cone}
+ e\ge |p|.
+\end{equation}
+这里可只证盘内旋转群下自旋确定的 $F$，一般情形由旋转 Fourier 的 Fejér 和在
+随机变量 $L^2$ 中收敛、物理范数不超过此范数得到。
+旋转连续性先在有限组平滑测试上成立，进而由等距性推广。
+
+事实上，若自旋为 $n$，则 $\Theta F$ 也有相同自旋。故对间距 $(t,x)$，
+$t>2r_0$ 时有
+\[
+ K(t,x)=\langle (\Theta F)(0) F(t,x)\rangle
+ =\int e^{-(t-2r_0)e+\ii px}\,\mu(\dd e,\dd p),\qquad
+ (t\partial_x-x\partial_t)K=\pm 2\ii n K .
+\]
+右端符号依旋转约定而定。此处 $\Theta F$ 以盘心为反射原点，
+$\mu$ 是距截面 $r_0$ 的向量的有限正谱测度。给 $\mu$ 乘 $e^{2r_0e}$ 得局部有限测度，
+按 \cite{R} 第 5 节在分布意义下反演，得到沿
+$p\partial_e+e\partial_p$ 的常系数一阶输运方程。
+具体地，先在 $\Re t>2r_0$ 对空间 Schwartz 测试解析延拓，再固定实部对虚部和 $x$ 作 Fourier 反演，
+最后在紧集上去掉阻尼。沿双曲流拉回的测度只乘非零常数，故支撑沿整个轨道不变。
+由 $H\ge0$ 排除所有会进入 $e<0$ 的轨道，得 \eqref{cone}。
+同一理由适用于另一端的反射向量。此论证不要求整个物理空间先验满足相对论谱条件。
+
+\newpage
+\subsection{固定有界算子的三点表示}
+选择 $r_0=1/2$，以下近似物均支撑在半径 $<1/4$ 的盘内。
+沿任一时间轴把三个有界插入分成左、中、右，依次记为 $F_-,F_0,F_+$。
+两段相邻中心的正时间差为 $\tau_j>2r_0$，空间差为 $x_j$。
+以 $F_0$ 盘前后距离盘心 $r_0$ 的两截面为界，中间的配对给出算子 $T_0$，
+$\|T_0\|\le\|F_0\|_\infty$。这是 \cite{R} 第 7 节的两截面 Cauchy 界：
+在格上对两端各取给定截面自旋的条件期望，它们的平方范数等于各自的反射配对，
+再在中间段取上界。由局部矩及有界连续函数收敛取极限，在稠密组上得到有界型。
+旋转平均可以先作有限和，再用有界收敛。格上只需固定的原时间方向，
+别的方向由平面旋转不变性处理。
+
+取两个端部向量 $v_\pm$，左端先反射共轭，均距各自参考截面 $r_0$。
+于是三点函数具有形式
+\[
+ \langle v_-,\, S_1 T_0 S_2 v_+\rangle,\qquad
+ S_j=\exp\{-(\tau_j-2r_0)H+\ii x_j P_1\}.
+\]
+空间差的正负可按平移约定选取。实变量等式直接来自物理内积的定义。
+当中心变为复坐标，保持中间算子和两端参考向量固定，只延拓两段差，
+左边的谱乘子按第一变量共轭线性移到左端。由 \eqref{cone}，当
+\begin{equation}\label{tube}
+ L_j:=\Re\tau_j-2r_0-|\Im x_j|>0
+\end{equation}
+时这是全纯函数。只需在端部向量上应用谱定理，紧子域上的正余量控制所有有限阶导数。
+若两个端部向量的范数至多 $M$，各自 $H<b$ 部分的范数至多 $\eta$，则
+\begin{equation}\label{bound}
+ |\langle v_-,S_1 T_0 S_2 v_+\rangle|
+ \le \|F_0\|_\infty (M e^{-bL_1}+\eta)(M e^{-bL_2}+\eta).
+\end{equation}
+虚时间只引入相位。这里不把无界场直接置于两个复传播子之间，
+也不对真空以外的矩阵元预设解析性。
+
+\newpage
+\subsection{在有限矩形上作同一组有界近似}\label{approx}
+令 $D$ 为原实构形的直径。对任意固定的 $\delta>0$ 和 $K>0$，
+可在 $D$ 足够大时选取三个有界插入 $F_i$，使得
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item $\|F_i\|_\infty\le e^{\delta D}$；
+\item 不论取哪个时间方向、哪一端，物理向量的 $H<b$ 部分范数小于 $e^{-KD}$；
+\item 在原实构形点间距均大于 $2$ 时，三点配对与 $W$ 的差小于 $e^{-KD}$。
+\end{enumerate}
+这些插入一经选定，整块复矩形上均不改换。尤其不随用于估计的时间排序改变。
+
+证明如下。$Y$ 是固定的平滑线性测试，任意阶矩有限。
+若有 $Z$，按 \cite{C} 第 15 节以局部多项式逼近，$\Delta$ 的各次作用移到平滑测试上。
+记 $E=s+1/8$，$j$ 为缩小盘的层数，$M_0$ 为可任取充分大的整数。
+该节的图空间估计和对角差分给出
+\[
+ \|Z_j\|_{L^p}\le C_p 2^{Ej},\qquad
+ \|v(Z_j)-v(Z)\|_{\rm ph}\le C 2^{-(M_0-2E)j/2}.
+\]
+在另外两个固定类型的 $Y$ 与其分离时，配对误差至多 $C 2^{-(M_0-E)j}$。
+常数一致，因为分离距离留有固定余量，外部乘积只用到一致的有限阶矩。
+旋转或反射同一逼近式，盘内误差范数和外部 $L^p$ 界不变。
+取 $j=\lceil \delta D/(8E\log2)\rceil$，再将 $M_0$ 固定得足够大，后两项误差均可小于
+$e^{-(K+1)D}$。盘的初始半径可随 $M_0$ 减小，在此后固定。
+
+最后把每个随机变量按模截到 $e^{\delta D}$。对上述任一 $U$，任意固定 $p,r'>0$ 有
+\[
+ \big\|U {\bf1}_{|U|>e^{\delta D}}\big\|_{L^p}
+ \le e^{-r'\delta D}\|U\|_{L^{p(1+r')}}^{1+r'}
+ \le C_{p,r'} e^{(1-7r')\delta D/8}.
+\]
+将 $r'$ 取得充分大，利用 Hölder 和物理范数的 $L^2$ 上界，就得到三项要求。
+平滑积分的多项式可用盘内有限和逼近后再截断，误差在任意固定 $L^p$ 中任意小。
+此处 $Y,Z$ 的真向量在低谱上的投影严格为零，只对有界近似物容许指数小的泄漏。
+
+\newpage
+\section{条带平均给出的指数}
+以第一、第二点的中点为原点，转动坐标轴，写三个实中心为
+\[
+ (-d/2,0),\qquad (d/2,0),\qquad(t,h),\qquad h\ge0 .
+\]
+这里 $h$ 只表示几何高度，基边方向可调换。设
+\[
+ g_d(x)=\max(d,d/2+|x|),\qquad
+ U(d,t,h)=\int_{\R}g_d(t+hy)\,\frac{\dd y}{2\cosh(\pi y/2)} .
+\]
+\begin{prop}\label{strip}
+对固定 $\gamma>0$、$\epsilon>0$，当 $d,h\ge\gamma D$ 时有一致估计
+\[
+ |W|\le C_{\gamma,\epsilon,b}\exp\{-b U(d,t,h)+\epsilon D\}.
+\]
+\end{prop}
+\begin{proof}
+只需考虑 $D$ 充分大。固定 $0<\xi<1/2$ 及 $N>3$，置 $H_0=(1-\xi)h$。
+把第三点改为 $(z,h)$，在矩形 $|\Re z|\le ND,\ |\Im z|\le H_0$
+上延拓第 \ref{approx} 节的有界三点配对 $f(z)$。
+取 $0<l<\gamma/20$，$a=\sqrt{1-l^2}$。考虑三个时间方向
+$(1,0),(a,l),(a,-l)$。令 $x=\Re z$。
+若 $x$ 离两个端点横坐标都大于 $\xi lh/4$，直接用水平方向，虚平移全是虚时间。
+若 $|x-d/2|\le\xi lh/4$，取 $(a,l)$，此时第三点排最右。
+它与第二点的实时间差至少 $lh-a\xi lh/4$，虚空间差至多 $l(1-\xi)h$，
+故两者相减后至少 $3\xi lh/4$。另两点的时间差为 $ad$。
+在 $-d/2$ 附近同理取 $(a,-l)$，第三点排最左。因此每一点都严格满足某个排序下的
+\eqref{tube}。
+
+各方向、各排序的适用域在 $z$ 平面上由严格线性不等式给出，均为凸集；
+若有交集，把虚部变为零仍在交集内，且包含一段实区间。
+两表达式在该区间都等于同一个实三点配对，由唯一性可拼接。
+这给出闭矩形某邻域中的一个全纯函数。这里只移动有界插入的中心，
+并不复平移测试函数本身。
+\newpage
+在水平方向 $L_1+L_2=g_d(x)-4r_0$。在端点附近的倾斜方向，
+实时间跨度至少 $ad$，虚空间损失至多 $lh$，而 $g_d(x)\le d+\xi lh/4$。
+因此整个矩形上都可取
+\[
+ L_1+L_2\ge g_d(x)-3lD-4r_0,\qquad L_j\le (N+3)D.
+\]
+先取 $K>2b(N+4)+10$，由 \eqref{bound} 和第 \ref{approx} 节，
+\begin{equation}\label{rect}
+ \log |f(z)|\le -b g_d(x)+(3bl+3\delta)D+O_b(1).
+\end{equation}
+
+令 $V$ 是无限条带 $|\Im z|<H_0$ 中上下两边取值 $g_d(x)$ 的 Poisson 积分。
+为说明所用的调和测度，将带映到右半平面 $w=\exp(\pi z/(2H_0))$，
+对 $\Re w>0$ 取核 $\Re w/(\pi |w-\ii v|^2)\dd v$。在实轴 $z=t$，
+合并 $v$ 的两个符号，令 $|v|=\exp(\pi(t+H_0 y)/(2H_0))$，
+便得到 $V(t)=U(d,t,H_0)$。在任意高度，横向位移除以 $H_0$ 后的密度为
+\[
+ \frac{\cos\theta}{4}
+ \left(\frac1{\cosh(\pi y/2)-\sin\theta}
+             +\frac1{\cosh(\pi y/2)+\sin\theta}\right),
+ \qquad\theta=\frac{\pi\Im z}{2H_0}.
+\]
+故 $|y|\ge1$ 时密度有一致的 $C e^{-\pi |y|/2}$ 上界。
+由于 $g_d(x)=d/2+|x|$ 在 $|x|>d/2$ 的两侧分别线性，密度为偶函数，
+在竖边 $x=\pm ND$ 有
+\[
+ |V(z)-g_d(x)|\le C D (1+N)e^{-\pi(N-1)/2}.
+\]
+实际上将对应侧的仿射式延伸至整条实线，其平均不变，差仅在
+$|H_0y|\ge ND-d/2$ 时出现，且不超过 $2H_0|y|$。
+
+对 $\log|f|+bV$ 用矩形最大值原理，由 \eqref{rect} 得实点 $t$ 的界。
+再由 $g_d$ 的 Lipschitz 常数为一，$|U(d,t,h)-U(d,t,H_0)|\le C\xi D$。
+先取足够大的 $N$，再取足够小的 $\xi,l,\delta$，即可把指数误差控制在 $\epsilon D$ 内。
+注意 $U(d,t,h)\le 4D$（密度的一阶绝对矩小于 $2$），
+故原实点近似误差 $e^{-KD}$ 也可吸收。命题得证。
+\end{proof}
+
+\newpage
+\section{不需要数值积分的几何比较}
+\begin{lem}\label{geom}
+对 $d,h\ge0$，$t$ 实，有
+\[
+ 2U(d,t,h)\ \ge\ \sqrt{(1.653d+h)^2+t^2}.
+\]
+\end{lem}
+\begin{proof}
+令 $Y_0$ 的密度为 $1/(2\cosh(\pi y/2))$，$N(x,h)=\mathbb E|x+hY_0|$。
+按 $x$ 相对端点的位置分段即知
+\[
+ 2U=d+N(t+d/2,h)+N(t-d/2,h).
+\]
+对 $|a|<1$，取 $r(a)$ 使 $\mathbb E\operatorname{sgn}(Y_0+r(a))=a$，则
+\[
+ N(x,h)\ge ax+J(a)h,\qquad
+ r(a)=\frac2\pi\operatorname{arsinh}\tan\frac{\pi a}{2},\qquad
+ J(a)=\int_{|r(a)|}^\infty \frac{y\dd y}{\cosh(\pi y/2)} .
+\]
+这是把绝对值下界为原变量乘 $\operatorname{sgn}(Y_0+r(a))$。
+直接求导得 $J$ 偶，$J'(a)=-r(a)$，$J''(a)=-\sec(\pi a/2)$。
+只需以下粗界
+\[
+ J(.653)>.505,\qquad -2.5\le J''(a)\le -1\quad(|a|\le .727).
+\]
+为便于复核，$r(.653)<.812$。用 $1/\cosh z\ge 2(e^{-z}-e^{-3z})$，
+取 $p=\pi/2,\ w=.812$，积分下界为
+$2[e^{-pw}(pw+1)/p^2-e^{-3pw}(3pw+1)/(3p)^2]>.505$。
+这些标量比较可用 $3.1415926<\pi<3.1415927$ 和初等 Taylor 余项验证。
+
+由偶性设 $t\ge0$。对任意 $v\in[0,1]$，置
+$k=\sqrt{1-v^2}$，$D_0=\max(1.653k-1,0)$，$a_\pm=v/2\pm D_0$。
+有 $|a_\pm|\le\max(.5,\sqrt{1.653^2+.25}-1)<.727$。
+故
+\begin{align*}
+ J(a_+)+J(a_-)&\ge 2J(D_0)-.625v^2\\
+ &\ge 2J(.653)+.653^2-D_0^2-.625v^2> k.
+\end{align*}
+最后一步利用 $k\le1-v^2/2$，及 $.653^2-D_0^2\ge .4v^2$；
+后者在 $D_0>0$ 时由 $.653-D_0=1.653(1-k)$ 得到。
+把两条支撑直线代入 $2U$，得下界 $(1+D_0)d+vt+kh\ge k(1.653d+h)+vt$。
+对 $v$ 取最大即得结论。
+\end{proof}
+
+\newpage
+\section{三点留数与尚缺的动力学}
+\begin{proof}[定理 \ref{main} 的证明]
+记 $L(q,z)=\sum q_j\cdot z_j$。第三点相对中点的位置为 $(t,h)$。
+因 $q_1-q_2$ 垂直于 $q_3$，在所有朝向上均有
+\[
+ L(q,z)\le A\sqrt{(cd+h)^2+t^2}.
+\]
+先归一化 $D=1$。在紧构形集上，$d=0$ 时上界为 $A$。
+$h=0$ 时有 $d\le1$，$|t|\le1-d/2$，由凸性，
+$\sqrt{c^2d^2+t^2}\le\max(1,\sqrt{c^2+1/4})=u<2$。
+故可取 $\gamma>0$，在 $\min(d,h)\le\gamma$ 上有一致的 $L(q,z)<2A$。
+在 $d,h\ge\gamma$ 上，引理 \ref{geom} 和 $c<1.650$ 给出严格的 $L(q,z)<2AU$。
+两部分均有正余量，故能统一选择 $b<2A$ 和 $\epsilon>0$ 使恢复齐次性后有
+\[
+ L(q,z)+2\epsilon D\le
+ \begin{cases}
+ bD & \min(d,h)\le\gamma D,\\
+ bU(d,t,h)& d,h\ge\gamma D .
+ \end{cases}
+\]
+在第一部分应用 \cite{R} 第 7 节的直径界，包括碰撞延展的区域；
+第二部分应用命题 \ref{strip}。得 $|e^{L(q,z)}W|\le C e^{-\epsilon D}$。
+于是
+\[
+ \mathcal A_{\mathcal G}(k)=
+ \int_{\R^4} e^{k_1\cdot z_1+k_2\cdot z_2}W(z_1,z_2,0)\dd^2z_1\dd^2z_2
+\]
+在包含虚动量和 $q$ 的开凸管域全纯。原点附近分部积分，
+原变换的亚纯延拓即 $\mathcal A_{\mathcal G}(k)/\prod_j P(k_j^2)$。
+三个 $q_j$ 不共线，三个壳因子的微分独立，因而留数为
+\[
+ \frac{\mathcal A_{\mathcal G}(q)}{P'(B^2)^2 P'(A^2)} .
+\]
+由 \cite{R} 第 7 节的单腿分部积分论证，第三腿的荷替换乘 $a_s(A)$。
+该论证只需全施多项式后的绝对收敛和固定另两点后的单腿衰减，此处两者均成立。
+由全局 $\sum G_j=0$ 得第一条关系。若第二壳的标量乘子也成立，则第一、二腿
+分别乘 $a_s(B)e^{\mp\ii s(\pi-\beta)}$，相加得奇数 $s$ 的结论。
+\end{proof}
+
+\noindent\textbf{结论的限度。}
+与 \cite{R} 合并后，两处三重留数均已有绝对收敛公式。
+若证明第二壳的替换在两处给出同一标量乘子，且两处磁化留数均非零，
+则由 $a_7(A)\ne0$ 得 $4\cos(7\alpha)\cos(7\beta)=1$，其中 $\cos\alpha=u/2$，
+从而由 \cite{R} 第 8 节得黄金比。上述论证尚未证明这些额外条件。
+
+\begin{thebibliography}{9}\small
+\bibitem{R} 本目录 \texttt{mass\_ratio.tex}，尤其第 1、5 至 8 节，研究稿。
+\bibitem{P} 本目录 \texttt{m2\_plane.tex}，研究稿。
+\bibitem{M} 相邻目录 \texttt{ising\_spec/ising\_mass.tex}，研究稿。
+\bibitem{C} 相邻目录 \texttt{ising\_spec/ising\_currents.tex}，尤其第 15 至 18 节，研究稿。
+\end{thebibliography}
+\end{document}
+

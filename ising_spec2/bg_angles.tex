@@ -1,0 +1,537 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第二与第六质量的实角极点}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第二与第六质量的实角极点}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用前述低谱及散射输入，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第二与第六质量的实角极点}\par
+\vspace{4pt}{\large 混合手征操作的比较、两次四点限制及第八质量处的阶数}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\jj}{\mathcal J}
+\section{结果}
+取 $\gamma=\pi/30,\ b=\ii\gamma,\ \zeta=\exp(b)$，第一质量为一。
+按次序用 $A,B,C,D,F,G,H,J$ 表示八个比值，故
+\[
+  A=1,\quad B=2\cos6\gamma,\quad C=2\cos\gamma,\quad
+  G=BC,\qquad J=2B^2\cos4\gamma .
+\]
+$M_h$ 表示质量为 $M$、欧氏角为 $h\gamma$ 的输入。
+角度留数一律用实际弧度求。令
+\[
+ S_2(w)=S_{BB}(w)=S(w+12b)S(w)^2 S(w-12b),\quad
+ N=\sqrt{-\ii\res_{2b} S_2}>0.
+\]
+$S$ 为两条第一腿的散射因子。
+用 \texttt{bb\_g} 指定的偶单位方向 $v_G$。在反向点附近定义
+\[
+ T(\pi+\ii\eta)=\langle v_G,0|X(0)|B,\eta\rangle,\qquad
+ s=B^2+G^2+2BG\cos\theta ,
+\]
+$X$ 是中心化磁化场，右边是快度归一化的矩阵元。
+用偶性可将 $\eta$ 改号。$f_B$ 是磁化在单位第二壳上的系数，取正。
+
+\newpage
+\begin{thm}\label{main}
+在下列研究输入下，$T$ 沿实角 $0<\theta\le\pi$ 亚纯延拓。
+开区间中仅下列标号可能有极点，阶数上界为
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ h&29&25&23&21&19&17&15&13&11&9&7&3\\\hline
+ \text{阶}&1&1&1&1&2&1&1&2&1&1&1&1
+\end{array}
+\]
+且 $\res_{\theta=29\gamma}T=-N f_B$。
+从正角来的 $T^+(w)=T(w/\ii)$ 在零快度附近正则，并满足
+\begin{equation}\label{watson}
+              T^+(w)=S_2(w-b)S_2(w+b)T^+(-w).
+\end{equation}
+\end{thm}
+在 $h=3$ 有 $s=J^2$，此处至多简单。
+$h=13,19$ 分别对应 $H^2,F^2$。
+本篇只给阶数上界，不断言后两处的二阶项确实非零。
+
+\subsection{输入}
+使用 \texttt{aac\_angles}（实角稿）第 2--6 节的分离盘变换和相遇论证，
+\texttt{f3\_all} 的三条第一腿，\texttt{bb\_phase}（相位稿）及
+\texttt{bb\_g}（方向稿）的散射、归一化与融合。
+总分割用 \texttt{below5, bycount, vir8} 的分解与计数，
+\texttt{seven\_split, bbb\_fibers} 的代数结论和后一稿第 2 节的有序围道。
+上述各稿的输入一并使用。
+特别地，低于五的紧带上原子种类有限，除前四种单重壳外的原子质量大于
+$12.905/5.33617$。在 $2B$ 以下只留 $v_G$ 的标量盘由
+\texttt{vir8} 末节与方向稿给出。无须假定 $G$ 单重。
+
+\newpage
+\section{两个输入与一个固定盘}
+记 $P(s)=s(s-1)(s-B^2)(s-C^2)$。
+沿用实角稿的 $\BB^O$，每输入取 $(\Delta_i-M_i^2)/(-2)$，
+其余分割的消去算子除以壳上符号。输出 $O$ 可含固定的嵌套荷圈。
+一腿 $A,B$ 的单端间隙为二，$G$ 的为 $2B$，均已除去目标壳。
+光锥分量为 $z_i=M_i e^{-w_i}$ 和 $M_i^2/z_i$，
+$w_i=\ii\theta_i$。置
+\[
+ Z=\sum z_i,\quad W=\sum M_i^2/z_i,\quad
+ u=ZW,\qquad V_j=W^j\sum \xi_{M_i,j}(z_i/M_i)^j .
+\]
+$j$ 取 $7,11,13,17,19,23,29$，已知各方向的 $\xi_{M,j}$ 为 $M$ 的
+$\zeta\mapsto\zeta^j$ 共轭。反射荷 $V'_j$ 对已知偶方向交换两光锥分量。
+两腿子集取相同记号，质量平方记 $s_{ik}$。
+
+$AA,AB,BB$ 的输出间隙分别取 $2,1+B,2B$，只用正手征，
+收敛与增乘见实角稿及相位稿。用于 $BG$ 的总乘子由
+\texttt{bbb\_fibers} 定理 1 第二项给出。它在 $BG$ 上非恒零，
+因 $B_1+B_{-1}=G_0$ 对两种手征同时成立。输出间隙为 $B+G$。
+记
+\[
+ \lambda=(2+B-G)/2,\qquad \beta=2-\lambda,\qquad\beta'=2B-\lambda .
+\]
+相对位置 $x,y$ 的衰减率可取
+$\lambda|x-y|+\beta|x|+\beta'|y|$ 减任意小倍直径。
+写 $q_G=Ge$，取 $l$ 略大于 $G-\beta'=\beta-B\in(0,\lambda)$。
+则 $q_B\ne Be$ 时
+\[
+        |q_B+l e|<\beta,\qquad G-l<\beta',\qquad l<\lambda .
+\]
+故两个不同方向均有余量。
+
+\newpage
+在相反方向附近，$BG$ 输出只需 $P$。此时三边权为
+$B,2-B,B$，取 $l$ 略大于 $G-B$，甚至在 $h=29$ 仍有
+\[
+               |B n_{29}+(G-B)e|<2-B,\qquad
+               n_h=(\cos h\gamma,\sin h\gamma),\quad e=n_0 .
+\]
+一般地，在仅需 $P$ 的开集，额外放在输出盘上的任意有序词
+按总 Ward 等式逐个移至输入。每次在一条腿上减去壳值微分，
+即使撤去该腿壳因子仍有原来的单端间隙，分部积分给零。
+这里只需 $v_G$ 对两组荷均为特征向量，由反射偶性保证。
+乘子本身总可另乘 $P$，然后在此开集比较商，由唯一性延伸。
+故无须在同一盘内交换异手征的两个操作。
+
+取 $O$ 为 $X$ 的小径向平滑，变换 $\phi$ 在所用紧带无零。
+按实角稿第 2 节两端投影，先在小实快度测试，
+$G>B,\ G-B<2$，然后沿角继续，得到
+\begin{equation}\label{mag}
+                \BB_{BG}^O=\phi(s)T(\theta).
+\end{equation}
+在 $h=29$，$s=B^2$，至多简单。方向稿定理 1 在同一动量点给
+$(s-B^2)T\to 2BG\sin\gamma\,N f_B$，除以
+$\partial_\theta s=-2BG\sin\gamma$ 得所述负号。
+这里 $P$ 的其余零点可在取 Laurent 系数时避开。
+
+\subsection{$AB$ 的固定盘表}
+\begin{lem}\label{ab}
+对任意固定输出盘，$\BB_{AB}^O$ 在 $0<\theta\le\pi$
+至多有 $8,14,18,24$ 四个简单极点。平行的一般点不强制分母为零。
+\end{lem}
+\begin{proof}
+总分割只须消去真空、单壳和 $AA$。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+单壳 $Y<1+B$ 满足 $|1-B|<Y$，故两入腿可取非退化欧氏角。
+静止荷为实，按 \texttt{ward\_pairs.py} 的 $12$ 行，
+七次、十一次虚部为零只给所列四点及质量 $G-D,H-G$，
+后两者小于一。前四点依次给 $D,C,B,A$。
+对于 $AA$，记 $s_h=1+B^2+2B\cos(h\gamma)$。
+按 \texttt{bb\_phase.py} 的二根乘积计算，两阶的首一最大公因式为
+\[
+          s^4(s-s_{30})\prod_{h\in\{14,18,24,26\}}(s-s_h)^2 .
+\]
+在 $24,26,30$ 只用 $P$ 即可，因为三边权均取一，
+$|n_h+(B-1)e|<1$。故 $26,30$ 正则，$24$ 至多简单。
+
+取三条第一腿 $A_6,A_{-6},A_h$，在前两腿差为 $12\gamma$ 上取留数。
+由实角稿第 5 节的长弧公式，得 $m\BB^O_{AB}$，
+$m=\sqrt{-\ii\res_{12b}S}>0$。对于 $h=8,14,18$，
+其余两角差中恰有一个在 $2,12,20$ 内，依次是 $2,20,12$。
+总质量平方及各对质量平方均非零。由三条第一腿的极面表，
+交点处至多还有一个独立简单极面，得引理。
+固定混合词只放在输出，所有额外操作仍能作用在严格分离的盘上。
+一般盘按实角稿第 5 节的旋转 Fourier 分量与中心微分复原。
+\hfill$\square$
+
+\section{三条输入的分母}
+考虑 $AAB$ 或 $BBB$。各对乘子用上节 $AA,AB,BB$ 的正手征选择。
+第四端分别消去到 $2+B,3B$，操作只放在 $O$ 上，
+保留 \texttt{bbb\_fibers} 第 2 节指定的顺序。
+下文在
+\[
+                    u\prod_{i<k}s_{ik}\ne0
+\]
+内讨论。
+
+\newpage
+\begin{lem}\label{fib}
+两种输入中，分母均可取非恒零。所有选择的共同零曲线均有一对输入
+的角差固定，且该固定差不为平行同向。这里角差按模 $2\pi$ 理解。
+\end{lem}
+\begin{proof}
+各对乘子只有有限种零点。$BB$ 在平行点的单壳低于 $2B$，
+不会取 $s=4B^2$。对 $AA,AB,AC$ 用方向稿第 3 节的两根检验，
+半角标号取零，在模 $61,\ \zeta\mapsto 2$ 下结式依次为 $19,35,52$。
+$AAA$ 的结式为 $42$，见相位稿第 2 节。这里 $2B-1<2.418$，
+故无其它连续道。
+$BBB$ 总分割的曲线由 \texttt{bbb\_fibers} 定理 1 给出。
+核对该稿第 3--6 节，所留常数对应一对 $B$ 合为
+严格低于 $2B$ 的单腿，或与 $AA,AB,AC,AAA$ 之一配平。
+上面的检验也排除后一种在平行点发生。
+
+对 $AAB$，非恒零已由相位稿第 3 节给出。
+单壳用正手征。双粒子中两腿均为 $A,B$ 时用两手征，
+否则一腿为 $A$ 或 $B$，另一腿为 $Y\ne A,B$，只用正手征。
+三粒子仅 $AAA$，用两手征。
+在曲线函数域的有限扩域取实际解，或处理代数像的边界。
+单壳归一到负分量 $-h$，输入满足
+\begin{equation}\label{eq}
+             \sum v_i=h,\qquad\sum M_i^2/v_i=h,\qquad
+             \sum e_{M_i,j}v_i^j=b_j,\quad e_{M,j}=\xi_{M,j}/M^j .
+\end{equation}
+此时只用第七次式。取光滑射影曲线上任一极点，
+因倒数和，最多两项发散，首系数相反，第七阶强制同种。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+所以只能两条第一腿发散，七次式逼出其和趋零。
+此和在紧曲线上全纯且有零点，故恒零，与开集矛盾。
+$AAA$ 输出的边界如 \texttt{bbb\_fibers} 第 4 节，
+有分量趋无穷则两个相反首项的实际一次、七次和均趋零，
+只剩一个单壳；有分量趋零则交换手征同理。仍无曲线。
+双粒子无边界问题，二根方程在 $u\ne0$ 时恢复两条非零分量。
+
+若输出为 $XY,\ X=A,B,\ Y\notin\{A,B\}$，将 $Y$ 化到 $-h$，
+式 \eqref{eq} 余四项 $A,A,B,X$，其中 $X$ 带号。
+若三项同阶发散，由 \texttt{seven\_split} 的三项估计，
+其和趋零，余项趋 $h$，倒数式要求余项质量为 $h$，矛盾。
+故每个极点只有两项最高，同种相反。若最高尺度为 $R$，
+余项模与一的最大值为 $L=o(R)$，则两项和为
+$O(L^{29}/R^{28})=o(L)$。因余项之一有界，总和式使 $L$ 有界。
+同种各对的和之积因而在每个极点趋零，必有一对恒相反。
+只能 $X$ 与一个输入抵消。剩余输入对合为 $Y$，
+$h<2+B-X$，不能平行。
+
+对全为 $A,B$ 的输出，按 \texttt{seven\_split} 定理 1，
+五条腿或六条腿分出二项或三项。两输入相反、全输入或全输出守恒
+都被开集排除。若两个输出相反，则归为单壳或总和为零。
+一入一出抵消，余两输入合成一条严格较轻的腿，或 $AB$ 对 $AA$，
+后者由引理 \ref{ab} 的最大公因式给出有限角差，亦排除平行。
+若六条腿分为三加三，总有两输入合为一条 $A$。
+故所有曲线都满足结论。\hfill$\square$
+
+\newpage
+\section{混合词的比较}
+用实角稿第 3 节的四点衰减率
+\[
+ \Lambda=\tfrac12\sup_{e,z}\{B_g(p+z)+B_g(p-z)\},\qquad
+      p_i=e\cdot x_i,\quad |z_i-z_k|\le|x_i-x_k|.
+\]
+$x_4=0$，$B_g$ 为降序相邻差乘相应割的间隙之和。
+取 $g_i=2$ 对三个输入，$g_4=\sum M_i$，$g_{ik}=M_i+M_k$。
+各割的低谱消去由分割乘子保证。对分割交叉处，正手征的输入操作
+按实角稿保持各对消去，输出的额外词始终与输入分开。
+所有单割和二二割均低于五。
+故区域稿的有界逼近可以用 \texttt{bbb\_fibers} 第 2 节的固定圈数执行。
+将 $z_i=|x_i|$ 代入，由相同的两列排序，
+\[
+ B_g(z\pm p)=\sum_{i=1}^3 M_i(z_i\pm p_i)+(2-M_l)(a-a'),
+\]
+其中 $a,a'$ 是最大及次大，$l$ 为最大项指标。
+故各方向互异时积分有严格余量。只有两方向重合时，
+等号要求这两位置在共同正射线上重合，旁观位置为零。
+
+\subsection{一个较小的收敛区}
+为了比较不同的第四端乘子，在一小块开集只取 $P(u)$，
+并把各对间隙除一对外也降到二。$AAB$ 取两条 $A$ 为所选一对，
+$BBB$ 任取一对。令该对方向为 $(\cos t,\pm\sin t)$，另一方向为
+$(-1,0)$，$t>0$ 足够小。则所选一对保持原间隙，
+所有其它割取二已足够。
+确实，令 $e$ 为第一坐标方向，$z$ 取第二坐标投影，
+并补 $q_4=-\sum_{i=1}^3 q_i$。
+
+\newpage
+只须所有非空真子集 $I$ 满足
+\[
+         \left|\sum_{i\in I}(q_{i,t}\pm q_{i,\rm sp})\right|<g_I .
+\]
+因为按相应投影降序累加即给两列各自的严格界，
+而非零构形至少有一列不恒定。所选一对的左边为 $2M\cos t<2M$，
+其余不等式在 $t=0$ 已严格。故有开集。
+
+\subsection{为何此处允许移荷}
+先补乘 $P(u)$ 及降低到二的各对的 $P(s_{ik})$，
+它们是平移微分，在比较后消去符号即可。
+在小开集，先把未选两对的额外正手征乘子化为符号。
+这里只涉及输入盘内部正手征的运算，用实角稿第 2 节的增乘。
+所选一对 $I$ 仍有其完整乘子 $V$，对 $AAB$ 即 $P$。
+
+考虑第四端 $O$ 上的一个额外最外层荷，允许其内已有固定词。
+由总 Ward 关系反号移到输入，分为旁观腿和 $I$ 上的和。
+旁观腿项可直接单腿代值。对 $I$ 这一项，其操作顺序为先 $V$，
+再对组作一次共同荷。此项保留 $I$ 的消去，因为共同荷在每个紧窗上
+保持质量谱，作用在已经为零的低谱上。其余割所需的二由
+单端、各对及输出的平移多项式保持。因此分项绝对收敛。
+
+固定旁观位置 $y$。将旁观盘与第四端看成单一固定盘，
+对 $I$ 做两输入变换。此时须说明最外层共同荷可以换成符号乘原积分。
+在 $I$ 内的两方向近乎相反时，两输入和固定盘只需间隙二，
+先把 $V$ 和共同荷作为有序操作展开，逐腿代值即可。
+必要时 $V$ 中补上 $P$，它与共同荷交换。
+两边保留 $V$ 后，固定 $y$ 的两个积分在两方向不同时均有严格余量。
+
+\newpage
+于是上述等式可沿该对角差继续至小开集。其它平移微分
+可以保留在等式两边，固定盘内部的位置导数也可以先作测试。
+输入近边改成大盘外缘时，差对相应输入有界，按实角稿第 6 节分部积分。
+在原小开集对 $y$ 积分回去，两边各有自己的四点绝对收敛界。
+故这一项也给了两腿的荷符号之和。
+整个过程没有将一个反射荷单独穿过 $V$ 中某个正手征荷。
+
+逐次处理第四端的圈，配平微分与荷的反号相消，
+即得每个第四端乘子在小开集的比较等式。
+最后所选对的乘子若需比较，正手征用增乘法即可。
+故任意两套分母的商在此开集一致。
+对两种循环次序分别选取 $t$ 的符号即可，由亚纯唯一性延遍各方向互异的区域。
+这一比较同样适用于第四端仅施 $P$、其余各对全用时的其它收敛点。
+具体地，在互异区域内，带全部乘子的分子与仅 $P$ 的分子
+在后者收敛的每个连通分支上需有共同起点。
+下面说明所用分支都可如此选取。
+
+\subsection{所用的普通起点}
+从小开集的中心，把旁观方向由 $(-1,0)$ 转到所选一腿的反向。
+所选两腿不动，上页不等式仍成立，因为其它割在 $t=0$ 有严格余量。
+保持此反向配对，把剩余一腿在非共线的同一半圆内移动，
+用完整的各对乘子，第四端仍只用 $P$。
+在 $AAB$ 中这是 $B$ 与一条 $A$ 反向，相位稿第 4 节给出严格余量。
+在 $BBB$ 中设 $n_1=-n_2$，则
+\[
+          B_g(v)\ge B(|v_1-v_2|+|v_3-v_4|).
+\]
+逐割比较，单割及 $12|34$ 均严格。
+
+\newpage
+取 $z_i=|x_i|$，$e=n_1$。两列的平均至少为
+$B n_1\cdot(x_1-x_2)+B|x_3|$。
+若实际指数取等，旋转 $e$ 小角 $\tau$ 后，右边以 $e$ 代 $n_1$
+仍是下界，故 $x_1-x_2$ 的横分量为零，差额仅为 $O(\tau^2)$。
+两列各自的首尾单割严格，最大与次大、最小与次小的投影差
+都是 $O(\tau^2)$。固定一侧排序取一阶项，横坐标两两相等。
+于是 $x_3$ 横坐标为零，因须沿 $n_3$ 而 $x_3=0$。
+仅余 $12|34$ 也严格，排除非零构形。
+这就证明所需起点均在上述比较范围内。
+
+\section{相遇与固定盘的提升}
+$AAB$ 的两腿相遇已经在相位稿第 4 节处理。
+$BBB$ 中取相遇两腿 $i,k$ 的总动量 $\mu e$，
+$L=(q_i-q_k)/2,\ L'=q_l+\mu e/2$，$l$ 为旁观腿。
+第四端用全间隙，改取 $\delta=(3B-2)/2$。
+长时间两组相对向量的界为
+\[
+ C_\epsilon e^{-(2-\epsilon)|r|},\qquad
+ C_\epsilon e^{-(2+\delta-\epsilon)|r'|-\delta e\cdot r'} ,
+ \qquad r=x_i-x_k,\quad r'=x_l.
+\]
+这是实角稿第 4 节的截面界，第二组单端为 $2,3B$。
+在相遇处 $\mu=2B>2\delta$，有
+\[
+ \mu/2+|L|=B<2,\qquad
+ \mu/2+|L'-\delta e|<3B-\delta=2+\delta
+\]
+因为 $n_l\ne e$。短时间的等号构形已由第 4 节排除。
+
+\newpage
+因此实角稿第 4 节在此给出分子沿相遇面拼接全纯，
+两岸按旁观腿减被越过腿的差 $\sigma$ 满足
+\[
+          \mathcal G^+(\sigma)=S_{ik}(\sigma)\mathcal G^-(\sigma).
+\]
+这里 $\mathcal G$ 为四点商，$S_{ik}$ 取实际的 $S,S_{AB},S_2$。
+具体而言，固定另一组后使用对应两输入的波包等距，
+相遇处分母为中间质量减 $\mu$。上述两严格不等式保证撤去另一组的截断，
+拼接后 $L^{4/5}$ 面积界和小波包的 $L^2$ 界分别给出至多有限阶和负项全消。
+第四端的有序词只作固定插入，不必使它成为产生算子。
+对 $BBB$ 可取三对相同的乘子，且 $S_2(0)=-1$，
+故拼接的分子沿平行面为零。由引理 \ref{fib} 可取分母在该面不恒零，
+商亦在一般点为零。
+
+\subsection{实际阶数}
+对固定差在 $(0,\pi)$ 的每一对，置旁观腿与其中一腿相反。
+在 $AAB$ 总可取一条 $A$ 与 $B$ 反向。
+若 $AB$ 差为 $\pi$，取另一条 $A$ 非共线。
+这些起点均可用上节的 $P(u)$。其余两对符号及 $P(u)$ 在所求面上
+一般点均可非零，因为该对总动量平方非零。
+在固定旁观位置后，实角稿第 6 节的 Taylor 系数计算表明，
+该对的任意固定盘商若正则或至多简单，则四点商沿该面也如此。
+确实若该对分母零阶为 $a$，在固定位置先把其余因子展开，
+该对的乘子保持完整，另两对仅有正手征。固定盘商乘该对分母的
+$a-1$ 以下各项均零，正则时 $a-1$ 项也为零。
+由四点积分的严格余量可对每个系数再积分。
+沿面继续到其它一般点时，换序只在相遇处用局部可逆的因子。
+
+\newpage
+在实角区域，引理 \ref{fib} 所容许的其它复角差曲线不经过所考察点。
+去掉上述各对实际容许的一次因子所给的极性后，
+余下的高余维交点由 Hartogs 定理补上。
+此结论限于 $u\prod s_{ik}\ne0$。在传递一般点结论时可越过个别
+质量平方为零的点，因为原商仍为亚纯，沿面 Laurent 系数可继续。
+
+\subsection{提升到 $BG$}
+沿 $B_1,B_{-1}$ 的差为 $2\gamma$ 的面，方向稿给任意固定盘的留数
+$-N\BB^O_G$。故在旁观 $B$ 处于长弧时，
+\begin{equation}\label{lift}
+   \res_{\theta_1-\theta_2=2\gamma}\BB^O_{BBB}
+                        =-N\BB^O_{BG}.
+\end{equation}
+说明这里的混合操作。先在普通起点，将 $BG$ 上非恒零的消去乘子
+$R$ 直接施在 $O$ 上，左右都保留 $P$ 及同一个 $R$。
+左侧能这样做由第 4 节，右侧用第 2 节。
+固定旁观位置，将其余两对的乘子展开，在融合的两腿上取壳值，
+剩下作用在旁观腿的正手征微分与替换记为 $K$。
+若融合对分母首项为 $c r^a$，$r=\theta_1-\theta_2-2\gamma$，
+则左侧分子在 $r^{a-1}$ 的系数恰为
+$-Nc$ 乘右侧分子并额外施 $K$，两侧均含旁观壳因子。
+可补乘 $s_{12}-G^2$ 保证 $a\ge1$。
+这一等式按实角稿第 6 节固定盘公式逐点成立。
+右边 $K$ 只在旁观腿上，间隙由 $R$ 在输出端保持，
+故回到完整积分后 $K$ 给相应符号。两边总动量及两组荷相同，
+各符号一般点可约。这里 $R$ 从未穿过 $K$。
+即得式 \eqref{lift}，再沿长弧亚纯继续。
+
+\newpage
+\section{先限制到两条第二腿}
+\begin{lem}\label{bb}
+对任意固定输出盘，$\BB_{BB}^O$ 在 $0<\theta<\pi$
+至多有下列简单极点：
+\[
+                         2,\ 8,\ 12,\ 14,\ 18,\ 20,\ 24 .
+\]
+\end{lem}
+\begin{proof}
+取 $A_6,A_{-6},B_h$。前两腿角差为 $12\gamma$，
+在 $6<h<30$ 留数为 $m\BB^O_{BB}$，见相位稿第 4 节。
+对带内部词或非标量的固定盘，上一节的比较亦适用，
+并用旋转 Fourier 复原，因输出质量非零。
+各对质量平方非零，总质量平方在 $0\le h<30$ 也非零。
+除所取极面外，用引理 \ref{ab} 和第 5 节只得下表。
+$p,q$ 分别表示 $h-6,h+6$ 折回 $[0,30]$ 的无向标号，
+横线表示不在 $AB$ 极点表内。
+\[
+\begin{array}{c|rrrrrrr}
+ h&2&8&12&14&18&20&24\\\hline
+ p&-&-&-&8&-&14&18\\
+ q&8&14&18&-&24&-&-
+\end{array}
+\]
+每一列只有一个额外简单极面，横向坐标独立。
+在 $h=6$ 遇到平行面，换序乘子局部可逆。
+继续到 $0<h<6$ 时，长弧留数等于中间支留数乘
+$S_{AB}(w-6b)$，$w=\ii h\gamma$。
+由 $S_{AB}(w)=S(w+6b)S(w-6b)$ 及相位稿所引的 $S$ 公式，
+其在这一段正则。因而包括短弧所得的 $h=2$ 在内均满足所述上界。
+\end{proof}
+这里 $h=24$ 出现 $AB$ 反向，因质量不等，
+该对的质量平方为 $(B-1)^2>0$，故仍可用第 5 节。
+
+\newpage
+\section{再限制到第六腿}
+在 $B_1,B_{-1},B_h$ 上，前两腿差为 $2\gamma$，
+由式 \eqref{lift} 在 $1<h<30$ 得
+\[
+             L(w)=-N\phi(s)T(h\gamma),\qquad w=\ii h\gamma ,
+\]
+其中 $L$ 为相应弧度留数。
+在 $0\le h<30$ 除 $h=29$ 外，各对与总质量平方非零。
+$29$ 处已在第 2 节直接处理。令 $p,q$ 分别表示 $h-1,h+1$
+的无向标号。由引理 \ref{bb} 及第 5 节，其余可能交点为
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ h&1&3&7&9&11&13&15&17&19&21&23&25\\\hline
+ p&-&2&-&8&-&12&14&-&18&20&-&24\\
+ q&2&-&8&-&12&14&-&18&20&-&24&-
+\end{array}
+\]
+单个相交的标号各给至多一阶。若还有两条极面，它们限制到所取面
+均有简单零，乘积给至多二阶。并不假定这三条直线交点有三个独立坐标。
+
+在 $h=1$，置 $r=\theta_1-\theta_2-2\gamma$，
+$t=\theta_3-\theta_2-2\gamma$。
+将原商乘 $rt$ 后，拼接的函数在此全纯，且沿 $t=r$ 为零。
+这是第 5 节的平行零先用于一般点，再由连续性得到。
+故限制到 $r=0$ 后仍有因子 $t$，留数在此正则。
+
+记 $-1<h<1$ 的中间支留数为 $L_0(w)$。
+两次越过平行面，差变量均取第三腿减去所遇的一腿。
+在负角的长弧用反射偶性识别磁化值。
+由相遇换序，在零附近有
+\begin{align*}
+      -N\phi(s)T^+(w)&=S_2(w-b)L_0(w),\\
+      -N\phi(s)T^+(-w)&=S_2(w+b)^{-1}L_0(w).
+\end{align*}
+
+\newpage
+$L_0$ 在 $h=0$ 也正则，因为其它两角差的无向标号均为一。
+由相位稿末节 $S_2$ 的因子表，$S_2(w-b)$ 在 $0\le h\le1$
+无零极点。故正角支在零点正则，且满足式 \eqref{watson}。
+合并各段得到定理 \ref{main}。\hfill$\square$
+
+\section{第八质量处留下的一个数}
+令 $b_*=\res_{\theta=3\gamma}T$，这里星号仅指这一留数。
+对照表中 $p=2$ 的唯一一项，可将问题写成
+\[
+ -N\phi(J^2)b_*=
+ \left.
+   r(\theta_3-\theta_1-2\gamma)\BB^O_{BBB}
+ \right|_{(\theta_1,\theta_2,\theta_3)=(1,-1,3)\gamma}.
+\]
+该值确有定义，因为除所列两条外没有第三条极面。
+但换序后先融合 $B_3,B_1$ 仍得到同一 $BG$ 矩阵元。
+因此两种次序本身不提供正下界。
+若用原质量单位 $a_*$ 且令
+$\LL(s)=T(\theta)/(2\pi a_*^2\sqrt{BG})$，则
+\[
+        \res_{s=J^2}\LL=-\frac{\sqrt{BG}\sin(3\gamma)}{\pi a_*^2}\,b_* .
+\]
+还须分别证明这一数非零，以及该点的极性只能由磁化的一粒子投影给出。
+零快度局部式亦尚未给出整条实轴的散射等距关系。
+\par 复算用 \texttt{ward\_pairs.py, bb\_phase.py, bb\_g.py, bg\_angles.py}。
+最后一个文件检查平行点的三个结式、两表的交点、角度与质量关系及
+降低输出间隙的数值不等式。前三者由各稿说明。
+这些有限代数检验不替代谱及解析输入的复核。
+\end{document}
+

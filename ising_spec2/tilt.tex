@@ -1,0 +1,333 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={两通道计数的上端点}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}两通道计数的上端点}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖圆柱初值与环面比较，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}两通道计数的上端点}\par
+\vspace{4pt}{\large 两个带动量的检验与第一、第二质量的联合代价}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结论}
+取 $w=2\pi,\ h=9/w$。采用主稿第 6 节和两通道稿
+\texttt{two\_channels.tex} 的计数输入，
+并采用相邻目录 \texttt{ising\_spec1} 中 \texttt{twist.tex}（斜环面稿）
+的斜环面恒等式、余项界和圆柱初值。还使用
+\[
+        5.32729<A<5.33617,\qquad B=\frac{1+\sqrt5}{2}A.
+\]
+上界取自前稿的变分改进，黄金比用 \texttt{golden.tex}。
+\begin{thm}\label{main}
+按上述输入，所有 $L=Pw,\ P=1,2,4,\ldots$ 的完整圆柱正能隙大于 $5.229$。
+主稿第 6 节的极限圆柱曲线在 $0<m\le9.36$ 只有 $A,B$ 两条，各重数一。
+因而两通道稿定理 1 和命题 2 的上端点可同时改为
+\[
+                      U'=A+9.36>2.753 A .
+\]
+\end{thm}
+两通道稿只用 $U<3A$、$U<2B$ 和双和中每一端只能有 $A,B$。
+新上端点仍满足这三个要求。另取原格距、动量及能量截断即可。
+\par 新检验的总上界小于 $3304.388$。两已知曲线合计代价大于
+$3303.591-.0064-.095$，一条额外曲线至少还要 $.987$。
+最后一个下界适用于 $9.11$ 到 $9.36$，更低的排除见两通道稿第 2 节。
+有必要在整个过程中保留 $A,B$ 之间的依赖关系。
+\par 这一结果用于第一、第四外腿的分析。
+单靠圆柱计数未能给出任何第五至第八个指定质量的下界。
+
+\newpage
+\section{两个检验共用的公式}
+令 $H_L$ 以真空为零，$\PP_L$ 为空间动量。
+$R_L(t,x)=\Tr\exp(-tH_L+\ii x\PP_L)$，$S_L(t)=R_L(t,0)$。
+以 $F(L)$ 表每单位长度压力扣除体项的余量。
+取 $D=\sqrt{t^2+x^2},\ a=Lt/D,\ b'=-Lx/D$。
+斜环面稿给出
+\begin{equation}\label{doubling}
+ R_{2L}(t,x)=R_L(t,x)^2 e^{t(2F(L)-F(2L))}
+           \frac{R_D(2a,2b')}{R_D(a,b')^2}.
+\end{equation}
+若 $r=S_D(a)-1<1$，末分式与一的距离至多 $(2r+2r^2)/(1-r)^2$。
+斜环面稿所用的其它输入包括
+\begin{gather*}
+ 0\le F(2L)\le F(L),\quad F(w)<3.6\cdot10^{-15},\quad
+ LF(L)\le .008(4\cdot10^{-11})^P,\quad S_L(1.25)\le e^{.0082P},\\
+ S_L(1.25)-1\le P\cdot5.72 e^{-1.25\cdot5.25+.0082P},\\
+ S_L(4)-1\le P\cdot 2.181 e^{-4\cdot5.25+1.7\cdot10^{-9}P}.
+\end{gather*}
+以两个表 \texttt{data/tilt\_gap.txt}、\texttt{data/tilt\_upper.txt}
+分别给出的十进制有理数 $w_{kj}$ 定义 $g,f$。共同形式为
+\[
+  \sum_{k=0}^2\sum_{j=0}^{15}
+          w_{kj}e^{t_j(8.65-E)}\cos(.4kp),
+             \qquad t_j=1.25+.15j .
+\]
+记 $U_P(l)=P^{-1}\Tr' l(H_L,\PP_L)$，撇号去掉真空。
+把 $U_{2P}(l)$ 中的每项用式 \eqref{doubling} 换成平方，
+双真空精确抵消，恰有一端为真空的项给 $U_P(l)$，
+余项是双激发能量、动量取和后的 $l$ 除以 $2P$ 再求和。
+若在双激发区 $l\le b_0 e^{-1.25Z}+d_0e^{-4Z},\ Z=E-10.5$，
+该项至多
+\[
+ D_P(b_0,d_0)=\tfrac P2
+       \left(b_0\,5.72^2e^{.0164P}+d_0\,2.181^2e^{3.4\cdot10^{-9}P}\right).
+\]
+
+\newpage
+\subsection{初值与未加截断的换轴误差}
+初值严格沿用斜环面稿的 \texttt{tmp/gap\_bands.txt}。
+前 17 行保留已知动量的余弦，按 $10^{-4}$ 格距做一阶 Taylor 展开加二阶余项。
+其余行均在 $10.575$ 以上，用上页同一形式的两个指数界，
+包括 \texttt{shell\_bounds.tail} 的热迹余尾。
+令 $V_{kj}=w_{kj}e^{8.65t_j}$。以 \texttt{tmp/twist\_small.txt}
+中的上界 $r_{jk}$（表中整数乘 $10^{-22}$），第一次换轴误差至多
+\[
+   \frac{e^{.0164}}2\sum_{kj}|V_{kj}|
+                  (e^{7.2\cdot10^{-15} t_j}-1+2.001 r_{jk}).
+\]
+确实 $r_{jk}<1.1\cdot10^{-11}$，系数 $2.001$ 足以吸收分式修正及压力指数。
+其余 $P=2,4,8$ 的未截断误差，按斜环面稿以 $r_{jk}^P$ 控制，
+压力项用 $LF(L)$ 界，两次检验各自累计小于 $10^{-9}$。
+\subsection{区间上的二次式}
+除去 $e^{1.25(8.65-E)}$ 后两检验都是
+\[
+ P_0(z)+P_1(z)c+P_2(z)(2c^2-1),\qquad
+ z=e^{.15(8.65-E)},\quad c=\cos(.4p).
+\]
+在 $z$ 的任一子区间 $[l,r]$，取 $P_j(l+(r-l)x)=\sum a_{jk}x^k$。
+第 $i$ 个 15 次 Bernstein 系数为
+$\sum_{k\le i}a_{jk}\binom ik/\binom{15}k$。
+同时对三个多项式作此变换，区间上的每个二次式即 16 个二次式的凸组合。
+在 $[-1,1]$ 上检查每个二次式的两个端点和可能的顶点，
+符号不定时退回系数绝对值上界。必要时将区间二分。
+脚本在 $0\le z\le1.73$ 上证明两检验为正，覆盖 $E\ge5.03$，
+并在需要处按同一方法检查指数上界。第一检验的高能比较也可用
+斜环面稿的中点平移区间式，代码直接用后者。
+
+\newpage
+\section{所有二倍圆周的能隙}
+先使用前稿给出的下界 $5.03$。第一检验满足
+\begin{align*}
+  g(E,p)&>.995 e^{-80(E-5.25)_+}\qquad (5.03\le E\le5.322),\\
+  g(E,p)&<.0000027 e^{-1.25Z}+.0000216e^{-4Z}
+                             \qquad (E\ge10.06).
+\end{align*}
+高能段先覆至 $25$，以后在 $0\le z\le z(25)$ 只用第一项。
+这两式与全域正性见 \texttt{tilt\_gap.py}。
+前 17 行代价小于 $.034003$，余项小于 $.001350$，换轴误差小于 $.009716$。
+加入 $P=1,2,4,8$ 的 $D_P$ 得
+\[
+       U_P(g)<.05\qquad(P\le16).
+\]
+若某个正能级不超过 $5.25$，仅此项已贡献 $.995/P>.05$，矛盾。
+令 $X_P=S_{Pw}(5P)-1$。在 $P=16$ 时能量至 $5.322$ 用第一行，
+更高部分用 $S_{16w}(4)-1$，得
+\[
+ e^{80\cdot5.25}X_{16}
+ \le\frac{16\cdot.05}{.995}
+ +16\cdot2.181\exp(3.4\cdot10^{-9}\cdot8-76\cdot.072)<1 .
+\]
+前稿 \texttt{m2\_plane.tex} 第 3 节的递推为
+$X_{2P}\le5X_P^2$。对 $P\ge16$ 迭代可知每个正能量大于
+\[
+      5.25-\frac{\log 5}{80}>5.229 .
+\]
+结合小圆周已证结果，这完成第一步。
+
+\subsection{第二检验的常数}
+令 $a_0=5.229$。从现在起双激发能量不低于 $E_0=2a_0=10.458$。
+对 $E\ge E_0$ 有
+\[
+     f(E,p)<.000104e^{-1.25Z}+.0096e^{-4Z}.
+\]
+初值的前 17 行小于 $3304.06849$，高能部分小于 $.108434$。
+尚需处理二倍迭代。为使余项可和，加入能量截断。
+
+\newpage
+\section{一个低阶截断和一列二项截断}
+令 $v_n$ 为 \texttt{data/tilt\_step.txt} 的 23 个有理数。定义
+\begin{align*}
+  R(x)&=\sum_{n=0}^{22} v_n\sum_{j=0}^n
+     \binom{n+7}{j}\binom{n+12}{n-j}(x-1)^{n-j}x^j,\\
+  K(x)&=\frac{\int_0^x t^{12}(1-t)^7 R(t)^2\dd t}
+                    {\int_0^1 t^{12}(1-t)^7 R(t)^2\dd t},\qquad
+  K_*(E)=K(e^{-.17(E-a_0)}).
+\end{align*}
+$K$ 是 64 次多项式，最低次数至少 13，在 $[0,1]$ 单调取值于 $[0,1]$。
+再令 $X(E)=e^{-.137(E-a_0)}$，
+$H_P(E)=\Pr\{\operatorname{Bin}(6P,X(E))\ge3P\}$。写
+\[
+ B_P(E)=
+ \begin{cases}
+  1 & P<8,\\
+  K_*(E)\displaystyle\prod_{32\le Q\le P} H_Q(E)& P\ge8 .
+ \end{cases}
+\]
+$Q$ 只取二次幂。记 $B_\infty$ 为极限。
+对从 $P$ 到 $2P$ 的比较使用 $l=f B_P$。
+单激发项 $U_P(fB_P)\le U_P(fB_{P/2})$，因 $f\ge0$，
+所以只需累计各步的双激发代价和换轴代价。
+\subsection{双激发}
+在 $E\ge E_0$ 有
+\begin{align*}
+ fK_*&<.00000055 e^{-1.25Z}+.00022 e^{-4Z},\\
+ fK_*H_{32}&<.000079e^{-4Z}.
+\end{align*}
+区间至 $25$ 用第 2 节的 Bernstein 界，$K_*$ 和 $H_{32}$ 取每格左端上界。
+更高段对 $f$ 仅用第一指数项，$K_*$ 取 $25$ 处的值或一，
+$H_{32}\le 2^{192}X^{96}$。因 $96\cdot.137>2.75$，只须验 $25$ 处。
+
+\newpage
+在 $P=1,2,4$ 用 $D_P(.000104,.0096)$，共小于 $.172340$。
+$P=8,16$ 用 $D_P(.00000055,.00022)$，共小于 $.012828$。
+对 $P\ge32$ 有上界
+\[
+  \frac{.000079\cdot 2.181^2}2
+     \sum_{P\ge32} P e^{3.4\cdot10^{-9}P}\prod_{64\le Q\le P} H_Q(E_0)
+          <.013497.
+\]
+直接加到 $2048$。以后保留此前乘积，用
+$H_P(E_0)\le(4X(E_0)(1-X(E_0)))^{3P}<e^{-.0015P}$，
+按比率 $2e^{-.00149\cdot4096}$ 求和。
+\section{截断后的换轴}
+$P\ge8$ 时，出现的时间至少 $1.25+.17\cdot13=3.46$，
+空间相位参数绝对值至多 $.8$，故 $a/w\ge.97P$。
+最大时间在 $P=8,16$ 时至多 $3.5+.17\cdot64$，
+之后至多再加 $.137(12P-192)$。从而 $D\le2P$。
+当 $D\ge5$ 时按 \texttt{mass\_ratio.tex} 第 3 节选 $5d'\le D<10d'$，
+$d'$ 为二次幂，$d'\le P/2$。有
+\[
+     S_D(d'w)-1<e^{-23.9d'},\qquad S_D(a)-1<e^{-23P}.
+\]
+当 $D<5$ 时用
+$S_D(w)\le e^{D F(w)} S_w(D)$，由
+$e^{3.15\cdot5.25}(S_w(3.15)-1)<2.68$ 及 $w$ 圆周能隙大于 $5.3274$
+得 $S_D(w)-1<e^{-16}$，故 $S_D(a)-1<e^{-15.52P}$。
+结合式 \eqref{doubling}，吸收 $S_L(t)^2$ 及压力误差后，
+单项未乘系数的误差在两种情形下分别至多 $4e^{-22.8P}$ 和 $4e^{-15.4P}$。
+这里已按 $2P$ 归一，仍可使用这些较松的界。
+
+
+\newpage
+\subsection{加入系数绝对值和}
+记 $K(x)=\sum_j K_j x^j$，
+$N=\sum|V_{kj}|$。代码验证
+\[
+ N\sum |K_j|e^{.17ja_0}<e^{173},\qquad
+ N\sum_{1.25+.17j<5}|K_j|e^{.17ja_0}<e^{115}.
+\]
+在 $P=8,16$ 用第一项乘 $4e^{-22.8P}$ 再加第二项乘 $4e^{-15.4P}$。
+在 $P\ge32$ 必有 $D>5$。每个二项截断的系数绝对值和
+至多 $(1+2e^{.137a_0})^{6Q}<e^{1.63\cdot6Q}$。
+因此 $P\ge32$ 的总换轴代价至多
+\[
+ 4\sum_{P\ge32}e^{173+1.63(12P-192)-22.8P}
+ \ \le\ \frac{4 e^{173-1.63\cdot192-3.24\cdot32}}{1-e^{-3.24\cdot32}}.
+\]
+连同第 2 节初期误差，换轴总和小于 $.011525$。
+于是得出
+\begin{equation}\label{total}
+                  \sup_P U_P(f B_{P/2})<3304.388 .
+\end{equation}
+代码保守地将 $P=8$ 处未加截断的换轴余项也算进初期误差。
+\section{曲线的联合下界}
+记
+\[
+ J(m)=\int_\R f(\sqrt{m^2+p^2},p)\dd p,\qquad
+ I(m)=\int_{\sqrt{m^2+p^2}\le10.2}
+ f(\sqrt{m^2+p^2},p) B_\infty(\sqrt{m^2+p^2})\dd p.
+\]
+由于 $10.2<2A$，且 $X(10.2)>1/2$，单条完整极限曲线的代价至少 $I(m)$。
+这由两通道稿第 2 节的正性及光滑逼近得到。
+\par 写 $u=(1+\sqrt5)/2$。不能先独立把两条曲线各自取下确界，
+下页在同一变量上展开 $J(A)+J(uA)$。
+
+\newpage
+\subsection{未截断积分}
+对每个指数时间 $t$、空间位移 $x$，$D=\sqrt{t^2+x^2}$，
+其贡献为对应的 $V_{kj}$ 乘
+\[
+               \Phi(m)=2tm K_1(Dm)/D.
+\]
+$K_1$ 为修正 Bessel 函数。用斜环面稿第 5 节的 Gaussian 积分及
+$m\Phi''=\Phi'+mD^2\Phi$。
+设 $\Phi(\mu+y)=\sum c_n y^n$，则
+\[
+ c_0=\Phi(\mu),\quad c_1=-2t\mu K_0(D\mu),\qquad
+ \mu(n+2)(n+1)c_{n+2}=(1-n)(n+1)c_{n+1}+D^2(\mu c_n+c_{n-1}) ,
+\]
+取 $c_{-1}=0$。$\mu=r\cdot5.332$，$r$ 取 $1,u$。
+先把两次的 $r^n c_n$ 乘权后逐阶相加，取到 16 阶。
+在 $|A-5.332|=.5$ 上 $|K_1(DrA)|\le K_1(Dr(5.332-.5))$。
+按绝对值求和后用 Cauchy 估计，在半径 $.005$ 内的余尾小于 $3\cdot10^{-27}$。
+整个实区间等分 2000 段，代入同一多项式得
+\[
+                    J(A)+J(B)>3303.591 .
+\]
+\subsection{单条曲线的截断损失}
+对 $m\in[l,h]$，分别取 $[5.327,5.337]$ 和 $[8.619,8.635]$。
+从 $l$ 到 $15.4$ 按 $.001$ 划分能量。
+在 $[E_1,E_2]$ 内，$p\ge0$ 时
+\[
+            \sqrt{(E_1^2-h^2)_+}\le p\le\sqrt{E_2^2-l^2}.
+\]
+用整个框对 $f$ 取上界，乘以一减去右端点上的截断下界。
+当 $E_1\ge h$ 时用
+$\sqrt{E_2^2-h^2}-\sqrt{E_1^2-h^2}$ 作长度上界，
+因为 $\dd p/\dd E$ 随质量增加。否则取整个框宽度。
+
+\newpage
+能量高于 $15.4$ 的尾部用第 3 节的两个指数直接积分，
+$\dd p/\dd E$ 在 $m=h,E=15.4$ 处取上界。
+各格中的截断在能量大于 $10.2$ 时下界取零，以下则对 $K_*$ 直接求值，
+对二项下尾沿用前稿 \texttt{shell\_bounds.binlow} 的递减比率界。
+从 $P=2048$ 开始也可直接取 $1-(4X(1-X))^{3P}$ 为单因子下界。
+在下一项的尾概率上界为 $q_0<10^{-10}$ 时，
+余下乘积用 $1-q_0/(1-q_0)$ 作下界。最终得到
+\[
+        J(A)-I(A)<.0064,\qquad J(B)-I(B)<.095 .
+\]
+\subsection{排除额外的曲线}
+对 $9.11\le m\le9.36$，质量按 $.005$ 分格，动量在 $[0,6]$ 上按 $.004$ 分格。
+能量上端向上舍入到 $.001$，只计不超过 $9.8$ 的格子。
+用前稿 \texttt{twist.curve} 的直接区间下和，将原截断下界换为本稿的下界。
+所有质量段上均有
+\[
+                 I(m)>.987 .
+\]
+若有这样一条额外曲线，则式 \eqref{total} 中至少需要
+\[
+        3303.591-.0064-.095+.987=3304.4766>3304.388 .
+\]
+与总界矛盾，结合两通道稿第 2 节即得定理 \ref{main}。
+\subsection{复算}
+按本目录 \texttt{reproduce.ps1} 的环境，顺序执行
+\texttt{tilt\_gap.py} 和 \texttt{tilt\_upper.py}。两个程序分别以 192 位和
+352 位 Arb 作比较。表中输入为精确十进制有理数，验证不使用产生表格的数值优化。
+两条已知曲线的联合下界依赖黄金比；输入的能级、斜环面转轴及误差控制仍须独立审定。
+\end{document}
+

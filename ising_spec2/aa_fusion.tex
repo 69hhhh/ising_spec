@@ -1,0 +1,454 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第一粒子的自融合关系}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第一粒子的自融合关系}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前向散射及三粒子函数各稿，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第一粒子的自融合关系}\par
+\vspace{4pt}{\large 以三粒子磁化矩阵元的同一留数比较两种角度次序}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cc}{c}
+\newcommand{\res}{\operatorname{Res}}
+\section{一个移位等式}
+本文采用 \texttt{aa\_scat.tex}（散射稿）、\texttt{aa\_poles.tex}（阈下稿）、
+\texttt{f3\_strip.tex}（条带稿）、\texttt{f3\_geometry.tex}（区域稿）
+和 \texttt{f3\_match.tex}（匹配稿）及其全部研究输入。
+用 $S$ 表示散射稿的第一壳两体散射乘子，
+$A=1$，$f>0$ 是未平滑的磁化场 $X$ 的第一壳系数。
+\[
+                         c=\ii\pi/3,\qquad \gamma=\pi/30.
+\]
+\begin{thm}\label{self}
+在 $0<\im w<2\pi/3$ 有亚纯恒等式
+\begin{equation}\label{boot}
+                   S(c+w)=S(w)S(c-w).
+\end{equation}
+因而在开条带 $\pi/3<\im z<2\pi/3$ 上，
+\[
+                   S(z)=S(z+c)S(z-c).
+\]
+$S$ 可以亚纯延拓到整个快度平面，满足 $S(-w)S(w)=1$。
+在 $u=2\gamma,8\gamma$ 两处，恰有一处 $\ii u$ 是极点，
+另一处为非零正则点。
+\end{thm}
+第二个等式由第一个和 $S(3c-w)=S(w)$ 得到。
+所用自融合顶点是阈下稿的 $g_1\ne0$。
+证明不输入多粒子形状因子公理，也不预设已知最小散射振幅。
+两处备选极点对应的直接道质量为 $2\cos\gamma,2\cos(4\gamma)$。
+这里只确定二者择一的散射极点命题，未判定后四个磁化权重。
+
+\newpage
+\section{两粒子磁化函数的边界}
+阈下稿第 3 节取 $m=1$，记
+\[
+          M(\theta)=\la A,0|X(0)|A,\theta\ra,\qquad
+                   F_2(w)=M(3c-w).
+\]
+$M$ 在零附近由第一壳 Cauchy 项定义，空间反射给偶性。
+\begin{lem}\label{f2}
+$F_2$ 在 $0<\im w<\pi$ 有亚纯取值，且不恒为零。
+对充分小的实 $t>0$，有局部 $L^2$ 边界，满足
+\begin{equation}\label{two}
+             F_2(t+\ii0)=S(t+\ii0)F_2(-t+\ii0)
+                   \quad\text{几乎处处}.
+\end{equation}
+\end{lem}
+\begin{proof}
+阈下稿第 2 节的 $R_1^b$ 在 $k=P_\theta$ 上的核分母为
+\[
+ K=v^2+\rho^2-5/4+\cosh\theta-2v\sinh\theta,\qquad
+                 v^2+\rho^2\ge9/4 .
+\]
+若 $\theta=x+\ii y$，$0<y<\pi$，虚部为零要求
+$v=\tanh x/2$，此时实部至少为 $1+\cos y/\cosh x>0$。
+无穷端按原来的有限减除，所以该式在条带内给全纯值。
+除去阈下稿式 (3.1) 的已知因子即得 $M$ 的延拓。
+其 $2-2\cosh\theta=1$ 的留数是该稿的 $g_1\ne0$。
+
+在 $\theta=x+\ii\pi$，$x>0$，有 $k=(-\cosh x,-\sinh x)$。
+若 $v\ge\tanh x/2$，则 $K\ge1-1/\cosh x>0$。
+在可能为零的部分，按 $\theta\mapsto\theta-\ii h$ 进入条带，
+分母虚部对 $h$ 的导数为 $\sinh x-2v\cosh x>0$。
+对 $\lambda\mapsto\lambda+\ii\epsilon$ 则为 $2\cosh x+1>0$。
+因此与条带稿第 4 节相同的几乎解析测试给出推迟壳极限。
+当 $x<0$，两项同用反向的能量侧，即超前极限，因切向导数为负。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{f2} 的证明续。}
+这里 $k^2=1$ 的另一腿平方为 $2+2\cosh x>4$，
+故只需除去一个一次壳因子。推迟极限中取负频的第二排序，
+它含 $\la A,0|X(-r)X(0)|\Omega\ra$，其余排序没有负频支撑。
+按条带稿第 5 节的负频计算，把右外态换为真空，
+乘 $k^2-1$ 后配上快度波包，主要项为
+\[
+ -2f\epsilon\int_0^\infty e^{-\epsilon T}\chi(T)
+                 \la C_{-T}(g)|A,l\ra,\ X(H_0)\Omega\ra \dd T .
+\]
+此处 $C$ 是散射稿第 2 节的产生算子，$l$ 是原第一壳波包，
+$g$ 是新波包，逗号左边整个向量为 $C_{-T}(g)|A,l\ra$。
+取 $H_0$ 的乘子在所需总动量邻域为一。超前极限换成 $C_T$。
+分母导数的判别在小紧快度段一致，作邻近的实 boost 后也成立，
+因负频分母零点上的能量动量差为过去类时。
+以上可先在一般外快度上使用，再取共同 boost 不变的快度差。
+故对 $t>0$，按 $\theta=3c-w$ 的反向，有
+\[
+ \begin{aligned}
+ F_2(-t+\ii0)&=\la A,0;A,t;\mathrm{in}|X(0)|\Omega\ra,\\
+ F_2(t+\ii0)&=\la A,0;A,-t;\mathrm{out}|X(0)|\Omega\ra .
+ \end{aligned}
+\]
+第二行的波包可以平移到快度 $t,0$。
+两者是局部 $L^2$，因为 $X(H_0)\Omega$ 为物理向量，
+入、出等距的伴随有界，快度差和共同快度的 Jacobi 行列式为一。
+在所用弹性区间 $I_{\rm in}=I_{\rm out}S$，
+左侧为 bra 时共轭该乘子，故得式 \eqref{two}。\hfill$\square$
+
+\subsection{非零性在边界上的含义}
+在任一避开零的上述小开段内，两个边界都不能几乎处处为零。
+否则将函数与另一侧的零函数按相等的分布边界拼接，
+由唯一性它在带内恒零，与 $g_1\ne0$ 矛盾。
+下面只需某个正测度集上的非零性。
+
+\newpage
+\section{两种角度次序}
+用匹配稿式 (6.1) 的 $N,D,\G=N/D$。它们对三个快度对称，
+不变于共同平移及同时变号。将快度标作
+\[
+       x=\sigma/2,\qquad y=-\sigma/2,\qquad z=\eta.
+\]
+在 $\sigma$ 接近零、$\eta$ 接近从 $2c$ 至 $3c$ 的闭段时，
+区域稿第 7 节给 $N$ 在 $\im\sigma>0$ 和 $\im\sigma<0$ 的联合全纯值，
+分别记 $N_+,N_-$。这里的正负号指两岸，手征已按匹配稿合并。
+$D$ 是两侧相同的显式全纯函数。
+\begin{lem}\label{jump}
+对几乎所有充分小的实 $\sigma>0$，两岸的非切向边界关于 $\eta$
+在上述闭段的一个共同连通邻域内全纯，且满足
+\begin{equation}\label{jump0}
+      N_+(\sigma+\ii0,\eta)=S(\sigma+\ii0)\,N_-(\sigma-\ii0,\eta).
+\end{equation}
+\end{lem}
+先说明所用的解析事实，再证明物理边界的识别。
+
+\subsection{有限测度的边界}
+固定不含零的小实 $\sigma$ 紧段。以 $m=2\cosh(\sigma/2)$ 为坐标，
+每一岸局部为全纯余项加
+\[
+           \int\frac{\dd\nu_\eta(\mu)}{\mu-m},
+\]
+其中有限测度 $\nu_\eta$ 关于 $\eta$ 按总变差范数全纯。
+区域稿第 7 节已给这个表示。乘以全纯因子、加反射项都保留性质，
+因为乘子可先在 $m=\mu$ 取值，差商给全纯项。
+在 $\eta$ 的一个圆盘中展开，半径 $r$ 严格小于解析半径时，
+第 $j$ 项测度系数的总变差不超过 $C r^{-j}$。
+对每个 $0<p<1$，其 Cauchy 变换在任一岸属于局部 $H^p$，
+非切向极大函数的局部 $p$ 次方积分不超过 $C_p r^{-jp}$。
+
+\newpage
+事实上将测度分成四个正测度再分别映到单位圆盘，
+正测度的变换乘常相位后实部为正。
+若 $H$ 实部为正，取 $p<p'<1$，
+则 $|H|^{p'}\cos(\pi p'/2)\le\re H^{p'}$，右边为正调和函数，
+在圆心的值由总变差的 $p'$ 次幂控制。
+这给出 $H^{p'}$ 空间的范数界（此处指 Hardy 空间）。
+取 $0<q<p'$，对 $|H|^q$ 用 Poisson 控制和
+$L^{p'/q}$ 极大不等式即得非切向界。非切向极限也可将右半平面
+映到单位圆盘，由有界全纯函数的 Fatou 定理及边界唯一性得到。
+局部坐标变换在实紧段上光滑且导数非零，保留这些结论。
+
+在 $\eta$ 的较小闭盘 $|\eta-\eta_0|\le r'<r$ 上，
+将上述极大函数乘 $(r')^j$，其 $p$ 次方积分之和有限。
+故除去 $\sigma$ 的零测集后，整个 Taylor 级数可在较小闭盘一致取非切向极限。
+用可数个小盘与实紧段即得共同的例外零测集。
+同样，沿任一局部全纯图 $\eta=\eta(\sigma)$ 取值及任意固定阶
+$\eta$ 微分后仍有局部 $H^p$ 界和相应的边界。
+特别地，若这样所得的函数在实开段上有几乎处处零边界，则在该岸恒零。
+这里可用圆盘 Hardy 函数的边界唯一性，先限于具有所选直线边的较小半圆。
+
+\subsection{分布边界与非切向值}
+沿 $\eta=3c+b_0$ 的小实段作光滑紧支平均。
+若平均后的分布边界在某个实 $\sigma$ 开段是局部 $L^2$，
+则在那里它等于上述非切向值的平均，几乎处处成立。
+确实，在 $m$ 变量中，有限测度的 Cauchy 积分在水平线上的值
+是其分布边界的 Poisson 延拓，可对单个 Cauchy 核验证再积分。
+将边界以截断分成所考察点附近及远处。
+附近由 $L^2$ 的 Poisson 收敛，远处由核的光滑性和线性远端衰减
+得到零极限。全纯余项直接取值。改回 $\sigma$ 后，命题跟随非切向收敛。
+因此下一节只需在平均后证明一个 Hilbert 空间的等式。
+
+\newpage
+\section{在 $\eta$ 接近 $3c$ 时识别边界}
+先取一般坐标 $x,y$，$z=b+3c$，$y,b$ 为实数。
+当 $b-y$ 足够小且非零，在 $0<\im(x-y)$ 充分小的区域有
+\begin{equation}\label{identity}
+         N_+(x-y,b+3c-(x+y)/2)
+              =D(x-y,b+3c-(x+y)/2)\,F(x;y,b).
+\end{equation}
+为看清邻域的顺序，先在区域稿平行族给出的一个固定小邻域中选
+足够小的固定正角 $h$，再对 $\theta=h$ 使用匹配稿，
+使 $|b-y|$ 及其余实快度足够小。所得等式在 $x-y=\ii h$ 附近成立。
+固定 $y,b$，用条带稿的单变量亚纯延拓，
+在上述邻域与上半平面的连通交中得式 \eqref{identity}。
+另一侧取 $x,b$ 实、$y$ 为变量，按置换得
+$N_-=D F(y;x,b)$。
+这一步对两侧只用了不同变量的上半带。
+
+\par 在下文取
+\[
+             x=t+\sigma/2,\quad y=t-\sigma/2,\quad b=t+b_0 ,
+\]
+$\sigma>0$ 实且充分小，$b_0$ 在一个小正开段内并远离两端快度差。
+所有实快度都在上述范围。条带稿对壳上较高多项式排除的有限点
+可通过缩小 $\sigma$ 开段避开。因较大质量原子有限，
+可令 $2<2\cosh(\sigma/2)$ 低于所有严格大于二的相关原子。
+其余差动量平方严格负。
+\par 在式 \eqref{identity} 的上侧极限中，
+$x$ 有小的正虚部，因而 $\eta$ 另有小的负虚偏移。
+在下侧的置换式中也是如此。
+两极限可按 $\eta=3c+b_0$ 不动取值。
+由第 3 节的 Cauchy 表示，分布边界在 $\eta$ 的较小圆盘内
+按一致有限阶连续，$O(\epsilon)$ 的常数位移不改变该极限。
+因此实边界是两个实际波包核乘同一光滑 $D$，
+分别为
+\[
+       \la b| X(0)|x,y;\mathrm{in}\ra,\qquad
+       \la b| X(0)|x,y;\mathrm{out}\ra ,
+\]
+乘子 $D$ 暂省略。第一个是入射，因为 $x>y$。
+
+\newpage
+\subsection{先对第三条腿平均}
+上述等式按 $t,\sigma,b_0$ 的局部分布成立。
+在 $t$ 上用积分一的紧支光滑函数平均，在 $b_0$ 上用任意紧支光滑测试。
+要说明结果在 $\sigma$ 上为 $L^2$ 且前者等于后者乘 $S(\sigma)$。
+\par 在所需紧能量转移上用一个时空测试保持 $X(0)$ 的乘子为一。
+按能量型界，所用出射矩阵元给从 $L^2(t,\sigma)$ 到 $L^2(b)$ 的有界算子。
+入射算子是在其右边复合 $\sigma$ 的有界乘子 $S$。
+若附加测试是 $u(b)v(t)w(\sigma)$，
+先将算子伴随作用于 $b$ 上波包再对 $t$ 配对，
+得到 $L^2(\sigma)$ 的密度，范数至多为
+$C\|u\|_2\|v\|_2\|w\|_\infty$。
+乘子关系在此操作下保留。
+一般测试包括 $D$、$b_0=b-t$ 的测试及 $t$ 的平均核，
+都是稍大矩形内的光滑紧支函数，另可乘 $\sigma$ 的局部截断。
+对三个变量作 Fourier 级数再加边缘截断，系数绝对可和，
+逐项应用刚才的界即得同一结论。
+整个论证没有把可测函数乘在一般分布上。
+
+\par 因 $N_\pm$ 与共同实平移 $t$ 无关，
+这就是第 3 节所求的 $L^2$ 平均式。
+取 $b_0$ 测试的一个可数稠密集，由非切向值在 $\eta$ 紧集上的一致收敛，
+对几乎所有 $\sigma$ 得到
+\[
+ N_+(\sigma+\ii0,3c+b_0)
+       =S(\sigma+\ii0)N_-(\sigma-\ii0,3c+b_0)
+\]
+作为 $b_0$ 的分布等式。两边对 $\eta$ 全纯，
+故由唯一性，对同一批 $\sigma$ 可从这个实小段继续到
+$\eta$ 在 $2c$ 附近。这样证明了引理 \ref{jump}。
+\par 这里没有要求 $S$ 在任何一段实轴上预先亚纯，
+也没有把一岸的三粒子函数本身穿过实轴。
+只在几乎处处的边界向第三变量方向作解析延拓。
+
+\newpage
+\section{外侧的融合}
+取 $z-x=2c$，即
+\[
+       \eta=2c+\sigma/2,\qquad s_{zx}=2+2\cosh(z-x)=1,\qquad
+       u=y-(z+x)/2=-\sigma-c .
+\]
+横向坐标选 $\lambda=s_{zx}-1$，在该曲线上
+$\partial_\eta\lambda=2\sinh(2c)\ne0$。
+按 $\sigma$ 固定取 Laurent 级数。以下所谓留数即 $\lambda^{-1}$ 系数。
+\begin{lem}\label{outside}
+在外侧 $0<\im\sigma\le\pi/3$ 的虚轴段附近，
+$\G$ 沿融合曲线至多有一阶极点，按一般点计，留数为
+\begin{equation}\label{rou}
+             R_{\rm ext}(\sigma)=\kappa F_2(\sigma+c),
+                   \qquad \kappa=\overline{g_1}/f\ne0 .
+\end{equation}
+\end{lem}
+\begin{proof}
+若 $\sigma=2\ii v$，$0<v\le\pi/6$，三个角度按 $y,x,z$ 次序是
+$-v,v,2\pi/3+v$，由区域稿式 (1.2) 有联合全纯分子。
+在 $\sigma=c$ 附近先用另一套共同平移的坐标，
+令 $y=a$，$z=b+3c$，$a,b$ 实且接近零，$a\ne b$。
+此时融合要求 $x=b+c$，所以 $\sigma=b-a+c$。
+匹配稿定理 1 和条带稿式 (6.2) 给出
+\[
+          \res_{s_{zx}=1}\G
+            =f^{-1}\la g_1,M(a-b+c)\ra
+            =\kappa F_2(\sigma+c).
+\]
+用到 $s_{zx}=2-2\cosh(x-b)$，与条带稿中的 $s_-$ 完全相同。
+当 $a\ne b$ 时另一融合壳在该点不取实质量平方。
+此处用 $x$ 变化计算的系数，与固定 $\sigma$ 作横向变化计算的系数一致，
+因为两个坐标都以同一个 $\lambda$ 提取一阶项。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{outside} 的证明续。}
+详细地，先在整个融合超曲面附近将 $D$ 写成
+$\lambda^k d(\sigma,\lambda)$，$d_0(\sigma)=d(\sigma,0)$ 不恒零。
+$k\ge1$，因 $B_0$ 中有 $P(s_{zx})$。此分解在该曲线的连通参数上
+由 $D$ 的 Taylor 级数给出，$k$ 取一般消失阶。
+在上页的实参数开段先避开 $d_0$ 的离散零点。
+对固定 $a,b$ 的横向限制，一阶极点界使分子的前 $k-1$ 个系数为零。
+从常数项开始逐项看，每一项在已知低项沿曲线恒零后，
+除以相应次数的 $\lambda$ 即可比较，故此论断与所选横向方向无关。
+用一变量唯一性，若写
+$N=\sum_{j\ge0}n_j(\sigma)\lambda^j$，在外侧全段有
+\begin{equation}\label{coeff}
+         n_j=0\quad(j<k-1),\qquad
+           n_{k-1}=\kappa d_0(\sigma)F_2(\sigma+c).
+\end{equation}
+引理 \ref{f2} 保证右边沿所需路径亚纯，
+故经过孤立例外点也可继续此等式。\hfill$\square$
+
+\subsection{从外侧传到内侧}
+在 $\sigma$ 的零点附近，对下侧分子记同一坐标的系数为 $\tilde n_j$。
+按第 3 节，移动中心 $\eta=2c+\sigma/2$ 并作固定阶横向微分，
+可以在同一个满测度集上取非切向极限。
+引理 \ref{jump} 的边界等式对 $\eta$ 恒成立，因而其系数满足
+\[
+            n_j(\sigma+\ii0)=S(\sigma+\ii0)\tilde n_j(\sigma-\ii0),
+                  \qquad \sigma>0\ \text{充分小}.
+\]
+散射稿的弹性和实性给
+$1/S(\sigma+\ii0)=S(-\sigma+\ii0)$ 几乎处处。
+故在 $\im\sigma<0$ 的小邻域内有
+\begin{equation}\label{low}
+  \tilde n_j=0\quad(j<k-1),\qquad
+  \tilde n_{k-1}=\kappa d_0(\sigma) S(-\sigma)F_2(\sigma+c).
+\end{equation}
+
+\newpage
+\noindent 确实，先在充分小的正实开段避开 $F_2(\sigma+c)$ 的极点。
+左边属于第 3 节的局部 Hardy 类，
+右边在下侧的局部小半盘有界，因为 $S$ 消去有限个带内极点后有界。
+由几乎处处边界唯一性得到式 \eqref{low}，再亚纯继续。
+此处使用 $S(-\sigma)$ 的带内值，这个符号取决于第 4 节入射态在上侧。
+
+\section{内侧的对称性}
+在内侧把融合两腿的中心移到零，三条快度即为
+\[
+                           (-c,u,c).
+\]
+当 $-\pi/3<\im u\le0$ 且 $u$ 纯虚时，令
+$\sigma=-u-c=-2\ii v$，$0<v\le\pi/6$。
+按 $x,y,z$ 的顺序共同平移后，角度为 $-v,v,2\pi/3-v$。
+这是区域稿式 (1.2) 的另一种符号。
+其余半段由同时变号和置换得到。
+特别地，整个开段及中点均有联合全纯分子和分母。
+式 \eqref{low} 给出的一阶极点界沿该段保持，
+因为较低 Taylor 系数恒零。相应留数 $R(u)$ 在该段附近亚纯。
+\par 交换 $x,z$ 并把三个快度同时变号时，$z-x$ 不变，
+$u$ 换为 $-u$，$\lambda$ 不变。由匹配稿第 6 节的取法，
+\begin{equation}\label{inner}
+       R(u)=R(-u),\qquad
+       R(u)=\kappa S(c+u)F_2(-u)
+                     \quad(-\pi/3<\im u<0).
+\end{equation}
+第二式在所用虚轴段的邻域内由式 \eqref{low} 和唯一性得到。
+这里的留数从两变量商的分子、分母的系数取得，
+允许 $d_0$ 在中点为零，故 $R$ 在零点暂时只断言亚纯。
+\par 对小正实 $t$ 在 $u=t,-t$ 分别从下方取值。
+避开孤立极点，因 $R$ 在零附近单值亚纯，其偶性给出
+\begin{equation}\label{compare}
+      S(c+t)F_2(-t+\ii0)=S(c-t)F_2(t+\ii0).
+\end{equation}
+此处已约去非零的 $\kappa$。
+
+\newpage
+\section{散射乘子的延拓}
+比较式 \eqref{compare} 与引理 \ref{f2}，
+$S(c+t)-S(c-t)S(t+\ii0)$ 在正测度集上为零。
+在避开孤立点的小实段上，从上方取的这一组合有界，
+因而边界唯一性给出开集内的等式。
+解析延拓给出定理 \ref{self} 的式 \eqref{boot}。
+\par 先在 $|\im w|<\pi/3$ 用
+\[
+                         S(w)=\frac{S(c+w)}{S(c-w)}
+\]
+作亚纯延拓。由式 \eqref{boot}，它在原开带的交上与原值一致，
+且自动满足 $S(-w)=1/S(w)$。按倒数关系补齐下半带。
+由上半带的交叉对称 $S(3c-w)=S(w)$，
+两半带之间满足 $S(w+3c)=1/S(w)$，
+初始适用于 $-\pi<\im w<0$。以此式分别向上、向下逐带延拓，
+在每条水平线附近也有相容的开邻域。
+得到整个平面的 $6c$ 周期亚纯函数，两个恒等式在全平面成立。
+特别地 $S$ 在零点正则且非零，$S(c+w)$ 与 $S(c-w)$
+来自同一简单极点，故 $S(0)=-1$。
+在全部实快度上 $|S(t)|=1$，因为 $S(-t)=\overline{S(t)}$
+且乘积恒为一。这也排除实轴零、极点。
+
+\subsection{一个必须满足的极点条件}
+以 $p(t)$ 为 $S$ 在 $\ii t\gamma$ 的极点阶，零点计负，正则非零计零。
+有 $p(30-t)=p(t)$，$p(-t)=-p(t)$。式 \eqref{boot} 给
+\[
+                    p(10+t)=p(t)+p(10-t).
+\]
+阈下稿由 $g_B\ne0$ 得 $p(12)=1$，所有开带极点均简单，
+所以 $p(2)+p(8)=1$ 且两项至多为一，恰为一和零。
+两个角都小于 $\pi/3$。其交叉质量小于一，不能解释这里的极点。
+故 $2\cos\gamma$ 与 $2\cos(4\gamma)$ 中恰有一个在第一粒子散射中有非零耦合。
+这只排除了另一个的该项耦合，不能排除磁化谱中另有同质量的原子。
+
+\newpage
+\subsection{还允许的自由度}
+式 \eqref{boot} 自身没有固定 $p(2)$。例如写
+\[
+           [t](w)=\frac{\sinh w+\ii\sin(t\gamma)}
+                         {\sinh w-\ii\sin(t\gamma)} .
+\]
+利用 $\sinh(w\pm c)=\sinh w/2\pm\ii\sqrt3\cosh w/2$，逐项可验
+\[
+                [t](w+c)[t](w-c)=[t+10](w)[t-10](w).
+\]
+所以 $[10][12][2]$ 和 $[10][12][8]$ 都满足同一移位式，
+在 $12\ii\gamma$ 和 $20\ii\gamma$ 也都有正确的直接道留数符号。
+另有 $\exp(\ii a\sinh w)$，$a\ge0$，同样满足移位式，
+保持实轴模及开带内的有界性。
+这些例子只检验某几条必要条件，未主张它们都可能是本模型的散射函数。
+
+\par\noindent\textbf{\color{rust}复核重点。}
+本文最依赖匹配稿第 3--5 节的外投影与 Wick 比较，
+以及区域稿第 6--7 节在整个平行角族上的一致邻域。
+本篇还需复核引理 \ref{f2} 的负频方向、第 3--4 节从波包等式到共同满测度集的步骤
+及第 5 节对移动融合曲线的取值。尚未由此得到其余四个指定磁化原子。
+\end{document}
+

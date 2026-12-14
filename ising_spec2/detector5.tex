@@ -1,0 +1,369 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={五倍阈值以下的产生列计数}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}五倍阈值以下的产生列计数}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 用双粒子计数等式，平面推论另列输入 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}五倍阈值以下的产生列计数}\par
+\vspace{4pt}{\large 双粒子框架的局部修正与卷积对数中的低能消去}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\section{结论和参数}
+取第一质量为一，$B=(1+\sqrt5)/2$，$C=2\cos(\pi/30)$。
+使用 \texttt{detector.tex}（计数稿）、\texttt{trace3.tex}（插入稿）、
+\texttt{seam2.tex}（双粒子接边稿）的约定和研究输入。
+格位置 $x$ 按 $\ell$ 的倍数计。固定
+\[
+            4<b<5,\qquad b/2<c<c'<c''<5/2 .
+\]
+取 $\delta>0$ 足够小，使
+\[
+ \begin{gathered}
+  b<5(1-\delta),\quad c+10\delta<c',\quad c'+10\delta<c'',\\
+  c''+10\delta<1+B,\qquad c''+10\delta<3,\qquad b-1+\delta<4.
+ \end{gathered}
+\]
+沿用计数稿的二倍圆柱，真空能量归零。
+下面将构造自伴 $R$，其各项形式为同一组位置依次降低再倒序升高。
+\begin{thm}\label{main}
+对光滑非负 $f$ 紧支于 $(0,b)$ 有
+\[
+                     \tr f(H_L)R_L^2=O_f(L).
+\]
+在 $0<H_L<c$ 的任意闭内窗 $I$ 上，
+$\|R_L\mathbf1_I(H_L)\|_1=O_I(L^{-\infty})$。
+\end{thm}
+
+\newpage
+\subsection{平面推论所用的额外输入}
+以下将所有格位置盘、其谱差乘子、正净升能的局部列
+按 \texttt{triple.tex} 第 2 节使用。允许位置快速下降的叠加。
+先规定一条只在第 6 节用的输入。
+\begin{quote}
+对 $0<H\le b-1+\delta$ 上每个远离零的紧窗，
+平面谱投影在正型意义下受有限类局部列的合成乘其伴随之和控制。
+这些列由一至三个位置上的有序局部插入从真空产生，
+每个位置组净升能有严格正下界，允许固定光滑间隔测试。
+\end{quote}
+下界和上界均可依赖所取紧窗。这个输入将在四倍阈值以下的局部重建中另行处理。
+\begin{prop}\label{plane}
+加上这条输入，对 $\Pi=\mathbf1_I(H)$，$I$ 是 $(0,b)$ 内的闭窗，
+几乎处处总格动量纤维上有
+\[
+      \Pi R\Pi\ \text{为 Hilbert--Schmidt 算子},\qquad
+          \Pi\le\Pi R\Pi+K\Pi D\Pi .
+\]
+$D$ 是第 3 节所有一次降低的平方和，$\Pi D\Pi$ 一致有界。
+其中每项降低后的能量至多为 $b-1+\delta$，真空也保留。
+\end{prop}
+圆柱上的定理 \ref{main} 不使用这条额外输入。
+\section{局部修正的构造}
+取 $i=1,B,C$ 三种单壳产生 $C^i_x$，用能动量差乘子
+支撑在 $\Delta E>i-\delta$、
+$|\Delta E-e_i(\Delta p)|<\delta$，
+$e_i(p)=\sqrt{i^2+p^2}$。在无折叠区取格动量差，
+格长足够小，乘子在圆边附近消失。
+取更窄支撑以使单壳在真空上孤立。
+
+\newpage
+每列真空值为相应标架下 $\psi_i(p)e^{\ii xp}$，
+$\psi_i$ 在 $e_i\le c''$ 上为一，支撑在 $e_i<c''+\delta$。
+后文写单列与双列的真空合成平方为
+\begin{align*}
+   P_1&=\sum_{i,x}|C^i_x\Omega\ra\la C^i_x\Omega|,\\
+   P_2&=\sum_{x,y}|C^1_x C^1_y\Omega\ra\la C^1_x C^1_y\Omega|.
+\end{align*}
+取实平台 $\zeta$ 紧支于 $(0,c'')$，在
+$[1-2\delta,c']$ 为一。则在平面有
+\begin{equation}\label{rem}
+    S=\zeta(H)(1-P_1-P_2/2)\zeta(H)
+                 =\sum_x S_x ,
+\end{equation}
+每个 $S_x$ 是平移到 $x$ 的正能量局部列间秩一项的快速下降和。
+确实，用双粒子接边稿式 (4.1) 取 $\chi=\zeta$，
+再减去 $\zeta P_1\zeta$ 即可。
+\par 此处第一壳平台较该稿更宽。该稿第 4 节框架的证明只需
+在 $h<c''$ 的每一单端取单位值，较宽部分不改变 Gram 主项。
+也可以先取较窄的第一壳平台，再将两列之差并入局部项。
+为避免对差向量作额外重建，以下均直接用宽列作框架。
+重建稿对较宽源在低能输出的说明见 \texttt{multiframe.tex} 第 7 节末；
+主项只用到 $h<c''<1+B$。
+\par $P_1$ 在 $\zeta$ 支撑内是三个壳的正交投影，
+其它谱起点至少为二。$P_2$ 两端均有能量 $>2-2\delta$。
+因此 $S$ 两端皆在 $H\ge 2-2\delta$ 内。
+取实光滑 $\eta$ 在此带与 $\supp\zeta$ 之交为一，
+支撑在 $(2-3\delta,c'')$。可把每个 $S_x$ 改成 $\eta S_x\eta$。
+
+\newpage
+\subsection{圆柱上的同一式子}
+在圆柱上均用同样的局部列及相对位移周期化。
+用 $S_L$ 记最后取了 $\eta$ 的局部项之和，
+$P_{1,L},P_{2,L}$ 表示用圆柱真空的两式。记
+\[
+             G_L=\zeta(H_L)(P_{1,L}+P_{2,L}/2)\zeta(H_L)+S_L .
+\]
+于是对 $I\subset [1-\delta,c]$ 有
+\begin{equation}\label{cyl}
+               \|(1-G_L)\mathbf1_I(H_L)\|_1=O(L^{-\infty}).
+\end{equation}
+由双粒子接边稿第 8 节，在未加 $\eta$ 前此式正是该稿命题。
+加上 $\eta$ 改变的局部项在平面上的和为零，按该稿末段其圆柱
+Hilbert--Schmidt 范数任意幂小，右乘内窗后用维数界即可。
+同样，$S_L$ 的各秩一项若取实自伴和，可写为
+\[
+           S_L=\sum_{\alpha,x}\sigma_\alpha
+                  |U^\alpha_x\Omega_L\ra\la U^\alpha_x\Omega_L|,
+               \qquad \sigma_\alpha=\pm1 .
+\]
+求和允许可数个相对移位，所有固定阶半范数在这些指标下均快速下降。
+这是把系数的相位放到一端，模的平方根分给两端，再用极化恒等式。
+若各项的测试保留统一有界的半范数，可把快速下降因子单独放在列前。
+\subsection{从真空列到升能插入}
+定义 $U^\alpha_x$ 的方法如下。
+将局部向量内每个间隔的能动量乘子改用
+相对初始态的能动量差，即在内部顺序中取至此步的各次转移之和。
+各盘固定热缓冲已按插入稿的中心算子处理。
+因此接在真空上仍给上述向量，接在有界能量输入上也有定义。
+外端 $\eta$ 保证净升幅大于 $2-3\delta$。
+
+\newpage
+每一步内部能量差在固定紧集，取任意初始紧盒后，
+可在全部间隔先插入足够宽的光滑平台。
+时间乘子用紧盒 Fourier 展开，空间乘子用格移位；
+各有界盘给固定截断间的范数上界。
+算子在所需各紧窗间有界，常数对位移至多多项式。
+这里某些线性组合的两项可以含不同盘，要在展开后分别理解。
+\section{降低和升高}
+把三个 $C^i$ 及所有 $U^\alpha$ 合称 $A^\alpha$，
+前三种的 $\sigma_\alpha=1$。以下 $\lambda=(\alpha,x)$。
+对 $0<E<b$ 取
+\begin{align}
+ T_r&=\sum_{\lambda_1,\dots,\lambda_r}
+       \left(\prod_{\nu=1}^r\sigma_{\alpha_\nu}\right)
+       A^{\lambda_1}\cdots A^{\lambda_r}
+       (A^{\lambda_r})^*\cdots(A^{\lambda_1})^*,\notag\\
+ R&=\sum_{r=0}^4\frac{(-1)^r}{r!}T_r,\qquad T_0=1,\qquad
+                     D=\sum_\lambda A^\lambda(A^\lambda)^* .\label{r}
+\end{align}
+每次升幅大于 $1-\delta$。
+取圆柱时所有高端平台均在所需盒上为一。
+平面上先在稠密测试及有限位置和上理解。
+\par 以下用 $\simeq$ 表示右乘
+$P=\mathbf1_{[1-\delta,c]}(H_L)$ 后迹范数差任意幂小。
+充分大 $L$ 的正能谱下界为 $1-o(1)$。
+先有
+\[
+                  T_{2,L}P=P_{2,L}P,\qquad
+                  T_{3,L}P=T_{4,L}P=0 .
+\]
+两次降低只可能是真空终点，且只能都用第一种。
+对 $T_{1,L}$，一次降低落在真空时恰给 $P_{1,L}+S_L$；
+落在正能量时只能用第一种，且降后能量至多 $c-1+\delta$。
+
+\newpage
+\begin{lem}\label{low}
+有 $T_{1,L}\simeq P_{1,L}+S_L+P_{2,L}$，从而 $R_L\simeq0$。
+\end{lem}
+\begin{proof}
+用双粒子接边稿第 6 节的单带估计，在第一种降低后把正能量部分
+换成 $\sum_y|C^1_y\Omega_L\ra\la C^1_y\Omega_L|$。
+所用带的上端留在 $c-1+2\delta<B$；同一证明适用于此处的宽列，
+因为单端真空 Gram 在测试能量上仍只有第一壳且平台为一。
+在真空上该和严格为零。误差乘每个 $C^1_x$ 的固定能窗范数及 $O(L)$
+个位置后仍任意幂小。这样所得正能量部分即 $P_{2,L}$。
+\par 所以
+$R_L\simeq1-P_{1,L}-S_L-P_{2,L}/2$。
+需核对左侧 $\zeta$。圆柱上求和 $x$ 强制两端格动量转移相同，
+因为 $x$ 遍历完整有限循环群，格动量按 $2\pi/\ell$ 取模。
+对于 $P_{2,L}$，两个独立位置和分别给出这一条件。
+谱差截断使每次转移能量相差至多 $2\delta$，故 $P_{j,L}P$ 的输出
+至多为 $c+4\delta<c'$，且不含真空。于是
+$\zeta(H_L) P_{j,L}P=P_{j,L}P$。
+结合 \eqref{cyl} 即得结论。
+\end{proof}
+这证明定理 \ref{main} 中第二式。尤其是局部修正前的系数为一，
+双列的系数为 $1-1/2$，由先后两次降低的次数决定。
+直接把双列真空框架的每个位置对当成一次插入，
+会在下一节的连通估计中引入两个自由平移。
+
+\newpage
+\section{卷积对数的支撑}
+在固定能量盒内可将式 \eqref{r} 中 $R_L$ 的次数按需要延长，
+只需保留 $r(1-\delta)$ 不超过盒上端的项。
+置
+\[
+        \mathfrak F_L(\dd E)=\tr\big(\E_{H_L}(\dd E)R_L^2\big),
+      \qquad Y_L=\log_* Z_L,\quad Z_L=\tr\E_{H_L}.
+\]
+真空项为一；对数和指数在正谱隙下均按有限卷积使用。
+\begin{lem}\label{connected}
+存在支撑在 $E\ge1-\delta$ 的分布 $Y$，
+在每个固定紧盒中为 $O(L)$，使 $\mathfrak F_L=\exp_* Y$。
+\end{lem}
+\begin{proof}
+应用计数稿第 2--3 节，说明复合插入时的区别。
+展开 $R_L^2$ 的两列标号数为 $r,s$，
+每个标号包括一次升高、一次降低、全部内部盘、共同位置和内部移位。
+在每一列中按次序降低再逆序升高。
+用插入稿的 $\mu=Z_L*\rho$ 及 $\rho$ 的真空外累积量分块。
+只要同一个块接触两个标号，就在它们之间连边。
+所有同标号的内部盘一律属于同一图分量，即使它们分属不同累积量。
+\par 每个间隔的差只由实际含该盘的块贡献，
+谱乘子中的部分和因而只作用在相同标号所属的图分量上。
+不同分量在保留的出发能量坐标上作卷积。
+没有出现的盘按重复能量处理。所有分块的间隔能量非负，
+起始能量有界时，每一分量的所有中间能量均落在固定紧盒，
+因实际出现的每一步转移有界。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{connected} 的证明续。}
+若某连通分量各含 $r',s'$ 个标号，
+从出发截面分别向两侧读到各列全部降低完毕，
+得到出发下界 $\max(r',s')(1-\delta)$。
+有序标号的分配数仍为计数稿的两个多项式系数之积。
+每个标号的符号可以放入其所在连通项。
+因此
+\[
+          Y=Y_L+\sum_{r+s\ge1}\frac{(-1)^{r+s}}{r!\,s!}A_{rs},
+\]
+$A_{rs}$ 为上述带符号连通项之和，不含阶乘。
+\par 连通块的直径下降可以分给标号图的一棵生成树。
+若一条树边连接的实际盘有位移，按
+$1+|x-y|\le(1+|x'-y'|)(1+|x'-x|)(1+|y'-y|)$
+把所需幂次转给两个标号的内部位移，圆周距离下同样成立。
+固定个数的内部位置及快速系数可吸收任意这样的代价。
+故只留下共同平移，$A_{rs}=O(L)$。计数稿已给 $Y_L=O(L)$。
+全部估计按紧盒内有限阶测试范数理解。证毕。\hfill$\square$
+\section{高能窗的圆柱界}
+由引理 \ref{low} 及真空值，任意固定 $c_0<c$ 上有
+\[
+           \mathfrak F_L=\delta_0+O(L^{-\infty})
+                        \qquad (0\le E\le c_0).
+\]
+具体地，正能量部分总质量是 $\|R_L\mathbf1_{(0,c_0]}(H_L)\|_{\rm HS}^2$。
+取卷积对数得同窗 $Y=O(L^{-\infty})$，因无需用更大能量。
+取 $b/2<c_1<c_0$，在 $c_1,c_0$ 之间光滑截断，
+则高端部分的任意两次卷积支撑均在 $b$ 以上。
+
+\newpage
+在固定紧盒内使用引理 \ref{connected} 的有限阶界，
+含低端因子的所有卷积误差仍任意幂小。
+因此 $0<E<b$ 中 $\mathfrak F_L=Y+O(L^{-\infty})$。
+这就证明了定理 \ref{main}。\hfill$\square$
+
+\section{平面上的一次降低}
+取实光滑 $a$ 在 $\Pi$ 的支持上为一，紧支于 $(0,b)$。
+定义
+\[
+    \D_a v=\big((A^\lambda)^* a(H)v\big)_\lambda .
+\]
+在能量下端用真空及第 1 节额外输入，得
+\[
+    \|\D_a v\|^2\le K\sum_{\lambda,\bf y}
+                  |\la a(H) A^\lambda M_{\bf y},v\ra|^2 .
+\]
+这里 $M_{\bf y}$ 包括真空及所用合成列。需截到下一能窗时，
+先在每个 $A^\lambda$ 右端插入光滑平台，在所需能量区为一。
+\par 右侧列的 Gram 有 Schur 界。具体地，在真空分块图里，
+将一个位置所含的全部盘相连。若某个图分量只接触一侧，
+则按该分量各步净升能求和，与真空回到真空矛盾。
+故存活分量都接触两侧。固定一侧，各棵树至少有一个固定根，
+在另一侧全部位置求和由直径快速下降界控制。
+相对位移和可数内部指标如引理 \ref{connected} 处理；
+对两侧都使用可求和的系数界。在另一方向重复即得有界性。
+这证明 $\D_a$ 在全空间上一致有界。对任意更低能量带
+同样成立，包括真空，因为降低在真空上为零。
+\par 在使用这一 Schur 估计时，要把有绝对间隔平台的 $M_{\bf y}$
+按其内部位置的净转移来判断支撑。若一个位置组在独立分量中出现，
+该组内的净转移就是相应实际插入处能量差的和，
+不会因为其它位置使用了间隔测试而改变。
+
+\newpage
+迭代降低 $r$ 次给有界映射 $\D_{a,r}$，
+满足 $\|\D_{a,r}v\|\le K_r\|\D_a v\|$。
+令 $\Sigma_r$ 为序列上乘 $\prod\sigma_{\alpha_\nu}$。
+于是
+\[
+     a(H) T_r a(H)=\D_{a,r}^*\Sigma_r\D_{a,r},\qquad
+     -K_r^2 a(H)D a(H)\le a(H)T_r a(H)\le K_r^2 a(H) D a(H).
+\]
+有限位置截断按序列投影取强极限，所有型都与共同平移相容。
+这已给命题 \ref{plane} 的不等式。
+\subsection{从圆柱平方迹到紧性}
+按计数稿第 6 节，以有限个有界盘及平滑能量测试为外端，
+比较 $a(H_L)R_L a(H_L)$ 与平面的相应矩阵元。
+在真空分块图中，每个位置分量至少接触一个外测试，
+否则按出发真空间隔剪开，该分量的第一次完整降低后能量为负。
+内部盘仍按标号相连，故可用第 4 节的树估计对全部位置求和。
+先截位移再比较固定位置，得每个固定平移的矩阵元收敛。
+\par 由定理 \ref{main} 得圆柱平方迹至多 $C_a L$。
+令 $\mu$ 为格动量圆的概率 Haar 测度，$G(p)$ 为有限测试列逐纤维的 Gram，
+$M(p)$ 为同一列对 $a(H)R a(H)$ 的配对。
+按计数稿第 6 节的 Parseval 比较，有
+\[
+ \int\|(G+\gamma I)^{-1/2} M (G+\gamma I)^{-1/2}\|_{\rm HS}^2\dd\mu
+                      \le \ell C_a,\qquad \gamma>0 .
+\]
+圆柱上加 $\gamma$ 后的归一化列是收缩，网格点数为 $L/\ell$。
+平面取极限时，$G$ 的周期化比较一致，
+故对中间配对只需固定 Fourier 系数收敛及平方和下半连续性。
+
+\newpage
+令 $\gamma\downarrow0$，再令有限列增至可数稠密族，
+由单调收敛得
+\[
+            \int \|(a(H)Ra(H))_p\|_{\rm HS}^2\dd\mu(p)
+                                      \le\ell C_a .
+\]
+这里 $\gamma$ 极限在 $G$ 的像内取，结果就是压到相应测试张成空间的
+Hilbert--Schmidt 范数平方。压缩到 $\Pi$ 即得命题 \ref{plane}。\hfill$\square$
+\subsection{应用范围}
+固定一个通常纤维和 $\Pi$ 内的闭子空间 $N$。
+若一次降低 $\D_a|_N$ 紧，则 $N$ 有限维。
+否则在 $N$ 的标准正交列上，命题 \ref{plane} 的两个右侧配对均趋零，
+左侧恒为一。此推论也适用于将不等式两边同时用一个低能截断作用的情形，
+这时得到截断在相应子空间上紧。
+\par 本文只给圆柱估计和带输入的平面推论。
+要从中推出四粒子通道的完备性，仍需给出四倍阈值以下的局部列，
+并证明各远隔分组对应的自由列相容。
+\end{document}
+

@@ -1,0 +1,7 @@
+N,p 12 0 dimension 68 abs energy error 3.73e-14, first overlaps 4.44e-16
+N,p 16 2 dimension 180 abs energy error 1.24e-14, first overlaps 1.55e-15
+N,p 18 1 dimension 263 abs energy error 2.49e-14, first overlaps 4.44e-16
+N,p 20 0 dimension 487 abs energy error 2.49e-14, first overlaps 2e-15
+N,p 20 5 dimension 401 abs energy error 2.49e-14, first overlaps 2.55e-15
+N,p 20 10 dimension 373 abs energy error 1.42e-14, first overlaps 1.26e-15
+N,p 24 0 dimension 1186 abs energy error 3.2e-14, first overlaps 1.14e-15

@@ -1,0 +1,415 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 含区间复算，依赖前稿输入，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第六端的第一、第四质量通道}\par
+\vspace{4pt}{\large 在第四腿与第二腿相对快度为实时，沿第一腿的双曲线移动}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ch}{\cosh}
+\newcommand{\sh}{\sinh}
+\newcommand{\cP}{\mathcal P}
+\section{改进的范围}
+采用 \texttt{bg\_reverse}（换序稿）及所引输入，另用
+\texttt{adb\_fibers}（交点稿）第 3--5 节的代数论证。
+取第一质量为一，
+\[
+ \gamma=\pi/30,\quad B=2\cos6\gamma,\quad C=2\cos\gamma,\quad
+ D=2B\cos7\gamma,\quad G=BC,\quad d=B+G .
+\]
+令 $s=B^2+G^2+2BG\ch w,\ w=x+\ii\theta$，其中
+$0<\theta<\pi,\ x\ne0$。
+\begin{thm}\label{main}
+在上述研究输入及下文计算条件下，若 $s$ 为磁化函数 $\LL$ 的极点，则
+\[
+             .01<|x|<.89,\qquad 1.20\gamma<\theta<12\gamma .
+\]
+还不能同时满足下表任一列的两个上界。
+\[
+\begin{array}{c|rrrrrr}
+ |x|\le&.89&.83&.78&.72&.67&.61\\
+ \theta/\gamma\le&1.20&1.50&1.75&2&2.25&2.50\\\hline
+ |x|\le&.54&.47&.39&.29&.14&.08\\
+ \theta/\gamma\le&2.75&3&3.25&3.50&3.75&3.80
+\end{array}
+\]
+\end{thm}
+表的上半、下半分别为六列。例如角为 $3\gamma$ 时，
+排除了 $0<|x|\le .47$，未排除 $x=0$ 的第八质量候选留数。
+
+\newpage
+\section{提高第六端的间隙}
+沿用换序稿的符号 $q,k,t,b,F_N,V_T$，特别是
+\[
+    q^\mp=-k^\mp,\qquad b=F_B(B),\qquad q_0=F_G(G e^w),
+    \qquad t=k^+k^- .
+\]
+这里 $k=(\lambda,p)$，$k^\mp=\lambda\mp p$。
+第一端为第六点插入，外态为第二壳，另一端为磁化消去后的 $O=W_0 X$，
+附加乘子 $U$ 的推迟变换为 $\RR[U]$。
+置
+\[
+           g=1+D,\qquad g'=B+C,\qquad j=4.418 .
+\]
+$g<g'<2+B$。
+第一端的点插入消去至 $g'$ 以下所有原子，除保留指定的第六方向，
+并按换序稿及 \texttt{vir8} 消去 $AA,AB,AC,AAA$。
+除 $BB,AD$ 外，在 $g'$ 以下还须考虑 $AY$，$2.4184<Y<g'-1$。
+在 $t=G^2$ 与第六荷匹配时，$G-1<Y<G+1$，
+故按 \texttt{ward\_pairs} 的 $16$ 行，$Y$ 只能是
+$BD,J_8-B,2B\cos4\gamma,D$，其中 $J_8=2B^2\cos4\gamma$。
+无一个在所需区间。这里使用对应三角形中 $Y$ 静止时各荷为实。
+所以按二根法可另消去全部这些 $AY$ 而不影响第六端的归一。
+
+\subsection{输出端}
+反设目标是换序稿 $\LL^\#$ 的非实极点。改 $x$ 号即得
+$\LL$ 的情形。消去输出端一切低于 $d$ 且不匹配的通道，
+故 $W_0(b+q_0)\ne0$。仍只会留下
+\[
+      X_1X_2,\quad X_1+X_2<d,\qquad
+      AAY,\quad 12.905/5.33617<Y<d-2 .
+\]
+由 \texttt{bg\_arc} 定理 1 有三粒子匹配，且 $E_{2.989}(j)\le0$。
+由于该结论对两个动量取向有效，取共轭及改号不改变其适用性。
+
+\newpage
+可将输出间隙也提高至 $j$。
+事实上双支若匹配，以 $u=X_1+X_2$ 表示其阈值，
+则 $u>3.418$ 且按 \texttt{bg\_cone} 第 5 节有 $E_{2.989}(u)>0$。
+在 $[3.418,j]$ 上写
+\[
+  I=2.989,\quad L=(I+G-u)/2,\quad T=G-L,
+\quad E_I(u)=I(u-G)-B^2-\frac{2BL\cos\theta}{\ch x}
+                           +\frac{uL^2}T\tanh^2 x .
+\]
+因 $L<1.395,\ T>1.82,\ \tanh^2 x<.51,\ \cos\theta>0$，
+\[
+       E'_I(u)\ge I-.51 j
+            \left(\frac{1.395}{1.82}+\frac{1.395^2}{2(1.82)^2}\right)>0 .
+\]
+所以 $u>j$。注意这里用的 $E$ 仍取第六壳为外态。
+下文的因果分解改取第二壳为外态。
+
+\subsection{三个理想}
+记 $I_B,I_D$ 为 $V_{BB},V_{AD}$ 的消失理想，
+$J$ 为 $b+q$ 落在上述匹配表闭包之并的消失理想。
+由换序稿的正手征约定，
+\[
+\begin{array}{c|c|c}
+  \text{附加乘子}&\text{变换}&\text{两端间隙}\\\hline
+  U\in J &(t-G^2)\RR[U]&(2B,d)\\
+  U\in I_BJ&\RR[U]&(g,d)\\
+  U\in I_B I_D&\RR[U]&(g',j)\\
+  U\in I_B&\RR[U]&(g,j)
+\end{array}
+\]
+后面三行均不带 $t-G^2$，因 $I_B$ 已杀掉指定第六方向。
+算术中 $g'-2<B$，故第三行也能从 $k=0$ 使用换序稿第 4--5 节。
+未断言第四行的变换可直接延拓到目标。
+
+\newpage
+\section{共同路径与局部理想}
+前两行按换序稿的因果核，从 $k=0$ 沿
+$k^\mp=-a e^{\pm w},\,0\le a\le G$ 到目标。
+第二行令 $L=(g+B-d)/2$，在分母虚部为零时，
+\[
+      K\ge g(d-B)-a^2-2La\cos\theta/\ch x .
+\]
+右边在 $a=G$ 为 $2LG(1-\cos\theta/\ch x)>0$，
+在零端亦正。第三行用换序稿式 (4.1) 的三点判据
+，将第六端上端从 $g$ 改为 $g'$。
+具体写 $m^2=B^2+a^2+2Ba\ch w$，总静止系两盘能量实部为
+$E,F$，横向分量的实部为 $k_*$，须验
+\begin{equation}\label{c}
+   \re m>g'-2,\quad E<2,\quad F<g',\quad
+              (2-E)(g'-F)>k_*^2 .
+\end{equation}
+\par 如换序稿，实际先将角取充分小正数，再将 $a$ 从零增至 $G$，
+最后把角增至目标值。第一段由 $B>g'-2$ 及换序稿的能量上界成立，
+第二段由末节矩形验证。前两行沿同一路径均有全复邻域。
+\par 对第二、三行作局部除法，只需研究
+\begin{equation}\label{z}
+                 q\in V_{AD},\qquad b+q\in V(J)+b
+\end{equation}
+在 $q_0$ 的曲线。给出具体的理想步骤。若多项式 $P(k)$
+在通过 $q_0$ 的各不可约分量上恒为零，则存在 $W(q_0)\ne0$ 及 $n\ge1$，
+使
+\[
+               P(k)^n W(q)=A_D(q)+A_J(q),
+             \qquad A_D\in I_D,\quad A_J\in J .
+\]
+确实，对不过 $q_0$ 的各分量取消去式之积，乘 $P$ 后
+用零点定理即可。若没有通过的分量，可直接取 $P=1$。
+
+\newpage
+对任意 $U\in I_B$，由动量线性
+\begin{equation}\label{div}
+           P(k)^n\RR[WU]=\RR[A_D U]+\RR[A_J U] .
+\end{equation}
+按 \texttt{bg\_more} 第 3 节的切片论证，只须找出过 $q_0$ 的
+不可约曲线投影所在的零集。若只有固定动量，可用两个独立线性坐标差，
+将两次的 $W$ 相乘，相应右端仍在原属理想中。
+于是两变量的 Hartogs 定理给出 $\RR[W U]$ 全纯。
+若还有一条双曲线，则先把两个坐标差分别乘以该双曲线方程，
+再执行上述步骤。也可只用双曲线方程，因为它已经过指定点。
+
+\section{共同曲线的分类}
+在式 \eqref{z} 的曲线上，$AD$ 两分量由非退化二次式恢复。
+在目标点两种分解分别是
+\begin{equation}\label{split}
+     q^\mp=e^{\pm(x+\ii\alpha)}+D e^{\pm(x+\ii\beta)},\qquad
+          \alpha=\theta\pm5\gamma,\quad\beta=\theta\mp2\gamma .
+\end{equation}
+这里角度的两个选择同时对所有动量和荷使用，由
+$\zeta^5+D\zeta^{-2}=G,\ \zeta=e^{\ii\gamma}$ 及共轭得到。
+若动量变化，则三条输入 $A,D,B$ 中最后一条固定为 $B$，
+故模共同伸缩后仍有非常数曲线。总平方在目标非实。
+\par 对双支用交点稿第 4 节，归一腿可取质量 $Y_2>D$
+的未知腿。其余一条恰与某输入抵消，剩余两输入合为 $Y_2$。
+若余下 $AD$，则 $Y_2=G$ 且抵消腿为 $B$，达到 $d$。
+若余下 $BD$ 或 $BA$，要使合成平方实，因 $x\ne0$
+且 $|\alpha|,|\beta|<\pi$，必须相对角为零。
+此时合成质量分别大于 $B+D,B+1$，
+而 $Y_2$ 分别小于 $d-1,d-D$，均矛盾。
+
+
+\newpage
+\subsection{三支中抵消项的精确类型}
+三粒子用交点稿第 5 节。强调所用结论不要求曲线经过该稿选定的
+第八质量点。该节先将 $Y$ 归一为定腿，另五腿为
+$A,B,D,A,A$，后三个位置中只有后两条是输出。
+其四首项估计和三首项的局部唯一性只用
+$D<Y<4.989-2$，无须指定目标角。边界排除只需总平方非零
+及交点稿第 4 节的单壳判别。由此，若有三项单独约消，
+则一对输入合为 $A$ 或 $Y$，或总平方为零。
+前两种不可能，因为 $G>Y$，
+而另两对若合为实质量，至少大于 $B+1$ 或 $B+D$。
+对 $BA$ 一对要补充，$|\theta\pm5\gamma|>0$
+因 $\theta\le3.8\gamma$，故该对根本不能有实平方。
+\par 只余一条输入 $A$ 与一条输出 $A$ 抵消，且 $BD$ 匹配 $AY$。
+由交点稿第 5 节末，$BD$ 的比值固定。
+也可用 $U_7$ 二次扩张，因 $B+D>1+Y$，
+若相对比值变化则在 $(B+D)^2$ 一侧有分支而另一侧没有。
+所以 $D$ 在 $B$ 静止系固定。目标要求
+\[
+       B_0+D_{x+\ii\beta}\quad\text{与}\quad A+Y
+                 \quad\text{的动量和七荷配平}.
+\]
+这里下标采用快度，余下两输出为未知复快度。
+下一节说明这只在 $\beta=0$ 时可能，故
+\begin{equation}\label{exception}
+              \theta=2\gamma,\qquad
+              \beta=0,\qquad\alpha=7\gamma .
+\end{equation}
+该例外中两输出可以同时取实快度，不能只凭实性排除。
+
+\newpage
+\section{两条第二、第四腿与未知双支}
+在 $D$ 静止系令对侧第二腿的指数为 $z$。
+若 $\beta\ne0$，由复共轭和两取向可取
+$z=\exp(\pm(|x|+\ii\phi))$，$0<\phi\le5.8\gamma$。
+记 $r=\sh |x|,\ H=\ch x,\ u=\cos\phi,\ v=\sin\phi$。
+另一侧 $A$ 相对 $Y$ 的指数记为 $V$，则
+\[
+   \frac{V+1/V}2=Q+\ii I v,\qquad
+   Q=\frac{BD H u+(B^2+D^2-1-Y^2)/2}{Y},\qquad I=\frac{BD r}Y .
+\]
+取模大于一的根为 $\exp(U+\ii\psi)$，另一根为其倒数。
+用
+\begin{align*}
+     2a_0&=Q^2+I^2v^2-1,\qquad
+     \sh U=\sqrt{a_0+\sqrt{a_0^2+I^2v^2}},\\
+     \cos\psi&=Q/\ch U,\qquad \sin\psi/v=I/\sh U .
+\end{align*}
+在 $Y$ 静止系令第四腿指数 $q_D=(Y+V)/(D+Bz)$，
+第二腿指数 $zq_D$。必要条件为
+\[
+    \frac{\im(\xi_{B,l}(zq_D)^l+\xi_{D,l}q_D^l-V^l)}{v}=0,
+                                      \qquad l\in\jj .
+\]
+因此只用正手征。以上变换不丢闭包点，因为 $BD$ 总平方非实，
+二次根均非零有限。
+
+\subsection{计算范围}
+程序 \texttt{bg\_ad.py} 使用 \texttt{bg\_cone} 第 5 节的区间方法。
+取 $.01\le r\le1.02,\ 0\le v\le.58,\ 2.4184\le Y\le2.837$，
+用 $a+\ii v b$ 记复区间。最小正角不作截断。
+若某次开方结果的区间下端为零而需相除，就继续二分；
+不把 $v=0$ 的原方程视为已检验。
+
+\newpage
+两对符号依次为 $z$ 的指数、$V$ 的指数。
+下表给出全部盒的证书统计，未决定盒均为零。
+\[
+\begin{array}{cc|rr}
+ z&V&\text{访问数}&\text{最大深度}\\\hline
+ +&+&46033&22\\
+ +&-&247161&30\\
+ -&+&32033&21\\
+ -&-&166437&30
+\end{array}
+\]
+从而式 \eqref{exception} 是唯一尚须处理的可动曲线。
+在该角，定理表及换序稿表缩小为 $.41<|x|\le .72$。
+因此式 \eqref{div} 的 $P$ 可取为
+\[
+       P(k)=(-k^- - D e^x)(-k^+-D e^{-x})-1 .
+\]
+在其余角用第 3 节的两个独立线性差。
+
+\section{移动第一腿}
+取 $0\le u\le1$。先取 $x>0$，负号情况在下文说明。
+令
+\[
+     y=x+.3u,\qquad \alpha=(7-6u)\gamma,\qquad
+     a=D\ch x+\ch(y+\ii\alpha),\qquad p=D\sh x+\sh(y+\ii\alpha).
+\]
+则 $k=(-a,p)$ 沿 $P=0$，并有
+\[
+                  t=a^2-p^2=D^2+1+2D\ch(.3u+\ii\alpha).
+\]
+同时考虑径向缩放 $k_\rho=\rho k,\ 0\le\rho\le1$。
+在各个 $u$，有
+\[
+          m^2=B^2+2B\rho a+\rho^2 t .
+\]
+对 $\rho>0$ 其虚部严格为正，由 $\sin\alpha>0$，
+$\sh y>0,\ \sh(.3u)\ge0$ 得到。
+因 $\rho=0$ 时 $m=B$，全程没有碰到 Cauchy 割线。
+当 $x<0$，令 $y=x-.3u$，这使 $a,t$ 取共轭、$p$ 取负共轭，
+故虚部变号，各实不等式不变。
+
+\newpage
+\subsection{沿曲线的三点判据}
+最大的第一端间隙 $g'$ 用于式 \eqref{div} 的 $A_D$ 项。
+在整个参数盒上验证式 \eqref{c}，其中
+\[
+      E=\re\frac{B^2+B\rho a}m,\qquad
+      F=\re\frac{B\rho a+\rho^2 t}m,\qquad
+      k_*^2=\left(\im\frac{B\rho p}m\right)^2 .
+\]
+还要核对出发处的路径一致性。在 $u=0$，上述径向路径就是
+$a_{\rm trial}\in[0,G],\ \theta=2\gamma$ 的路径。
+对 $\theta$ 改为 $0\le\theta'\le2\gamma$，
+整条径向路径也满足同样的严格不等式，由第 8 节验证。
+实际使用 $\theta'>0$，此时 $a_{\rm trial}>0$ 保证 $m$ 非实。
+因此第 3 节所用先小角再增角的路径与当前路径可作连续比较，
+可用同一个充分小的总动量平均，所得延拓相同。
+
+\subsection{沿曲线的因果核}
+令 $(i_0,j_0)$ 为 $(g,d)$ 或 $(g,j)$，置
+\[
+       L=(i_0+B-j_0)/2,\quad T=B-L .
+\]
+两组均有 $0<L\le T$。
+按双粒子稿 \texttt{bg\_cone} 第 4 节，辅助变量 $v,r_0$ 满足
+\[
+           v^2+r_0^2\ge(j_0-T)^2+j_0 v^2/T .
+\]
+在 $k_\rho$ 处分母虚部为零且 $\rho>0$ 时，
+$\im a/\im p=\tanh y$，故
+\[
+       v=\rho\re p-(\rho\re a+L)\tanh y
+        =-L\tanh y-\rho\,D\sh(.3u)/\ch y
+        =v_0+\rho v_1 .
+\]
+负 $x$ 时后一式中 $.3u$ 换为 $-.3u$。
+由此得分母实部下界
+\begin{equation}\label{K}
+ i_0(j_0-B)-\rho^2\re t-2L\rho\re a
+                     -2\rho v\re p+(j_0/T)v^2 .
+\end{equation}
+
+\newpage
+式 \eqref{K} 在下列两种情形关于 $\rho$ 的二次项严格为负，
+且 $\rho=1$ 处大于 $.03$：
+\begin{enumerate}
+ \item $(g,d)$ 用 $0\le u\le1$；
+ \item $(g,j)$ 只用 $u=1$。
+\end{enumerate}
+常数项为正，故整条径向路径满足要求。$\rho=0$ 本身在实开隙内。
+这样，式 \eqref{div} 的 $A_J$ 项也在整条曲线有全复邻域。
+而在终点，左侧的 $\RR[WU]$ 自身可用 $(g,j)$，因 $U\in I_B$。
+三条径向路径均从同一实隙出发，故式 \eqref{div} 在终点邻域
+就是全纯函数的恒等式。这一结论不要求三个变换取相同的谱分解。
+
+\section{沿曲线去极性与恢复磁化函数}
+对式 \eqref{div} 的右侧，已在 $P=0$ 上从目标到终点的大邻域中
+给出相容的全纯芽。终点附近由上节可除以 $P^n$，
+故在目标也可除。具体地，沿此路径
+$-k^- -D e^x$ 从不为零，可用它及 $P$ 为坐标。
+在各重叠小片中展开到 $P^{n-1}$，
+各系数在曲线上是全纯函数。从末端开集传回即全部恒零。
+所以 $\RR[W U]$ 在目标联合全纯，对每个 $U\in I_B$ 成立。
+其余角的证明已由式 \eqref{div} 后的 Hartogs 论证给出。
+$W$ 对全体 $U$ 相同，且 $W(q_0)\ne0$。
+
+\subsection{最后一次除法}
+沿用换序稿第 7 节的 $BB$ 截面 $Q(k)$，对 $R\in J$ 写
+$H_R=R(Q(k))$。如该稿，先用 $q^+$ 的幂清分母，
+对 $R$ 同乘此幂。于是 $R-H_R\in I_B$，有
+\[
+ H_R (t-G^2)\RR[W]
+       =(t-G^2)\RR[WR]-(t-G^2)\RR[W(R-H_R)] .
+\]
+
+\newpage
+右侧首项由第 2 节第一行给出全纯芽，第二项由本节全纯，且在壳上为零。
+换序稿第 7 节的 $BB$ 共零曲线排除仍适用：原角上限
+$2.50\gamma$ 可换为 $3.80\gamma$，
+因为 $|\theta\pm\gamma|<\pi$，相应两腿平方若为实仍大于 $4B^2$。
+故左侧除掉 $H_R$ 后，由同一 Hartogs 论证在目标附近全纯。
+在第六壳上应用换序稿式 (3.1) 给出
+\[
+       \left.(t-G^2)\RR[W]\right|_{t=G^2}
+            =-4\pi a_*^2\sqrt{BG}\,W_* W_{0,*}\LL^\#(s).
+\]
+所乘两项均在目标点不为零，矛盾。由换序稿的 $|x|$ 上界
+及本篇第一列得新的统一角下界。
+\hfill$\square$
+
+\section{实球核验}
+本目录运行 \texttt{python -B bg\_ad.py}。
+第 5 节用双粒子稿的向外舍入运算，静止荷及质量的端点用
+Arb 验证。定理十二个矩形在 $a=G$ 的式 \eqref{c}
+复用换序稿的矩形程序，将上端换为 $g'$，
+验证 $\re m>3.418$ 且最后一个差大于 $.0002$。
+按每行六列的顺序，节点数与最大深度为
+\[
+\begin{array}{c|rrrrrr}
+ &1&2&3&4&5&6\\\hline
+ \text{上半节点}&169&275&137&117&221&219\\
+ \text{上半深度}&14&15&13&13&14&14\\
+ \text{下半节点}&109&129&83&65&41&43\\
+ \text{下半深度}&13&13&12&12&13&12
+\end{array}
+\]
+所用小角起点的 $a$ 变化与换序稿相同，零端余量
+$B-(g'-2)=2-C>0$。零端 $m=B$ 只要求式 \eqref{c}，
+无需 $\re m>3.418$。
+
+\newpage
+\subsection{移动路径的两个检查}
+取 $.41\le x\le.72$。三点判据对两个三维盒作二分。
+第一盒以 $(x,u,\rho)$ 表示
+$w=x+2\ii\gamma u,\ a_{\rm trial}=G\rho$，
+第二盒使用第 6 节的逐点公式，二者都是 $0\le u,\rho\le1$。
+端点以整数百万分点储存，区间转为含舍入误差的实球。
+以三方向宽度分别乘 $1,1/2,3$，选最大者二分，
+直到式 \eqref{c} 严格成立，最后一差大于 $.0001$。
+\[
+\begin{array}{c|rr}
+      &\text{访问数}&\text{最大深度}\\\hline
+   \text{起点及角变化}&8481&24\\
+   \text{移动路径}&232327&26
+\end{array}
+\]
+式 \eqref{K} 直接按 $x$ 步长 $.001$、$u$ 步长 $.005$ 验证。
+关于 $\rho$ 的二次系数为
+\[
+                -\re t-2v_1\re p+(j_0/T)v_1^2 .
+\]
+检查它严格为负及右端点下界即可。
+这些都是包含边界的检验，未用中心值代替区间。
+\par 目前仍需处理 $g'$ 及以上的通道，
+最先达到的是 $BC$，随后是 $AAB$。
+本篇不涉及第八质量的磁化留数数值。
+\end{document}

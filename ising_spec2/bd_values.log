@@ -1,0 +1,11 @@
+H7 and delta: [3.891156823326854 +/- 1.82e-16] [0.8134732861516004 +/- 1.56e-17]
+11th charge at H7 and B: [-1.08863974644 +/- 1.30e-12] [1.61803398875 +/- 1.06e-13]
+AAA: gcd of equations 7 and 11 in the cyclotomic field is 1
+t derivative and Im Ward derivative: [-7.4421891966108 +/- 4.80e-14] [6.7309391994778 +/- 8.88e-15]
+slope norm 2.752 2.618 [0.931520251321 +/- 2.87e-13]
+slope norm 2.0 2.998 [0.918723235006 +/- 1.68e-13]
+slope norm 3.4 2.618 [0.885330488786 +/- 3.12e-13]
+slope norm 2.0 3.1 [0.860524510561 +/- 3.26e-13]
+slope norm 2.618 2.998 [0.631888075510 +/- 1.29e-14]
+unraised at m=3.59 [0.992164139566 +/- 4.34e-13]
+crossed A: ABB and ADD verified

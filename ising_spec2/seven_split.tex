@@ -1,0 +1,305 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={七条以内的两种质量腿如何分组}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}七条以内的两种质量腿如何分组}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 代数补稿 \quad / \quad 仅用幂和方程，不假定散射公式 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}七条以内的两种质量腿如何分组}\par
+\vspace{4pt}{\large 同时使用两种手征，按曲线上分量的零极阶分层}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\tauu}{\mathcal T}
+\newcommand{\jj}{\mathcal J}
+\section{方程}
+设 $A=1,\ B=2\cos(\pi/5)$，$B^2=B+1$。
+令 $\jj=\{7,11,13,17,19,23,29\}$，
+$e_{A,j}=1,\ e_{B,j}=2\cos(j\pi/5)/B^j$，另设 $e_{M,1}=1$。
+给定 $n$ 个质量 $M_i\in\{A,B\}$，$z_i\in\CC^*$ 为带号的负光锥分量。
+正分量 $z_i^\vee=M_i^2/z_i$，记
+\[
+    p_j(z)=\sum_i e_{M_i,j}z_i^j,\quad
+    p_{-j}(z)=p_j(z^\vee)\qquad(j\in\{1\}\cup\jj).
+\]
+同一腿改号同时改变这十六个数的符号。研究
+\begin{equation}\label{eq}
+                p_{\pm j}(z)=0,\quad j\in\{1\}\cup\jj,
+                \qquad z\sim\lambda z\quad(\lambda\in\CC^*).
+\end{equation}
+\begin{thm}\label{split}
+$n\le7$。在式 \eqref{eq} 的每条不可约代数曲线上，
+有一个固定的非空真子集，其分量单独满足全部式 \eqref{eq}。
+故没有真子集约消的解，模共同伸缩后只有有限种。
+\end{thm}
+特别地，七条腿出现曲线时必有二条或三条腿单独约消。
+这里并不声称所有孤立解都来自分圆角。证明要点是两端都能控制较小分组，
+而一个五元组与一对分开的情形另用射影函数。
+
+\newpage
+\section{短组的局部估计}
+以下用 $z$ 也指某一组，组内分量在 $\CC^*$ 内趋向固定非零值。
+写 $D(z)=\max_{j=1,\jj;\,\epsilon=\pm}|p_{\epsilon j}(z)|$，
+指标即 $j\in\{1\}\cup\jj$。
+\begin{lem}\label{small}
+若组长 $k=2,3,4$，极限处 $p_1=p_7=p_{11}=p_{13}=0$，
+则在以下相应附加条件下，有局部估计
+\[
+           D(z)\le C\max_{j\in J_k}|p_j(z)|.
+\]
+\begin{enumerate}
+ \item $k=2$ 时 $J_2=\{29\}$。也可以只取 $7$。
+ \item $k=3$ 时 $J_3=\{17,19\}$。也可用 $\{7,11,13\}$。
+ \item $k=4$ 时要求极限处全部正负幂和为零，取 $J_4=\{7,11,13\}$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+两项相反，因 $e_{B,7}\ne1$ 必同种。任一正奇次和除以两项之和
+在极限非零，负次和也用同一因子。
+\par 定义 $L_0=2,L_1=1,L_j(x)=L_{j-1}(x)-x L_{j-2}(x)$，
+即和为一、积为 $x$ 的两数的 $j$ 次和。
+三项同种时把一项化到 $-1$，其余二项之和一；
+$L_7-1,L_{11}-1$ 的首一最大公因子是 $x(x-1)$。
+故排除零分量后为三次单位根的共同倍数，两个手征全消。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+三项为 $AAB$ 时取 $B$ 项为 $-1$。
+写 $d_j=e_{B,j}$，$L_7-d_7,L_{11}-d_{11}$ 的首一最大公因子为 $x-2+B$。
+所以另两项是 $\zeta^{\pm6}/B$，$\zeta=\exp(\ii\pi/30)$。
+对 $ABB$ 可将 $A,B$ 交换。具体地，$B$ 的代数共轭为 $-1/B$，
+$d_j$ 的共轭为 $1/d_j$，对正次方程取共轭后乘 $d_j$ 即交换两种质量。
+对负次方程，系数 $M^{2j} e_{M,j}$ 的 $B$ 值也与共轭互逆。
+此处共轭只用于系数域上的代数判别，或把 $\zeta$ 换为 $\zeta^7$。
+故 $ABB$ 的同种两项之比为 $\zeta^{\pm24}$，
+各正负幂和仍为零。三种情形下，同种两项的比值阶数分别为三或五。
+固定第三项，$17,19$ 两行对另外两项的导数独立，
+因为比值的二次幂不为一。$7,11$ 两行亦如此。
+应用局部逆函数定理，再还原公共尺度即得第二项。
+
+\subsection{四项有相反配对}
+若一个同种对相反，余下的也必为同种相反对。
+设两对的首项之一分别为 $a,b'$，相应质量为 $M,N$。
+在 $7,11,13$ 中用两行，解实际两对的和。
+系数矩阵各行在极限为
+\[
+                j(e_{M,j}a^{j-1}, e_{N,j}(b')^{j-1}).
+\]
+若 $M\ne N$，秩一会要求 $d_{11}^3=d_7 d_{13}^2$，不成立。
+若 $M=N$，秩一只在 $a^2=(b')^2$ 时出现。
+在秩二时立即得到估计，因为所有正负次行均是两对之和的有界线性组合。
+
+\newpage
+若四项同种，极限处总能分为相反两对。
+事实上令二、三、四次初等对称量为 $u,v,w$，
+按 \texttt{five\_power} 第 2 节，去掉系数后
+$p_7=7v(u^2-w)$ 且 $p_{13}|_{w=u^2}=13u^2v^3$。
+因 $w\ne0$，$v=0$。这给出相反配对。
+若两对平方相同，先改号把两组各两个数均置于 $a$ 附近，
+原和变为两组的差。每组以平均 $t$ 和半差平方 $d$ 作坐标，幂和为
+\[
+             2t^j+2\binom j2 t^{j-2}d+O(d^2).
+\]
+两个坐标由 $7,11$ 两行局部解析决定。
+任一负次幂和也在此对称坐标中解析，故两组所有行之差满足所需估计。
+
+\subsection{三条同种加一条异种}
+只需 $AAAB$，反过来由系数共轭即得。
+取 $B$ 分量为 $-1$，三条 $A$ 的初等对称量为 $t,x,y$。
+记
+\[
+ H_j=p_j^{AAA}(t,x,y)-d_j,\qquad
+ p_j^{AAA}=t p_{j-1}^{AAA}-x p_{j-2}^{AAA}+y p_{j-3}^{AAA}
+\]
+初值为 $3,t,t^2-2x$。
+按 \texttt{aac\_fibers} 第 5 节，在 $t=1$，
+$H_7,H_{11},H_{13}$ 的共同零点且 $y\ne0$ 必满足
+\[
+    (x,y)=(B-1,2B-3),\qquad\text{或}\qquad
+      x^2-x+2-B=0,\quad y=(2-B)x.
+\]
+该稿的雅可比检验给出三行在 $(t,x,y)$ 可逆。
+所有负次幂和也是这三个量的解析函数，因 $y\ne0$。
+既然极限处全消，局部估计成立。
+
+\newpage
+\subsection{两条各一种}
+余下 $AABB$ 令 $A$ 对的和固定为一，因和为零的情形已经处理。
+记其积为 $x$。把 $B$ 对改号，和及积为 $t,y$。在 $t=1$ 求解
+\[
+             F_j=L_j(x)-d_j L_j(y)=0 .
+\]
+对 $y$ 取 $F_7$ 与 $F_{11}$、$F_{13}$ 的结式，
+在 $\mathbb Q(B)[x]$ 的首一最大公因子为
+\[
+              x(x-1)(x-2+B)^2(x-(3-B)/5).
+\]
+各非零 $x$ 下对全体 $F_j$ 取首一最大公因子，结果为
+\[
+\begin{array}{c|c}
+       x & \gcd_j F_j(x,y)\\\hline
+       1& y-1-B\\
+       2-B& y(y-1)\\
+       (3-B)/5& y-(2+B)/5
+\end{array}
+\]
+排除 $y=0$ 后，三行 $7,11,13$ 的下列矩阵满秩
+\[
+   \left( L'_j(x),\ -d_j L'_j(y),\
+          -d_j(j L_j(y)-2yL'_j(y))\right)_{j=7,11,13}.
+\]
+第三列来自 $-d_j t^jL_j(y/t^2)$。
+这就给出三坐标的局部逆。此处对负次同样要求极限值为零。
+引理 \ref{small} 得证。\hfill$\square$
+\par 这一节另有一个用处。若四项只知全部正次和为零，
+则除同种相反配对外，固定共同尺度后只可能有有限多个点，
+且所有正次和的局部模长仍由 $7,11,13$ 控制。
+这从上面的计算直接得到，未用负次等式。
+
+\newpage
+\section{射影曲线上的尺度}
+在给定不可约曲线的光滑射影模型上，将某一分量固定为一，
+各分量视为亚纯函数。至少一个比值非常数。
+在某一比值有零极的点，按局部参数的阶将分量分为若干尺度，
+同层的两项之比有非零有限极限。最大层 $T$、最小层 $L$
+各至少有两条，因为 $p_1,p_{-1}$ 同时为零。
+最大层归一化后所有正次和在极限为零，最小层则为负次。
+\begin{lem}\label{count}
+若有三层或更多，必恰有三层，各层至少两项。
+\end{lem}
+\begin{proof}
+设最高、次高层尺度之比为 $1/r$，$r\to0$，
+即各选一项的模作为所在层尺度。最高层长至多四。
+若其长二，则由 $29$ 次式该层归一后一次和为 $O(r^{29})$。
+若其长三，则由 $17,19$ 次式及引理 \ref{small} 为 $O(r^{17})$。
+若其长四，用上节末的正次估计，为 $O(r^7)$。
+故次高层在本层尺度上的和趋零，至少两条。
+反过来对所有 $z_i^\vee$ 作同一论证，次低层也至少两条。
+多于三层须有八项，矛盾。
+\end{proof}
+
+\section{三层必有精确约消}
+设中层为 $M$，尺度取在 $1$，另两层写为 $r^{-1}z_T,s z_L$，
+其中 $r,s>0$ 趋零，$z_T,z_M,z_L$ 各项模有正上、下界。
+取子列使三组均有非零极限。组长排列只可能为 $2,2,2$ 或 $3,2,2$ 的置换。
+记 $D_T,D_M,D_L$ 为归一化后三组的 $D$。
+
+\newpage
+若最高或最低层有三项，记相应指数 $a$ 或 $b'$ 为 $17$，
+两项时则取 $29$。由引理 \ref{small}，最高层用正次，
+最低层用负次，得
+\begin{align}
+ D_T&\le C r^a(D_M+s^a D_L),\notag\\
+ D_L&\le C s^{b'}(D_M+r^{b'}D_T).\label{TL}
+\end{align}
+事实上右边可只取 $O(r^a),O(s^{b'})$ 得到初步界，
+故对 $j=1,7,11,13$ 有
+\[
+      |p_j(z_M)|\le r^{-j}D_T+s^j D_L=o(1).
+\]
+于是中层也适用引理。用 $7$ 或 $7,11,13$ 得到
+\[
+         D_M\le C(r^{-13}D_T+s^7 D_L).
+\]
+式 \eqref{TL} 除以相应幂并相互代入，
+小参数的交叉项可吸收，故
+$D_T/r^a+D_L/s^{b'}\le C' D_M$。
+代回中层得 $D_M\le o(1)D_M$。因此三层的所有和均为零。
+选取趋向该点的无限多个不同参数值，
+同一固定分组的等式成立，故在整条曲线上成立。
+
+\section{两层的情形}
+若两层长度都不超过四，归一化后记为 $z_T,r z_L$，$r\downarrow0$。
+至少一层长不超过三。
+若最高层长四，最低层用负次得到 $D_L\le C r^{17}D_T$。
+因而 $p_{-j}(z_T)\to0$ 对 $j\le13$ 成立。
+为应用引理 \ref{small} 的四项版本，还要核对更高负次。
+下页给出不需要预先知道这些高次的证明。
+
+\newpage
+设最高层长四，最低层长二或三。若最高层极限分为同种相反对，
+所有负次当然为零。若非如此，按第 2 节末，
+所有正次和相对于 $7,11,13$ 三式满足局部估计。
+此外在归一化的对称坐标内，偏离极限组也为这三式上界的常数倍。
+特别是负次行减去其极限值后也有这个界。
+\par 为验证极限值，置 $z_i^\vee=M_i^2/z_i$。
+任意不分相反对的四项正次解，其倒数列满足
+$p_1=p_7=p_{11}=p_{13}=0$（由上一页已证），
+且原来的正次全消。只须检查候选点本身确有负次全消。
+这可用更直接的对称量判别。
+\begin{itemize}
+ \item $AAAB$，按第 2 节归一化，倒数列再归一化到末项 $-1$。
+ 三个 $A$ 的新初等对称量为
+ \[
+          (x/(B^2 y),\,1/(B^4 y),\,1/(B^6 y)).
+ \]
+ 若 $x=B-1,\ y=2B-3$，则回到原点；
+ 若 $x^2-x+2-B=0,\ y=(2-B)x$，则变成另一根所给的点。
+ 两个根是 $\mathbb Q(B)$ 上的共轭，因为判别式 $4B-7<0$。
+ 所以一根满足全体正幂方程，另一根也满足。$ABBB$ 用系数域共轭。
+ \item $AABB$ 时两对取倒数各自仍是同一对的倍数。
+ 一次倒数和为零说明两对的倍数相同，故全部负次和为零。
+\end{itemize}
+故四项也适用引理。于是 $D_T\le C r^7 D_L$，
+$D_L\le C r^7 D_T$，只能同时为零。
+最高层不足四项时，若最低层有四项即整体取倒数，
+若都不足四项则由引理直接得到同样结论。
+
+\newpage
+\subsection{只剩五项与两项的分离}
+若定理的结论不成立，所有比值发生零极的点，
+只能是两层且长度为五与二。取共同伸缩不变的亚纯函数
+\[
+             H=\prod_{i<k:\ M_i=M_k}\frac{(z_i+z_k)^2}{z_i z_k}.
+\]
+若两项层为最高层，以最大层尺度归一化，较小层尺度记为 $r$，
+则两项必同种且其和为 $O(r^{29})$。所以对应因子为 $O(r^{58})$。
+跨层因子至多十个，每个至多 $O(1/r)$，同层的其余因子有界。
+故 $H$ 在该点趋零。两项层为最低层时，因同种因子在取倒数列后不变，
+结论相同。
+\par 在其余点所有比值均有非零有限极限，故 $H$ 无极点。
+至少一个比值非常数，必有上面所述的零极，故紧曲线上 $H$ 恒为零。
+曲线不可约，某固定同种对恒相反，矛盾。
+这就证明了定理 \ref{split} 的曲线断言。
+未分组的解是代数集扣掉有限个闭集后的拟仿射集。
+若无限，必有正维分支，在该开集中取曲线即矛盾。\hfill$\square$
+
+\subsection{范围与复核}
+三同一异四元组的计算见 \texttt{aac\_fibers.py}，
+另用 \texttt{seven\_split.py} 核对两种质量的互换、三项及两两各一种的四项情形。
+本篇仅针对实际复分量的代数方程。若用来分析连续通道消去理想，
+仍要检查代数像闭包的边界，并证明两手征可以同时作用在相应谱上。
+本篇不把七条腿的结论外推到八条。
+\end{document}
+

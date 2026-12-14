@@ -1,0 +1,735 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{143255}\definecolor{teal}{HTML}{00675E}
+\usepackage[unicode,colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal,pdftitle={第一质量壳与较高谱之间的磁化响应}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{navy},beforeskip=.95em,afterskip=.45em},subsection={format=\normalsize\bfseries\color{teal},beforeskip=.75em,afterskip=.28em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{navy}三点热迹与第一质量壳}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\newcommand{\F}{\mathcal F}\newcommand{\HH}{\mathcal H}
+\newcommand{\ve}{\varepsilon}\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.18em}
+\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+{\color{teal}\small\bfseries 第二质量比研究补稿 \quad / \quad 计算机辅助论证，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{navy}第一质量壳与较高谱之间的磁化响应}\par
+\vspace{4pt}{\large 三点热迹的定量比较与单边投影}\par
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}
+\section{所证明的非零性}
+在 \cite{P,R,H} 的工作假设及归一化下，
+$w=2\pi$，$h=9/w$，$A=m_1$，$B=m_2$，
+$5.322<A<5.34$，$8.33<B<8.645$。用尖括号下标 $c$ 表示联合累积量。
+对 $t,s>0$ 令
+\[
+ K(t,s)=\frac1{w^2}\int_{\R^2}
+ \langle\sigma_h(-t,x)\sigma_h(0,0)\sigma_h(s,y)\rangle_c\dd x\dd y .
+\]
+时间先按分布理解，下面给出连续代表。对指数多项式 $g(E)=\sum g_j e^{-t_j E}$
+写 $K(t,g)=\sum g_j K(t,t_j)$，第一变量也用同一约定。
+\begin{thm}\label{theorem}
+对 $s\ge .05$，存在 $D_A(s)=\lim_{t\to\infty}e^{At}K(t,s)$。
+第 \ref{filter} 节的指数多项式 $g$ 满足
+\[
+ \boxed{g(A)=0,\qquad D_A(g)>.00046 .}
+\]
+并且存在常数 $d$ 使 $D_A(s)=d e^{-As}+O((1+s)e^{-Bs})$。
+因此第一壳的长时间系数含有严格非零的较高谱贡献。
+\end{thm}
+证明从圆周 $w$ 的混合矩阵元出发，先估计整个三点配对，再在变大的圆周上逐步取出第一壳。
+在此过程中没有把圆柱能级直接认作平面质量。
+\par\medskip
+\noindent\textbf{与黄金比的关系。}
+\cite{H} 得到 $(u^2-u-1)\mathcal R_{AAB}\mathcal R_{BBA}=0$，$u=B/A$。
+本稿中 $g$ 在 $B$ 及其以上可非零，所以定理 \ref{theorem} 还不能断定该响应来自 $B$。
+即使在另一端也取出了 $B$，实的零空间动量矩阵元仍不同于 \cite{X} 的两种三重留数。
+第 \ref{spec} 节将第二项系数精确识别为同一解析函数在第三个位置的取值。
+
+\newpage
+\section{圆柱量及统一型界}\label{press}
+令 $P=1,2,4,\ldots$，$L=Pw$。写 $H_L$ 为减去真空能的 Hamiltonian，
+$G(L)$ 为每单位时间的压力，$F(L)=G(L)-L B_{\rm bulk}$，
+$R_L(t)=\Tr e^{-tH_L}$。记
+\[
+ M_L=L^{-1}\int_0^L\sigma_h(0,x)\dd x,\quad
+ \mu_L=\langle M_L\rangle,\quad V_L=M_L-\mu_L .
+\]
+在 $P=1$ 时，$M_w$ 即 \cite{P} 中的 $V$。记零动量能量为 $E_i$，
+$E_0=0$，$v_i=\langle i|M_L|0\rangle$，并置
+\[
+ \nu_P=\sum_{i\ge1} P|v_i|^2\delta_{E_i},\qquad
+ k_P(t)=\int e^{-tE}\nu_P(\dd E),\qquad
+ K_P(t,s)=P^2\langle0|V_L e^{-tH_L}V_L e^{-sH_L}V_L|0\rangle .
+\]
+下标 $P$ 在本稿指圆周倍数。记 $\nu$ 为对应的平面二点测度。
+从 \cite{P} 第 6 节和 \cite{H} 第 4、6 节有
+\begin{equation}\label{pressb}
+ 1.30<\mu_L<1.31,\qquad \int E^{-1}\nu_P(\dd E)<.00496,
+ \qquad \pm V_L\le Y_L:=H_L/(9P)+.09 .
+\end{equation}
+同一型界也适用于 $M_L-1.30$。
+
+为核对，变场为 $\alpha h$ 时每单位时间压力为
+$\alpha^{16/15} B_{\rm bulk} L+\alpha^{8/15}F(\alpha^{8/15}L)$。
+$11.033<w B_{\rm bulk}<11.045$。
+在 $8.8/9\le\alpha\le2$ 时余项小于 $2\cdot10^{-12}$，
+在 $\alpha\in[8.8/9,1]$ 可直接用 \cite{P} 第 6 节与 $F$ 的单调性；
+更大场强只需用到 $\alpha=2$，此时用 $F(w)<3.6\cdot10^{-15}$。
+$\mu_L$ 下界用 $8.8/9,1$ 的割线，上界用压力除以 $\alpha^{16/15}$ 不增。
+对耦合 $9\alpha$ 取步长 $.1$ 的向后二阶差分，再除以 $2P$，按 GHS 控制逆矩。
+最后分别比较场强 $2h$ 和 $0$ 的真空能，得所列型界，零场压力为 $1/(24P)$。
+
+\newpage
+\subsection{应用于两个时间变量}
+记 $\|f\|_{P,*}^2=\int(E/9+.09 P)|f(E)|^2\nu_P(\dd E)$。
+由型界及极化后的算子范数，
+\begin{equation}\label{pair}
+ |K_P(f,g)|\le\|f\|_{P,*}\|g\|_{P,*}.
+\end{equation}
+权重中有一项随 $P$ 增长。因此不能在固定的圆周上仅取两个能级，
+然后将估计的谱尾原样传到无限圆周。
+
+\section{相邻圆周的三点误差}\label{thermal}
+\begin{prop}\label{compare}
+当 $t,s\ge .04$ 且 $t+s\le3P$ 时，
+\begin{equation}\label{Kcompare}
+ |K_{2P}(t,s)-K_P(t,s)|<
+ \begin{cases}
+ 1.11\cdot10^{-10},&P=1,\\
+ 2.2\cdot10^{-23},&P=2,\\
+ e^{-27P},&P\ge4 .
+ \end{cases}
+\end{equation}
+在 $.04\le t\le3P$、$P\ge2$ 时，还有 $|k_{2P}(t)-k_P(t)|<e^{-26P}$。
+\end{prop}
+\subsection{较长热时间的输入}
+记 $s_0=w-.7$，$Z_P=(2.1\cdot7.3\cdot10^{-13})^P/2.1$。则
+\[
+ R_{Pw}(P s_0)-1,\quad R_{2Pw}(P s_0)-1 \le Z_P .
+\]
+初值为 \cite{R} 第 2 节。设 $a_P=R_{2Pw}(P s_0)-1$。
+对 $P\ge2$，由 \cite{P} 第 3 节，
+$a_P\le 2.1(4\cdot10^{-11})^P/5$，$PwF(Pw)\le a_P^{w/s_0}$。
+轴交换和幂和不等式给
+\[
+ 1+a_P\le (1+a_{P/2}^2)^2\exp(2a_P^{w/s_0}) .
+\]
+用上述粗界，$2a_P^{w/s_0}\le.005a_P$，移项即得 $a_P\le2.1a_{P/2}^2$。
+第一项用 $R_{Pw}(P s_0)-1\le a_{P/2}^2$。
+
+\newpage
+\subsection{未交换轴的误差}
+取时间周期 $2L$，空间周长 $L$ 或 $2L$。将 $K_P,K_{2P}$ 中的真空期望换成环面累积量。
+对空间周长 $jw$，$j=P,2P$，仍先用真空中心化。
+由 \eqref{pressb}，
+\[
+ \|e^{-aH/2}V e^{-bH/2}\|
+ \le\sqrt{(.09+1/(9j e a))(.09+1/(9j e b))}<1.2
+ \quad (a,b\ge.04)
+\]
+其中 $e$ 为自然对数底。对三点的最长空隙 $2L-t-s$ 留出 $.1$，在余长处插入
+真空投影与其补。真空项只需调整分母，余项用热迹范数和上式三次。
+二点和一点的真空中心化误差相同，每个此类矩的误差至多 $4Z'_P$，
+$Z'_P=Z_P^{(2w-3.1)/s_0}$，各绝对值不超过 $2$。
+再将三阶矩改为三阶累积量，至少有一个均值因子做误差控制。
+放回 $j^2$ 并将两个圆柱相加，取宽上界 $2000P^2 Z'_P$。
+对二点的总上界可取 $500P Z'_P$。
+
+\subsection{交换轴后的空间源}
+交换后固定空间周长 $D=2Pw$，时间周期 $\tau=Pw,2Pw$。
+三个空间平均成为三个沿时间的积分，空间位置分别为 $-t,0,s$。
+记 $H=H_D$，对非负光滑概率密度 $v$ 置
+\[
+ U_v=\int_0^D v(x)(\sigma_h(0,x)-\mu_D)\dd x,\qquad
+ c_P=3.5+.01P .
+\]
+三处均可先用光滑核。对 $v_1,v_2,v_3$ 及复数 $z_j$，令
+$\mathcal V=\sum_j z_j U_{v_j}$。在零源处对每个变量各微分一次，
+环面三点累积量在原归一化下等于
+\[
+ \left.\frac1{\tau w^2}\partial_1\partial_2\partial_3
+     \log\Tr e^{-\tau(H-\mathcal V)}\right|_0 .
+\]
+二阶的分母为 $\tau w$。这是有界空间源的有序积分展开，
+同 \cite{P} 第 5 节；在零源只需要到三阶。去掉光滑核可在原时间方向利用
+正时间差下的连续性。用同一近似核比较两个时间周期。
+
+\newpage
+\subsection{空间源的一致型界}
+声称
+\begin{equation}\label{profile}
+ \pm U_v\le H/2+c_P,\qquad
+ \|H_{+}^{-1/2}\Pi_+ U_v|0\rangle\|\le1.11\quad(P\le8),
+\end{equation}
+其中 $\Pi_+$ 是非真空投影，$H_+$ 为该空间的限制。
+取 $b=1.25$。由 \cite{H} 第 6 节，$\log R_D(b)\le.0164P$。
+按 \cite{R} 第 2 节的临界核估计，
+$b$ 周期、周长 $D$ 下，沿时间的积分协方差对任意 $v$ 至多为
+$M=1.8b^{3/4}<2.13$。此处 $\exp(-\pi D/b)<2\cdot10^{-14}$，
+故相同的 Jacobi 乘积估计仍给出无量纲因子小于 $1.01$。
+积分后空间平移核正定，平均不增加对角界。
+
+用 $m$ 记该环面磁化均值。由 GHS，随恒场的二阶压力导数不增，
+对一阶导数的凹性积分得
+\[
+ 0\le m\le\frac{2}{hD}\big(G(D)+b^{-1}\log R_D(b)\big)<2.5 .
+\]
+这里零场对数配分函数非负。令 $W_v=U_v+\mu_D$。
+在正场上增加非负源 $2v$，以 GHS 对方差比较后积分两次，有
+\[
+ b^{-1}\log\Tr e^{-b(H-2 W_v)}
+ \le b^{-1}\log R_D(b)+2m+2M .
+\]
+对 $-2v$，由正场测度随机序支配零场，负指数矩不超过零场，
+故上界中可去掉 $2m$。以最低能量比较两式，结合
+$1.30<\mu_D<1.31$，得到 \eqref{profile} 的型界。
+这些比较可先在格上对非负平滑源作，再用有界源收敛。
+当 $P\le8$，在 $b$ 周期的时间积分协方差中保留真空与激发的两种交叉项，
+其余能量块均非负，故第二个范数的平方不超过
+$e^{.0164P}M/(2(1-e^{-5b}))<1.23$。这里使用 \cite{H} 的统一能隙 $>5.03$。
+
+
+\newpage
+\subsection{复源下的最低本征值与余迹}
+先在 $H$ 的有限低能截断中作证，保留真空。设
+\[
+ r=\begin{cases}.075/P,&P\le8,\\ .03/P,&P\ge16,\end{cases}
+ \qquad \sum_j|z_j|\le r .
+\]
+所有估计在截断维数上一致。记 $H-\mathcal V$ 的真空延拓为 $\lambda_0$。
+在 $P\le8$ 时，$|\lambda|\le1.5r^2$ 上，
+\[
+ \|H_+^{1/2}(H_+-\Pi_+\mathcal V\Pi_+-\lambda)^{-1}H_+^{1/2}\|
+ \le \left[1-r(1/2+c_P/5)-1.5r^2/5\right]^{-1}.
+\]
+由 \eqref{profile}，真空 Schur 补中二次项的模小于 $1.11\cdot1.3r^2$，
+线性项为零，故由 Rouché 定理恰有一个简单根，$|\lambda_0|<1.5r^2$。
+将其右本征向量归一为 $u_0$，同一逆界给出 $\|H^{1/2}u_0\|<1.3r$。
+
+将 $\lambda_0$ 放在 Schur 三角化的首位，其余对角元按实部从小到大记为
+$\lambda_1,\lambda_2,\ldots$。记未扰动的全空间能量为 $e_i$，$e_0=0$。
+后续前 $j$ 个正交基向量上 $H$ 的对角元之和至少为
+$\sum_{i=1}^j e_i-1.3^2r^2$，因为连同 $u_0$ 可用极小极大原理。
+由 \eqref{profile} 得
+\begin{equation}\label{partial}
+ \sum_{i=1}^j\Re(\lambda_i-\lambda_0)
+ \ge (1-r/2)\sum_{i=1}^j e_i-j\eta,\qquad \eta=rc_P+3.5r^2 .
+\end{equation}
+当 $P\ge16$，在 $|\lambda|=2rc_P$ 上，
+$r\sup_{E\in\{0\}\cup[5,\infty)}(E/2+c_P)/|E-\lambda|<1$，
+故同伦给出唯一简单根。再对包括真空的 $j+1$ 维子空间直接用型界，
+有 $\Re\lambda_0\le rc_P$：确实将上述圆半径减至 $(1+\epsilon)rc_P$
+仍可用同一逆界，最后令 $\epsilon\downarrow0$。于是 \eqref{partial}
+可取 $\eta=4rc_P$。
+
+\newpage
+\subsection{导数误差}
+由 \eqref{partial} 及指数函数的凸性，
+\[
+ \sum_{i\ge1}|e^{-\tau(\lambda_i-\lambda_0)}|
+ \le e^{\tau\eta}\big(R_D((1-r/2)\tau)-1\big).
+\]
+具体可对每个 $a$ 先比较 $\sum_i(a-x_i)_+$，
+这是 $ja$ 减前 $j$ 项和的最大值，再按 $\tau^2 e^{-\tau a}\dd a$ 积分。
+令
+\[
+ Q=e^{Pw\eta} Z_P^{(1-r/2)w/s_0}.
+\]
+两周期的右端分别至多为 $Q,Q^2$，且 $Q<10^{-11}$。
+所以减去 $-\tau\lambda_0$ 后，两个对数热迹的绝对值之和至多为
+$Q(1+2Q)$，由 $-\log(1-x)$ 的级数及 $Q<10^{-11}$ 得到。
+除以各自的 $\tau$ 再相减时，最低本征值完全消失。
+在各变量半径 $r/3$ 的多圆盘上用 Cauchy 公式，
+三阶误差上界为
+\[
+ \frac{27Q(1+2Q)}{P w^3 r^3}.
+\]
+二阶上界为 $4Q(1+2Q)/(Pw^2r^2)$。
+加上未交换轴的误差，直接得到命题 \ref{compare} 的各界。
+$P\ge16$ 可以用 $Q\le e^{-30P}$，$Z'_P\le e^{-45P}$。
+
+最后说明截断的撤除。固定光滑源，\cite{P} 第 5 节由径向能量得到的无穷小型界
+对有界空间权也成立，比较时在零场的正矩上取权的绝对值。
+$\Pi_{\le N}(H)$ 的并是型核，实小源的有限维最低能量及各固定本征值按极小极大原理收敛。
+由 \eqref{profile} 有统一可和热尾。复小源时，各有限维归一化对数热迹
+由最低根和余迹估计局部一致有界。任意收敛子列在实开集上都等于上述极限，
+逐个变量用唯一性即得全纯极限唯一，故在零点各阶导数也收敛。
+上述论证只需要平滑源，型界和误差常数均不依赖核的宽度。
+这完成命题 \ref{compare} 的证明。
+
+\newpage
+\subsection{平面解释}
+命题 \ref{compare} 给出各个时间变量远离零时紧集上的一致极限。
+下界 $.04$ 可对定性收敛改为任意正数，仅未交换方向的算子范数常数改变。
+时间变量用紧支测试平滑后，极限与平面联合累积量的空间积分一致。
+说明远尾处理。按平移不变性也可对公共时间做质量一的局部平均。
+将两条空间轴分成单位区间，在每个区间对三个变量使用光滑分解。
+在远离碰撞的固定时间紧集上，三次时间测试可先用张量积逼近。
+固定窗口的局部矩及指数矩由 \cite{P} 第 5 节与 \cite{M} 引理 8 的缓冲比较得到。
+若三块的最大圆柱距离为 $d$，可选一块与另两块距离均至少 $d/2$。
+将另两块的磁化变量截在 $[-T,T]$，其乘积对该远块的协方差
+由 FKG 至多为 $T$ 乘两项协方差之和，取绝对值亦成立。
+由 \cite{M} 引理 8 的分歧臂界，后者为 $O(e^{-c d})$。
+去截断由高阶矩控制，取 $T=e^{cd/2}$，再减去均值乘协方差的两项，
+即得一致可和的远尾。带符号测试可拆成非负项。
+由 GHS，三阶累积量非正，故张量积逼近的误差也可由包住时间支撑的
+非负乘积测试控制。于是连续极限正是定理 \ref{theorem} 所用的 $K$。
+
+\section{固定圆周上的混合矩阵元}\label{cyl}
+以下局限于零动量，写 $d_i=E_i$，$V=M_w-1.30$。
+取实 Ritz 向量 $u_i$，定向使 $V$ 的真空至第 1、2 项为正；
+对应的实际单位本征向量 $\psi_i$ 与 $u_i$ 内积为正。
+记 $V_{ij}=\langle\psi_i,V\psi_j\rangle$，$v_1=V_{10}$，$v_2=V_{20}$。
+\begin{prop}\label{mix}
+在 \cite{P} 第 7 至 10 节的计算及浮点约定下，
+\[
+ .138<v_1<.151,\quad .052<v_2<.068,\quad .186<V_{12}<.21,\quad
+ v_1v_2V_{12}>.001349 .
+\]
+\end{prop}
+
+\newpage
+\subsection{Ritz 误差}
+沿用 \cite{P} 第 9 节的 $S_i,G_i,K_i,t_i,c_i$。下列两个范数的附加检查为
+\[
+\begin{array}{c|cc}
+ (i,j)&\|G_i V u_j\|&
+ \|S_i^{1/2}(G_i V u_j+u_j/9)\|\\\hline
+ (1,2)&<.161&<.008\\
+ (2,1)&<.119&<.032
+\end{array}
+\]
+Ritz 混合元在 $(.1976,.1978)$。置 $\delta_i=1.027K_i t_i$，
+$w_i=.93\cdot25-c_i$，$n_i=(1+\delta_i^2+t_i^2/w_i)^{1/2}$。
+表中两列上界记为 $a_{ij},b_{ij}$，真空行用 \cite{P} 的值。
+按该文的投影方程，未归一化矩阵元与 Ritz 矩阵元之差的模至多为
+\begin{align*}
+ &\sum_{(k,l)=(i,j),(j,i)}
+ t_k\big(b_{kl}+.05\cdot1.027 K_k a_{kl}\big)
+ +2.8\delta_i\delta_j\\
+ &\hspace{12mm}
+ +\sqrt2(\delta_i t_j+\delta_j t_i)/9
+ +t_it_j(.07\cdot25/9+2.8)/\sqrt{w_iw_j}.
+\end{align*}
+归一化除数在 $[1,n_i n_j]$ 内。三组加性上界依次为
+$.005506,.007151,.011128$，保留全精度计算的实际下界分别超过
+$.138482,.052328,.186169$。这证明命题 \ref{mix}。
+
+\subsection{对高能投影的改进}
+记 $Q_3$ 为从第 3 个激发起的投影，记
+$Y=H_w/9+.09$。有
+\begin{equation}\label{high}
+ \|Y^{-1/2}Q_3 V\psi_1\|<.31,\qquad
+ \|Y^{-1/2}Q_3 V\psi_2\|<.45.
+\end{equation}
+事实上 $\|u_i-\psi_i\|^2\le\delta_i^2+t_i^2/w_i$，
+故 $i=0,1,2$ 的距离分别小于 $\epsilon_i=.024,.034,.047$。
+由 Ritz 能量与实际能量差小于 $.05$，
+\[
+ \|Y^{1/2}(u_i-\psi_i)\|^2<.05/9+(.09+d_i/9)\epsilon_i^2 .
+\]
+
+\newpage
+令 $\eta\in\operatorname{ran}Q_3$，$\|Y^{1/2}\eta\|=1$。
+先用上一页的界与 \eqref{pressb} 把 $\psi_i$ 换成 $u_i$。
+对有限截断 $\mathcal P$ 中的 $\mathcal P V u_i$，减去前三个 Ritz 分量后，
+剩余范数分别小于 $.175,.304$。减去的三项对 $\eta$ 的配对模之和
+不超过 $\|\eta\|\sum_{j=0}^2\epsilon_j|\langle u_j,V u_i\rangle|$，
+因为 $\eta\perp\psi_j$。两列绝对值由
+$(.145,.312,.199)$ 和 $(.060,.199,.509)$ 控制；
+$\|\eta\|\le(.09+10.54/9)^{-1/2}$。
+在有限截断之外，
+由 $H_w\ge.93D_0-2.508$，$\mathcal Q=1-\mathcal P$，
+$\|(.93D_0-c_i)^{1/2}\mathcal Q\eta\|<3.5$，
+故此项配对模至多 $3.5\sqrt{\langle u_i,S_i u_i\rangle}/9$。
+三项相加给出 \eqref{high}。上述计算见 \texttt{mixed\_cylinder.py}。
+
+\section{两个指数多项式}\label{filter}
+\subsection{先把圆柱首能级与平面质量对齐}
+由 \cite{R,H}，$5.3238<d_1<5.35$，$8.6175<d_2<8.6489$，
+$d_3>10.54$，且
+$\int E^{-1}\nu(\dd E)<.004955$。在时间 $1.8$ 用二点比较，
+\[
+ \nu(\{A\})\ge
+ e^{1.8\cdot5.322}\big(.138^2e^{-1.8\cdot5.35}
+ -.004955\cdot8.33e^{-1.8\cdot8.33}-3.81\cdot10^{-12}\big)>.0179 .
+\]
+故移去第一项后两边的逆矩均小于 $.00161$。
+写 $X_0(E)=e^{-.30E}$，$s_1=X_0(8.65)$，
+取 $\xi=\min(A,d_1)$，
+\[
+ J(E)=e^{-1.2 E}(X_0(E)-s_1)^2(X_0(E)-X_0(\xi)).
+\]
+一侧首项为零，另一侧首项为负，后续谱均非正。两总和的差至多
+$3.81\cdot10^{-12}(1+s_1)^2(1+X_0(5.322))$。
+
+
+\newpage
+两个高谱余项均在同一个负区间内，故其差的模至多
+$.00161\sup_{E\ge8.33}E|J(E)|$。第一项之差的模至少为
+\[
+ .0179\,e^{-1.2\cdot5.35}(X_0(5.35)-s_1)^2\cdot.30X_0(5.35)|A-d_1|.
+\]
+到 $40$ 每 $.001$ 一格，$E e^{-1.2E}$ 取左端，平方差取端点较大值，
+最后一因子用 $X_0(5.322)$ 减区间右端的 $X_0$，以后用 $40e^{-48}s_1^2 X_0(5.322)$。
+得
+\begin{equation}\label{aligned}
+ |A-d_1|<.00056 .
+\end{equation}
+\subsection{选取两个多项式}
+令 $X=e^{-E/40}$，$f(E)=\sum F_j X^j$，$g_0(E)=\sum G_j X^j$。
+下表空白项及未列的项为零，十进制数取精确值。
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$j$&$F_j$&$G_j$\\\midrule
+2& .0154787561&$-1.7891945847$\\
+3& .2956793235&31.7488040919\\
+4&$-.9106046205$&$-172.0238209591$\\
+5&&320.0280795194\\
+7&&$-397.5072961193$\\
+8&3.2934129561&\\
+11&&754.4324369856\\
+14&$-11.1098270263$&\\
+16&&$-1563.0760792106$\\
+25&&4042.2244485963\\
+29&91.3275033902&\\
+41&&$-14231.4599304452$\\\bottomrule
+\end{tabular}
+\end{center}
+最后取
+\[
+ \alpha=g_0(A)/f(A),\qquad g=g_0-\alpha f.
+\]
+未知质量只出现在最后一次线性组合中。由下一页的界，$|\alpha|<.2$，
+$f,g$ 的系数绝对值和分别小于 $107,21600$。
+
+\newpage
+\subsection{统一上界}
+在 $[5.322,5.35]$ 上有
+$.986<f<1.014$，$|g_0|<.19$，$|f'|<1$，$|g_0'|<13.5$。
+结合 \eqref{aligned} 和第二能级区间上的直接计算，得
+\[
+ |g(d_1)|<.0077,\qquad |f(d_2)|<.0005,\qquad .980<g(d_2)<1.02 .
+\]
+置 $Y_*(E)=.18+1000\sinh(E/1000)/9$。还得到
+\begin{equation}\label{envel}
+ \sup_{E\ge8.33}\sqrt{E Y_*(E)}|f(E)|<.041,\quad
+ \sup_{E\ge10.54}\sqrt{E Y_*(E)}|g(E)|<.126 .
+\end{equation}
+其中 $g$ 用 $|g_0|+.2|f|$。在两个低能级区间取步长 $.001$，
+在 $[8.33,140]$ 取 $.005$，此后至 $500$ 取 $1$。
+每段将 $X$ 多项式平移到 $X$ 区间中点作区间代入。
+之后由 $\sqrt{E Y_*}\le E e^{.001E}$ 及最小时间 $.05$ 直接得界。
+系数由数值优化挑选，以上比较按表格独立复算。
+
+\subsection{固定圆周上的正信号}
+在 $K_1(f,g)$ 中，来自 $(i,j)=(1,2)$ 的项由命题 \ref{mix} 严格大于
+$.001349\cdot.986\cdot.980>.001303$。令
+$x=.151$，$y=.068$，
+$(f_1,f_2,g_1,g_2)=(1.014,.0005,.0077,1.02)$，
+此处四个符号仅表示数值上界。余下的低能交叉项和两个对角项的模之和小于
+\[
+ x^2 f_1g_1\cdot.69+y^2 f_2g_2\cdot1.06+xy f_2g_1\cdot.21<.000126 .
+\]
+由 \cite{P} 第 6 节的原逆矩界，令
+$J_3=.004954-.138^2/5.35-.052^2/8.65<.001082$，
+$U=.041\sqrt{J_3}$，$V_0=.126\sqrt{J_3}$。
+两侧高能部分的加权范数至多 $U,V_0$。由 \eqref{high}、\eqref{pair}，
+含高能部分的总代价小于
+\[
+ .31x(f_1V_0+g_1U)+.45 y(f_2V_0+g_2U)+UV_0<.000245.
+\]
+
+\newpage
+\section{将左端投到第一壳}\label{project}
+取 $T_P=.65(P-1)$，$f_P(E)=e^{-T_P(E-A)} f(E)$，
+$C_P=K_P(f_P,g)$。将相邻差分为
+\[
+ C_{2P}-C_P=
+ [K_{2P}-K_P](f_P,g)+K_{2P}(f_{2P}-f_P,g).
+\]
+第一项由命题 \ref{compare} 乘 $107\cdot21600 e^{5.34 T_P}$ 控制。
+所有时间和均不超过 $3P$。初步小于 $.000257$，
+$P\ge2$ 总和小于 $10^{-12}$。
+
+\subsection{改变滤波函数的损失}
+先估计 $g$。因 $g^2$ 的时间介于 $.1$ 和 $2.05$，
+用 \cite{R} 第 2 节与命题 \ref{compare}，有
+\[
+ \int g^2\dd\nu_{2P}
+ \le x^2 g_1^2+y^2g_2^2+.126^2 J_3/13+21600^2\cdot3.82\cdot10^{-12}
+ <.0066 .
+\]
+这里 $E\ge10.54$ 时 $E Y_*\ge13$。在 $10.54$ 处再分段，
+大 $E$ 的 $E/9$ 部分用 \eqref{envel} 和 \eqref{pressb}，得到
+\[
+ \|g\|_{2P,*}^2\le B_P=(.18P+10.54/9)\cdot.0066+.00496\cdot.126^2 .
+\]
+
+令 $\Delta f=f_{2P}-f_P$。在 $2Pw$ 圆周上将权
+$E/9+.18P$ 放大为 $1000\sinh(E/1000)/9+.18P$。
+此时被积函数是时间介于 $.099$ 和 $6P$ 的指数多项式。
+利用命题 \ref{compare} 的二点界，可以将 $\nu_{2P}$ 换成 $\nu$，
+损失至多
+\[
+ E_P=2e^{-52P}(.18P+1000/9)(214 e^{5.34 T_{2P}})^2 .
+\]
+这里二倍圆周的后续误差按几何级数控制。使用双曲正弦避免了
+对二点函数的比较界直接求时间导数。
+
+\newpage
+在平面上 $\Delta f(A)=0$，其余谱均不小于 $8.33$，
+放大后的权不超过 $P Y_*$。由 \eqref{envel} 及第一项以外的逆矩界，
+\[
+ \|\Delta f\|_{2P,*}^2\le
+ A_P=.00161\cdot.041^2 P e^{-2\cdot2.99 T_P}+E_P .
+\]
+用 \eqref{pair}，$P=1,2,4,8$ 的四项 $\sqrt{A_P B_P}$ 分别小于
+$.0001561,.0000337,.0000011,10^{-9}$，和小于 $.000192$。
+对 $P\ge16$ 直接有 $\sqrt{A_P B_P}\le P e^{-1.9(P-1)}$，
+在二倍序列上的和小于 $10^{-9}$。
+因此极限 $C_\infty$ 存在，且
+\begin{equation}\label{answer}
+ C_\infty>.001303-.000126-.000245-.000257-.000192-2\cdot10^{-9}
+ >1.014\cdot.00046 .
+\end{equation}
+
+\subsection{极限确是平面单边系数}
+为说明可以取任意实的长时间，令
+$D(t,s)=e^{A(t+s)}K(t,s)$。当 $.05\le t\le t'\le2t$，$s\ge.05$ 时，
+有与这三个时间无关的常数 $C$，使
+\begin{equation}\label{decay}
+ |D(t',s)-D(t,s)|\le C(1+t+s)e^{-(B-A)t}.
+\end{equation}
+取二次幂 $P$ 满足 $2(4+t+s)\le P<4(4+t+s)$。
+由命题 \ref{compare}，用 $K_P$ 代替平面核的总误差至多
+$4e^{-27P+2AP}$。记 $h_t(E)=e^{-t(E-A)}$。
+在 $\|h_{t'}-h_t\|_{P,*}^2$ 和 $\|h_s\|_{P,*}^2$ 中，
+仍用双曲正弦放大权。这时两组时间上界都小于 $3P$。
+由二点比较，换到平面时误差分别至多
+$8(.09P+1000/9)\exp(-26P+3AP)$，
+所需时间最小为 $.099$。
+
+\newpage
+平面上的第一项在 $A$ 消失，其余支撑 $E\ge B$。
+把 $.05$ 的时间保留在指数中，吸收放大后的权和逆矩，
+可得两个平方范数分别为
+$O(P e^{-2(B-A)t})$ 和 $O(P)$。上页的换柱误差也可吸收。
+由 \eqref{pair} 得 \eqref{decay}。
+对 $t$ 作二倍迭代，最后一步允许任意 $t'\in[t,2t]$，
+故 $\lim_{t\to\infty}D(t,s)=e^{As}D_A(s)$ 存在。
+
+对 $s\le s'\le2s$，在比较两个左极限时都先把左时间取为 $s$。
+由 \eqref{decay} 的几何级数和，误差为 $O((1+s)e^{-(B-A)s})$。
+再用时间反射 $D(t,s)=D(s,t)$ 和 \eqref{decay} 比较 $D(s,s),D(s,s')$，
+得到相同上界。对 $s$ 再迭代，存在 $d$ 使
+$e^{As}D_A(s)=d+O((1+s)e^{-(B-A)s})$。
+
+最后，比较 $C_P$ 与 $K(f_P,g)$，由命题 \ref{compare} 及系数绝对值和，
+二者之差趋于零。后者是有限项
+\[
+ \sum_{j,l} F_j g_l e^{AT_P} K(T_P+j/40,l/40),
+\]
+其中 $g_l$ 为 $g$ 对 $X$ 的系数。逐项取极限得
+$C_\infty=f(A)D_A(g)$。结合 \eqref{answer}、$f(A)<1.014$ 和 $g(A)=0$，
+完成定理 \ref{theorem} 的证明。
+
+\subsection{欧氏时间系数的含义}
+因 $D_A(g)>0$，$D_A(s)-d e^{-As}$ 不恒为零。
+下一节进一步给出 $B$ 项的系数存在性及其和 \cite{X} 的关系。
+这不要求假设无穷圆周上的三点矩阵元已是关于两个质量的测度。
+
+\newpage
+\section{第二壳系数与混合解析函数}\label{spec}
+令 $X(E)=e^{-E/40}$，记
+$\Sigma=\overline{\{X(E): E\in\supp\nu\}}\subset[0,1]$。
+\begin{prop}\label{dist}
+存在 $C^4[0,1]$ 上的连续线性泛函 $\mathcal L$，
+对所有多项式 $p$ 有
+\[
+ \mathcal L(p)=D_A\big(e^{-.05E}p(X(E))\big).
+\]
+若 $\varphi\in C^4[0,1]$ 在 $\Sigma$ 上逐点为零，则 $\mathcal L(\varphi)=0$。
+并且当 $s\ge .20$ 时，
+\[
+ D_A(s)=\mathcal L(X^{40(s-.05)}) .
+\]
+\end{prop}
+\begin{proof}
+先给出多项式估计，常数与次数无关。令 $p$ 的次数不超过 $n$，
+用 $T_j(2X-1)$ 展开，其系数由余弦公式至多为 $2\|p\|_\infty$。
+$T_j(2X-1)$ 的单项式系数交错，因为所有根都在 $(0,1)$。
+故其系数绝对值和为 $|T_j(-3)|\le 6^j$。
+令 $g_p(E)=e^{-.05E}p(X(E))$，它的系数绝对值和不超过
+$2(n+1)6^n\|p\|_\infty$。取 $4(n+1)\le P<8(n+1)$ 为二次幂。
+由 \eqref{decay} 及命题 \ref{compare}，
+\[
+ \left|\mathcal L(p)-K_P(h_P,g_p)\right|
+ \le C(1+P)^2 6^n\left(e^{-(B-A)P}+e^{-(27-A)P}\right)\|p\|_\infty ,
+ \qquad h_P(E)=e^{-P(E-A)} .
+\]
+这里的 $h_P$ 是上一节 $h_t$ 在 $t=P$ 处的值，并非外场。
+在 $\|g_p\|_{P,*}^2$ 中仍用双曲正弦放大能量权并换到平面，
+所需时间不超过 $.101+n/20$。由逆矩界，
+\[
+ \|g_p\|_{P,*}^2\le CP\left(\|p\|_{\infty,\Sigma}^2+
+ e^{-26P}(n+1)^2 6^{2n}\|p\|_\infty^2\right).
+\]
+同理 $\|h_P\|_{P,*}\le C\sqrt P$，因为平面谱上 $E\ge A$。
+由 \eqref{pair} 得
+\begin{equation}\label{dtest}
+ |\mathcal L(p)|\le C(n+1)\left(\|p\|_{\infty,\Sigma}+e^{-n}\|p\|_\infty\right).
+\end{equation}
+
+\newpage
+对 $\varphi\in C^4$ 展开 $\varphi((1+\cos\theta)/2)$ 的余弦级数。
+四次分部积分后第 $j$ 项系数至多为 $C(1+j)^{-4}\|\varphi\|_{C^4}$，
+奇数次端点导数为零。因此由 \eqref{dtest} 可逐项作用 $\mathcal L$，
+得到所需连续延拓。若 $\varphi$ 在 $\Sigma$ 消失，其 $n$ 次部分和
+$p_n$ 在 $\Sigma$ 至多为 $O((n+1)^{-3})$，再用 \eqref{dtest}
+即得 $\mathcal L(\varphi)=0$。在孤立点附近这排除了点质量的各阶导数。
+
+固定 $s\ge .20$，取 $\varphi(X)=X^{40(s-.05)}$ 和相应的 $p_n$。
+对差 $g_p(E)-e^{-sE}$ 仍能应用上一页同一圆柱和误差估计，
+这里只是算 $\|g_p-e^{-sE}\|_{P,*}^2$ 时多了一个固定时间 $s$，
+并且指数多项式的系数绝对值和至多增加一。对足够大 $n$，
+所有二点和三点比较的时间仍在允许范围。
+平面上的误差改由 $\|p_n-\varphi\|_\infty=O((n+1)^{-3})$ 控制，
+所以 $\mathcal L(p_n)\to D_A(s)$。得证。
+\end{proof}
+
+\subsection{第二壳项确实存在}
+按 \cite{H} 第 8 节，$8.68$ 及以下只有 $A,B$。
+取 $\chi_A,\chi_B$ 为各自 $X$ 坐标附近的光滑截断，在相应点为一，
+在 $\Sigma$ 其余部分为零。定义
+\[
+ a_M=e^{.05M}\mathcal L(\chi_M),\qquad M=A,B.
+\]
+取另一光滑截断在 $E\ge8.68$ 为一，在 $E\le8.67$ 为零。
+将三块相加，虽未要求在间隙上也为一，但在 $\Sigma$ 已经为一。
+将 $X^{40(s-.05)}$ 乘最后这块后，
+$C^4$ 范数为 $O((1+s)^4e^{-8.67s})$。
+由命题 \ref{dist}，
+\begin{equation}\label{aB}
+ D_A(s)=a_A e^{-As}+a_B e^{-Bs}+O(e^{-8.66s}),\qquad a_A=d .
+\end{equation}
+这里 $a_B$ 允许为零。定理 \ref{theorem} 给出的是
+$\mathcal L(p_g)>.00046$，其中 $p_g(X)=X^{-2}g(E)$ 是多项式，
+$g(A)=0$。它不能排除上式余项所对应的较高谱承担整个非零量。
+
+\newpage
+\subsection{识别为同一个解析函数的第三个取值}
+采用 \cite{X} 的单位积分径向核 $\psi$，记 $\phi(k^2)=\int e^{k\cdot z}\psi(z)\dd^2z$。
+下文把该文的质量多项式改记为 $\mathcal P$，以免与圆周倍数混淆。
+仍以 $N$ 记该文的解析分子。则
+\begin{equation}\label{link}
+ \boxed{N(u)=4AB w^2\mathcal P'(A^2)\mathcal P'(B^2)\mathcal P((B-A)^2)
+ \phi(A^2)\phi(B^2)\phi((B-A)^2)\,a_B .}
+\end{equation}
+为证明此式，令 $t,s$ 为有符号时间，三处时间依次为 $t,-s,0$，
+按与 $K$ 一样的两个空间积分和 $w^{-2}$ 作归一化，
+但三处都用平滑场，记所得为 $K^\psi(t,s)$。
+在 $t,s>1$ 时，时间反射及空间平移给出
+\[
+ K^\psi(t,s)=\int \omega(p)\omega(q)\omega(r)
+ K(t-p+r,s+q-r)\dd p\dd q\dd r,\qquad
+ \omega(t)=\int_\R\psi(t,x)\dd x .
+\]
+由 \eqref{decay} 的局部一致性，取 $t$ 的第一壳系数后，
+再用 \eqref{aB}，可知 $e^{-Bs}$ 的系数为
+$a_B\phi(A^2)\phi(B^2)\phi((B-A)^2)$。
+
+另一方面，取复时间动量 $k_1=(p,0)$，$k_2=(-q,0)$，
+$k_3=(q-p,0)$，以 $W$ 表示 \cite{X} 定理 1 的消去分母后的三点配对。
+双边 Laplace 变换的延拓为
+\[
+ \widehat K^\psi(p,q)
+ =\frac{\widehat W(k_1,k_2,k_3)}
+ {w^2\mathcal P(p^2)\mathcal P(q^2)\mathcal P((q-p)^2)} .
+\]
+在 $|\Re p|,|\Re q|,|\Re(q-p)|<b$ 的区域，分子全纯。
+事实上，三个实分量和为零且共线，其正部之和就是最大绝对值，
+故 \cite{R} 第 7 节的直径衰减已经足够。
+同一界对所需各有限阶平移导数成立，因导数可以移到测试核上。
+所以在实部紧子集内，分子随两个虚部联合快速衰减。
+积分线移位因此可直接在绝对收敛的逆变换中完成。
+
+\newpage
+取 $0<r<A/4$ 充分小。从 $\Re p=0,\Re q=r$ 的逆变换开始，
+固定 $q$ 将 $p$ 线移到 $A+r/2$。
+在此之前只经过 $p=A$；候选 $p=q+A$ 尚在右边。
+余积分对固定 $s$ 为 $O_s(e^{-(A+r/2)t})$。
+乘 $e^{At}$ 取极限，得到 $-\operatorname{Res}_{p=A}\widehat K^\psi$ 的
+$q$ 逆变换。将 $q$ 线移至 $8.665$，只经过 $q=A,B$，
+因为 $q-A$ 的实部一直在 $(-A,A)$，且 $8.665<b$。
+余积分为 $O(e^{-8.665s})$。两次向右移线的负号相消，
+故 $e^{-Bs}$ 的系数为
+\[
+ \frac{\widehat W((A,0),(-B,0),(B-A,0))}
+ {4ABw^2\mathcal P'(A^2)\mathcal P'(B^2)\mathcal P((B-A)^2)} .
+\]
+此处 $\sqrt{u^2-x^2}$ 在 $x=u$ 恰好为零。
+这与 \cite{X} 中跨越开方点的偶延拓一致，故分子正是 $N(u)$。
+两种渐近展开相比较得到 \eqref{link}。
+这里 $a_B$ 前的系数不为零，因为 $0<B-A<A$ 且平滑核的实 Laplace 变换严格正。
+
+\subsection{三个不同的检验点}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+参数 $x$ & 第三条腿的平方 & 对应系数\\\midrule
+$u$ & $(B-A)^2$ & $a_B$\\
+$u^2/2$ & $A^2$ & $\mathcal R_{AAB}$\\
+$1/2$ & $B^2$ & $\mathcal R_{BBA}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+三个参数都在 \cite{X} 证明的同一椭圆内。要由零空间动量的数据控制其余两点，
+还需带误差的解析插值或其他动力学信息。不能仅用解析延拓的唯一性推断某点非零。
+本文也没有使用任何预测的三点散射耦合。
+
+\newpage
+\section{复算与审阅}
+在 \cite{P,R,H} 的复算环境下，先完成这些稿件所需的有限比较。
+在本目录运行
+\begin{verbatim}
+$env:OPENBLAS_NUM_THREADS='2'
+python -B mixed_cylinder.py
+python -B transition_bounds.py
+\end{verbatim}
+第一个脚本按 \cite{P} 的 binary64 误差约定复算有限截断，使用有理与 Arb 常数处理范数估计。
+第二个脚本只用 Arb 复核标量比较。
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+项目&向外放宽的数值\\\midrule
+圆柱混合矩阵元&$>.186$\\
+圆柱低能三点系数&$>.001349$\\
+平面与圆柱第一质量偏差&$<.00056$\\
+初始低能正项&$>.001303$\\
+初始其余低能项损失&$<.000126$\\
+初始高能损失&$<.000245$\\
+首次换柱损失&$<.000257$\\
+前四次滤波调整损失&$<.000192$\\
+平面单边系数 $D_A(g)$&$>.00046$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{建议独立核查。}
+重点是第 \ref{thermal} 节的交换轴与光滑源极限、复最低本征值的分离和余迹估计，
+第 \ref{cyl} 节使用的无限维矩阵元界，第 \ref{project} 节的两个极限次序及第 \ref{spec} 节的积分线移位。
+复算记录检验的是有限维数据和标量误差，并未对这些解析步骤作形式化验证。
+
+\begin{thebibliography}{9}\small
+\bibitem{P} 本目录 \texttt{m2\_plane.tex}，第 3 至 10 节。
+\bibitem{M} 相邻目录 \texttt{ising\_spec/ising\_mass.tex}，尤其引理 8。
+\bibitem{R} 本目录 \texttt{mass\_ratio.tex}，第 2、6 节。
+\bibitem{H} 本目录 \texttt{second\_shell.tex}，第 1、4、6、8 节。
+\bibitem{X} 本目录 \texttt{mixed\_shell.tex}，第 1、4、5 节。
+\end{thebibliography}
+\end{document}

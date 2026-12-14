@@ -1,0 +1,538 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用前述分析与低谱输入，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第二与第六质量的整轴换序}\par
+\vspace{4pt}{\large 在五倍能区中处理相同阈值，单手征间隙与割面范数}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\res}{\operatorname{Res}}
+\section{结果}
+用第一质量 $a_*$ 作单位。设 $\gamma=\pi/30,\ b=\ii\gamma$，
+$A=1,\ B=2\cos6\gamma,\ C=2\cos\gamma,\ D=2B\cos7\gamma,\ G=BC,\ J=DC$。
+用 \texttt{bb\_g} 的 $v_G$ 及第二壳磁化系数为正的单位方向。
+设 $X$ 为中心化磁化，$d=B+G,\ T=d^2,\ s_0=(G-B)^2$，
+\[
+ s(w)=B^2+G^2+2BG\cosh w,\qquad
+ S_2(w)=S(w+12b)S(w)^2S(w-12b).
+\]
+\begin{thm}\label{main}
+在下列研究输入下，$BG$ 速度序 $\alpha>\eta$ 的等距满足
+\[
+ I_{\rm in}=I_{\rm out} S_{BG}(\alpha-\eta),\qquad
+              S_{BG}(w)=S_2(w-b) S_2(w+b).
+\]
+$\alpha,\eta$ 分别为 $B,G$ 的快度。
+\texttt{bg\_angles} 的实际磁化函数 $T_{BG}$ 按
+$\LL(s(\ii\theta))=T_{BG}(\theta)/(2\pi a_*^2\sqrt{BG})$
+给出割面 $\mathbb C\setminus[T,\infty)$ 上的单值亚纯函数，
+$\LL(0)=0$，极点有限。
+\end{thm}
+
+\newpage
+\noindent{\bfseries 定理续。}
+几乎处处 $u>0$ 有
+\begin{equation}\label{w}
+        \LL(s(u+\ii0))=S_{BG}(u)\LL(s(-u+\ii0)).
+\end{equation}
+第 8 节的正谱界与圆盘范数界成立。
+\par 这里仍允许非实极点。实角表中的 $3\gamma$ 留数与磁化投影的联系
+另见 \texttt{bg\_dd}。本篇不使用该留数的非零性。
+\par 采用 \texttt{below5, frame4, bycount, bb\_phase} 的分解、局部列、
+计数及第二壳散射，\texttt{vir8, bb\_g} 的第六方向，
+\texttt{bg\_angles}（实角表稿）、\texttt{bbb\_fibers}（三第二腿稿）、
+\texttt{dd\_eight, adb\_fibers} 的代数检验。
+解析输入用 \texttt{heavy, ac\_global, af\_global}
+（重壳稿、第三全轴稿、第五全轴稿）、\texttt{aa\_causal, ad\_disks}
+的波包、因果分解与辅助核表示，并用各稿所引前提。
+
+\section{只用正手征的消去}
+对每个联合方向，记静止荷为 $\xi_{X,j}$，$j\in\jj=\{7,11,13,17,19,23,29\}$，
+第一静止荷归一到一。
+已知各方向用分圆共轭，特别是
+\[
+      c_j=\xi_{B,j}=\sigma_j(B),\qquad
+      g_j=\xi_{G,j}=c_j\sigma_j(C).
+\]
+对负分量 $z_i$ 记 $W=\sum M_i^2/z_i$，写
+\[
+       s=W\sum z_i,\qquad U_j=W^j\sum e_{M_i,j}z_i^j,\qquad
+                     e_{X,j}=\xi_{X,j}/X^j.
+\]
+通道消去式取实系数，代数像闭包均用复数。
+
+\newpage
+\begin{lem}\label{pos}
+有多项式 $R(s,U)$ 消去质量 $<d$ 的全部谱，
+在 $BG$ 上非恒零。可以增乘因子，另消去下列通道的整个代数像：
+阈值等于 $d$ 的全部三、四粒子道以及双粒子道，
+其中双粒子道须除外质量与七荷均和 $B,G$ 一致的情形。
+\end{lem}
+\begin{proof}
+真空与单壳取质量平方的一次因子。
+双支的第 $j$ 次值都由
+\[
+             X^2-(s+m^2-n^2)X+sm^2=0,\qquad
+             U_j=e_{m,j}X^j+e_{n,j}(s-X)^j
+\]
+给出。$BG$ 上两个值不同，因为无穷处的七次首项系数
+$e_{B,7}\ne e_{G,7}$。生成的二次扩张在 $T,s_0$ 分支，
+所以除质量对相同外第七荷二根乘积已足够。
+若质量相同而某阶荷不同，$B$ 单重，故是第六腿不同。
+对该阶作同样比较，$e_{B,j}\ne e_{G,j}$。
+若有共同值，两个首一二次荷多项式必同一，
+无穷处两个首项组成的无序对也相同，矛盾。
+
+阈值 $\le d$ 的三、四粒子只有
+\[
+                 AAY,\quad ABB,\quad ABC,\quad AAAA,\quad AAAB,
+\]
+其中 $Y\le d-2$。确有 $1+B+D>d,\ 1+2C>d,\ 3B>d,\ 3+C>d$。
+$AAY$ 的 $Y=A,B,C,D$ 及其余四类，可在 $BG$ 曲线上只检验一个点。
+取 $B_2,G_{-1}$，总动量与荷即第八质量的静止值。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+按 \texttt{dd\_eight} 引理 1 和 \texttt{adb\_fibers} 第 2 节，
+以上各类的正手征代数像闭包均不含该点。
+尤其对四粒子，无需用反射荷。
+$AAY$ 的 $D<Y\le d-2$ 仍须单独处理。
+将 $G$ 分成 $B_1,B_{-1}$。
+三第二腿稿第 4、6 节对此通道只用正手征，
+且所用上界是 $Y<3B-2<G$，在这里严格成立。
+该稿第 6 节的曲线证明使两输入合为 $A,B$ 或 $Y$，
+或有一对相反，或无曲线。均不可能包含两输入固定合为 $G$
+而第三腿任意的曲线。第 4 节也排除只有边界原像的可能。
+故逐通道可取所需多项式，由有限性得引理。\hfill$\square$
+
+\section{两腿等距及小差值}
+用 $P_\alpha=(\cosh\alpha,\sinh\alpha)$。
+取第二壳的普通产生算子 $C_r(q)$，即用快度测试 $q$、
+实时间 $r$、紧转移支撑在 $BP_\alpha$ 附近，用 $f_B>0$ 归一化。
+与 \texttt{bb\_phase} 相同，第一壳在支撑之外。
+在速度严格分开的矩形上，重壳稿第 7 节的两极限
+\[
+      \lim_{r\to\mp\infty} C_r(q)|v_G,l\rangle
+                      =I_{\rm in/out}(q\otimes l)
+\]
+给两种等距，测度为 $\dd\alpha\,\dd\eta/(2\pi)^2$，各荷给
+$c_j e^{-j\alpha}+g_j e^{-j\eta}$。
+这里 $G>3$，说明纯壳输入的取得及一致性。
+
+\newpage
+\subsection{第六壳的波包}
+由 \texttt{vir8} 末节，存在固定有限盘 $X_G$，
+在 $2B$ 以下只给 $v_G$，系数一。
+取紧总动量段，作实空间平移平滑，并把固定盘在正时间留余量后
+乘 $\chi(H,\PP)$，其紧支在该窗的 $0<\M<2B$ 内，
+在所要壳段为一。此列在真空上严格为纯壳波包。
+到截面固定距离的传播由平滑乘子在壳上除去。
+这里可直接用这一列替代重壳稿的局部原子列。
+
+详述在重壳稿第 7 节平方范数论证中的使用。
+提出共同时间后，第二列乘自由相位和空间位移，
+其谱截止在紧动量段上为固定光滑函数。
+空间测试在提出传播相位后有任意阶衰减的相对核。
+对能量截止，按该节在 $e^{-\beta H}$ 中作次数 $n$ 的近似，
+误差任意负幂，系数总变差 $e^{O(n)}$，保留正时间。
+固定盘与一次外荷替换在该时间上有有限范数，
+由第五全轴稿第 3 节的圆环逼近及闭图成立。
+中间的普通磁化紧转移用能量型界，能量幂可由正时间吸收。
+这就给出该节所需的有序欧氏乘积。
+当两组中心距离为 $R_0$ 量级，取 $n=\lceil(1+R_0)^{1/3}\rceil$，
+内部距离及传播最多 $O(n)$。
+平方范数的分组误差为 $e^{-c R_0+O(n)}$ 加任意幂小量，
+因为固定盘的内部半径、围道个数不随时间改变。
+分离盘有界逼近时可将级数取为 $R_0$ 的小比例，
+如第五全轴稿第 3 节，有限个固定插入的代价可由组间衰减吸收。
+
+\newpage
+独立组中恢复精确的谱乘子后，实时间导数因子
+$\ii(H-B\cosh\alpha-G\cosh\eta)$ 给零。
+非驻相位舍去速度带外部分、速度细分、交叉内积及平移相位
+均与重壳稿相同。荷图可按该稿用分离盘逼近，
+这里只有一次荷像的单端窗要扩大至 $2B<4$，
+由 \texttt{below4} 的紧窗有界性即可。
+这给出所述等距与荷加法，也给出第五全轴稿第 6 节中第二包加位移时
+在分离区的任意幂速度估计。此构造不需把 $X_G$ 当作
+无正时间阻尼的实时间产生算子。
+
+\subsection{小快度差}
+在实角表稿中保留任意固定标量盘 $O$。
+以 $w$ 表示 $B$ 相对于 $G$ 的快度。沿 $B_1,B_{-1}$ 融合面，
+旁观腿越过上方或下方第二腿，按该稿第 5、7 节有
+\begin{align*}
+        -N\BB_{BG}^{O,+}(w)&=S_2(w-b)L^O_0(w),\\
+        -N\BB_{BG}^{O,-}(w)&=S_2(w+b)^{-1} L^O_0(w).
+\end{align*}
+不用反射 $O$，两式取两条实际长弧的延拓。
+总乘子可用引理 \ref{pos}，与该稿的混合乘子在反向处先用 $P$ 比较。
+两边乘相同的壳符号 $R_*$，得到盘 $RO$ 的两支关系。
+
+按第五全轴稿第 2 节取壳。短时间用实角表稿第 2 节的
+$\lambda=(2+B-G)/2$ 与 $0<2-\lambda-B<\lambda$。
+在平行点，等号只可能两位置在正射线上重合，故短时间仍有严格余量。
+长时间相对坐标取第二腿位置减第六腿位置。
+令 $\eta_0=(2B-2)/2$，所需截面余量为
+\[
+                d/2+|(B-G)/2+\eta_0|<2+\eta_0 .
+\]
+
+\newpage
+因此该稿的小实总动量测试、单个 Cauchy 核边界和两侧 Abel 极限都适用。
+具体是先把第二腿能量 $\mu$ 降低，使 $G\cosh\eta+\mu<d$，
+对第六腿分部积分只留 $v_G$，再在
+$\mu=B\cosh\alpha\pm\ii\epsilon$ 取边界。
+分母为 $H-G\cosh\eta-\mu$，分子
+$(\mu^2-B^2\cosh^2\alpha)/(-2)$。
+壳系数中 $-2E/E$ 与归一化抵消。
+因 $G+B=d$，小矩形内可先在实能量有严格余量处操作。
+$R$ 由荷加法给相同的 $R_*$，一般点可约。
+标量盘及总动量乘子的稠密性与共同 boost 的 Abel 参数比较见第三全轴稿
+及第五全轴稿第 2 节。实际改变截面的只有第二腿普通紧转移算子。
+所以在充分小的正快度差上得到定理的等距等式。
+
+\section{双壳前向核}
+沿用第五全轴稿第 3 节的线性推迟核
+$\RR_\eta[V]$，内场是 $X$，两外腿均为 $v_G$，
+扣去外内积乘真空配对，公共转移因子取 $t/B^2$，
+$t=k^2$。$Z_j$ 为右内场的荷替换。
+外盘 $X_G$ 有严格间隔 $2B-G>0$。
+因而用距内盘 $n$ 的外盘逼近时，在各紧动量段有
+\[
+      \inf_p\left(\sqrt{4B^2+p^2}-\sqrt{G^2+p^2}\right)>0 .
+\]
+第五全轴稿引理 1 的带荷词闭图、外动量光滑性及因果支撑证明照用，
+只需将其指数误差改为这里的间隔乘 $n$。
+每个单项固定一次词序及线性分解。用外态静止系，
+实际中间谱为 $GP_0+\epsilon k$，$Z_j=\epsilon(\QQ_j-g_j)$，
+$\epsilon=\pm1$。一般外快度先作波包，最后取光滑对角。
+
+\newpage
+取 $d'=d+2a<5$，$a>0$ 充分小，使 $(d,d')$ 内无新连续阈值。
+对 $k=(\omega,p)$，令
+\[
+   x=(\omega-p)/B,\quad y=(\omega+p)/B,\quad
+   T_\epsilon=C+\epsilon x,\quad W_\epsilon=C+\epsilon y,\quad
+   s_\epsilon=B^2T_\epsilon W_\epsilon .
+\]
+两种排序分别取引理 \ref{pos} 的增乘形式，代入
+$s_\epsilon,(BW_\epsilon)^j(g_j+\epsilon Z_j)$，
+另乘质量 $<d'$ 的其余原子因子。记两者之积为 $V$。
+在 $xy=1,\ Z_j=c_j x^j$ 上的 $V_*$ 非恒零，
+因为两个符号相应于 $B$ 分量取 $Bx,-Bx$。
+此处所有多项式只含正手征。
+
+\subsection{同阈值的二次接触}
+将质量除以 $B$，第七荷除以 $c_7\ne0$，
+令 $q=\sigma_7(C),\ Z=Z_7/c_7$。设
+\begin{align*}
+ H_\epsilon&=W_\epsilon^{14}
+              \prod_z\left[Z-\epsilon\big(z^7+q(T_\epsilon-z)^7/C^7-q\big)\right],\\
+ 0&=W_\epsilon z^2-(T_\epsilon W_\epsilon+1-C^2)z+T_\epsilon .
+\end{align*}
+故对任意多项式 $D_0$，$\RR[V D_0 H_+]$ 两侧间隙至少 $d',d$，
+$\RR[V D_0 H_-]$ 则至少 $d,d'$。真空减项中，内腿 $A$ 加 $G$
+由引理 \ref{pos} 的 $AG$ 因子消去，$B$ 加 $G$ 用相应的 $H_\epsilon$，
+其余质量和至少 $C+G>5$。真空值已中心化。
+在低带的上述代入由真实荷乘子给出，超出低带只用固定词。
+
+\newpage
+这两个多项式正是第三全轴稿第 4 节的两个式子。
+故有多项式 $E_\pm,D_0$ 满足
+\[
+       E_+H_++E_-H_-=(xy-1)^2D_0,\qquad D_0(x,1/x)\not\equiv0 .
+\]
+为清楚起见，令 $xy=1+h$，两指定根给出的荷值常数项均为 $x^7$，
+一次项均为 $7(x^6-q/C)x/(x^2-1)$。二次项之差为
+\[
+       2\left(\frac{x}{x^2-1}\right)^2
+       \left(-\frac{7(x^6-q/C)}{C(1-1/x^2)}+\frac{21q}{C^2}\right).
+\]
+另两根的荷值为 $(q/C^7)(x^7+\epsilon\,7(C-1/C)x^6)+O(x^5)$，
+故结式的阶恰为二。由线性分解，
+\[
+ \TT_{V,\eta}=
+  B^4\frac{\RR_\eta[V E_+H_+]+\RR_\eta[V E_-H_-]}{D_0}
+               =(t-B^2)^2\RR_\eta[V]
+\]
+在推迟管内成立。一般 $\eta$ 时在多项式中用逆 boost 的转移与
+$e^{j\eta}Z_j$。
+
+\section{实轴识别}
+分子的两项分别取辅助表示中心 $L=\pm a$，
+零动量半宽为 $B+a$。在 $k=\tau BP_w$ 上，
+$0\le\tau\le1,\ w=u+\ii\theta,\ 0<\theta<\pi$，
+如 \texttt{bb\_phase} 第 6 节，分母
+\[
+  K=v^2+\rho^2-L^2-\tau^2 B^2+2\tau B(L\cosh w-v\sinh w)
+\]
+在虚部为零时至少为
+$B^2(1-\tau^2)+2aB(1-\tau|\cos\theta|/\cosh u)>0$。
+这里用 $v^2+\rho^2\ge(B+a)^2$。
+
+\newpage
+所以 $\TT$ 有单值亚纯壳值。
+在 $u>0$ 的紧段，$\tau=1$ 时分母可能为零的资料
+满足 $v>L\tanh u$ 且一致分离，能量上移及 $w$ 上移给同号的虚部导数。
+第五全轴稿第 5 节的有限阶几乎解析测试因而给出
+\[
+     \TT_{V,\eta}(u+\ii0)=
+        \lim_{\delta\downarrow0}(k_\delta^2-B^2)^2\RR_\eta[V](k_\delta),
+\qquad k_\delta=(B\cosh\alpha+\ii\delta,B\sinh\alpha).
+\]
+这里 $u=\alpha-\eta$，避开 $D_0$ 的离散零点。
+
+反向转移平方 $B^2+G^2-2BG\cosh u\le s_0<B^2$，
+又因质量不同，不能给零向量。故只须避开对应 $A$ 的一个差值。
+对其余小矩形取转移带使反向无谱。
+按第五全轴稿第 6 节，将任一有序词 $D$ 的反序乘自身移到右内场，
+在两第二腿产生算子间以交换子代替有序乘积。
+由第 4 节的因果支撑和光滑外核，在等时相距 $y$ 的紧转移平滑下，
+该交换子在外波包间的界为 $C_N(1+|y|)^{-N}\|l\|_2^2$。
+由空间卷积及 Plancherel 得
+\[
+        \|D C_r(q)|v_G,l_y\rangle\|\le C_D\|q\|_2\|l\|_2,\qquad
+                  l_y=e^{-\ii yG\sinh\eta} l(\eta).
+\]
+与第 3 节的分离估计合用，取两实时间为 $\pm T_0/2$，
+第五全轴稿第 6--7 节的长度极限适用。
+具体地，若速度差在 $[v_-,v_+]$ 内，$v_->0$，
+在 $2|y|/T_0<v_--\eps$ 处两侧换成出、入极限，
+在 $2|y|/T_0>v_++\eps$ 处换成相同极限。
+
+\newpage
+带荷误差由不带荷误差与反序乘自身的一致界取几何平均。
+过渡带除以 $T_0$ 后为 $O(v_+-v_-+2\eps)$，
+按动量平方和细分后消失。对角上剩
+\[
+          V_*(u)(\tanh\alpha-\tanh\eta)(S_0-1)
+\]
+乘波包模平方，$S_0=I_{\rm out}^*I_{\rm in}$ 限制到这一速度序，
+因总能量动量在序内单射而为收缩乘子。
+空间积分给外动量对角，内外动量测度比为
+$B\cosh\alpha/(G\cosh\eta)$。
+对实时间取 Abel 平均，
+$(k_\delta^2-B^2)^2=-4\delta^2 B^2\cosh^2\alpha+O(\delta^3)$，
+结合速度差并除去上述测度比，得
+\begin{equation}\label{sm}
+    \TT_{V,\eta}(u+\ii0)
+     =-4\ii f_B^2 BG\sinh u\,V_*(u)(S_0-1).
+\end{equation}
+所有转移远离壳的项及接触项在乘双壳因子后消失，
+因时间截断导数只用固定紧段。这里未将辅助核的高能谱当作自由谱。
+
+第 3 节小开段中 $S_0=S_{BG}$。
+按第三全轴稿的分布边界唯一性，对外参数作任意紧支测试后，
+把式 \eqref{sm} 中 $S_0$ 换为 $S_{BG}$ 得开带亚纯恒等式。
+再回到任意可用实段，即 $S_0=S_{BG}$ 几乎处处。
+$S_2(w-b)=1/\overline{S_2(w+b)}$ 对实 $w$ 成立，
+离散例外以可去值理解，故 $|S_{BG}|=1$。
+出射像上的正交投影保持入射向量范数，得到定理的等距等式。
+其中散射因子的初等块为
+\[
+           [1][3][5][7]^2[9]^2[11]^3[13]^3[15] .
+\]
+$[k]=(\sinh w+\ii\sin k\gamma)/(\sinh w-\ii\sin k\gamma)$，
+另乘 $I_2(w-b)I_2(w+b)$，$I_2$ 为 $S_2$ 的余因子。
+
+\newpage
+\section{磁化割面}
+再用重壳稿第 4 节的一外态推迟变换，这里没有前向减项，
+也不加公共因子 $t/B^2$。令
+$P(t)=(t-1)(t-B^2)(t-C^2)$，
+$Y=RX$ 取引理 \ref{pos} 的消去式，含因子 $s$。
+令 $\RR_{XY}$ 为
+$\ii\langle v_G,0|[Y(0),X(-r)]|\Omega\rangle$ 的推迟变换。
+此处 $s=(GP_0-k)^2$。在
+$k=(-B\cosh w,\pm B\sinh w)$ 上有
+\begin{equation}\label{mag}
+    -\frac{P(t)\RR_{XY}|_{\rm shell}}{2f_B P'(B^2)}
+                            =R_\pm(w) F_\pm(w),
+\end{equation}
+$R_\pm$ 代入 $s(w)$ 及
+$(G+B e^{\mp w})^j(g_j+c_j e^{\pm jw})$。
+在 $w=\ii\pi+x,\ s<0$ 的实段，$F_\pm$ 为真实的
+$\langle v_G,0|X(0)|B,\mp x\rangle$，按动量符号取值。
+由单壳 Cauchy 核得到式 \eqref{mag}，反向排序无谱。
+外态用第六壳投影，局部带荷词由 \texttt{ad\_disks} 的分离逼近与闭图，
+外腿只用有限重静止值和紧窗荷作用。
+说明即使把 $w$ 换到另一动量符号，仍能在同一开带比较。
+
+第一排序间隙二，第二为 $d$。
+取中心 $L=(2-B)/2>0$，用 $\omega,p$ 表示 $k$ 的两个分量，
+辅助分母为
+\[
+     K=(p-v)^2+\rho^2-(\omega-L)^2,\qquad
+                       v^2+\rho^2\ge(2-L)^2 .
+\]
+在上式正动量符号，$w=x+\ii\theta$，$H=\cosh x$，
+若 $0<\theta<\pi$ 且虚部为零，$v=-L\tanh x$。
+
+\newpage
+于是
+\[
+                 K\ge 2BL(1-\cos\theta/H)>0 .
+\]
+负动量时改 $v$ 号。因开带连通且上边实动量有
+$G-\sqrt{d^2+p^2}<B\cosh x<\sqrt{4+p^2}$，
+分子延遍开带。两个 $R_\pm$ 为非恒零 Laurent 多项式，
+故 $F_\pm$ 单值亚纯，极点有限。
+在上边还可用 $P(t)P(s)\RR_{XX}$，两端间隙为二。
+令 $c=-\cos\theta\ge .98$，用对称中心 $G/2$，
+按重壳稿第 4 节有
+$|v|\le G/2,\ \rho\ge 2-\sqrt{G^2/4-v^2}$，从而
+\[
+ \re K\ge 4-B^2+G\big(Bc H-\sqrt{4+B^2 c^2\sinh^2 x}\big)
+             \ge4-B^2-G(2-.98B)>.04 .
+\]
+两种表示在初始实段给同一商。这里只需处理 $P(s)$ 的一个零点 $s=1$。
+
+\subsection{上边交叉点}
+此处 $G>B+1$，真实的 $B$ 壳动量与转移的第一壳动量相加。
+按重壳稿第 5 节用紧转移滤波，外动量取零附近小段，
+两个真空单端各在严格孤立的 $B,A$ 壳段上。
+取总能量截止在四以下且等于一于目标邻域。
+由 \texttt{frame4} 定理 1 的原子行光滑性，
+或直接使用重壳稿的双列平方 Gram 估计，
+投到第六壳的行在此有界。
+具体而言，取第一壳转移的普通磁化为外插入，
+第二壳归一化产生列为内插入，形成双列 $J_0$，
+在固定总动量 $p_0$ 下写
+$h(l)=\sqrt{B^2+l^2}+\sqrt{1+(p_0-l)^2}$。
+
+\newpage
+平方 Gram 在相对变量中除真空配对的乘子外为光滑核。
+此处两壳不同，无交换主项。分别插入截止乘 $1,H,H^2$
+可知 $J_0$ 有界，而 $HJ_0-J_0 h$ 为光滑向量核，
+因为主项约消，余核的双 Fourier 系数迅速下降。
+上述判别由分离盘的截断得出，三粒子阈值并不影响紧支光滑的总能量测试。
+故投影行 $w(l)$ 平方可积而
+$(\sqrt{G^2+p_0^2}-h(l))w(l)$ 光滑。
+乘子在目标为单零，分子必为零，相除局部有界。
+恢复壳上平滑及共同 boost 就给真实矩阵元的有界代表。
+所以 $s=1$ 处的候选极点可去，且无孤点分布项。
+
+由反射偶性及一般实点的动量识别，
+$F_+=F_-$，且在上边 $x$ 改号不变。
+于是接合后为 $s$ 的单值亚纯函数，在 $s=s_0$ 也正则。
+在 $x$ 近零由实角表稿第 2 节与真实矩阵元匹配，
+故共同函数恰为 $2\pi a_*^2\sqrt{BG}\,\LL$。
+实角的极性可直接使用该稿定理 1。
+在 $s=0$ 用 \texttt{visible5} 第 4 节的能量密度 $E$，
+按原单位写应力恒等式
+\[
+            s_{\rm phys}\RR_{XE}-(15h/8)p_{\rm phys}^2\RR_{XX}
+                              =\text{接触多项式}.
+\]
+两边乘 $P(t)P(s)$ 后在该点均有实隙。
+因 $P(0)\ne0,\ |p|=(G^2-B^2)/(2G)>0$，
+在 $t=B^2$ 得 $\LL(0)=0$。
+
+\newpage
+\section{下边与增长}
+靠上边 $\cos\theta\le-.98$ 用上一节普通表示。
+其余开带用高间隙式。令 $a_0=1-\cos\theta/H$。
+若 $|L\sinh x+vH|\le L a_0/2$，则在含 $v$ 的线性项中
+与 $v=-L\tanh x$ 比较，$\re K\ge BL a_0$。
+否则 $|\im K|\ge BL a_0\sin\theta$。
+因此重壳稿第 6 节的辅助截断证明适用，
+在辅助资料模长 $O(1+H)$ 内取厚度
+$c_0 a_0\sin\theta/(1+H)$，远部作有限阶减除。
+靠零有 $a_0\ge c'|w|^2$，到新割线 $[T,\infty)$ 距离
+同时为 $O(|w|^2)$ 与 $O(\theta)$。其余位置用 $O((1+H)\theta)$。
+除去 $R_\pm$ 和清除有限极点后，所得增长至多为
+$1+|s|$ 及到割线距离倒数的固定幂。
+
+对 $u=\alpha-\eta>0$ 用 $w=-u$，正动量符号。
+辅助分母在 $v\ge L\tanh u$ 时下界
+$2BL(1-1/\cosh u)>0$。在可能为零的部分
+$v<L\tanh u$ 且一致分离。
+对 $p$ 上移且能量随负壳移动，以及对能量单独上移，
+分母虚部导数分别为
+\[
+                  2(L\tanh u-v),\qquad 2(B\cosh u+L).
+\]
+因此同号，外快度不为零时能量上移仍是未来类时。
+重壳稿第 8 节的几乎解析延拓适用。
+取 $k_\epsilon=(-B\cosh\alpha+\ii\epsilon,-B\sinh\alpha)$，
+在外快度紧支测试后，$(k_\epsilon^2-B^2)\RR_{XY,\eta}(k_\epsilon)$
+给 $-2 f_B(R_+ F_+)(-u+\ii0)$。
+负快度差换另一符号。超前侧同理给另一个岸。
+
+\newpage
+取总动量测试 $\widehat H_0$，在时间截断的负频率排序中
+用紧转移的第二腿和 $Y(H_0)\Omega$。
+反向频率项离开壳，时间截断导数的快速下降使其在乘壳因子后消失。
+被保留项为入射极限的 Abel 平均，超前侧为出射极限。
+将 $R$ 各荷依次移到第 3 节等距上，得到相同的壳符号，
+可在离开离散零点后除去。因此省去共同测试及归一化
+$2\pi a_*^2\sqrt{BG}$，$I_{\rm in}^*X(H_0)\Omega$
+与 $I_{\rm out}^*X(H_0)\Omega$ 分别给
+\[
+                \LL(s(-|u|+\ii0)),\qquad \LL(s(|u|+\ii0)).
+\]
+先在非例外紧段用分布读出，由等距知在此有局部平方可积代表。
+取第 5 节等距恒等式的伴随，得式 \eqref{w}。
+
+\section{圆盘范数}
+令 $z=(1-\sqrt{1-s/T})/(1+\sqrt{1-s/T})$，
+在 $z=e^{\ii t}$ 上写 $v=\cos^2(t/2)$，$\tau=s_0/T$。
+用重壳稿第 9 节的两组词 $\WW_i$、矩阵 $A_i$、
+第一壳静止荷乘积 $y_\omega$ 和 $D_*=675\cdot81/8$。
+取 $Q_i\succeq0,\ \sum_i\Tr(Q_i A_i)\le1$。
+令 $x_\pm$ 为以下二次式的两根，按重数计，
+\[
+        x^2-\left(1+\frac{B^2-G^2}{T}v\right)x+\frac{B^2}T v=0,
+ \qquad
+ U_i(x)=\left(y_\omega\prod_{j\in\omega}
+       (e_{B,j}x^j+e_{G,j}(1-x)^j)\right)_{\omega\in\WW_i}.
+\]
+其中 $x$ 为第二腿负分量占比，根由 $BP_\alpha+GP_\eta$ 的两个实解给出。
+
+\newpage
+置
+\begin{align*}
+ W(x)&=\left(1-\frac{28v}{a_*^2T}\right) U_0(x)^{\mathsf t}Q_0U_0(x)
+                 +\frac v{a_*^2T}U_1(x)^{\mathsf t}Q_1U_1(x),\\
+ Y(v)&=\tfrac12\big(W(x_+)+W(x_-)\big),\\
+ \VV(t)&=\frac{2\pi D_* BG\sqrt v}{T\sqrt{1-\tau v}}Y(v).
+\end{align*}
+则有
+\begin{equation}\label{norm}
+       \int_{-\pi}^\pi |\LL(s(e^{\ii t}))|^2\VV(t)\frac{\dd t}{2\pi}\le1 .
+\end{equation}
+事实上两个速度序的共同等距投影，按每岸分别给
+$|2\pi a_*^2\sqrt{BG}\,\LL|^2\dd u/(4\pi^2a_*\sqrt s)$
+向物理质量 $a_*\sqrt s$ 的推前。第一组另乘 $a_*^2 s-28$，
+总乘 $D_* /(a_*\sqrt s)^3$，两速度序因偶性用算术平均。
+结合 $|\dd u/\dd t|=1/\sqrt{v(1-\tau v)}$ 并平均两岸，
+即为式 \eqref{norm}。这里用了两种速度序在同一等距上的正交性。
+
+若 $\VV$ 非恒零，取边界模平方为 $\VV$ 的外函数 $O$，
+以及包含全部极点及重数的有限 Blaschke 积 $\mathcal B$。
+则
+\[
+               \|O(z)\mathcal B(z)\LL(s(z))/z\|_{H^2}\le1 .
+\]
+除以 $z$ 用了原点零值。证明同重壳稿第 9 节，
+权重有界且对数可积，外函数在有限点外局部跨弧全纯。
+由幂界有分布边界，除有限点外已知为单位球内平方可积函数。
+差分布若支撑于有限点，负频系数为多项式乘指数之和，
+平方可和迫使每个多项式为零。定理得证。\hfill$\square$
+
+\newpage
+\section{尚需控制的分母}
+实角表稿给出 $s\in(s_0,T)$ 上的极点阶数，
+第 6 节排除 $s\le s_0$ 的极点。
+在 $s\notin\R$ 时，式 \eqref{mag} 只证明极点必为全部允许输出乘子的
+共同零点，故仍须另作消元或扩大离壳收敛域。
+双粒子中至少一条腿已知，
+因为 $2(12.905/5.33617)>B+G$。三粒子的未知腿仅可能为
+$AAY,\ D<Y<B+G-2$。同阈值时的通道只用于前向核，
+不必添入式 \eqref{mag} 的消去式。
+\par \texttt{python -B bg\_global.py} 检验分圆系数、块的重数和严格的数值余量。
+算术检验不涉及局部盘的逼近、静止外腿取值及散射极限。
+本篇的范数结论保留了所有可能的非实极点，尚不足以将实角表
+直接代入只用实点的插值问题。
+\end{document}

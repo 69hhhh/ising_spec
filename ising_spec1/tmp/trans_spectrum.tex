@@ -1,0 +1,153 @@
+\subsection{欧氏时间系数的含义}
+因 $D_A(g)>0$，$D_A(s)-d e^{-As}$ 不恒为零。
+下一节进一步给出 $B$ 项的系数存在性及其和 \cite{X} 的关系。
+这不要求假设无穷圆周上的三点矩阵元已是关于两个质量的测度。
+
+\newpage
+\section{第二壳系数与混合解析函数}\label{spec}
+令 $X(E)=e^{-E/40}$，记
+$\Sigma=\overline{\{X(E): E\in\supp\nu\}}\subset[0,1]$。
+\begin{prop}\label{dist}
+存在 $C^4[0,1]$ 上的连续线性泛函 $\mathcal L$，
+对所有多项式 $p$ 有
+\[
+ \mathcal L(p)=D_A\big(e^{-.05E}p(X(E))\big).
+\]
+若 $\varphi\in C^4[0,1]$ 在 $\Sigma$ 上逐点为零，则 $\mathcal L(\varphi)=0$。
+并且当 $s\ge .20$ 时，
+\[
+ D_A(s)=\mathcal L(X^{40(s-.05)}) .
+\]
+\end{prop}
+\begin{proof}
+先给出多项式估计，常数与次数无关。令 $p$ 的次数不超过 $n$，
+用 $T_j(2X-1)$ 展开，其系数由余弦公式至多为 $2\|p\|_\infty$。
+$T_j(2X-1)$ 的单项式系数交错，因为所有根都在 $(0,1)$。
+故其系数绝对值和为 $|T_j(-3)|\le 6^j$。
+令 $g_p(E)=e^{-.05E}p(X(E))$，它的系数绝对值和不超过
+$2(n+1)6^n\|p\|_\infty$。取 $4(n+1)\le P<8(n+1)$ 为二次幂。
+由 \eqref{decay} 及命题 \ref{compare}，
+\[
+ \left|\mathcal L(p)-K_P(h_P,g_p)\right|
+ \le C(1+P)^2 6^n\left(e^{-(B-A)P}+e^{-(27-A)P}\right)\|p\|_\infty ,
+ \qquad h_P(E)=e^{-P(E-A)} .
+\]
+这里的 $h_P$ 是上一节 $h_t$ 在 $t=P$ 处的值，并非外场。
+在 $\|g_p\|_{P,*}^2$ 中仍用双曲正弦放大能量权并换到平面，
+所需时间不超过 $.101+n/20$。由逆矩界，
+\[
+ \|g_p\|_{P,*}^2\le CP\left(\|p\|_{\infty,\Sigma}^2+
+ e^{-26P}(n+1)^2 6^{2n}\|p\|_\infty^2\right).
+\]
+同理 $\|h_P\|_{P,*}\le C\sqrt P$，因为平面谱上 $E\ge A$。
+由 \eqref{pair} 得
+\begin{equation}\label{dtest}
+ |\mathcal L(p)|\le C(n+1)\left(\|p\|_{\infty,\Sigma}+e^{-n}\|p\|_\infty\right).
+\end{equation}
+
+\newpage
+对 $\varphi\in C^4$ 展开 $\varphi((1+\cos\theta)/2)$ 的余弦级数。
+四次分部积分后第 $j$ 项系数至多为 $C(1+j)^{-4}\|\varphi\|_{C^4}$，
+奇数次端点导数为零。因此由 \eqref{dtest} 可逐项作用 $\mathcal L$，
+得到所需连续延拓。若 $\varphi$ 在 $\Sigma$ 消失，其 $n$ 次部分和
+$p_n$ 在 $\Sigma$ 至多为 $O((n+1)^{-3})$，再用 \eqref{dtest}
+即得 $\mathcal L(\varphi)=0$。在孤立点附近这排除了点质量的各阶导数。
+
+固定 $s\ge .20$，取 $\varphi(X)=X^{40(s-.05)}$ 和相应的 $p_n$。
+对差 $g_p(E)-e^{-sE}$ 仍能应用上一页同一圆柱和误差估计，
+这里只是算 $\|g_p-e^{-sE}\|_{P,*}^2$ 时多了一个固定时间 $s$，
+并且指数多项式的系数绝对值和至多增加一。对足够大 $n$，
+所有二点和三点比较的时间仍在允许范围。
+平面上的误差改由 $\|p_n-\varphi\|_\infty=O((n+1)^{-3})$ 控制，
+所以 $\mathcal L(p_n)\to D_A(s)$。得证。
+\end{proof}
+
+\subsection{第二壳项确实存在}
+按 \cite{H} 第 8 节，$8.68$ 及以下只有 $A,B$。
+取 $\chi_A,\chi_B$ 为各自 $X$ 坐标附近的光滑截断，在相应点为一，
+在 $\Sigma$ 其余部分为零。定义
+\[
+ a_M=e^{.05M}\mathcal L(\chi_M),\qquad M=A,B.
+\]
+取另一光滑截断在 $E\ge8.68$ 为一，在 $E\le8.67$ 为零。
+将三块相加，虽未要求在间隙上也为一，但在 $\Sigma$ 已经为一。
+将 $X^{40(s-.05)}$ 乘最后这块后，
+$C^4$ 范数为 $O((1+s)^4e^{-8.67s})$。
+由命题 \ref{dist}，
+\begin{equation}\label{aB}
+ D_A(s)=a_A e^{-As}+a_B e^{-Bs}+O(e^{-8.66s}),\qquad a_A=d .
+\end{equation}
+这里 $a_B$ 允许为零。定理 \ref{theorem} 给出的是
+$\mathcal L(p_g)>.00046$，其中 $p_g(X)=X^{-2}g(E)$ 是多项式，
+$g(A)=0$。它不能排除上式余项所对应的较高谱承担整个非零量。
+
+\newpage
+\subsection{识别为同一个解析函数的第三个取值}
+采用 \cite{X} 的单位积分径向核 $\psi$，记 $\phi(k^2)=\int e^{k\cdot z}\psi(z)\dd^2z$。
+下文把该文的质量多项式改记为 $\mathcal P$，以免与圆周倍数混淆。
+仍以 $N$ 记该文的解析分子。则
+\begin{equation}\label{link}
+ \boxed{N(u)=4AB w^2\mathcal P'(A^2)\mathcal P'(B^2)\mathcal P((B-A)^2)
+ \phi(A^2)\phi(B^2)\phi((B-A)^2)\,a_B .}
+\end{equation}
+为证明此式，令 $t,s$ 为有符号时间，三处时间依次为 $t,-s,0$，
+按与 $K$ 一样的两个空间积分和 $w^{-2}$ 作归一化，
+但三处都用平滑场，记所得为 $K^\psi(t,s)$。
+在 $t,s>1$ 时，时间反射及空间平移给出
+\[
+ K^\psi(t,s)=\int \omega(p)\omega(q)\omega(r)
+ K(t-p+r,s+q-r)\dd p\dd q\dd r,\qquad
+ \omega(t)=\int_\R\psi(t,x)\dd x .
+\]
+由 \eqref{decay} 的局部一致性，取 $t$ 的第一壳系数后，
+再用 \eqref{aB}，可知 $e^{-Bs}$ 的系数为
+$a_B\phi(A^2)\phi(B^2)\phi((B-A)^2)$。
+
+另一方面，取复时间动量 $k_1=(p,0)$，$k_2=(-q,0)$，
+$k_3=(q-p,0)$，以 $W$ 表示 \cite{X} 定理 1 的消去分母后的三点配对。
+双边 Laplace 变换的延拓为
+\[
+ \widehat K^\psi(p,q)
+ =\frac{\widehat W(k_1,k_2,k_3)}
+ {w^2\mathcal P(p^2)\mathcal P(q^2)\mathcal P((q-p)^2)} .
+\]
+在 $|\Re p|,|\Re q|,|\Re(q-p)|<b$ 的区域，分子全纯。
+事实上，三个实分量和为零且共线，其正部之和就是最大绝对值，
+故 \cite{R} 第 7 节的直径衰减已经足够。
+同一界对所需各有限阶平移导数成立，因导数可以移到测试核上。
+所以在实部紧子集内，分子随两个虚部联合快速衰减。
+迹线移位因此可直接在绝对收敛的逆变换中完成。
+
+\newpage
+取 $0<r<A/4$ 充分小。从 $\Re p=0,\Re q=r$ 的逆变换开始，
+固定 $q$ 将 $p$ 线移到 $A+r/2$。
+在此之前只经过 $p=A$；候选 $p=q+A$ 尚在右边。
+余积分对固定 $s$ 为 $O_s(e^{-(A+r/2)t})$。
+乘 $e^{At}$ 取极限，得到 $-\operatorname{Res}_{p=A}\widehat K^\psi$ 的
+$q$ 逆变换。将 $q$ 线移至 $8.665$，只经过 $q=A,B$，
+因为 $q-A$ 的实部一直在 $(-A,A)$，且 $8.665<b$。
+余积分为 $O(e^{-8.665s})$。两次向右移线的负号相消，
+故 $e^{-Bs}$ 的系数为
+\[
+ \frac{\widehat W((A,0),(-B,0),(B-A,0))}
+ {4ABw^2\mathcal P'(A^2)\mathcal P'(B^2)\mathcal P((B-A)^2)} .
+\]
+此处 $\sqrt{u^2-x^2}$ 在 $x=u$ 恰好为零。
+这与 \cite{X} 中跨越开方点的偶延拓一致，故分子正是 $N(u)$。
+两种渐近展开相比较得到 \eqref{link}。
+这里 $a_B$ 前的系数不为零，因为 $0<B-A<A$ 且平滑核的实 Laplace 变换严格正。
+
+\subsection{三个不同的检验点}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+参数 $x$ & 第三条腿的平方 & 对应系数\\\midrule
+$u$ & $(B-A)^2$ & $a_B$\\
+$u^2/2$ & $A^2$ & $\mathcal R_{AAB}$\\
+$1/2$ & $B^2$ & $\mathcal R_{BBA}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+三个参数都在 \cite{X} 证明的同一椭圆内。要由零空间动量的数据控制其余两点，
+还需带误差的解析插值或其他动力学信息。不能仅用解析延拓的唯一性推断某点非零。
+本文也没有使用任何预测的三点散射耦合。

@@ -1,0 +1,346 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={不等谱隙下的两条外腿}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}不等谱隙下的两条外腿}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sigs}{\sigma_s}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿的平面估计，非消失待证 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}不等谱隙下的两条外腿}\par
+\vspace{4pt}{\large 用分离圆环构造谱向量，以及第四、第六质量的检验}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{目标}
+本文改进 \texttt{ising\_spec1/continuation.tex}（延拓稿）第 2--4 节的向量方法。
+只构造局部谱窗中的向量。全程允许输出窗本身含连续谱。
+采用延拓稿的正时间图对易、两截面估计、分离盘全纯性及局部逼近；
+采用本目录 \texttt{commute.tex}（交换稿）的研究输入和结论。
+记 $A=m_1,\ B=m_2$，$\gamma=\pi/30$，$r_j,\sigma_s$ 见 \texttt{ward\_pairs.tex}（分类稿），
+$D=r_4 A$。$q_{s,1}$ 是第一质量的第 $s$ 阶静止荷，$s\in\Sc=\{7,11,13,17,19,23,29\}$。
+\begin{thm}\label{goal}
+假设存在一个磁化可见的联合原子，质量为 $D$，静止荷为 $q_{s,1}\sigma_s(r_4)$。
+可取代表第一质量与该原子的两个局部插入，在输出窗
+\[
+     3.21 A\le\M\le3.23 A,\qquad |\PP|\le p_0
+\]
+中以式 \eqref{ring} 构造向量 $v$，其中 $p_0>0$ 充分小。
+此向量满足
+\begin{equation}\label{output}
+  \M v=r_6 A v,\qquad
+  Q_s v=q_{s,1}\sigma_s(r_6)
+        \left(\frac{\PH-\PP}{r_6 A}\right)^s v\qquad(s\in\Sc).
+\end{equation}
+特别地，只要对某个磁化测试 $X_\psi$ 有 $\la X_\psi,v\ra\ne0$，
+就有 $\nu(\{r_6 A\})>0$。
+\end{thm}
+\textbf{\color{rust}尚余的步骤。}
+假设中的联合原子若存在，可由交换稿末节选出。该稿对负荷方向的区间估计本身不能验证这个假设。
+本文第 6 节还给出从该负荷窗口中检验 $D$ 的办法。两个检验的向量均允许为零。
+这样表述是为了明确区分向量极限存在、它允许的谱支撑以及非零磁化权重。
+
+\newpage
+\section{两个不同的谱隙}
+设 $F_1,F_2$ 为中心化小盘，支撑半径小于 $1/10$，在正时间产生的单盘向量分别无
+$H<b_1,H<b_2$ 的分量，$H=\PH$。可用平滑磁化测试、固定级手征后裔的局部插入
+及它们的固定次中心导数，所有插入先在更小的盘中平滑。令 $r=(\tau,x)$，
+$R=|r|>3$。在谱投影 $\Pi\le\mathbf1_{H\le h_0}$ 上置
+\[
+ U_{F_1,F_2}(r)=\Pi e^{tH}
+ [F_1(t+\tau/2,x/2)F_2(t-\tau/2,-x/2)]_{\rm ph},
+ \quad t\ge |\tau|/2+1 .
+\]
+右侧与 $t$ 无关。记
+\[
+       d=(b_1-b_2)/2,\qquad g=(b_1+b_2-h_0)/2 .
+\]
+\begin{lem}\label{asym}
+若 $g>0$，则对任意 $\eps>0$，有
+\begin{equation}\label{bound}
+        \|U_{F_1,F_2}(r)\|\le C_\eps\exp(-d\tau-gR+\eps R).
+\end{equation}
+同式适用于有相同单盘谱隙的固定阶中心导数。
+\end{lem}
+\begin{proof}
+用延拓稿第 2 节的有界逼近，先任取 $\delta>0$，把上确界压在 $e^{\delta R}$ 以下，
+在实点物理范数及单盘低能泄漏上误差小于 $e^{-KR}$，$K$ 可任意大。
+两盘若都是手征后裔，取全部量纲的上界 $D_0$，在平方范数的四个分离盘中同时升逼近级 $j$，
+每次在一个盘上用径向误差 $O(2^{-(N-D_0)j})$，其余三个盘用 Hölder 及
+$L^p$ 界 $O(2^{D_0j})$。这给出相邻差的平方范数 $O(2^{-(N-4D_0)j})$。
+反射留下的余量和盘间距离有统一正下界。中心导数移到测试上。
+按 $j=\lceil\delta R/(8D_0\log2)\rceil$ 取近似，增加 $N$，然后用充分高阶矩截断。
+故两个盘同时用后裔时可沿用同一证明。
+
+\newpage
+以 $z$ 替换相对时间。对任意大固定数 $L$，在 $1<|\re z|\le LR$ 内，
+将延拓稿的半平面估计分别用在两个排序，有
+\begin{align*}
+ \|U(z)\|&\le C e^{2\delta R-(b_1-h_0/2)\re z}&&(\re z>1),\\
+ \|U(z)\|&\le C e^{2\delta R+(b_2-h_0/2)\re z}&&(\re z<-1).
+\end{align*}
+这里 $U$ 对应有界逼近，取 $K$ 大于 $(2+b_1+b_2+h_0)(L+3)$。
+乘以 $e^{dz}$ 后两式统一为 $Ce^{2\delta R-g|\re z|}$。
+只在这个乘积上应用开缝圆盘的最大模估计。
+
+具体地，$|x|\ge\eta R$ 时取 $0<\lambda<\eta/20$。
+延拓稿用倾斜时间轴及四点核补上 $|\re z|\le\lambda R,\ |\im z|\le|x|-\lambda R$
+的邻域，给 $e^{2\delta R+2\lambda Rh_0}$ 的原向量界。
+在 $|z|<LR$ 内删去 $|\re z|\le2,\ |\im z|\ge D_x=|x|-2\lambda R$ 的两条闭带。
+对
+\[
+             e^{dz+g\sqrt{z^2+D_x^2}}U(z)
+\]
+作单位向量配对。根在实轴上取正。外圆上根的实部至多 $|\re z|+2R/L$，
+闭带边界上至多 $\sqrt{4+2LR}$，后者的 $e^{dz}$ 至多付出 $e^{2|d|}$。
+代回实点，$\sqrt{\tau^2+D_x^2}\ge R-2\lambda R$，因而有式 \eqref{bound}，
+误差指数可取
+\[
+ (2\delta+2\lambda(h_0+g)+2g/L)R+O(\sqrt R).
+\]
+$|x|<\eta R$ 时直接用实排序和 $|\tau|\ge(1-\eta^2)R$。
+先增大 $L$ 再减小 $\delta,\eta,\lambda$，在实点去阻尼的损失至多
+$e^{h_0(R/2+1)}$，由逼近误差吸收。
+\end{proof}
+\subsection{三角形的判据}
+两入腿质量为 $M_1,M_2$，$|M_1-M_2|<m<M_1+M_2$。写
+\[
+ E_1=\frac{m^2+M_1^2-M_2^2}{2m},\quad E_2=m-E_1,\quad
+ \rho=(E_1-E_2)/2,\quad \kappa=\sqrt{M_1^2-E_1^2}.
+\]
+在 $p=0,h_0=m$ 时，$\|(\rho-d,\kappa)\|<g$ 等价于
+\begin{equation}\label{test}
+           b_i>E_i\ (i=1,2),\qquad (b_1-E_1)(b_2-E_2)>\kappa^2 .
+\end{equation}
+因为 $g\pm(d-\rho)=b_{1,2}-E_{1,2}$。以下需严格余量，使动量及输出质量有小范围变化。
+
+
+\newpage
+\section{仅在分离构形上取极限}
+现在取两个局部代表 $X_1,X_2$。假设在 $0<m<b_i$ 只有 $M_i$ 壳分量，
+且该分量具有静止荷 $q_{s,i}^{\,*}$，$M_i<b_i$。具体地，定义
+\[
+ Y_i=(\Delta-M_i^2)X_i,\qquad
+ Z_{s,i}=X_i^{[s]}-q_{s,i}^{\,*}(-2\partial/M_i)^s X_i .
+\]
+$X_i^{[s]}$ 表示局部荷替换。要求以上 $Y_i,Z_{s,i}$ 的真空向量都无 $H<b_i$ 分量。
+对交换稿第 6 节的插入，由荷在紧谱段上的图对易和共同特征值性即得。
+真空常数也取零。
+
+取满足式 \eqref{test} 的一个小质量窗 $I$，以及 $|\PP|\le p_0$，
+$\Pi$ 为相应联合投影。在该投影上把三角形各量取在 $m=\M,p=\PP$，令
+\[
+ S=\frac1m\begin{pmatrix}H&\ii p\\-\ii p&H\end{pmatrix},\quad
+ k_1=S(E_1,\kappa)^\mathsf{t},\quad k_2=S(E_2,-\kappa)^\mathsf{t},\quad
+ l=(k_1-k_2)/2 .
+\]
+$S$ 复正交，$k_1+k_2=(H,-\ii p)^\mathsf{t}$。选 $I,p_0$ 和能量上界 $h_0$ 使
+\[
+       \sup_\Pi|\re l-(d,0)|<g-\delta_0,\qquad\delta_0>0 .
+\]
+对两个盘心的时空导数使用
+\[
+       D_1=(-H/2+\partial_\tau,\ii\PP/2+\partial_x),\quad
+       D_2=(-H/2-\partial_\tau,\ii\PP/2-\partial_x).
+\]
+以 $\natural$ 表示只对 $r$ 分部积分的形式转置，谱乘子不共轭。
+置 $P_i=D_i^2-M_i^2$，有 $D_i^\natural e^{l\cdot r}=-k_i e^{l\cdot r}$，
+$P_i^\natural e^{l\cdot r}=0$。
+
+取 $\chi$ 光滑，单位盘内为一，半径二以外为零，$\chi_N(r)=\chi(r/N)$。定义
+\begin{equation}\label{ring}
+ v_N=\int_{\R^2}\big[P_1^\natural P_2^\natural
+                    (\chi_N e^{l\cdot r})\big]U_{X_1,X_2}(r)\dd^2r,\qquad N>3 .
+\end{equation}
+方括号仅在 $N\le R\le2N$ 有支撑。即使两个后裔的碰撞未定义，此式也有意义。
+
+\newpage
+\subsection{收敛与代表无关性}
+对 $N'>N$，$\chi_{N'}-\chi_N$ 在 $R<N$ 为零，可将两个 $P_i$ 移回。
+于是
+\[
+        v_{N'}-v_N=\int (\chi_{N'}-\chi_N)e^{l\cdot r}U_{Y_1,Y_2}(r)\dd^2r .
+\]
+用引理 \ref{asym}，$\eps<\delta_0/2$，右侧范数为 $O((1+N)e^{-\delta_0N/2})$。
+故有极限 $v$，同理与截断形状无关。若更换 $X_1$ 而所选壳向量相同，
+两者之差 $W$ 满足第一端的单盘谱隙。保留 $P_1^\natural(\chi_N e^{l\cdot r})$
+在环带上，只把 $P_2$ 移回，则出现 $U_{W,Y_2}$。同一估计给出极限差为零。
+第二端同理。这里所谓相同要求该质量整条双曲线上的真空向量相同，固定平滑时可用
+标量代表的内部向量来检验。谱窗缩小时所得向量恰是原向量的投影。
+
+\section{一次荷作用}
+\subsection{两个手征插入的定义域}
+对分离的固定级手征后裔使用
+\begin{equation}\label{sum}
+ Q_s U_{X_1,X_2}=U_{X_1^{[s]},X_2}+U_{X_1,X_2^{[s]}} .
+\end{equation}
+这里补充从单个后裔推广到两处时的极限次序。
+先取固定正时间余量并在两处各画互不相交的小圆。对两个后裔的多项式近似应用
+\texttt{ising\_currents.tex} 第 16 节的定义，两项分别为一个圆上的围道乘积。
+各项含一流和两后裔。用前稿 \texttt{shell\_charge.tex} 第 2 节的径向估计，
+在平方范数中同时用六个分离盘，逐处作差给
+$O(2^{-(N_0-6D_0)j})$，$D_0$ 包住所有量纲，逼近阶数 $N_0$ 可任意大。
+故两个项的极限同时存在，并对固定圆周一致。若其余各处先固定第 $j$ 级，
+让其中若干处从 $k=j$ 升至无穷，原估计对每个 $k\ge j$ 仍成立。
+对角极限因而与逐次极限相同。由闭图性得到真乘积上的固定围道式。
+
+\newpage
+对第一个圆，在另一处为固定多项式时配以任意负时间测试。第一圆的围道可先独立缩小，
+因为固定半径的配对在所有充分小的半径上相同。
+前稿 \texttt{shell\_charge.tex} 第 3 节的双插入径向态误差为 $O(r^{5/8})$，
+其中 $r$ 为围道半径。\texttt{fusion.tex} 第 2 节已给出一般 $s$ 的量纲估计。
+固定外测试正是那里可用的外泛函。故所得配对等于第一后裔换成
+$(\mathcal D_s W)_h$ 后的配对。回到固定圆的等式再让另一处多项式趋近真插入，
+两侧分别用上页的六盘、四盘估计。于是得到第一项，第二项相同。
+此论证不用对另一处逼近级数一致的缩圆误差。
+将中心导数移到小盘测试，作图范数积分，再用联合谱投影与去阻尼，即得式 \eqref{sum}。
+每个固定环带可取共同的 $t$ 和正的分离余量。
+
+\subsection{把荷移到圆环上}
+由式 \eqref{sum} 和闭性，$v_N$ 在荷定义域内。
+第一端替换为 $Z_{s,1}$ 的部分是
+\[
+       \int \big[P_1^\natural(\chi_N e^{l\cdot r})\big]U_{Z_{s,1},Y_2}(r)\dd^2r .
+\]
+由谱隙估计趋零。第一端其余部分是 $q_{s,1}^{\,*}(-2\partial/M_1)^s$ 的作用。
+微分移到测试上。全打在指数上给 $q_{s,1}^{\,*}((k_{1,t}-\ii k_{1,x})/M_1)^s v_N$。
+只要有一次打在 $\chi_N$ 上，就可把两个 $P_i$ 都移回，因导数已支撑在环带，
+用 $U_{Y_1,Y_2}$ 的界即可。第二端相同。对紧谱乘子可作一致简单函数逼近，
+或逐个有限项使用联合谱的有界函数演算。闭性给出
+\begin{equation}\label{ev}
+       Q_s v=\left(\sum_{i=1}^2 q_{s,i}^{\,*}
+                  ((k_{i,t}-\ii k_{i,x})/M_i)^s\right)v .
+\end{equation}
+这就得到分类稿式 (4.1) 所用的向量，前提是两条入腿及其静止荷已经选定。
+若 $\alpha,\beta$ 是两条腿与合向量的夹角，括号中的和等于
+$((H-\PP)/\M)^s(q_{s,1}^{\,*}e^{-\ii s\alpha}+q_{s,2}^{\,*}e^{\ii s\beta})$。
+按对称性，它在 $v$ 的谱测度下几乎处处为实。
+
+
+\newpage
+\section{从第一、第四质量到第六质量}
+用 $A$ 作单位。取
+\[
+ b_1=1.999,\quad b_2=2.618<1+r_2,\qquad |p|\le.001 .
+\]
+第一端在 $2$ 以下由有限质量多项式留下第一壳，其余全部消去。
+第二端用交换稿的标量构造。确实 $r_4>2$，而
+$\sigma_7(r_4)=4\cos(42\gamma)\cos(49\gamma)<0$，
+所以所需方向在 $AA$ 曲线之外。仍以 $A$ 作单位，在 $3.21\le m\le3.23$ 上
+取 $h_0=3.230001$。以 $w_p=\sqrt{m^2+p^2}/m$，有
+\begin{equation}\label{numeric}
+       g-\sqrt{(w_p\rho-d)^2+(w_p\kappa)^2}>.021 .
+\end{equation}
+按第 3 节的 $S$，根号正是 $|\re l-(d,0)|$。因此可在这一整个窗用同一截断。
+若两条腿都只用 $2$ 的谱隙，即使在 $p=0,m=r_6$ 处，第二腿已有 $E_2>2$。
+不等谱隙在此处起关键作用。
+
+式 \eqref{ev} 的实性和分类稿定理 1 说明，$v$ 只能落在 $14$ 通道的下列质量比上：
+\[
+  \begin{array}{c|rrrrrr}
+  (\alpha,\beta)/\gamma &(5,2)&(8,3)&(13,4)&(17,4)&(22,3)&(25,2)\\\hline
+  m&r_6&r_5&r_4&r_3&r_2&r_7-r_4
+  \end{array}
+\]
+唯有 $r_6=r_2r_3$ 落在所取窗口。代入全部七个荷的乘子得式 \eqref{output}。
+若该处无磁化原子，每个 $X_\psi$ 在该壳上的投影为零，故与 $v$ 正交。
+这证明定理 \ref{goal}。
+
+\subsection{相同估计的限度}
+设第一端最多可取 $b_1=2$，则静止点对第二端的要求为
+\[
+                    b_2>E_2+\frac{\kappa^2}{2-E_1}.
+\]
+在 $14\to6$ 处右边小于 $2.573$。在 $13\to5$ 处则大于 $2.0204$，
+而第三质量的已知方向满足 $AA$ 的荷关系。直接用相同的消去多项式也会消去这一方向。
+故此处的方法还不能给出第五质量所需的该圆环构造。
+
+\newpage
+\section{对负荷窗口反向检验第四质量}
+\subsection{把第十一阶也用于消去}
+对交换稿表中的每个联合原子 $(M,z)$，
+$9.11<M<13.94$，$|z_7-r|<.00030,\ |z_{11}-r'|<.00012$，
+均可用到 $b_2=2.618A$ 的第二端代表。这里 $r,r'$ 为交换稿式 (1.1) 的中心。
+若第七阶消去因子本身在所选点为零，需用第十一阶。具体如下。
+
+对 $s=7,11$，记 $P_s(y(1-y))=y^s+(1-y)^s$，$R_{s,A}=q_{s,1}/A^s$。
+在 $m<A+B$ 的非原子谱上，每个固定手征词满足
+\begin{equation}\label{cont}
+ \left(\frac{Q_s}{(H-\PP)^s}-R_{s,A}P_s(A^2/\M^2)\right)W=0 .
+\end{equation}
+为说明第二项所需的推广，在主稿第 9 节的分离插入 $\psi_{0n}$ 上，
+取任意正质量紧窗及有界动量带，使用括号中的差算子。
+主稿式 (9.2) 的平方范数估计只用一次荷替换。
+$Q_{11}$ 的替换有相同的局部逼近；在间距 $n$ 的聚类中若需截断局部后裔，
+可取逼近级 $\lceil n^{1/2}\rceil$，其固定矩代价 $e^{O(n^{1/2})}$ 被指数聚类吸收，
+而逼近误差可压过滤波的 $e^{O(n^{1/3})}$。小盘固定正时间余量不变。
+在分离的张量因子上，单端荷像由第一壳精确乘子给出，两个光锥动量份额的积为
+$A^2/\M^2$，故差为零。余项仍为 $O(n^{-\infty})$。
+单通道稿第 9 节以此平方和构造 Hilbert--Schmidt 误差并用闭图取极限，
+得到小总动量带上全部连续子空间的式 \eqref{cont}。最后按主稿命题 6 的同自旋输运，
+对每个手征词推广到全部紧动量带。此处的计算不需要两个无界算子强交换。
+
+因所选点不满足两条式 \eqref{cont} 的乘子等式，选在该点非零的一个，记 $k=(s-1)/2$。
+把交换稿末节的 $F$ 改成
+\[
+        F(t,z)=t^k\big(z_s-z_{s,A}P_s(A^2/t)\big).
+\]
+这是多项式。在 $t=M^2$ 处保留所选方向，同时消去到 $b_2$ 为止的非原子部分。
+其余步骤不变。这样即使 $M<2A$ 也不需要把第二端谱隙降低到 $2A$。
+
+\newpage
+\subsection{第二壳投影给出的精确识别}
+\begin{prop}\label{reverse}
+对上页选出的任一联合原子，取两腿为 $A,M$，投影到
+$\M=B,\ |\PP|\le.001A$。若式 \eqref{ring} 的极限与该带的第二壳磁化向量配对非零，
+则 $M=D$，且该原子的七个静止荷恰为 $q_{s,1}\sigma_s(r_4)$。
+\end{prop}
+\begin{proof}
+以 $A$ 作单位，$1.70<y=M/A<2.617$，$m=r_2$。
+用第 5 节的 $b_1,b_2$ 及 $h_0=r_2+.000001$，式 \eqref{numeric} 的左端大于 $.00012$。
+这是在整个 $y$ 区间上的严格余量。若令谱隙分别趋向 $2,1+r_2$，
+则在静止输出上式 \eqref{test} 的差恰为
+$(2-E_1)(1+E_1)-(1-E_1^2)=1+E_1>0$。
+
+按前稿及交换稿，第二壳磁化方向的静止荷为 $q_{s,1}\sigma_s(r_2)$。
+用该方向配对式 \eqref{ev}，或先在此带乘上 $(\M/(H-\PP))^s$ 再用对称性。
+因配对非零，除以 $q_{s,1}\ne0$，记 $t_s=q_{s,M}/q_{s,1}\in\R$，得
+\[
+     e^{-\ii\alpha}+y e^{\ii\beta}=r_2,\qquad
+     e^{-\ii s\alpha}+t_s e^{\ii s\beta}=\sigma_s(r_2).
+\]
+令 $\eta=\pi-\alpha-\beta$，则 $\eta>0,\ \eta+\beta<\pi$。
+因 $s$ 为奇数，移项得到
+\[
+    e^{\ii\eta}+r_2 e^{-\ii\beta}=y,\qquad
+    e^{\ii s\eta}+\sigma_s(r_2)e^{-\ii s\beta}=t_s .
+\]
+故 $y$ 属于 $12$ 通道的六个数 $1,r_2,r_3,r_4,r_6-r_4,r_7-r_6$。
+其中仅 $r_3,r_4$ 在所用范围内。若为 $r_3$，则 $t_7=2\cos(7\gamma)>0$，
+与 $z_7<0$ 矛盾。故 $y=r_4$，再由分类稿得全部静止荷。
+\end{proof}
+\noindent\textbf{复算。}
+\texttt{annulus.py} 用 Arb 将 $m$ 或 $y$ 按 $10^{-5}$ 划分，动量取整个闭区间，
+直接验证两处余量。通道表由 \texttt{ward\_pairs.py} 给出。
+命题 \ref{reverse} 与定理 \ref{goal} 的两个配对仍待独立的非零下界。
+\end{document}

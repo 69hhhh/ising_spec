@@ -1,0 +1,333 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={孤立质量的波包与守恒量}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}孤立质量的波包与守恒量}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用分离乘积及低谱稿，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}孤立质量的波包与守恒量}\par
+\vspace{4pt}{\large 从盘的旋转微分得到共同快度平移，在三倍第一质量以下排除反射}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+
+\newcommand{\F}{\mathcal F}
+
+\newcommand{\J}{\mathcal J}
+\section{结论}
+置第一质量 $A=1$。按照 \texttt{below3.tex}（分解稿），
+对每个质量 $a<2$ 的物理原子取静止内部正交标架，
+同时对角化七个荷。内部指标也记在 $a$ 上。
+取 $j=7,11,13,17,19,23,29$，对应静止值 $q_{j,a}$，
+归一化 $q_{j,A}=1$。置 $e_a(p)=\sqrt{a^2+p^2}$，$p=a\sinh\theta$。
+\begin{thm}\label{wp}
+任取两个或三个上述孤立质量，在相同粒子上取通常的对称子空间。
+第 2 节的散射极限 $W^\pm$ 是等距映射，交织时空平移及共同快度平移。
+在任意紧快度盒上，
+\[
+               Q_j W^\pm u=W^\pm\left(\sum_\nu q_{j,a_\nu}
+                                   e^{-j\theta_\nu}\right) u .
+\]
+这里右端表示先乘括号中的函数再作等距。不同无序粒子组的像
+在同一时间方向上彼此正交。
+\end{thm}
+\begin{thm}\label{trans}
+总质量小于三时，$A$ 和 $1<Y<2$ 的两粒子通道只透射。
+散射只在 $Y$ 的同一质量和同一组静止荷的重数空间内作用，
+是有符号快度差的可测酉矩阵乘子。$AA$ 通道为原散射稿的标量。
+\end{thm}
+第二个定理暂不陈述在相同速度处的正则性。
+三个质量的等距不预设三粒子散射的完备性。
+
+\newpage
+\section{产生列及 Cook 极限}
+采用 \texttt{trace3.tex}（计数稿）、\texttt{triple.tex}（三粒子稿）
+第 2 节的局部列及其分组估计。只需平面结果。
+在固定紧动量盒内，格长 $\ell$ 可取得充分小，
+使所有所需的动量及总和均不折叠。按
+$\mu(\dd p)=\ell\dd p/(2\pi)$ 归一化。
+取产生算子 $C^a_x$，$x\in\mathbb Z$，
+由有界盘及光滑紧支的能量差、格动量差乘子构成。
+真空值在指定方向为
+\[
+                     \chi_a(p)e^{\ii x\ell p},
+\]
+$\chi_a=1$ 在目标稍大开集，支撑仍在无折叠处。能量升幅严格为正。
+对任意较大的固定快度，选取小质量支撑分开单壳即可，
+因所用各 $a$ 严格小于二，截断不必限制在能量二以下。
+每个中间能量和总能量先放足够大的固定平台，谱差支撑使这些平台
+在真空乘积上不影响结果。每个 $C_x^a$ 在所需紧能量带间的范数有一致界。
+\par 取源空间的格 Fourier 基 $e_{\bf x}=\exp(\ii\ell\sum x_\nu p_\nu)$，
+定义合成列
+\[
+                \J e_{\bf x}=\prod_\nu C^{a_\nu}_{x_\nu}\Omega ,
+\]
+乘积先用一种固定次序。以下先在各槽速度支撑两两分开的有序小盒上工作。
+重复种类时把一张有序小盒的波包按等距方式送到对称空间，
+即用 $\sqrt{r!}$ 乘相同种类 $r$ 个槽的对称投影。
+等价地，直接用本式的有序列计算小盒上的波包。
+\par 写 $h=\sum_\nu e_{a_\nu}(p_\nu)$，$p_\Sigma=\sum_\nu p_\nu$。
+取 $u$ 光滑紧支，$u_t=e^{-\ii th}u$。
+在格 Fourier 系数中，只需保留满足
+$-x_\nu\ell/t$ 落在对应速度的稍大邻域的项，
+弃去项的任意固定阶位置加权绝对和为 $O(|t|^{-\infty})$。
+这是逐变量非驻相位分部积分，保留位置数为多项式量级。
+
+\newpage
+\begin{lem}\label{cook}
+在上述波包上有
+\[
+  \|(\PH\J-\J h)u_t\|+\|(\PP\J-\J p_\Sigma)u_t\|=O(|t|^{-\infty}).
+\]
+在动量乘子上只用真实无折叠区。乘积次序和实现同一真空值的盘可任意更换，
+所得向量之差同样快速下降。
+\end{lem}
+\begin{proof}
+展平方范数，按速度区间将两侧位置分组。
+每组间距至少为 $c|t|$，可用三粒子稿引理 1。
+在乘子中，$\PH$ 和 $\PP$ 给各组能量、动量之和，
+先取在有关盒上相符的光滑紧支测试，空间方向可用光滑周期延拓。
+每一组在该张量积中只有一个单端，故总能量、动量恰与自由乘子一致。
+在主项中可以放回所有格位置，因两侧 Fourier 系数尾部任意幂小。
+替换盘和更换次序的平方范数同理。
+\end{proof}
+因此
+\[
+              W^\pm u=\lim_{t\to\pm\infty} e^{\ii t\PH}\J u_t
+\]
+存在，尾部任意幂小，直接积分时间导数即可。
+$\!W^\pm$ 交织能量和动量。取两个波包的内积，
+先将速度小区间细分。具体地，在两个支撑上各用直径远小于各自
+最小速度差的分片，每个片至多能与另一侧的一个片接近。
+不同组之间的间隔可对有限多对片分别固定。
+按同一分组，缺少对应单端或方向正交则配对趋零，
+否则为通常张量积的配对。故按无序粒子组正交且在对称空间等距。
+\par 若需改格长，可在两套和式的混合内积上作同样分组，
+只用物理距离的分离。计数稿的平面真空分解对任意实位置成立，
+或用下一节的欧氏近似直接计算。主项在各自的归一化下恢复同一个
+单端波包。因而极限与所选格长无关，下文可按快度紧盒改变格长。
+
+\newpage
+\section{旋转生成元的定义域}\label{gen}
+在平面正能量空间上采用质量、快度直积分标架，
+快度测度为 $\dd\theta$。用 \texttt{ab\_no\_pole.tex} 第 2 节、
+\texttt{tripleq.tex}（荷稿）第 2 节的联合输运，
+定自旋盘在去掉中心平移后为 $e^{-n\theta} v_n(m)$。
+取可数族同时实现这个标架。
+写 $\K=-\ii\partial_\theta$，定义域为快度方向有平方可积一阶弱导数的向量，
+在真空上取零。它是自伴算子。选取旋转正向使一个盘的中心因子
+$e^{-tE+\ii xp}$ 的旋转微分为
+\[
+               (-x\partial_t+t\partial_x)e^{-tE+\ii xp}
+                      =(xE+\ii t p)e^{-tE+\ii xp}.
+\]
+此即 $\K$ 作用在中心因子上的结果。盘绕自己的中心转动，
+自旋 $n$ 的微分为 $\ii n$，也与上述标架一致。
+\begin{lem}\label{rot}
+位于开正时间半平面的平滑磁化多项式乘积，绕截面原点的旋转微分
+在物理 Hilbert 空间内等于 $\K$。可包括分离盘绕各盘心的旋转平均、
+中心微分及其有限和。
+\end{lem}
+\begin{proof}
+先将整个支撑放入完全在正时间内的一个有限盘。
+定自旋 Fourier 分解的 Fejér 和在物理向量和盘内角微分上都收敛，
+因为旋转平滑测试的乘积在随机变量 $L^2$ 中光滑。
+中心微分同样收敛。有限和可用上述谱输运，
+正时间余量足以施 $E,p$。由闭图得到断言。
+任意紧支撑的乘积可先向前平移 $s$ 使整个盘满足条件。
+若原向量为 $v$，原旋转微分为 $w$，
+则平移后的旋转微分是 $e^{-s\PH}(w+\ii s\PP v)$。
+在紧质量快度盒上按弱导数撤去 $e^{-sE}$，得 $-\ii\partial_\theta v=w$。
+由于 $w$ 有有限物理范数，得到完整定义域结论。
+\end{proof}
+
+\newpage
+\subsection{单端平滑截断的图逼近}
+对每个 $a$ 使用分离多项式盘及定自旋分量选取归一化标架。
+按分解稿第 7 节及荷稿第 2 节，允许用光滑紧谱乘子分开孤立壳，
+从而在指定紧带上精确取 $C^a_0\Omega$，包括其七个荷像。
+单端向量置于正时间，所需的逆阻尼只在紧盒上用。
+乘子记作 $G(E,p)$，能量紧支，动量采用格 Fourier 级数。
+选格距使能量支撑内不折叠，能量在零附近可取零。
+\par 用正时间和格平移逼近时，
+可在 $\K$、$\PH$、$\PP$ 及七个荷的各个图范数上同时逼近。
+事实上 $\K$ 在乘子上的交换子为
+$-\ii(p\partial_E+E\partial_p)G$，
+$\PH,\PP$ 及七个荷均与谱乘子图对易。
+原盘及旋转微分有正时间余量，荷像亦然。
+在 $y=e^{-E}\in[0,1]$ 上作余弦多项式逼近，
+按 $y=(1+\cos\phi)/2$ 取 Fourier 截断，
+再对动量作格 Fourier 截断。次数 $n$ 给任意固定阶的误差
+$O(n^{-\infty})$，转回 $y$ 导数的多项式代价由 Markov 不等式吸收。
+幂基系数绝对和至多 $e^{O(n)}$，中心位移及增加的正时间为 $O(n)$。
+作用在长为 $O(|t|)$ 的格平移上，绕原点微分还至多多一个线性代价。
+\par 取 $n=\lceil |t|^{1/3}\rceil$，在各速度组上将这样的单端展开相乘，
+按 $u_t$ 的格系数求和，只用保留的分离位置。
+记所得物理向量为 $v_t(u)$，括号内始终是尚未乘自由相位的波包。
+对各项按引理 \ref{rot} 求一次旋转微分，或按荷稿的分离乘积规则作一次荷替换。
+若单盘系有限个内部小盘的乘积，守恒荷在内部也按各因子之和计算。
+因此这些向量在相应定义域中。各位置的展开均是有限和或紧角度平均。
+
+\newpage
+\section{在分开的速度组内恢复单端微分}
+记 $\K_0$ 为自由张量积的共同快度生成元，先在
+$\prod\dd\theta_\nu$ 下取 $\sum_\nu(-\ii\partial_{\theta_\nu})$，
+再酉换到所用的 $\prod\dd\mu$，故包括密度平方根的导数。
+令 $b_j=\sum_\nu q_{j,a_\nu} e^{-j\theta_\nu}$。
+对每个分离波包有
+\begin{align}
+       \|v_t(u)-\J u_t\|&=O(|t|^{-\infty}),\label{n1}\\
+       \|Q_j v_t(u)-v_t(b_j u)\|&=O(|t|^{-\infty}),\label{n2}\\
+       \|\K v_t(u)-v_t(\K_0 u)+t v_t(p_\Sigma u)\|
+                              &=O(|t|^{-\infty}),\label{n3}\\
+       \|\PP v_t(u)-v_t(p_\Sigma u)\|&=O(|t|^{-\infty}).\label{n4}
+\end{align}
+\noindent\textbf{核对。}
+对式 \eqref{n1}，按荷稿第 4 节，在原来的有界盘列中
+把有序的间隔能量和格动量乘子按同一次数作多项式逼近。
+为保持实际欧氏次序，给每一盘间隔留固定正时间，再在能量紧盒上补回逆阻尼。
+误差在物理范数中为任意幂小，因两截面算子有界，
+额外空白时间使余项的 Fourier 反演可积。
+\par 展开各个差的平方范数。按不同的速度组作欧氏指数聚类。
+有界盘、固定多项式及每侧至多一次荷替换的混合配对
+用主稿第 8 节及荷稿第 4 节的估计。
+求旋转微分的一侧只有原始平滑磁化乘积的测试导数，
+还可带位置或时间的固定次幂。
+聚类余项付出 $e^{O(|t|^{1/3})}$ 及固定多项式后仍任意幂小。
+\par 在独立张量积主项上，恢复原来每个有序谱乘子，
+以及新的单端图逼近。在新列上，单端 $\K$ 均作用在整个格平移后的单端上，
+故含平移指标的一次项。这一项在重新求和时不可省略。
+
+\newpage
+放回全部格 Fourier 系数时，使用恢复后的单端向量；
+它及其荷像范数有界，旋转微分范数至多按位置线性增长。
+故重新求和的误差仍任意幂小。
+在主项中，原列和新的乘积列都是 $e^{-\ii th}u$，
+荷作用和总动量分别给 $b_j$ 与 $p_\Sigma$，
+旋转微分给
+\[
+                 \K_0 (e^{-\ii th}u)=
+                    e^{-\ii th}(\K_0 u-t p_\Sigma u).
+\]
+这里 $\chi_a$ 的导数在波包的支撑上恒零。
+故平方范数的主项都消失，得到式 \eqref{n1}--\eqref{n4}。
+\subsection{共同实时间及闭图}
+由快度表示，在当前向量上
+\[
+       \K e^{\ii t\PH}v=e^{\ii t\PH}(\K+t\PP)v.
+\]
+所以把共同时间演化乘回式 \eqref{n3}，两个线性项由式 \eqref{n4} 抵消。
+以 $\K$ 及 $Q_j$ 的闭图得到
+\[
+        \K W^\pm u=W^\pm\K_0 u,\qquad
+        Q_j W^\pm u=W^\pm b_j u .
+\]
+这里不要求无界荷本质自伴。荷的结论在紧快度盒上按闭图及稠密性推广。
+\par 对共同快度平移，注意从分离速度小盒出发的光滑波包，
+其自由共同平移在任何紧平移段仍可按有限多个分离小盒处理，
+因为快度差不变。沿平移参数微分
+$e^{\ii s\K}W^\pm e^{-\ii s\K_0}u$，由上式得导数为零。
+在各点求导时，只需内层曲线范数可微且该点的向量在生成元定义域内；
+连续性亦来自前式。再作等距延拓，得到定理 \ref{wp}。
+\par 特别地在两体表示中，两方向的散射等距同时按几何快度归一化，
+没有额外随总动量变化的酉矩阵。
+
+\newpage
+\section{三倍第一质量以下的散射}\label{two}
+这里只用分解稿的连续谱重数。总质量小于三时的所有连续通道是
+$AA$ 和 $AY$，$1<Y<2$，按内部方向和速度次序计。
+各紧内带上，定理 \ref{wp} 的每个时间方向给同样的重数，
+因此酉到物理绝对连续部分。确实这些等距交织联合平移，
+在几乎处处的能量动量点是相同有限维数之间的等距。
+点谱不参与。于是
+\[
+                       \Sc=(W^+)^* W^-
+\]
+为酉算子，与能量、动量和自由的 $b_j$ 对易。
+对荷只要用对称性在两等距之间移一次，再取紧谱截断。
+由共同快度平移可知，提出壳测度的变换后，矩阵仅依赖总质量和方向指标。
+\par $AA$ 的波算子按 \texttt{pairframe.tex}（两粒子稿）第 2 节
+与原来的散射稿一致。该稿比较两种列用的是单端真空值及速度分离，
+并未要求两粒子总质量始终低于 $1+B$ 才能比较。
+确切地，任取 $AA$ 紧快度盒，取格长足够小，
+在两单端用孤立第一壳，给有序乘积的中间和输出能量足够大的固定平台。
+在两侧平方范数及混合项中，以同样的正时间逼近及速度分组，
+两次产生的单端张量积完全相同。故仍给原来散射稿的 $AA$ 标量矩阵元。
+下节证明没有与其它通道的混合，这也给出该区间内的模一性。
+\subsection{自由荷的两个根}
+置 $s$ 为总质量平方，$U_j=(P^+)^j b_j$，
+$P^+=\sum(e(p)+p)$。令 $x=P^+ e^{-\theta_A}$。
+在一个固定的 $Y$ 方向，$y_j=q_{j,Y}$ 为常数。两个速度次序由
+\begin{equation}\label{alg}
+       x^2-(s+1-Y^2)x+s=0,\qquad
+                 U_j=x^j+y_jY^{-j}(s-x)^j
+\end{equation}
+给出。$AA$ 取 $Y=1,y_j=1$，只用一个次序。
+
+\newpage
+\begin{lem}\label{diff}
+固定 $j=7$。对 $Y>1$，$U_j$ 的一支在 $\mathbb C(s)$ 上生成
+$\mathbb C(s,\sqrt{(s-(Y+1)^2)(s-(Y-1)^2)})$。
+\end{lem}
+\begin{proof}
+只需证两值不恒等。记两根为 $x_+,x_-$，
+在实 $s>(Y+1)^2$ 取 $x_+>x_-$。
+若两值恒等，则
+\[
+        y_jY^{-j}=\frac{x_+^j-x_-^j}
+                         {(s-x_-)^j-(s-x_+)^j}.
+\]
+右边在 $s\to\infty$ 趋于一，因 $x_+/s\to1,\ x_-/s\to0$。
+当 $s\downarrow (Y+1)^2$ 时，分子分母同除以 $x_+-x_-$，
+右边趋于 $Y^{1-j}\ne1$，矛盾。
+二次式判别式有两个不同的单根，故扩张次数为二。
+\end{proof}
+不同 $Y>1$ 对应的两个二次扩张不同，
+因判别式之比至少在较大的上端分支点有奇数阶。
+$AA$ 的值是对称幂和，属于基域。
+所以两种不同质量不能在一段实开集上有相同的第七阶值。
+这些函数实解析，除零测集可据此分开各质量。
+\par 同一 $Y$ 的不同内部方向，即使 $y_7$ 不同，
+也不能让两相反速度次序的值恒同。若恒同，对二次扩张作根交换，
+再把两个等式相加，便得到
+\[
+       (y_7-y'_7)\{(s-x_-)^7+(s-x_+)^7\}=0.
+\]
+在物理段括号严格为正，故 $y_7=y'_7$，与引理 \ref{diff} 矛盾。
+同一次序时由式 \eqref{alg}，七个值相同直接给出各 $y_j$ 相同。
+故 $\Sc$ 在各同质量同次序同静止荷空间中分别酉，
+速度次序不发生反射。定理 \ref{trans} 得证。
+\par 这一推导不要求 $Y$ 已被磁化场检出，也不预设 $y_j$ 为分圆共轭值。
+\end{document}
+
+

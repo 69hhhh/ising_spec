@@ -1,0 +1,4 @@
+(7, 11, 13) degree 26 running gcd 26
+(7, 11, 17) degree 32 running gcd 21
+gcd = t^9 times all six squared factors.
+PASS: 3 possible common zeros on [1.7,3.25], none at r5 or r6.

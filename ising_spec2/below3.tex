@@ -1,0 +1,445 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={三粒子阈值以下的平面完整谱}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}三粒子阈值以下的平面完整谱}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿的分析输入，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}三粒子阈值以下的平面完整谱}\par
+\vspace{4pt}{\large 由含插入的圆柱计数到有限多个通道及荷的同时作用}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结论}
+采用圆柱计数稿 \texttt{trace3.tex}、主稿 \texttt{spectrum.tex}、
+单通道稿 \texttt{channel.tex}、两通道稿及交换稿的输入。
+特别用平面物理空间、有限盘的联合谱输运、分离乘积上的荷及其逼近，
+以及第一质量 $A$ 单重，其余质量至少 $B=2A\cos(\pi/5)$。
+$H,\PP,\M$ 分别是能量、动量及质量，去掉真空。
+\begin{thm}\label{main}
+固定 $m_*<3A$。在整个物理空间的 $0<\M\le m_*$ 内有如下分解。
+\begin{enumerate}
+\item 点谱只有有限多个质量，每个质量的内部重数有限，允许嵌入本征值。
+\item 非原子谱绝对连续。对每个物理质量 $a<2A$ 的每个内部方向，
+当 $A+a<m_*$ 时有一个 $Aa$ 通道。$AA$ 的重数为一，
+其它每个通道有两个速度次序。从各自阈值起，按通常两粒子测度计算，
+已穷尽全部非原子谱。
+\item 对 $j=7,11,13,17,19,23,29$，各质量上的静止荷可同时对角化。
+在小总动量带上，七个闭荷在同一两粒子表示中为对应两个单粒子荷之和。
+\end{enumerate}
+\end{thm}
+第 3 项中的单粒子指质量原子，静止荷的精确定义见第 7 节。
+内部重数不计快度变量。本篇允许 $B$ 和 $2A$ 之间有未知质量，
+也不假设完整圆柱的每一条低能曲线都有对应的物理粒子。
+这一结果本身不决定任一指定的高质量是否存在。
+
+\newpage
+\section{平面上的两个算子}
+取 $m_*<b<3A$，可先增大 $m_*$ 使其超过 $2A$。
+参数 $\ell,\epsilon,\chi$ 及单次产生 $C_x$ 均取自圆柱计数稿第 5 节。
+平面格点下标 $x\in\mathbb Z$，记 $\mathbb T=\R/(2\pi/\ell)\mathbb Z$，
+$\mu(\dd p)=\ell\,\dd p/(2\pi)$。在 $E\le b$ 内没有动量折叠。
+记 $\Pi=\mathbf1_{(0,b)}(H)$。先在这个空间上考虑正型
+\[
+ \Pi D\Pi=\sum_x\Pi C_x C_x^*\Pi,\qquad
+ \Pi U\Pi=\tfrac12\sum_{x,y}|\Pi C_x C_y\Omega\rangle
+                                        \langle\Pi C_x C_y\Omega|.
+\]
+\subsection{低能端的格平移列}
+由于 $C_x^*$ 降能，$C_x^*\Pi$ 的像在真空及 $0<E<b-A+\epsilon<2A$。
+单通道稿已经给出这个能区只有有限多个物理质量和有限内部重数。
+用 $\alpha$ 标记满足 $a_\alpha\le b-A+\epsilon$ 的各个正质量内部方向。
+对同一质量用同一截断 $\chi_\alpha$，在 $e_{a_\alpha}(p)\le b-A+\epsilon$
+为一，紧支在 $e_{a_\alpha}(p)<2A-2\epsilon$，其中 $e_a(p)=\sqrt{a^2+p^2}$。
+第一壳沿用 $\chi$。
+
+取真空向量 $Y_{y,\alpha}\Omega$，在测度 $\mu$ 下只给相应方向的
+$\chi_\alpha(p)e^{\ii y\ell p}$。特别取 $Y_{y,A}=C_y$，
+标架相位相应选择。由 Parseval 公式，
+\[
+ |\Omega\rangle\langle\Omega|+
+ \sum_{\alpha,y}|Y_{y,\alpha}\Omega\rangle\langle Y_{y,\alpha}\Omega|
+\]
+在上述低能区等于恒等，在其余谱上为有界算子。
+每列可实现为圆柱计数稿所用的有界盘的平面插入，附以正能量紧支的
+能量及动量差乘子。下页给出细节。
+
+\newpage
+\subsection{标架与 Gram 公式}
+正时间半平面上有界盘向量的稠密性可用局部多项式的稠密性及纯虚指数的差商。
+每个盘向前平移足够远，绕盘心作旋转 Fourier 分解，仍是允许的有界盘。
+若紧谱窗中的向量与这些分量及其谱乘子均正交，则由 Fejér 求和及
+平移乘子在紧窗中的有界逆，也与原来的盘正交。
+定自旋谱矩阵的输运说明，在质量原子上提出平移、自旋指数及测度变换因子后，
+各分量的 Gram 密度为常矩阵。详见
+\texttt{ab\_no\_pole.tex} 第 2 节相同的标架构造。
+故可选有限个盘提出这些光滑非零因子再作常数矩阵变换，得到所需标架。
+利用阈下各质量孤立及谱锥，可在相应单壳附近延拓乘子，避开其余真空谱、
+零能及非零动量折叠。这就实现了各 $Y$，只用其真空值。
+
+令 $V$ 的列为 $C_x\Omega$，并记
+\[
+    S_{xy,\alpha}=d_\alpha C_xY_{y,\alpha}\Omega,\qquad
+    d_A=1/\sqrt2,\quad d_\alpha=1\quad(\alpha\ne A).
+\]
+$S$ 为这些列的合成，参照空间为各个 $\ell^2(\mathbb Z^2)$ 的直和。
+对 $F=1$ 或固定能量光滑紧支函数，真空四点分解给
+\begin{equation}\label{gram}
+ S^* F(H)S=\bigoplus_\alpha c_\alpha^2 F(h_\alpha)\,P_\alpha + K_F .
+\end{equation}
+这里用两变量格 Fourier 表示，
+$h_\alpha=e_A(q)+e_{a_\alpha}(q')$，$c_\alpha=\chi(q)\chi_\alpha(q')$，
+$P_A$ 对称化两个动量，其余 $P_\alpha=1$。
+各色散在截断外光滑周期延伸，保持高能。
+$K_F$ 在位置 $(x,y),(z,w)$ 的矩阵元对四点直径快速下降，
+与 $\alpha$ 无关。确实，真空非零配对只有直接配对及第一壳上的交换配对，
+后者正与 $d_A^2$ 合成对称化。其余为全连通项。
+常数 $F$ 可用固定大平台实现。
+
+\newpage
+由 Schur 估计，$S$ 有界，$V$ 有界则来自单端公式。
+把第 2 节的恒等分解插入每个 $C_x^*\Pi$ 后，按非负和计算得
+\begin{equation}\label{R}
+       R:=\Pi(1-D+U)\Pi=\Pi(1-VV^*-SS^*)\Pi .
+\end{equation}
+第一壳有序对最初的系数为一，减去 $U$ 后为 $1/2$。
+这个等式同时给出各个正型的有界性。
+所有式子与共同格平移对易。
+
+\section{从圆柱的平方和到纤维的紧性}
+对实 $f\in C_c^\infty((0,b))$，记
+\[
+       R(f)=f(H)R f(H),\qquad
+       R_L(f)=f(H_L)(1-D_L+U_L)f(H_L).
+\]
+圆柱计数稿定理 1 作用到 $f^2$ 给出
+$\|R_L(f)\|_{\rm HS}^2\le C_f L$。
+以下证明
+\begin{equation}\label{hs}
+              \int_{\mathbb T}\|R(f)_p\|_{\rm HS}^2\dd\mu(p)
+                       \le \ell C_f .
+\end{equation}
+纤维分解按总动量模 $2\pi/\ell$ 进行。
+非真空基测度可取 $\mu$，因为联合谱测度类与质量边缘乘快度 Lebesgue 测度等价，
+且重数只依赖质量，见单通道稿第 3 节。
+
+\subsection{固定位置矩阵元}
+取有限个测试 $v_i$，为有界盘的真空向量乘光滑能量函数，紧支于 $(0,b)$，
+圆柱版本为 $v_{i,L}$。也允许有限和。
+这些测试稠密于 $\Pi\HH$，且平面及圆柱的格平移 Gram 系数对周期距离有一致的任意幂下降，
+由单盘真空谱截断和圆柱计数稿引理 2 得到。
+每个固定位移的系数收敛到平面值。
+
+\newpage
+对 $R_L(f)$ 的矩阵元也有固定位置收敛。
+无插入项已清楚。$D_L$ 项对每个位置 $x$ 用一次真空四点分解，
+若 $x$ 与两端测试都不连通，则单独的 $x$ 是先降低真空的一块，故为零。
+其余项都给 $x$ 至某一端的快速下降。$U_L$ 项为两个含真空的三点配对相乘，
+每一侧的两次产生若有一个孤立或两者与测试分离，则相应分块为零。
+故对两个位置之和均有可和的尾界。有限位置时用真空比较，随后去尾，
+极限正是 \eqref{R} 中的矩阵元。
+对有限个共同格平移后的测试同理。
+
+\subsection{逐个频率正交化}
+记 $G(p)=(\langle v_i(p),v_j(p)\rangle)_{ij}$。
+由上述快速下降，$G$ 有连续版本。圆柱格点上将每个动量分量的向量乘
+$\sqrt{L/\ell}$，其 Gram 矩阵 $G_L(p)$ 由周期 Fourier 和给出。
+于是 $\max_p\|G_L(p)-G(p)\|\to0$，最大值在相应动量格上取。
+写 $M(p)$ 及 $M_L(p)$ 分别为这些向量配以 $R(f)_p$ 和 $R_L(f)_p$ 的矩阵。
+由固定位置收敛，$M_L$ 的各个固定 Fourier 系数都趋于 $M$ 的相应系数。
+
+令 $J(p)$ 为任意矩阵三角多项式。若 $T_L(p)$ 的各列为上面缩放后的圆柱向量，
+则 $J^*M_L J$ 是用 $T_LJ$ 压缩 $R_L(f)_p$ 所得。故
+\[
+ \frac{\ell}{L}\sum_p\|J^*M_L J\|_{\rm HS}^2
+ \le \ell C_f \max_p\|J^*G_L J\|^2.
+\]
+各固定 Fourier 系数仍收敛。对左侧先保留有限个系数的平方和，
+取极限再取上确界，得到
+\[
+       \int\|J^*M J\|_{\rm HS}^2\dd\mu\le\ell C_f\sup_p\|J^*G J\|^2.
+\]
+
+
+\newpage
+一致逼近可取 $J=(G+\eta I)^{-1/2}$，$\eta>0$，右端至多 $\ell C_f$。
+送 $\eta\downarrow0$ 用 Fatou 引理，
+左侧极限被积函数是 $R(f)_p$ 在 $\operatorname{span}\{v_i(p)\}$ 的压缩的
+Hilbert--Schmidt 范数平方。这里有限列矩阵乘 $J$ 的极限为部分等距映射。
+沿可数稠密测试族递增取列，纤维张成空间几乎处处稠密于 $\Pi_p\HH_p$。
+否则可从正测集上的正交补选出非零平方可积截面，与稠密性矛盾。
+再作单调收敛即得 \eqref{hs}。只对有限个 $f$ 同时使用这一结论即可。
+
+\section{自由乘子和光滑扰动}
+固定 $m_*<d<d_1<d_2<d_3<b$，取小总动量带 $|p|<p_0$，
+使 $\sqrt{m_*^2+p^2}<d$。按需要略调 $d_i$ 和 $p_0$，
+使任何 $\sqrt{(A+a_\alpha)^2+p^2}$ 均不在 $[d_2,d_3]$。
+取满足上面各式的通常纤维，以下省略 $p$。
+$V$ 在此纤维至多一列。
+以 $(q,q')=(p/2-k,p/2+k)$ 表示各段，$k$ 在动量圆上。
+对 $AA$ 的偶子空间保留 $S$，奇子空间舍去。
+由 \eqref{gram}，所舍部分的 Gram 是光滑核，因而舍去的映射紧。
+事实上，位置 $(0,n),(i,i+m)$ 的误差对 $|n|+|m|+|i|$ 快速下降，
+对 $i$ 作 Fourier 变换后便是相对动量圆上的光滑核。
+这也适用于任意两段间的误差。
+
+记余下的映射为 $S'$。在这个纤维，$f(H)(1-S'S'^*)f(H)$ 紧，
+由 \eqref{R}、\eqref{hs} 和上面两个有限秩或紧项得出。
+由 \eqref{gram} 在保留部分的式子，
+\[
+        U_F=F(H)S'-S' F(h)
+\]
+有物理空间值光滑核。的确，$U_F^*U_F$ 的乘子部分完全相消，
+取 Fourier 基对角元即得各列范数快速下降。
+
+\newpage
+\subsection{限制相对动量并压缩补空间}
+在每段只保留 $h_\alpha(k)\le d'$，$d_2<d'<d_3$。
+低能区无折叠，单端 $\chi$ 都为一，$h_\alpha$ 严格凸，
+故所留部分为空或一个闭区间。对 $AA$ 保留偶性。
+记此限制映射为 $S_0$，则 $S_0^* S_0=1+K$，$K$ 在各段间有光滑核。
+像闭，核 $N$ 有限维，由光滑函数构成。
+取 $Q$ 为像的正交补 $\mathcal B$ 的投影。
+选实 $f$ 在 $[A,d_1]$ 为一，支撑在 $(0,d_2)$。则
+\[
+       S'^* f(H) Q = U_f^*Q,\qquad
+       Q f(H)^2 Q = Q f(H) S'S'^* f(H)Q+\text{紧算子}.
+\]
+第一式因 $f(h)$ 支撑在保留区间。故 $f(H)Q$ 紧。
+
+按单通道稿第 5 节取有界实函数 $\theta$，在 $[A,d_3]$ 等于能量，
+以上不低于 $d_3$，且为常数加光滑紧支函数。
+$Q\theta(H)Q$ 在 $\mathcal B$ 中只需有限秩改动即可变成
+$B_+\ge (d+d_1)/2$，因为 $f(H)Q$ 紧。
+在保留的各段上，以
+$S_0(1+K+P_N)^{-1/2}$ 为部分等距来拉回 $\theta(H)$，
+在 $N$ 上加直和 $d_1$。得到
+\begin{equation}\label{block}
+             \widetilde H=\left(\bigoplus_\alpha h_\alpha\right)
+                             \oplus B_+ + W .
+\end{equation}
+$W$ 在有限段之间有光滑核，段到 $\mathcal B$ 有向量值光滑核，
+在 $\mathcal B$ 内有限秩，且整体自伴。
+此处 $P_N$ 为核空间投影，逆平方根减一有光滑核，
+见单通道稿第 5 节在谱上作二阶展开的证明。
+配合 $U_\theta$ 的光滑性即给出全部非对角块。添上的 $N$ 不改变 $d$ 以下谱。
+
+\newpage
+\section{多个重合阈值}
+各非空段改用坐标 $x=\operatorname{sgn}(k-k_*)\sqrt{h_\alpha(k)-\tau_\alpha}$，
+$\tau_\alpha=\min h_\alpha$，$k_*$ 是唯一极小点。吸收正密度平方根后，
+各段为对称闭区间上的 $L^2(\dd x)$，第一段取偶部分。
+乘子为 $\tau_\alpha+x^2$。
+阈值可以重合。说明两通道稿第 4 至 6 节的证明如何同时覆盖这些情形。
+
+若在 $d$ 以下有无穷标准正交本征列，取子列使其本征值 $\lambda_n$ 有极限。
+在 $\lambda_n\ge\tau_\alpha$ 的段，本征方程中
+$g_n=-Ww_n$ 在两根必须为零，重根时连同一阶导数为零。
+二阶差商估计使本征向量在这段的上确界范数至多为
+$\|(g_n)_\alpha''\|_\infty/2$。
+在极限严格小于阈值的段或高能块用分母下界。
+这些量均因紧性趋零，所以唯一需考虑的是从下方趋近某个阈值 $\tau$。
+
+写 $\lambda_n=\tau-s_n^2$，$s_n\downarrow0$，可取本征值互异。
+以各段的 $C^2$（第一段偶）和高能块的直和为 $\mathcal X$。
+按 $\mathcal X^*$ 的范数重新归一化 $w_n$。
+由 \eqref{block} 的光滑性取子列使 $g_n$ 在各段 $C^4$ 和高能块收敛。
+不同阈值的段由除法或差商在 $C^2$ 收敛，高能分量也收敛。
+对每个 $\tau_\alpha=\tau$ 的段同时写
+\[
+   (w_n)_\alpha(x)=
+     \frac{s_n a_{\alpha,n}+b_{\alpha,n}x}{x^2+s_n^2}
+       +\frac{x^2 d_{\alpha,n}(x)}{x^2+s_n^2}.
+\]
+其中 $d_{\alpha,n}$ 在 $C^2$ 收敛，$b_{\alpha,n}$ 有界。
+用只在该段取常数的测试即得 $a_{\alpha,n}$ 有界。再取子列使所有系数收敛。
+
+\newpage
+对 $n\ne m$，由两通道稿的两项有理积分，
+\[
+  0=(s_n+s_m)\langle w_n,w_m\rangle
+    =\pi\sum_{\tau_\alpha=\tau}
+       (\overline a_{\alpha,n} a_{\alpha,m}+
+        \overline b_{\alpha,n} b_{\alpha,m})+O(s_n+s_m).
+\]
+确实，两个奇偶主项的交叉积分为零。含余项和奇项的积分要先减去
+$d_{\alpha,n}(0)$，利用对称区间使减去部分为零，余下有一致界。
+故各 $a,b$ 的极限都是零。奇项在 $(C^2)^*$ 中也趋零，
+因可将测试减去在零处的值。
+结果 $w_n$ 在 $\mathcal X^*$ 中趋于一个非零的 $w\in\mathcal X$。
+取方程极限得 $\widetilde H w=\tau w$，再取 $\langle w_n,w\rangle=0$ 的极限矛盾。
+这证明了点谱的有限性，包括阈值本身。
+
+\section{非原子谱}
+在避开阈值和有限个本征值的紧区间上，
+\eqref{block} 自由部分的预解式边界 $R_0^\pm(\lambda):\mathcal X\to\mathcal X^*$
+按单通道稿第 7 节逐段存在且连续。
+跳跃型除以 $2\pi\ii$ 给出
+\[
+  \sum_{\tau_\alpha<\lambda}
+       \frac{|u_\alpha(t_\alpha)|^2+|u_\alpha(-t_\alpha)|^2}{2t_\alpha},
+             \qquad t_\alpha=\sqrt{\lambda-\tau_\alpha}.
+\]
+若 $(1+WR_0^\pm)u=0$，则 $\langle u,R_0^\pm u\rangle$ 为实，
+所有开放段的根值都为零，故 $R_0^\pm u$ 由普通除法给出且为实际本征向量。
+因此 $u=0$，Fredholm 逆存在。预解式跳跃作可逆合同变换，
+相应谱密度的秩为各段之和，偶段只有一个独立根值。
+按单通道稿的 Poisson 反演和快度输运得到定理的前两项。
+该论证可取 $m_*$ 稍大后限制，故覆盖所述闭上端点。
+
+
+\newpage
+\section{整个质量原子上的七个荷}
+由 \texttt{ab\_no\_pole.tex} 第 2 节，对任一上述有限重原子，
+可取由分离多项式的定自旋分量给出的共同标架。
+第 $j$ 个闭荷在紧快度窗上为 $e^{-j\theta}q_j$，$q_j$ 是常厄米矩阵，
+称为静止荷。该论证只用有限重，故适用于刚证明的全部窗口。
+以下补充从交换稿的手征结果到这些完整矩阵的交换性。
+
+\begin{lem}\label{comm}
+对正时间的任意两个分离磁化多项式 $F,G$ 及任意两个所列荷，
+\[
+                \langle Q_iF,Q_jG\rangle=\langle Q_jF,Q_iG\rangle .
+\]
+\end{lem}
+\begin{proof}
+只需考虑分离单项式，测试可分片成任意小的互不相交圆盘。
+先把 $G$ 的每个因子改成 $\Delta\sigma$，导数可移到测试。
+由非零场下应力张量的局部关系
+$\bar\partial T_h=\kappa\partial\sigma_h$，$\kappa\ne0$，
+这些因子都是手征真空后裔再作中心微分。
+该等式在与其余分离测试的配对中成立，故也是相应物理向量等式。
+圆环稿第 4 节的分离乘积替换可用于固定有限个这样的因子。
+确实，固定各个互不相交的围道，先同时取径向逼近极限，
+在平方范数上只需将该处的六盘代价改为与盘数有关的固定代价，
+再取足够高的逼近阶。逐个缩圈时仍把其它盘先固定为多项式。
+共同微分移到各自的光滑测试。任意两次荷作用仍在相应的迭代定义域中。
+交换稿第 2 节给出同一因子上的交换，分属不同因子的替换也交换。
+于是用对称性移荷至 $G$ 一侧即得所需等式。\renewcommand{\qedsymbol}{}
+\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{comm} 的证明续。}
+说明去掉每个 $\Delta$ 的理由。对固定 $F$，按 $G$ 的次数归纳，
+常数时结论显然。对当前次数，允许部分因子已经去掉导数，
+逐个去掉下一因子的导数。把该因子换为未微分的平滑磁化场，
+以其盘心 $z=(t,x)$ 平移，记所求两项之差为 $u(t,x)$。
+在整个盘位于正时间、且与 $G$ 的其它盘不交的区域内，$\Delta u=0$，
+由上一步带导数的结论和分布微分得到。
+在远处 $|u(t,x)|\le C e^{-c|(t,x)|}$，只需保持该盘离时间零有固定余量。
+事实上，展开两侧的单次荷替换，若移动的盘上有替换，其均值为零。
+否则聚类后的常数乘以少一个因子的同一差，按次数归纳为零。
+这里其它因子带的导数均可放在测试上。
+误差用主稿第 8 节的两侧各一次替换的指数聚类，
+固定的其它因子只增加局部逼近的固定阶代价。
+
+在 $t>T$ 的整个半平面先用此指数界，$T$ 大于其余盘的全部时间并留余量。
+对 $x$ 取 Fourier 变换，得
+\[
+      (\partial_t^2-\xi^2)\widehat u(t,\xi)=0,\qquad
+      |\widehat u(t,\xi)|\le C' e^{-c't}\quad(\xi\in\R).
+\]
+故在 $|\xi|<c'$ 时恒为零。由于空间方向也有指数界，
+$\widehat u$ 在含实轴的条带全纯，从而对所有频率为零。
+调和唯一延拓给出原位置的零值。
+为确保这一连通性，先把所有测试分片为半径远小于不同因子之间及至时间零距离的盘，
+则移动盘的禁区是互不相交且离边界有余量的闭圆盘。
+每个分片分别应用上述论证。这样去掉最后一个导数后即完成归纳。\hfill$\square$
+
+\par 将 $G$ 作任意空间平移及正时间平移，运用图对易，
+由 Fourier--Laplace 唯一性知引理等式两边可在中间加入任一联合谱投影。
+限制到质量原子的紧快度带，两个荷均有界。由分离多项式的稠密性，
+得到 $q_i q_j=q_j q_i$，故各原子均可取共同正交本征标架。
+
+\newpage
+\section{非原子谱上的荷}
+为把荷传到两粒子表示中，另取有荷替换的分离列。
+只要它给出相同的连续谱重数，即可用该表示陈述定理。
+以下选取第 7 节的共同标架，$\alpha$ 指共同方向，
+记其静止荷为 $q_{j,\alpha}$。置
+\[
+ b_{j,\alpha}(q,q')=
+    q_{j,A}\left(\frac{e_A(q)-q}{A}\right)^j+
+    q_{j,\alpha}\left(\frac{e_{a_\alpha}(q')-q'}{a_\alpha}\right)^j .
+\]
+在各截断支撑之外作光滑周期延拓，$AA$ 保持交换对称。
+
+取由分离盘多项式及其旋转 Fourier 平均给出的有限个定自旋盘向量，
+在正时间有固定余量。与第 2 节一样，通过能量和动量的光滑紧支乘子选出
+单端 $\chi_\alpha$ 的共同方向，先中心化，再滤波。
+荷像的乘子精确为相应单端的那一项。
+按主稿第 8 节，间距 $n=|x-y|$ 时用 $e^{-H}$ 和格平移的次数
+$\lceil n^{1/3}\rceil$ 的多项式逼近两个乘子。
+用单端物理范数及每个荷的图范数，误差均为 $O(n^{-\infty})$，
+因各盘有荷像，谱乘子保图。逼近系数绝对和为 $e^{O(n^{1/3})}$。
+
+当 $n\ge n_0$ 足够大时，两个逼近盘的所有实际支撑均分离。
+把二者相乘并减真空均值，乘 $d_\alpha$ 后作为合成列 $\widetilde S$，
+其余有限个相对位置置零。$AA$ 的两个单端完全相同。
+对每列的荷作用用流稿第 16 节的分离乘积规则，
+包括旋转平均时用图范数连续性，得相应合成列 $\widetilde S^{[j]}$。
+下面只在平面使用这些列。
+
+\newpage
+这两类列的四种 Gram 矩阵仍满足 \eqref{gram}，每出现一次第 $j$ 荷列，
+主乘子多乘一次 $b_j$。在 $AA$ 限制到对称子空间。
+说明主稿第 9 节的证明在这里所需的变动。
+每个大盘包含有限多个互相分离的小盘，反射后也保持正余量。
+每侧至多一个小盘有荷替换。固定盘数及角度族在紧集上，故前述指数聚类
+对所有平移一致。先用同一列的反射配对得一致范数界。
+将能量函数 $F$ 用时间平移的多项式逼近，次数由四中心的直径的立方根控制。
+按主稿式 (9.1) 的证明，孤立中心会给零，原配对分组由减真空消掉。
+两条跨侧短边时，先在张量积上恢复 $F$，再换回单端极限。
+这给出 \eqref{gram} 的主项及每处荷的额外乘子。
+全程只用单端在有限方向上的荷值。补零的有限行列对应乘子的光滑核误差。
+
+在小总动量带上按第 4 节的向量值核论证，
+$\widetilde S^{[j]}-\widetilde S b_j$ 在各纤维紧，范数一致有界，
+因其平方范数矩阵的主项完全相消。
+按两通道稿第 6 至 7 节，在保留段内取避开阈值的波包及能量平台 $a$，有
+\[
+  W^\pm u=\lim_{t\to\pm\infty}
+      e^{\ii t H}a(H)\widetilde S e^{-\ii t h}u,\qquad
+  Q_j W^\pm u=W^\pm b_j u .
+\]
+确实，时间导数中的 $H a(H)\widetilde S-a(H)\widetilde S h$
+有向量值光滑核，在非驻点波包上分部积分给时间可积性。
+Gram 余项给出等距，荷的紧误差作用于逐纤维弱零的自由波包后强趋零。
+用支配收敛和闭图性得到第二式。
+由第 6 节的重数，等距映射在所选能量窗的非原子部分满射。
+取稠密闭包即完成定理 \ref{main}。
+\par\noindent{\color{rust}\textbf{范围。}}
+本篇没有越过 $3A$，也没有把完整质量原子与磁化谱原子等同。
+\end{document}
+
+

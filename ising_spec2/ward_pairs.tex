@@ -1,0 +1,257 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={混合通道的守恒荷方程}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}混合通道的守恒荷方程}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\noindent{\small\color{jade}\bfseries 研究补稿 \quad / \quad 代数分类与谱存在性分开陈述 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}二十八个混合通道的守恒荷方程}\par
+\vspace{4pt}{\large 两个阶数已确定全部解，另有二十四个和差值}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\gs}{\gamma}\newcommand{\sigs}{\sigma_s}
+\newcommand{\K}{\mathbb K}\newcommand{\SA}{\mathcal S}
+\section{分类定理}
+取 $\gs=\pi/30,\ z=e^{\ii\gs},\ \K=\mathbb Q(z+z^{-1})$，首质量为单位。
+令 $r_1=1$，其余为下列七个\emph{数}，目前不预设相应原子存在。
+\[
+\begin{array}{ll}
+ r_2=2\cos6\gs,&r_3=2\cos\gs,\\
+ r_4=2r_2\cos7\gs,&r_5=2r_2\cos4\gs,\\
+ r_6=r_2r_3,\quad r_7=r_2r_4,&r_8=r_2r_5 .
+\end{array}
+\]
+令 $\SA=\{7,11,13,17,19,23,29\}$。用 $\sigs$ 表示 $z\mapsto z^s$ 在 $\K$ 上诱导的自同构。
+给定 $i<j$，考察 $0<\alpha,\beta,\ \alpha+\beta<\pi$ 和 $m>0$，满足
+\begin{align}
+ r_i e^{\ii\alpha}+r_j e^{-\ii\beta}&=m,\label{mom}\\
+ \sigs(r_i)\sin(s\alpha)&=\sigs(r_j)\sin(s\beta).\label{ward}
+\end{align}
+角的约定为各入腿与合向量的夹角。定义两组指标
+\[
+                 I=\{1,2,5,8\},\qquad J=\{3,4,6,7\}.
+\]
+\begin{thm}\label{class}
+只要求 $s=7,11$ 两个方程 \eqref{ward}，即得到如下完整分类。
+\begin{enumerate}
+\item 所有角均为 $\gs$ 的整数倍。全体 $28$ 对共有 $144$ 组解。
+其中 $16$ 对各有六组解，$12$ 对各有四组解。每对内部各质量互异。
+\item 共有 $32$ 个不同的 $m$。其中八个是 $r_1,\ldots,r_8$，各出现在十二对中。
+其余是同在 $I$ 或同在 $J$ 的两个不同指标 $h<k$ 所给出的
+$r_k+r_h$ 与 $r_k-r_h$，每个值恰在两对中出现。
+\item 每组解自动满足七个阶数对应的全部方程，并且
+\begin{equation}\label{output}
+ \sigs(r_i)e^{\ii s\alpha}+\sigs(r_j)e^{-\ii s\beta}=\sigs(m).
+\end{equation}
+\end{enumerate}
+\end{thm}
+这说明即使七个阶数都可用，单靠这些实性方程仍允许额外解。
+定理只涉及非退化三角形和不同的两条入腿。
+
+\newpage
+\section{穷尽性与精确核算}
+\subsection{先在连续角度上消元}
+记 $Y=m^2$，$a_i=r_i^2$，令
+\[
+ P_0(t,d)=0,\quad P_1(t,d)=1,\qquad
+ P_{s+1}(t,d)=tP_s(t,d)-dP_{s-1}(t,d).
+\]
+若 $u,v$ 的和、积为 $t,d$，则 $P_s=(u^s-v^s)/(u-v)$。取
+$u=m r_i e^{\ii\alpha}, v=\bar u$，由余弦定理有 $t=Y+a_i-a_j,\ d=Ya_i$。
+另一入腿同理，且 $r_i\sin\alpha=r_j\sin\beta>0$。
+除去非零公因子后，式 \eqref{ward} 等价于
+\begin{equation}\label{poly}
+ F_s(Y)=
+ \frac{\sigs(r_i)}{r_i^s}P_s(Y+a_i-a_j,Ya_i)
+ -\frac{\sigs(r_j)}{r_j^s}P_s(Y+a_j-a_i,Ya_j)=0 .
+\end{equation}
+因此须在 $\K[Y]$ 中取 $F_7,F_{11}$ 的首一最大公因式。
+这里没有先把未知角限制在离散网格上。
+
+\subsection{构造候选并与最大公因式逐项比对}
+对给定的 $(i,j)$，令
+\[
+ \mathcal T_{ij}=\{(k,l)\in\mathbb Z_{>0}^2:k+l<30,\ 
+ r_i(z^k-z^{-k})=r_j(z^l-z^{-l})\},\quad
+ m_{kl}=r_i z^k+r_j z^{-l}.
+\]
+这些 $m_{kl}$ 为实且严格正，因为它等于 $r_i\sin((k+l)\gs)/\sin(l\gs)$。
+对各 $s$ 直接作用分圆域自同构，得式 \eqref{output} 及其实性。
+\texttt{ward\_pairs.py} 对每一对独立检查恒等式
+\begin{equation}\label{fact}
+ \boxed{\gcd(F_7,F_{11})=\prod_{(k,l)\in\mathcal T_{ij}}(Y-m_{kl}^2)} .
+\end{equation}
+式 \eqref{fact} 表明所有连续角度的解都在表内。确实 $Y$ 确定正 $m$，
+而给定三边时两角由余弦定理唯一确定。
+
+\subsection{复算细节}
+取 $z$ 的模多项式 $x^{16}+x^{14}-x^{10}-x^8-x^6+x^2+1$。
+域元素用次数小于十六的有理多项式表示，求逆用扩展 Euclid。
+在此域上以升幂系数列存 $F_s$，按式 \eqref{poly} 递推，作多项式辗转相除。
+每次除法把除式首项归一。最大公因式在扩域后不变，故可在 $\mathbb Q(z)$ 完成。
+代码同时检查 $\deg F_7=6,\ \deg F_{11}=10$，以及 $r_i$ 的有理坐标矩阵秩为八。
+后者也保证所列 $32$ 个数互异。只有比较大小才用 Arb 实区间计算。
+以上证明定理 \ref{class}，下页列出全部因式的正平方根。\hfill$\square$
+
+
+\newpage
+\section{所有混合通道}
+在右栏单个数字 $k$ 代表 $r_k$，$k\pm h$ 代表 $r_k\pm r_h$。
+左栏 $ij$ 是两个入腿的编号。每行按输出质量严格递减排列。
+\begin{center}
+\renewcommand{\arraystretch}{1.045}
+\begin{tabular}{c|cccccc}
+\toprule
+入腿&\multicolumn{6}{c}{允许的输出}\\\midrule
+12&$4$&$3$&$2$&$1$&$6-4$&$7-6$\\
+13&$5$&$4$&$8-5$&$2$&$6-3$&$1$\\
+14&$6$&$5$&$4$&$3$&$2$&$7-4$\\
+15&$7$&$6$&$4$&$3$&&\\
+16&$7$&$8-2$&$5$&$4$&&\\
+17&$8$&$4+3$&$6$&$5$&&\\
+18&$6+4$&$8$&$5+2$&$7$&&\\
+\addlinespace[1pt]
+23&$6$&$3$&$5-2$&$1$&$7-6$&$4-3$\\
+24&$7$&$8-2$&$5-1$&$2$&$1$&$6-4$\\
+25&$8-1$&$6$&$7-3$&$2$&&\\
+26&$8$&$7$&$5$&$2+1$&$3$&$2$\\
+27&$6+3$&$8$&$7$&$6$&$2+1$&$4$\\
+28&$7+4$&$6+3$&$7$&$6$&&\\
+\addlinespace[1pt]
+34&$5$&$8-5$&$1$&$2-1$&&\\
+35&$8$&$7$&$4$&$3$&$6-3$&$1$\\
+36&$8$&$5+1$&$6$&$3$&$2$&$5-2$\\
+37&$6+4$&$8-1$&$5$&$3$&&\\
+38&$8+2$&$7+3$&$8$&$5+1$&$6$&$5$\\
+\addlinespace[1pt]
+45&$8$&$5$&$3$&$7-4$&$1$&$2-1$\\
+46&$5+2$&$4$&$7-3$&$1$&&\\
+47&$8+1$&$8$&$7$&$4$&$5-1$&$2$\\
+48&$7+6$&$8+1$&$4+3$&$7$&$5$&$4$\\
+\addlinespace[1pt]
+56&$7$&$2$&$1$&$4-3$&&\\
+57&$8+2$&$6$&$3$&$1$&&\\
+58&$7+6$&$7+3$&$8$&$5$&$4$&$3$\\
+\addlinespace[1pt]
+67&$8$&$5$&$2$&$1$&&\\
+68&$8+5$&$7+4$&$7$&$6$&$3$&$2$\\
+\addlinespace[1pt]
+78&$8+5$&$8$&$6$&$4$&$2$&$1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\texttt{data/ward\_pairs.json} 对每个条目给出 $(k,l,\text{标签})$，角度为 $(k\gamma,l\gamma)$。
+程序重算整表并与该文件比对。对角通道 $i=j$ 未列出，因其两角相同，实性方程恒成立。
+
+由表可知，若同一个质量在至少三个不同混合通道满足方程，它必在八个目标数中。
+反过来，每个目标数在代数上允许十二个通道。对同一通道，
+仅有一个解不意味着相应的函数必有极点。
+
+\newpage
+\section{怎样用于带重数或连续谱的情形}
+\subsection{第三条质量壳的方向}
+取本目录第三极点稿的输入。局部标量代表和荷替换另见相邻目录
+\texttt{ising\_spec1} 中的两份补稿 \texttt{fusion.tex} 和 \texttt{shell\_pairing.tex}。
+令 $A$ 为第一质量，$B=r_2A,\ C=r_3A$。用 $q_{s,1}$ 表示第一质量上第 $s$ 阶荷
+在静止系中的值。由前稿它不为零，$AAB$ 非零给出
+$q_{s,2}/q_{s,1}=2\cos(6s\gs)=\sigs(r_2)$。
+\begin{prop}\label{direction}
+在上述研究稿输入下，$C$ 壳有一个与磁化场不正交的方向，在该方向上七个荷的静止值同时为
+\[
+                   q_{s,1}\,2\cos(s\gs)=q_{s,1}\sigs(r_3),\qquad s\in\SA .
+\]
+\end{prop}
+\begin{proof}
+$C<2A$，故可用有限维的局部标量质量空间 $V_C$。
+在 $ABC$ 留数中固定 $A,B$ 端的磁化场，把第三端留给任意标量代表。
+按 \texttt{fusion.tex} 第 5 节，该留数是 $V_C$ 上的线性型 $\lambda$，
+各阶荷标量化为厄米矩阵 $T_s$。前稿的非消失给出 $\lambda([X])\ne0$，
+$[X]$ 为磁化场在该壳的类。
+由表中 $12\to3$ 的 $(k,l)=(9,5)$，对同一线性型作各阶 Ward 替换，得
+\[
+ \lambda T_s=q_{s,1}\big(e^{9\ii s\gs}+\sigs(r_2)e^{-5\ii s\gs}\big)\lambda
+            =q_{s,1}\sigs(r_3)\lambda .
+\]
+最后一式是 \eqref{output}。各乘数为实，故 $\lambda$ 的 Riesz 代表同时为所有
+$T_s$ 的本征向量，且与 $[X]$ 配对非零。这里无需 $T_s$ 在整个 $V_C$ 上两两对易。
+取 $[X]$ 到这些共同本征空间交的正交投影，也得到非零向量。
+因 $V_C$ 为局部标量代表的有限维商，投影有局部代表。
+\end{proof}
+
+\subsection{谱窗上的实性}
+对更高的通道，以下给出精确的适用条件。记 $\M$ 为物理质量算子，
+$Y=\M/A$。设 $\Pi$ 限制在有界动量和紧质量窗内，窗包含于
+$|r_i-r_j|<Y<r_i+r_j$。令 $\alpha(Y),\beta(Y)$ 由式 \eqref{mom} 的三角形唯一确定。
+设向量 $v=\Pi v$ 满足
+\begin{equation}\label{ev}
+ Q_s v=q_{s,1}\left(\frac{\PH-\PP}{\M}\right)^s
+ \left(\sigs(r_i)e^{-\ii s\alpha(Y)}+\sigs(r_j)e^{\ii s\beta(Y)}\right)v .
+\end{equation}
+这里 $\PH,\PP$ 为平面能量和动量，$Q_s$ 对称，与联合谱投影在定义域上对易。
+
+\newpage
+\begin{prop}\label{window}
+若式 \eqref{ev} 对 $s=7,11$ 成立，$v$ 的质量谱测度只可能支撑在该通道表内的有限集。
+若对其余阶数也成立，则各非零质量分量的荷乘子由式 \eqref{output} 给定。
+\end{prop}
+\begin{proof}
+取任意联合谱子集的投影 $E$。由 $\la Ev,Q_s Ev\ra$ 为实，对应乘子的虚部
+在任一谱子集上积分为零，故对 $v$ 的谱测度几乎处处为零。
+除去实的非零公共因子即得式 \eqref{ward}。由定理 \ref{class} 即得结论。
+这里即使整个窗还支撑连续谱，所取向量的质量测度也只能是原子测度。
+\end{proof}
+
+\section{五项足以检出其余质量的条件}
+以 $X_\psi$ 为局部磁化测试的物理向量。若 $\nu(\{mA\})=0$，
+则按磁化二点谱表示 $\mathbf1_{Y=m} X_\psi=0$。
+因此对满足式 \eqref{ev} 的向量，若下表指定窗内
+\[
+                  \la X_\psi,\mathbf1_{Y>c}v\ra\ne0 ,
+\]
+由命题 \ref{window} 可检出唯一的目标原子。每一行可用自己的 $v,\Pi,\psi$，
+上端均限于 $Y<r_i+r_j$。表中三个较高通道也可只要求输出质量严格大于两入腿中的较大者。
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{ccccc}
+\toprule
+通道 & 下端 $c$ & 窗中唯一质量比 & $(\alpha,\beta)/\gamma$ & 其余解中最大值\\\midrule
+$12$ & $2$ & $r_4$ & $(5,3)$ & $r_3$\\
+$13$ & $2.5$ & $r_5$ & $(2,1)$ & $r_4$\\
+$23$ & $2$ & $r_6$ & $(5,4)$ & $r_3$\\
+$16$ & $3.3$ & $r_7$ & $(7,2)$ & $r_8-r_2$\\
+$45$ & $3$ & $r_8$ & $(5,4)$ & $r_5$\\\bottomrule
+\end{tabular}
+\end{center}
+最后一行还可用 $26$ 通道和 $c=4$，其唯一解为 $r_8$，角为 $(2,1)\gamma$。
+前三行只使用前三个入腿方向。末两行可用先前检出的方向，
+这要求对应向量对后续所需的每个阶数满足式 \eqref{ev}，并另证新通道的向量构造。
+
+\noindent\textbf{\color{rust}尚未证明的步骤。}
+在 $12$ 通道，\texttt{continuation.tex} 第 3、4 节构造了此类向量，但第四个留数是否非零仍未解决。
+其余通道还缺相应的谱窗构造。原证明的充分条件
+$\sqrt{r_i^2+r_j^2}<b/A<2$ 对 $13,23$ 均已失效。
+在 $16,45$ 中更有入腿超过第一双粒子阈值。上表既不预设这些延拓成立，
+也未将代数解的数目当作粒子数。运行 \texttt{python -B ward\_pairs.py} 可复核全部代数检验。
+\end{document}
+
+
+

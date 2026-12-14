@@ -1,0 +1,572 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第四个极点的固定圆周判据}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第四个极点的固定圆周判据}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\noindent{\small\color{jade}\bfseries 研究补记 \quad / \quad 判据的左端尚未验证 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第四个极点的固定圆周判据}\par
+\vspace{4pt}{\large 非零频率下的换轴公式、双壳投影与误差}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{一个充分条件}
+沿用本目录 \texttt{q8.tex}、\texttt{third\_pole.tex} 和 \texttt{spectrum.tex} 的研究假设及分析引理。
+下文引用的其余文件均在相邻目录 \texttt{ising\_spec1}。取
+\[
+ w=2\pi,\quad h=9/w,\quad q=8,\quad B=\tfrac{1+\sqrt5}2 A,\quad D=2B\cos(7\pi/30).
+\]
+$L=Pw$，$H_L$ 为圆柱上扣掉最低能的 Hamiltonian，$V_k=L^{-1}\int_0^L
+ e^{-\ii kx}\sigma_h(0,x)\dd x$，约定增加动量 $k$，$Pk\in\mathbb Z$。令
+\begin{align*}
+ k_P(t)&=P\la0|V_{-q}e^{-tH_L}V_q|0\ra=\int e^{-tE}\dd\nu_{P,q},\\
+ K_P(f,r)&=P^2\la0|V_{-q}f(H_L)V_{2q}r(H_L)V_{-q}|0\ra .
+\end{align*}
+$K_P(t,s)$ 表示取 $f(E)=e^{-tE}$，$r(E)=e^{-sE}$。实参数下由空间反射这些量为实。
+记 $a=\sqrt{A^2+64},\ b=\sqrt{B^2+64}$，以及
+\[
+ \alpha=\frac A a\nA,\qquad \gamma=\frac B b\nB,\qquad
+ X_*=\sqrt{\frac{AB}{ab}}\LL\big((b-a)^2-256\big).
+\]
+\begin{thm}\label{test}
+取第 \ref{filters} 节给出的两个固定指数多项式 $f,r$。令 $R=r-r(a)f/f(a)$。则
+\begin{equation}\label{transport}
+ \left|K_4(f,r)-f(a)R(b)\sqrt{\alpha\gamma}\,X_*\right|<6.81\cdot10^{-6}.
+\end{equation}
+因而有如下充分条件
+\[
+ \boxed{K_4(f,r)\ \ge -0.0000630\qquad\Longrightarrow\qquad \nu(\{D\})>0 .}
+\]
+\end{thm}
+左端只有周长 $8\pi$、Fourier 标号 $-32,64,-32$ 及至多 $20\cdot31$ 对正时间。
+系数与实际 $A,B$ 无关。若 $D$ 不可见，按主稿第 13 节的壳消去及
+\texttt{q8.tex} 命题 1，$X_*<-.0142$。下文给出
+$.0142 f(a)R(b)\sqrt{\alpha\gamma}>6.99\cdot10^{-5}$，于是得到判据。
+\par\noindent\textbf{\color{rust}限制。}
+第 8 节给出有限截断版，规模极大。本稿未得到 $K_4(f,r)$ 的所需下界。前一补记在 $P=1$ 得到的两态矩阵元上界不能直接代入。
+
+\newpage
+\section{非零频率的相邻圆柱比较}\label{heat}
+这一节亦允许 $p=1,1.55$，$q$ 为 $1/p$ 的正整数倍，$P=2^jp$，$j\ge0$。
+设二点的时间以及三点的两个时间均至少为 $.04$，各自总和至多 $3P$。
+取
+\[
+ \sigma_0=w-.7,\qquad z_1=6.8\cdot10^{-13},\quad z_{1.55}=2.15\cdot10^{-19},\qquad
+ Z=(2.1z_p)^{2^j}/2.1 .
+\]
+令 $R_L(t)=\Tr e^{-tH_L}$。据 \texttt{isolate.tex} 第 3 节起点与
+\texttt{transition.tex} 第 3 节加倍递推，
+$R_{Pw}(P\sigma_0)-1,R_{2Pw}(P\sigma_0)-1\le Z$。
+这里 $p=1$ 的初值取前一稿第一行，两稿从第二步起都可用 $a_{2P}\le2.1a_P^2$。
+令 $\ell=-\log Z/(P\sigma_0)$，则 $4.8<\ell<5.1$，非真空能量均至少为 $\ell$。
+
+\subsection{空间 Fourier 分量}
+按 \texttt{q8.tex} 式 (2.1) 的分段常数论证，在空间周长 $L$ 上用
+$1\pm\cos kx$ 和 $1\pm\sin kx$，$k\ne0$。常场压力记作 $G_L(d)$，取外场为 $dh$。
+用凸性，在 $[0,2]$ 上以两端的弦控制。四个轮廓的平均都为一，故对正弦、余弦
+任一分量 $T$，有
+\[
+ \pm9P T\le H_L+\tfrac12(G_L(0)+G_L(2))-G_L(1).
+\]
+利用 \texttt{transition.tex} 第 2 节的 $G_L(0)=1/(24P)$、体压力及余项，
+\[
+ \frac{11.045\,2^{1/15}+1/48+2\cdot10^{-12}-11.033}{9}<.09 .
+\]
+因此以 $Y^0=H_L/(9P)+.09$ 夹住每一分量，得到
+$\|(Y^0)^{-1/2}V_k(Y^0)^{-1/2}\|\le2$。特别地，
+\begin{equation}\label{norm}
+ |K_P(f,r)|\le2\|f\|_{P,*}\|r\|_{P,*},\qquad
+ \|v\|_{P,*}^2=\int(.09P+E/9)|v(E)|^2\dd\nu_{P,q}.
+\end{equation}
+两动量扇区的真空谱测度相同。归一化的两个 $P$ 因子在此均已计入。
+
+\subsection{原方向的有限热时间}
+在两个圆柱上都取热时间 $2Pw$。各频率非零，所以中心化或改算累积量不改变结果。
+沿 \texttt{transition.tex} 第 3 节，在最长间隔中留 $.1$，其余热量处插入真空投影及其补。
+两边各留一半相邻间隔的插入算子，范数至多
+$2(.09+1/(9e\cdot.04))<2.3$。补空间迹范数由热迹幂和控制，归一化分母误差同阶。
+两圆柱、两种误差及至多三个插入合计，宽取
+\[
+                      2000 P^2 Z^{(2w-3.1)/\sigma_0}.
+\]
+
+
+\newpage
+\section{换轴后直接求有序积分}
+交换两轴后空间固定为 $2Pw$，时间周期 $\tau=Pw,2Pw$。
+按 \texttt{transition.tex}、\texttt{isolate.tex} 的第 3 节，在对应的空间位置先取非负光滑概率核。
+记 $H=H_{2Pw}$，$U_i$ 为相应平滑磁化场减去真空均值。两次比较用同一组核。有
+\[
+ \pm U_i\le y(H),\qquad y(E)=E/2+c_P,\quad c_P=3.5+.01P.
+\]
+记 $n=2,3$，对应频率为 $(-q,q)$ 或 $(-q,2q,-q)$，可同时取反号。
+换轴后须比较
+\begin{equation}\label{thermal}
+ \frac1{\tau w^{n-1}}\int_{[0,\tau]^n} e^{\ii\sum_j\omega_j u_j}
+  \la\mathcal T U_1(u_1)\cdots U_n(u_n)\ra_{\tau}\dd^nu ,
+\end{equation}
+其中 $\mathcal T$ 为按时间排序，热期望已除以 $R_{2Pw}(\tau)$。
+每个真子集的频率和均不为零，故无均值项。
+\begin{lem}\label{sum}
+式 \eqref{thermal} 等于以 $e^{-\tau E_i}/R_{2Pw}(\tau)$ 为权的 $D_i$ 平均。写
+$G_i(v)=(H-E_i-\ii v)^{-1}$，有
+\[
+ D_i=w^{1-n}\sum_{\pi\in S_n}
+ \la i|U_{\pi_1}G_i(\omega_{\pi_1})U_{\pi_2}
+ \big[ G_i(\omega_{\pi_1}+\omega_{\pi_2})U_{\pi_3}\big]|i\ra .
+\]
+方括号只在 $n=3$ 时保留。特别地 $D_i$ 与周期无关。
+\end{lem}
+\begin{proof}
+先截取有限个本征态。沿时间圆平移，把指定的一次插入固定在零，得到因子 $\tau$。
+剩下 $(n-1)!$ 种循环次序。选一处为起点，各段长度为 $v_l$，和为 $\tau$。
+展开迹后每项的时间因子为 $\exp(-\sum_l z_l v_l)$，
+其中 $z_l$ 是本段能量减 $\ii$ 倍此前累积的频率。由于部分频率和两两不同，
+即使有能量简并，各 $z_l$ 也不同。对段长积分，指数卷积的部分分式给出
+\[
+ \sum_l e^{-\tau z_l}\prod_{m\ne l}(z_m-z_l)^{-1}.
+\]
+$\tau q\in2\pi\mathbb Z$，故指数只含该段的实能量。以该段重新起算，
+其余差恰给各预解式。每一循环次序有 $n$ 种起点，得到所列全排列。
+\end{proof}
+\noindent 以下补足撤去截断和统一界。先保留光滑核。
+\texttt{m2\_plane.tex} 第 5 节的点场估计给出在零场算子 $1+D_0$ 两侧各降
+$1/8<\eta<1/2$ 阶后有界。由型等价和正算子分数幂单调性，对 $1+H$ 同样成立。
+故在有序积分中每段长度 $v$ 至多引入 $C(1+v^{-2\eta})$，可积，另留三分之一热时间取迹。
+分离时间的截断逐点收敛，遂得左侧极限。常数可依赖固定的光滑核。
+
+\newpage
+\section{热迹误差与平面极限}
+对 $v\ne0$ 置 $d_v(E)=\sqrt{1/4+y(E)^2/v^2}$。由 Cauchy 不等式，
+\[
+ \|y(H)^{1/2}G_i(v)y(H)^{1/2}\|
+ \le \sup_{x\ge0}\frac{y(E_i)+(x-E_i)/2}{\sqrt{(x-E_i)^2+v^2}}
+ \le d_v(E_i).
+\]
+将各插入按 $y(H)$ 夹住得到 $|D_i|\le C_n(E_i)$，其中
+\[
+ C_2(E)=\frac{2y(E)d_q(E)}w,\qquad
+ C_3(E)=\frac{2y(E)d_q(E)(d_q(E)+2d_{2q}(E))}{w^2}.
+\]
+三阶中两项用两次 $q$，四项各用一次 $q,2q$。夹住的截断算子强收敛，右侧由多项式乘热迹控制，
+故引理 \ref{sum} 的右侧也有极限。最后在原时间方向用正间隔处的连续性撤去空间核。
+若时间位于允许区间的端点，先在内部证明再取极限。
+
+在 $E\ge\ell$ 上，$(\log C_n)'\le 3/(2y)\le.7P$。令 $U=Z^{w/\sigma_0}$。
+以 $P\sigma_0$ 的热迹付出非真空项，在剩余时间上取 $E=\ell$ 的上界。
+从两周期分别减去 $D_0$（这里下标零表示真空），两次误差分别至多
+$(C_n(\ell)+C_n(0))U$ 和 $(C_n(\ell)+C_n(0))U^2$。所以相邻圆周的误差小于等于
+\begin{equation}\label{cost}
+ \Delta_n(P,q)=2000P^2 Z^{(2w-3.1)/\sigma_0}
+       +(C_n(\ell)+C_n(0))U(1+U).
+\end{equation}
+\texttt{nonzero\_heat.py} 逐项复算。特别地，$p=1,\ q=8$ 时
+\[
+ \Delta_2(1,8)<5.03\cdot10^{-14},\qquad
+ \Delta_3(1,8)<1.63\cdot10^{-14},\qquad
+ \Delta_3(4,8)<1.66\cdot10^{-54}.
+\]
+对 $P\ge2p$，$\Delta_n(P,q)<e^{-29P}$。当 $j=1,2,3$ 用 $q=1/p$ 代入。
+其后 $P\ge16$，$y(\ell)<.4P$，$d_q(\ell)<.66P$，$U<e^{-30.45P}$，
+故右侧至多 $2000P^2e^{-45P}+4P^3e^{-30.45P}$。
+
+\subsection{从各固定时间取极限}
+由可和性得到 $k_P,K_P$ 的局部一致极限 $k,K$，这里取各时间至少为 $.04$。
+按 \texttt{transition.tex} 第 3 节末的空间可积尾证明，乘模为一的空间 Fourier 相位保留同一控制。
+在紧支时间测试下先取极限，得到平面截断相关的空间 Fourier 变换，每个独立空间积分除以 $w$。
+再用正时间连续性得到逐点结论。由平面二点谱表示，
+$k(t)=\int e^{-tE}\dd\nu_q$，其中 $\nu_q$ 为 $(m/E)\nu(\dd m)$ 在
+$E=\sqrt{m^2+q^2}$ 下的推前。这给出第 1 节的两个权重。
+
+
+\newpage
+\section{由有序核取两条外壳}\label{shell}
+回到 $q=8$。这一节说明在 $p_1=q,p_2=-q$ 处怎样逐点识别双壳系数。
+记 $K(t,s;p_1,p_2)$ 为平面中心化三点函数在 $(t,x),(0,0),(-s,y)$ 的空间变换，
+核取 $e^{\ii p_1 x-\ii p_2 y}/w^2$。记 $a_i=\sqrt{A^2+p_i^2},\
+ b_i=\sqrt{B^2+p_i^2}$。下文用 \texttt{vertex.tex} 第 2 节的温和重建和
+\texttt{isolate.tex} 的支撑间隙。置 $\rho=6/5$。
+\begin{lem}\label{point}
+对任意固定 $t,s>0$，在 $(p_1,p_2)=(v,-v)$，$0\le v\le8$ 的每一点附近，存在实解析函数
+$C_{AA},C_{AB}$，使得
+\begin{align*}
+ K(t+\rho T,s+T;p_1,p_2)
+ &=C_{AA}\,e^{-a_1(t+\rho T)-a_2(s+T)}\\
+ &\quad+C_{AB}\,e^{-a_1(t+\rho T)-b_2(s+T)}
+       +O(e^{-(\rho a_1+b_2+\epsilon)T})
+\end{align*}
+局部一致成立，其中 $\epsilon>0$ 可依赖邻域。两系数均与 $t,s$ 无关。
+\end{lem}
+\begin{proof}
+抽出共同平移，用两段能量和空间动量对有序 Wightman 三点分布作谱表示。
+两端接的都是 $X\Omega$，$X$ 为中心化场，故各自质量支撑包含在
+$\{A,B\}\cup[9.11,\infty)$。在孤立壳上没有法向导数项。具体地，对相应外场
+使用支撑在壳邻域而在壳上为零的光滑动量测试，该场作用于真空给出零向量，
+与其余两场作配对仍为零。用张量积测试的稠密性即得该壳定义函数乘局部分布为零。
+此论证只涉及外场的谱，无需对中间场逐点取矩阵元。
+
+在指定点，$\rho(b_1-a_1)>b_2-a_2$，邻域内仍有严格余量。
+所以按 $\rho E_1+E_2$ 排序，最小两块依次是 $AA,AB$，其余与第二块有正间隙。
+取两横向壳截断，在余块上把指数平滑截到稍小的间隙内。
+温和估计给出上式的分布版本，即余项乘 $e^{(\rho a_1+b_2)T}$ 后在紧集测试上
+受 $Ce^{-\delta T}\|\cdot\|_{C^k}$ 控制。确实，求有限阶导只增加 $T$ 的多项式，
+大能量由固定正时间吸收。两个壳上的时间因子由无法向导数的结论直接提出。
+以下说明如何提升到逐点版本。
+\end{proof}
+\noindent\textbf{空间解析性。}
+当两段时间均大于一，任取这三个欧氏点，记直径为 $d$。
+可以转动时间轴使每一对投影距离至少为其距离的 $1/10$，
+直径一对投影至少为 $d/2$。在模 $\pi$ 的方向区间中，坏方向的长度至多
+$6\arcsin(.1)+2\arcsin(.5)<\pi$。故两相邻间隔至少 $.1$，其中一段至少 $d/4$。
+
+\newpage
+在长间隔的两端各留 $.02$，中间用物理能隙，一侧单场已中心化。
+两侧向量范数由二点和四点的反射核给出，至多按 $1+d$ 多项式增长。
+这是因反射后的相邻虚时间差均至少 $.04$，在前向锥上的谱分布配对中，
+指数衰减控制所有动量幂，求有限阶动量导数只引入坐标的多项式。
+可先取分离点的小平滑，再由严格有序的 Wick 核取点值。
+故原三点函数模至多 $C(1+d)^N e^{-c d}$，$c>0$。
+两个空间 Fourier 变量于是有一固定复带，变换在稍窄带上一致有界。
+
+\subsection{从弱收敛到局部实解析系数}
+先以 $e^{a_1(t+\rho T)+a_2(s+T)}$ 乘原核。对 $T\in[n,n+1]$ 和 $n$
+两项作差，该差在实紧集上有 $Ce^{-\delta' n}$ 的分布估计，且在小复邻域有
+$Ce^{Cn}$ 的一致界。以下给出所需的提升细节。以半径 $r=e^{-\eta n}$ 的光滑核卷积，
+核积分一，至 $N$ 阶正次矩全为零（对固定光滑概率核作有限个不同尺度的线性组合即可）。
+卷积值至多 $C_Ne^{-\delta'n} r^{-k-2}$，与原差别至多
+$C_N e^{Cn}r^{N+1}$，后者用 Cauchy 导数估计。先取 $\eta$ 小，再取 $N$ 大，
+得稍小实紧集上的指数收敛。
+
+这个结论可再传到小复邻域。对第一变量用以上述实线段为直径的上、下半圆，
+在小半圆内靠近实线段中部的点，圆弧调和测度可任意小。对模的对数用两常数定理，
+保留一部分负指数，再对第二变量重复。从而差在小复邻域指数衰减。
+同一估计适用于 $n+1$ 与 $n$，故望远镜求和得全纯极限。
+弱极限唯一，所得正是 $C_{AA}$。减去完整的第一项，乘第二项相应的逆指数，
+复邻域上仍有 $Ce^{Cn}$ 型界。重复此论证即得 $C_{AB}$，也给出引理 \ref{point} 的余项。
+这同时补完该引理的逐点部分。
+
+\subsection{与割平面函数对齐}
+令 $S=(b_2-a_1)^2-(p_2-p_1)^2$。所需恒等式为
+\begin{equation}\label{function}
+ C_{AB}(p_1,p_2)=\frac{AB}{a_1b_2}\sqrt{\nA\nB}\,\LL(S).
+\end{equation}
+只要在原点附近证明即可，因为 $S\le(B-A)^2<A^2$，右侧沿整段均实解析。
+在原点附近先以 \texttt{transition.tex} 第 7 节的紧支径向核 $\psi$ 平滑每一场。
+把平滑半径取小，使三个 Laplace 因子
+$\phi(A^2),\phi(B^2),\phi(S)$ 均不为零。引理中的壳系数按时空平移直接乘上这三者之积。
+
+\newpage
+在双边时间 Laplace 变换中取三个欧氏动量
+$(z_1,\ii p_1),\,(-z_2,-\ii p_2),\,(z_2-z_1,\ii(p_2-p_1))$。
+用 \texttt{mixed\_shell.tex} 的消壳多项式 $\mathcal P$，平滑后的延拓为
+\[
+ \frac{\widehat W}
+ {w^2\mathcal P(z_1^2-p_1^2)\mathcal P(z_2^2-p_2^2)
+       \mathcal P((z_2-z_1)^2-(p_2-p_1)^2)} .
+\]
+$\widehat W$ 为已消壳的平滑分子。沿 \texttt{transition.tex} 第 7 节的移线路径，
+新增小实空间频率只贡献相位，直径衰减和快速衰减仍成立。
+从 $\Re z_1=0,\Re z_2=r_0$，$0<r_0<A/4$，先把第一条线移到 $A+r_0/2$，
+只经过 $z_1=a_1$。在此留数中再移第二条线至 $8.665$，只经过
+$z_2=a_2,b_2$。在零空间动量时这些线与第三腿的零点有严格间隔，故对小动量仍可行。
+
+为避免把顺次移线的余项误用到同时增大的时间上，可先在一小实动量邻域作紧支测试。
+固定充分大的第二时间，乘第一壳逆指数后令第一时间趋于无穷，温和谱表示只留下第一壳；
+移线余项对该固定时间也趋于零。再抽去第二腿的 $A$ 项、取 $B$ 项。
+所得是与引理 \ref{point} 相同的局部双壳分布。
+两次向右移线的负号相消，分母导数给出 $4a_1b_2\mathcal P'(A^2)\mathcal P'(B^2)$。
+消去三个平滑因子和多项式因子后，按 \texttt{vertex.tex} 第 1 节，双壳分子为
+$4\sqrt{Aw\nA}\sqrt{Bw\nB}\,w\sqrt{AB}\LL(S)$。
+这里小动量处的识别也可由零动量邻域的复转动得到。实转动不变性在全纯域内对
+转角作复延拓，将第二条腿转到静止位置，余下一条腿的横坐标由反射取偶部，
+在零处是横坐标平方的全纯函数，正是前稿所用的开方点延拓。
+除以 $4a_1b_2w^2$ 得 \eqref{function}，再沿前述实线段延拓。
+
+\subsection{同时增加两段时间}
+对实指数多项式 $f,R$，若 $R(a)=0$，令
+\begin{equation}\label{shift}
+ F_T(E)=f(E)e^{-\rho T(E-a)},\qquad R_T(E)=R(E)e^{-T(E-b)} .
+\end{equation}
+将引理 \ref{point} 逐项用于两多项式的有限和。$AA$ 项精确消失，$AB$ 项不变，从而
+\[
+ \lim_{T\to\infty}K(F_T,R_T)=f(a)R(b)\sqrt{\alpha\gamma}\,X_* .
+\]
+这里两多项式的最小时间均取正。这个结论用到平面谱识别，不能仅由圆柱上的指数收敛推出。
+
+
+\newpage
+\section{两个固定滤波多项式}\label{filters}
+令 $e(m)=\sqrt{m^2+64}$，以 $e$ 作用于
+$5.32729,5.33617,8.6197,8.6342,9.11$ 依次得 $a_0,a_1,b_0,b_1,c$。
+本节下标表示端点。已知 $a_0<a<a_1,\ b_0<b<b_1$，其余支撑在 $[c,\infty)$。
+取 $x=(a_0+a_1)/2,\ y=(b_0+b_1)/2$。记 $T_j$ 为第一类 Chebyshev 多项式，置
+\[
+ Z_l(E)=2e^{l(c-E)}-1,\qquad
+ f(E)=e^{.12(x-E)}
+ \frac{1-e^{.22(y-E)}}{1-e^{.22(y-x)}}
+ \frac{T_9(Z_{.17}(E))}{T_9(Z_{.17}(x))}.
+\]
+令 $l=.155$，在第一段取五个节点，定义
+\[
+ x_j=x+\frac{a_1-a_0}2\cos\frac{(2j+1)\pi}{10},\quad
+ d_j=e^{-\operatorname{arcosh} Z_l(x_j)},\quad 0\le j<5,
+ \qquad
+ \prod_{j=0}^4\frac{z-d_j}{1-d_jz}=\sum_{k\ge0}u_kz^k .
+\]
+第二个多项式为
+\[
+ Q(z)=\sum_{k=0}^{30}u_k T_{30-k}(z),\quad U_0=Q(Z_l(y)),\qquad
+ r(E)=e^{.12(y-E)}Q(Z_l(E))/U_0 .
+\]
+写 $|v|_1$ 为指数系数的绝对和。置
+\[
+ Y_P(E)=.09P+\tfrac{1000}9\sinh(E/1000),\qquad W_P(E)=\sqrt{EY_P(E)}.
+\]
+\texttt{boost\_filters.py} 的区间界如下，第一、二列均对整个区间有效。
+\[
+\begin{array}{c|cccc}
+ & [a_0,a_1]& [b_0,b_1]&\log|v|_1\text{ 上界}&\sup_{E\ge c}W_{16}(E)|v(E)|\text{ 上界}\\\hline
+ f & |f-1|<.009 & |f|<7\cdot10^{-7}&23.71&.000073\\
+ r & |r|<1.24\cdot10^{-7} & |r-1|<.074 &85.81&.000582
+\end{array}
+\]
+\textbf{核算方法。}
+$U_0>9583$。以 $Z_l(x)$ 为中心重排 $Q$，在第一段等分 64 格，第二段平移到 $Z_l(y)$。
+系数绝对和用 $T_j$ 的根全在 $[-1,1]$，代入 $2e^{lc}z-1$ 后系数符号交错，
+故绝对和为 $T_j(2e^{lc}+1)$。在 $E\ge c$ 上写 $Z_l(E)=\cos\theta$，
+$Q$ 是 $e^{30\ii\theta}\sum_{k\le30}u_ke^{-k\ii\theta}$ 的实部。
+完整级数模为一，余和用半径二的 Cauchy 界
+\[
+ 2^{-30}\prod_{j=0}^4\frac{2+d_j}{1-2d_j}<3.14\cdot10^{-6}.
+\]
+又 $(\log W_{16})'\le E^{-1}+.0005<.12$，故包络在 $c$ 达最大。
+这控制至无穷远为止的尾项。
+
+\newpage
+\section{把固定时间误差传到投影上}\label{dyad}
+令 $\lambda=r(a)/f(a)$，$R=r-\lambda f$。有 $|\lambda|<1.26\cdot10^{-7}$，
+$.9259<R(b)<1.075$。由 \texttt{third\_pole.tex} 第 2 节及
+\texttt{isolate.tex} 的权重，推前后有
+\begin{gather*}
+ \alpha\le .0223\cdot5.33617/a_0,\qquad
+ \gamma\le .00111\cdot 8.6342^2/b_0,\qquad
+ \int_{[c,\infty)} E^{-1}\dd\nu_q<.00060 ,\\
+ \sqrt{\alpha\gamma}\ge
+ \sqrt{\frac{.02056\cdot5.32729\cdot.00346\cdot8.6197}{a_1b_1}}>.005372 .
+\end{gather*}
+于是有定理中所用的 $.0142 f(a)R(b)\sqrt{\alpha\gamma}>6.99\cdot10^{-5}$。
+
+\subsection{平面权与圆柱范数}
+取 $P=16,32,\ldots$，令 $\beta(P)=.09P+1000/9$。
+若 $v(E)=\sum_jv_je^{-t_jE}$ 的所有 $2t_j\pm.001$ 均在 $[.04,3P]$，则
+\begin{equation}\label{weighted}
+ \|v\|_{P,*}\le
+ \left(\int Y_P|v|^2\dd\nu_q\right)^{1/2}
+ +\sqrt{2\beta(P)}\,e^{-14.5P}|v|_1 .
+\end{equation}
+确实，先以 $Y_P$ 控制原权。展开双曲正弦，全部时间仍在区间中。
+按式 \eqref{cost} 从 $P$ 求和至无穷，二点误差至多 $2e^{-29P}$，再取平方根。
+
+在 $P=16$ 令旧时间 $T=0$，其后令 $T=.30P$，新时间均为 $T'=.60P$。
+按式 \eqref{shift}，在 $T,T'$ 两处均有
+\[
+ \log|F_T|_1\le24+7.07P,\qquad \log|R_T|_1\le86+7.07P .
+\]
+因为 $a<9.62,\ b<11.78$，最大时间不超过 $4.77+.72P$，故式 \eqref{weighted}
+对两列及各自之差均适用。各自的热误差连同作差的因子二，至多为
+\[
+ 4\sqrt{\beta(P)}\exp(86+(7.07-14.5)P)
+ <10^{-12}\sqrt{P/16}\,e^{-.35T}.
+\]
+右侧在 $P=16$ 直接核对，$P\ge32$ 由指数比较得到。
+
+\subsection{先在同一圆周换时间}
+记 $m=.00060,\ \xi=1.26\cdot10^{-7}$。两壳及尾部在 $P=16$ 的贡献可取
+\begin{align*}
+ d_f^2&=\gamma Y_{16}(b_1)(7\cdot10^{-7})^2+m(.000073)^2,&
+ d_r&=\sqrt m(.000582+\xi\cdot.000073),\\
+ n_f^2&=\alpha Y_{16}(a_1)1.009^2+d_f^2,&
+ n_r^2&=\gamma Y_{16}(b_1)1.075^2+d_r^2 .
+\end{align*}
+
+\newpage
+$f$ 的移位差在 $a$ 消失。$R_T$ 始终在 $a$ 消失，移位差还在 $b$ 消失。
+其余支撑上的指数均不增。由 $b-a>2.14,\ c-b>.35$ 和 $Y_P\le(P/16)Y_{16}$，
+计入热误差后有
+\begin{align*}
+ \|F_T\|_{P,*},\ \|F_{T'}\|_{P,*}&<.182\sqrt{P/16},\\
+ \|R_T\|_{P,*},\ \|R_{T'}\|_{P,*}&<.150\sqrt{P/16},\\
+ \|F_{T'}-F_T\|_{P,*}&<1.80\cdot10^{-6}\sqrt{P/16}\,e^{-.35T},\\
+ \|R_{T'}-R_T\|_{P,*}&<1.43\cdot10^{-5}\sqrt{P/16}\,e^{-.35T}.
+\end{align*}
+前两行用 $n_f,n_r$，后两行用 $d_f,d_r$。相应常数的核算保留了 $10^{-12}$ 的余量。
+按式 \eqref{norm} 对两项分别作差，首次调整代价为
+\[
+ d=2(.150\cdot1.80\cdot10^{-6}+.182\cdot1.43\cdot10^{-5}) .
+\]
+一般代价至多 $d(P/16)e^{-.35T}$，故总和至多 $d/(1-2e^{-3.36})$。
+
+\subsection{再在固定时间换圆周}
+从 $P$ 换到 $2P$，使用调整后的两列，取 \eqref{cost} 乘两列系数绝对和。
+因两标号时间的总和至多 $3P$，代价小于 $\exp(110+(14.14-29)P)$，总和小于
+$2\cdot10^{-50}$。同样，对每一组调整后的固定列直接换到平面，
+误差随 $P$ 趋于零。因此望远镜求和确实趋向第 \ref{shell} 节末的平面双壳项。
+
+从 $4$ 到 $16$ 先保留 $f,r$ 两列不动，代价至多
+$e^{109.52}(1.66\cdot10^{-54}+e^{-232})$。
+随后在 $16$ 处将 $r$ 换为 $R$，代价至多 $2\xi\cdot.182^2$。相加得到
+\[
+ e^{109.52}(1.66\cdot10^{-54}+e^{-232})+2\xi\cdot.182^2
+ +\frac{d}{1-2e^{-3.36}}+2\cdot10^{-50}<6.81\cdot10^{-6}.
+\]
+这就证明了式 \eqref{transport}，亦完成定理 \ref{test} 的证明。
+
+\subsection{复算范围}
+本目录的 \texttt{nonzero\_heat.py} 核对热迹常数和相邻圆周的误差。
+\texttt{boost\_filters.py} 用 Arb 球算术复核两多项式、壳权重和上述求和。
+二者均未计算 $K_4(f,r)$。其系数绝对和乘积上界约为 $e^{109.52}$，
+逐个近似热核再相减会严重损失精度。实际检验宜在谱变量上先合并多项式。
+仍需独立审阅前稿输入、热迹换轴及第 \ref{shell} 节的双壳识别。
+
+
+
+
+
+\newpage
+\section{一个显式的有限矩阵版本}\label{finite}
+这里给出通用的截断界，以区分原则上的有限计算和实际可行的计算。
+限于 $P=4$。$D_0$ 是零场临界空间上周长 $2\pi$ 的算子，最低能归零。置
+\[
+ D_c=D_0/4,\qquad G=D_c+64,\qquad B_c=G-36 V_0,\qquad H=B_c-\min\operatorname{spec} B_c .
+\]
+本节的 $V_k$ 已按周长 $8\pi$ 归一化。具体构造时，将
+\texttt{m2\_plane.tex} 第 5、7 节的单位圆自旋矩阵乘 $4^{-1/8}$，
+只保留动量标号相差 $4k$ 的元。定义 $K_4^{[N]}$ 的方法是把 $B_c,V_k$ 全部压缩到
+$D_c\le N$，用压缩后 $B_c$ 的最低态和相对于该最低值的能量，按第 1 节计算。
+\begin{prop}\label{finiteprop}
+若 $N\ge2^{288}$，则
+\begin{equation}\label{finiteerror}
+ |K_4^{[N]}(f,r)-K_4(f,r)|\le
+ \frac{9\cdot10^9 e^{109.52}}{(N^{7/16}/65536)^2-1}<2.1\cdot10^{-9}.
+\end{equation}
+特别地 $K_4^{[2^{288}]}(f,r)\ge-.0000630$ 足以推出 $\nu(\{D\})>0$。
+\end{prop}
+\noindent 此处的 $2^{288}$ 指能量。临界级数截到 $2^{290}$，矩阵维数远大于这个数。
+本命题没有验证不等式左端的实际值。
+
+\subsection{两块之间的型范数}
+令 $T$ 表示 $V_0$ 或正、余弦中任一实分量。对 $0<\varepsilon\le1$ 有
+\[
+ \pm36T\le\varepsilon D_c+45\varepsilon^{-1/15}.
+\]
+的确，将第 2 节的空间压力比较用于磁场轮廓除以 $\varepsilon$。
+常场压力为偶凸函数，故以 $G_L(1/\varepsilon)$ 控制，利用体压力缩放和余项单调性即得。
+取 $\varepsilon=.1$ 得 $B_c\ge G/8$。取 $\varepsilon=1$ 得
+$\|G^{-1/2}36V_kG^{-1/2}\|\le2$。
+
+令 $P_N$ 为 $D_c\le N$ 投影，$Q_N=1-P_N$。以下记
+$\|T\|_-=\|G^{-1/2}TG^{-1/2}\|$。取 $\varepsilon=N^{-15/16}$。
+以 $\varepsilon D_c+45\varepsilon^{-1/15}$ 夹住实分量，在两块分别与 $G$ 比较，
+系数至多 $N^{1/16}$ 与 $46N^{-15/16}$。由极化后的算子范数，
+\[
+ \|36(P_NV_kQ_N+Q_NV_kP_N)\|_-\le2\sqrt{46}\,N^{-7/16}
+ <\eta:=16 N^{-7/16}.
+\]
+这里两个矩形块的和取范数时只取较大者。$B_c$ 的非对角块也适用。
+
+\newpage
+\subsection{复参数与符号对称性}
+先加任意充分大的外截断 $D_c\le M$，$M>N$。
+由第 2 节热迹界，真能隙大于 $4.8$，真最低值
+$64-G_L(1)+1/96\in(19,20)$。临界有限能量向量为型核，故充分大的外截断最低值在
+$(19,20)$，能隙大于 $4.7$。把各矩阵相对 $P_N,Q_N$ 的两块非对角元同时乘以
+$\zeta$，写作 $B(\zeta),V_k(\zeta)$。有 $B(0)\ge G/8$ 且
+\[
+ (1-8\eta) B(0)\le B(1)\le(1+8\eta)B(0).
+\]
+由极小极大原理，$B(0)$ 最低值 $d_0$ 在 $(18,21)$，能隙大于四。
+高块至少 $(N+64)/8$，故最低态属于低块。
+
+在 $|\zeta|\le R_*=1/(4096\eta)$ 上，
+$\|B(\zeta)-B(0)\|_-\le1/4096$，$\|V_k(\zeta)\|_-<.1$。
+对 $B(\zeta)-d_0$ 作预解式估计，以 $\|T\|_+=\|G^{1/2}TG^{1/2}\|$ 记相反的权。
+$\zeta=0$ 时有
+\[
+ \|(B(0)-d_0-z)^{-1}\|_+
+ \le 8\left(1+\frac{21+|z|}{\operatorname{dist}(z,\operatorname{spec}(B(0)-d_0))}\right).
+\]
+若右边为 $b<4096$，由 Neumann 展开，非零参数可取 $b/(1-b/4096)$。
+在 $|z|=1/4$ 上可用 $b=700$，故该圆内一直只有一个单根 $d(\zeta)-d_0$，
+Riesz 投影 $\Pi(\zeta)$ 满足 $\|\Pi(\zeta)\|_+<220$，同一带权算子的迹范数也小于
+$220$，因秩为一。
+
+在两射线 $z=-.2+u\pm\ii u$，$u\ge0$ 上，距离至少为 $\max(u,1/\sqrt{50})$。
+故可取 $b=1230$。所有本征值保持在两射线右侧的扇形中，因起初如此，且无法穿过射线。
+用这两条射线积分，对 $.12\le t\le4.77$ 有
+\[
+ \|e^{-t(B(\zeta)-d_0)}\|_+
+ \le \frac{\sqrt{2}\,e^{.2\cdot4.77}}{\pi\cdot.12}
+       \frac{1230}{1-1230/4096}<20000 .
+\]
+这是有限矩阵上的全纯函数演算。对每个外截断先送扇形外弧到无穷，故无需外弧上的统一估计。
+
+\newpage
+\subsection{消失的一次项}
+定义
+\begin{align*}
+ \mathcal K_\zeta(t,s)=16e^{(t+s)(d(\zeta)-d_0)}
+ \Tr\big(&\Pi(\zeta)V_{-8}(\zeta)e^{-t(B(\zeta)-d_0)}\\
+       &\cdot V_{16}(\zeta)e^{-s(B(\zeta)-d_0)}V_{-8}(\zeta)\big).
+\end{align*}
+对本稿的所有时间，$t+s\le1.87+4.77<7$。
+由于 $|d(\zeta)-d_0|<1/4$，交替使用上述两个范数得到
+\[
+ |\mathcal K_\zeta(t,s)|\le16\cdot6\cdot220\cdot.1^3\cdot20000^2<9\cdot10^9.
+\]
+用 $P_N-Q_N$ 同时共轭所有矩阵，恰把 $\zeta$ 换成 $-\zeta$，而迹不变。
+故全纯函数 $\mathcal K_\zeta$ 为偶函数。对系数用 Cauchy 界，求和得
+\[
+ |\mathcal K_1(t,s)-\mathcal K_0(t,s)|
+ \le\frac{9\cdot10^9}{R_*^2-1}.
+\]
+零参数的值恰是 $K_4^{[N]}(t,s)$，单位参数给出外截断 $M$ 的相应值。
+这就把非对角块的 $O(N^{-7/16})$ 界提高为三点值的 $O(N^{-7/8})$ 界。
+
+\subsection{撤去外截断}
+为明确此处的收敛，可将 $B_c$ 在 $D_c\le M$ 和其补之间断开，
+高块保留原压缩。按上面的型估计，断开与原算子的 $\|\cdot\|_-$ 差趋于零。
+在真最低值附近的半径 $1/4$ 圆和从真最低值减 $.2$ 出发的两射线上，
+前页的预解式证明同样成立。预解式恒等式于是给出带权 $\|\cdot\|_+$ 的收敛，
+积分后最低投影和各正时间热算子也按该范数收敛。对无穷维自伴算子，
+热积分可直接对谱值用标量留数公式，再由带权预解式的可积界取极限。
+投影之差的秩至多二，故也有带权迹范数收敛。
+对 $V_k$ 同时断开，其 $\|\cdot\|_-$ 误差亦趋于零。最低投影始终落在低块，
+故断开后的迹正是外截断的值，证明了所用极限。
+
+最后对 $f,r$ 的各项求和，系数绝对和的乘积小于 $e^{109.52}$，得到
+\eqref{finiteerror}。再用 $6.99\cdot10^{-5}-6.81\cdot10^{-6}-2.1\cdot10^{-9}>.0000630$
+和定理 \ref{test} 证明中的反向估计，得到有限矩阵判据。\hfill$\square$
+
+\noindent\textbf{\color{rust}计算限制。}
+\texttt{cutoff.py} 只检查本节常数。这个通用界的主要损失来自对指数系数逐项取绝对值，
+以及用全空间型范数控制两块之间的全部耦合。要在小规模矩阵上完成判定，还需要针对实际低态的更强估计。
+\end{document}
+

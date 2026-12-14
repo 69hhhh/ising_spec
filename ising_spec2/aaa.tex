@@ -1,0 +1,310 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第一质量的三重留数严格为正}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第一质量的三重留数严格为正}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\RR}{\mathcal R}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\bdel}{\bar\partial}
+\newcommand{\GS}{\mathcal G}
+\newcommand{\bT}{\mathcal T}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖混合留数的符号与半周长估计，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第一质量的三重留数严格为正}\par
+\vspace{4pt}{\large GHS 不等式、同时壳因子的解析除法与等腰三角形渐近}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结果}
+取第一质量为单位，$A=1,\ B=2\cos(\pi/5)$。
+设 $X$ 为中心化磁化场的非负非零径向小盘平滑，核可选为两个更小的这类核的卷积。
+记
+\[
+   G(x_1,x_2)=\la X(x_1)X(x_2)X(0)\ra,\qquad
+   \widehat G(k_1,k_2)=\int e^{k_1\cdot x_1+k_2\cdot x_2}G(x_1,x_2)\dd^2x_1\dd^2x_2.
+\]
+$k_3=-k_1-k_2$，$s_i=k_i^2$，平方双线性。记 $\RR_{IJK}$ 为以
+$(s_1-I^2)(s_2-J^2)(s_3-K^2)$ 乘回后在相应实非退化三角形上的值。
+\begin{thm}\label{aaa}
+采用下列输入。若 $\RR_{AAB}<0$，则
+\[
+                         \boxed{\RR_{AAA}>0.}
+\]
+\end{thm}
+\begin{enumerate}
+\item 由正外场 GHS 不等式及平面极限，$G\le0$，见相邻目录
+\texttt{ising\_spec1/transition.tex}。使用三个非负测试时，中心三点矩就是三阶累积量。
+\item 采用同目录 \texttt{mixed\_poles.tex}（半周长稿）的阈下质量局部有限、谱消去及
+半周长指数界。只需第一、第二质量之间无其余磁化支撑。
+\item 本目录 \texttt{third\_pole.tex} 第 12 页在允许四个极点时已得到
+$A^{-2}\operatorname{Res}_{s=A^2}\LL(s)<-.317$。按 \texttt{isolate.tex} 第 8 节，
+混合函数取两个 $s_i-m_i^2$ 的留数，再除以正因子。
+各盘平滑的壳上因子也严格为正。由置换对称性，因而 $\RR_{AAB}<0$。
+\end{enumerate}
+这个结论只使用混合三点函数的一处留数符号，不依赖四点稿。
+论证的关键是若 $\RR_{AAA}=0$，则在一类等腰三角形的渐近中，
+可把两个 $A$ 壳上的值一直检验到第三腿质量任意接近 $B$。
+
+\newpage
+\section{消去质量壳与指数衰减}
+令 $b=1.96$，将 $b$ 以下的相关质量列为有限集 $\mathcal M$，含 $1,B$，
+其余均大于 $B$。对各中心含第三点取微分，最后才将第三点固定。
+写
+\[
+  P(s)=\prod_{m\in\mathcal M}(m^2-s),\qquad
+  W=\prod_{j=1}^3 P(\Delta_j) G,\qquad
+  L(x)=\tfrac12(|x_1|+|x_2|+|x_1-x_2|).
+\]
+$P$ 的总符号不影响商。半周长稿给出对任意 $\eps>0$ 及任意固定多重指标 $a$，
+\[
+                        |\partial^a W|\le C_{a,\eps}e^{-(b-\eps)L(x)} .
+\]
+导数版也可通过将最后一个平滑卷积的各核微分得到，因为有界平移改变 $L$ 至多有界量。
+定义实部底域和管域
+\[
+  D_\lambda=\{k\in\R^4:\ k\cdot x\le\lambda L(x)\ \text{对所有 }x\},\qquad
+  \bT_\lambda=\operatorname{int}D_\lambda+\ii\R^4 .
+\]
+这里 $k=(k_1,k_2)$。底域紧、凸、有内点。
+$N=\widehat W$ 在 $\bT_b$ 内全纯，在任何较小闭管域对虚部分量连同所有导数快速下降。
+这是把实空间多项式及有限次分部积分用于上式的结果。由半周长稿，
+\begin{equation}\label{quot}
+             \widehat G=\frac{N}{P(s_1)P(s_2)P(s_3)}
+\end{equation}
+给出从纯虚动量起的亚纯延拓。
+实三角形的三边向量首尾相接后若能放在半径 $r$ 的圆内，则 $k\in D_{2r}$；
+直接用圆心到三顶点的向量分别与三条位置差配对即可。
+
+\subsection{第一质量留数的非负性}
+在纯虚动量上对 $1/P$ 作部分分式，并对每个 $1/(m^2-s_i)$ 用第 5 节的正核。
+当三条实腿的模均小于一且 $k\in\operatorname{int}D_b$ 时，所有卷积均可绝对作指数加权，
+故式 \eqref{quot} 就是原积分。将等边单位动量三角形同乘 $t<1$，再令 $t\uparrow1$。
+由 $G\le0$ 以及三个 $s_i-1<0$，得到 $\RR_{AAA}\ge0$。
+
+\newpage
+\section{若第一质量的三重留数为零}
+以下反设 $\RR_{AAA}=0$，写 $f_i=1-s_i$。
+\begin{lem}\label{div}
+可在 $\bT_{1.90}$ 上写
+\[
+                 N=f_1 N_1+f_2 N_2+f_3 N_3 ,
+\]
+各 $N_j$ 全纯，且连同所有导数在任何较小闭管域对虚部快速下降。
+\end{lem}
+\begin{proof}
+\textbf{共同零集。}
+在 $f_1=f_2=f_3=0$ 上，$k_1^2=k_2^2=1$ 且 $k_1\cdot k_2=-1/2$。
+写 $J$ 为平面正向直角旋转。于是 $k_2=-k_1/2\pm\sqrt3 Jk_1/2$。
+将 $k_1$ 写成 $(\cos z,\sin z)$，$z$ 可复。这些复三角形的实部就是实等边三角形
+乘 $\cosh(\im z)$。把 $\im z$ 缩回零不离开较小的开管域。
+由假设、实旋转和反射对称性，$N$ 在实等边三角形上为零。
+沿 $z$ 使用一元唯一性得在全部共同零点上为零。
+又该零集上 $k_1,k_2$ 线性无关，故 $\dd f_i$ 线性无关。
+因实部有界而 $\re k_i^2=1$，共同零集在较小闭管域内紧。
+
+
+\textbf{同一邻域内的除法。}
+在较小闭管域取足够小的共同零集邻域，置
+\[
+     u=k_1/\sqrt{s_1},\quad
+     k_2=a u+cJu,\quad
+     a=(s_3-s_1-s_2)/(2\sqrt{s_1}),\qquad c=\pm\sqrt{s_2-a^2}.
+\]
+根号在 $1$ 或 $3/4$ 附近取正分支，两种符号的邻域不交。
+保持 $u$ 与符号不变，以 $1-t f_j$ 代 $s_j$，$0\le t\le1$。
+由紧性，在一个稍大的开管域中全程可用 $N$。当 $t=0$ 时 $N$ 为零。
+对 $t$ 积分即得同一邻域内的全纯列 $g^{\rm loc}$，满足 $\sum f_j g_j^{\rm loc}=N$。
+
+写 $\iota_f$ 为与行 $f$ 的内乘，对系数外代数运算。
+离开共同零集取 $a=\bar f/\sum |f_i|^2$，则 $\iota_f(a\wedge v)+a\wedge\iota_f v=v$。
+用光滑截断将 $g^{\rm loc}$ 与 $aN$ 拼成 $g$，仍有 $\iota_f g=N$，
+且 $\bdel g$ 在共同零集附近为零。
+
+\newpage
+\textbf{消去非全纯部分。}
+外向量次数与微分形式次数分开计算，$\bdel$ 与 $\iota_f$ 对易。
+置
+\[
+ h=a\wedge\bdel g,\qquad j=a\wedge\bdel h.
+\]
+在共同零集附近均延为零。于是 $\iota_f h=\bdel g$，$\iota_f j=\bdel h$。
+$\bdel j$ 是内乘为零的三向量，在 $f\ne0$ 处必为零，所以处处为零。
+以上各列在虚部都快速下降，因无穷远处 $|f|$ 至少为常数乘虚部长度的平方。
+用下一节的引理解 $\bdel u=j$，再解 $\bdel v=h-\iota_f u$。
+后一个右端已闭。向量 $g-\iota_f v$ 全纯，内乘为 $N$，即给出所需的三列。
+可先取 $1.90<\lambda_2<\lambda_1<\lambda_0<b$，
+在 $\bT_{\lambda_0}$ 内构造 $g$，在两次求解中逐次缩小到 $\lambda_1,\lambda_2$。
+\end{proof}
+
+\section{凸管域上保留快速下降的求解}
+\begin{lem}\label{tube}
+设 $D'\subset\operatorname{int}D$ 是两个有内点的紧凸体。
+在底域为 $D$ 的闭管域邻域上，设 $F$ 是 $\bdel$ 闭的光滑 $(0,q)$ 形式，$q\ge1$。
+所有导数在 $D$ 上一致地对虚部快速下降。
+则在底域为 $D'$ 的管域上有同类的 $U$ 满足 $\bdel U=F$。
+\end{lem}
+\begin{proof}
+写复变量为 $x+\ii y$。对 $y$ 作核为 $e^{-\ii y\cdot \xi}$ 的 Fourier 变换，
+将 $\dd\bar z_i$ 与 $\dd x_i$ 对应。此时 $2\bdel$ 变为
+\[
+          \dd_x-\dd_x(x\cdot\xi)\wedge=e^{x\cdot\xi}\dd_x e^{-x\cdot\xi}.
+\]
+在 $\xi$ 空间作单位立方格光滑分割，取平移而来的权 $\chi_n$，支撑在
+$|\xi-n|\le C$，重数及各阶导数一致有界。
+每个格点固定 $x_n\in D$ 使 $x_n\cdot n$ 最大。
+在从 $x_n$ 到 $x$ 的线段上用实微分形式的径向同伦。
+
+\newpage
+明确地，置 $x_t=x_n+t(x-x_n)$，
+\[
+ \widehat U_n(x,\xi)=
+ 2\chi_n(\xi)\int_0^1 t^{q-1}e^{(x-x_t)\cdot\xi}
+                     \iota_{x-x_n}\widehat F(x_t,\xi)\dd t .
+\]
+将实闭形式 $e^{-x\cdot\xi}\widehat F$ 拉回线段同伦，分出含 $\dd t$ 的部分，
+由闭性对 $t$ 积分即得其原像；常点拉回因 $q>0$ 为零。
+故对上式作用变换后的 $\bdel$ 正给 $\chi_n\widehat F$。
+指数实部满足
+\[
+          (x-x_t)\cdot\xi
+           =(1-t)(x-x_n)\cdot(n+\xi-n)
+           \le C\operatorname{diam}D .
+\]
+所有导数只多付固定次幂，径向积分和局部有限求和保留快速下降。
+将 $\sum_n\widehat U_n$ 逆变换即得结论。
+\end{proof}
+
+\section{从解析商回到实空间}
+若 $F$ 在 $\bT_{1.90}$ 内全纯，在所用较小闭管域上有上述快速下降，
+逆变换记为 $w$。对每个 $k\in\operatorname{int}D_{1.90}$，
+$e^{k\cdot x} w(x)$ 快速下降。这可沿 $tk,\ 0\le t\le1$ 平移 Fourier 积分，
+对 $t$ 微分并对虚部分部积分，所有边界项为零。
+
+记 $K_m$ 为平面正核
+\[
+ K_m(y)=\int_0^\infty\frac{1}{4\pi t}
+                   \exp(-m^2t-|y|^2/(4t))\dd t .
+\]
+Gaussian 积分给出 $|k|<m$ 时其 Laplace 变换为 $1/(m^2-k^2)$。
+取 $t=|y|e^u/(2m)$，即得 $(2\pi)^{-1}\int_0^\infty e^{-m|y|\cosh u}\dd u$。
+特别地，$K_m$ 在零点至多有对数奇性，在无穷远
+\[
+             K_m(y)\sim \frac{e^{-m|y|}}{\sqrt{8\pi m|y|}} .
+\]
+前一界由 $e^u/2\le\cosh u$，后一式由 $u\sqrt{m|y|}$ 换元与支配收敛得到。
+
+\newpage
+乘以 $1/(m^2-s_i)$ 即对第 $i$ 腿卷积 $K_m$。
+因第三点固定在零，第三腿的平移使前两相对坐标同时反向平移。
+三个方向卷积可交换，所有核均 $L^1$。
+对任一实动量组 $k$ 在上述管域内，若每个仍在分母中的腿都有 $|k_i|<m_i$，
+则该项在实空间为 $O(e^{-k\cdot x})$。只需对分子逆变换用加权上确界，
+对每个核用加权 $L^1$ 范数。相同证明可保留指数外任意多项式权。
+
+\subsection{两个第一质量核}
+令 $e_1,e_2$ 为两个单位向量，$q=(e_1,e_2)\in\operatorname{int}D_{1.90}$。
+若 $e^{q\cdot x}w(x)$ 快速下降，则
+\begin{equation}\label{asym}
+ \frac{(K_1*_{1}K_1*_{2} w)(R e_1,R e_2)}{K_1(R)^2}
+       \ \longrightarrow\ \int e^{q\cdot y}w(y)\dd^4y .
+\end{equation}
+这里 $K_1(R)$ 表示径长为 $R$ 时的核。
+固定 $y_i$ 时核之比趋于 $e^{e_i\cdot y_i}$。
+为控制移动的对数奇性，取 $R>2$，有
+\[
+ \frac{K_1(R e_i-y_i)}{K_1(R)}e^{-e_i\cdot y_i}
+ \le C(1+|y_i|)^{1/2}\big(1+\log^+(1/|R e_i-y_i|)\big).
+\]
+在 $|R e_i-y_i|\ge1$ 用 $R\le |R e_i-y_i|+|y_i|$，
+在小于一时用近零界。移动单位盘中的对数积分一致有界。
+因此用带足够高次权的快速下降先一致去掉大 $|y|$，再在固定紧集取极限即得式 \eqref{asym}。
+
+\subsection{唯一的三重第一质量项}
+在式 \eqref{quot} 的三个 $1/P$ 上分别作部分分式。
+凡三腿均有分母的项记其质量为 $(m_1,m_2,m_3)$，其中常系数并入分子。
+只有 $(1,1,1)$ 需用引理 \ref{div}，把这一项换成三项，每一项只剩两条第一质量分母。
+这个步骤使得下一节三个端点给出的不同指数可以逐项比较。
+
+
+\newpage
+\section{等腰三角形上的主项}
+取 $\vartheta>2\pi/5$ 充分靠近 $2\pi/5$，使 $e_1,e_2$ 夹角为 $\vartheta$。
+令 $x_1=Re_1,\ x_2=Re_2$，写 $s=|e_1+e_2|^2$。
+于是 $s<B^2$ 且可任意接近 $B^2$，$q=(e_1,e_2)$ 属于
+$\operatorname{int}D_{1.90}$。事实上第三边长接近 $B>\sqrt2$，动量三角形为钝角，
+半径 $\sqrt s/2$ 即可覆盖。
+
+\textbf{第一或第二腿少了第一质量分母。}
+以第一腿为例。第一腿或者没有分母，或者质量至少为 $B$。
+取 $k_2,k_3$ 长度均为 $.97$，分别从 $e_2-e_1$ 与 $-e_1$ 的方向
+向外转开，令两者夹角为 $2\pi/5$，两次转动的角度相同。取 $k_1=-k_2-k_3$。
+此时 $|k_1|=.97 B<B$，又是可用半径 $|k_1|/2$ 覆盖的动量三角形。
+有
+\[
+ \frac{k\cdot x}{R}=.97\big(1+2\sin(\vartheta/2)\big)
+          \cos\left(\frac{2\pi/5-(\pi-\vartheta)/2}{2}\right)>2.07 .
+\]
+在端点左侧表达式大于 $2.08$，使用连续性。
+故第 5 节的指数估计给出这些项均为 $o(K_1(R)^2)$。第二腿情形对称。
+
+\textbf{第一、第二腿均有第一质量分母。}
+第三腿或者已消去，或者质量至少为 $B$。
+因 $\sqrt s<B$，第三腿核可并入分子，其逆变换乘 $e^{q\cdot x}$ 后快速下降。
+由式 \eqref{asym} 得这些项的主系数。所有系数相加，正是
+\[
+        F_{AA}(s)=\left.(s_1-1)(s_2-1)\widehat G\right|_{k_1=e_1,\,k_2=e_2}.
+\]
+事实上只有同时带两个分母的项存留，两个负号互相抵消，
+而在所取点第三条腿的分母均非零。这证明在反设下
+\[
+              \lim_{R\to\infty}\frac{G(Re_1,Re_2)}{K_1(R)^2}=F_{AA}(s).
+\]
+
+\newpage
+\section{由符号得到矛盾}
+GHS 给出左端非正。另一方面，按同一亚纯商，第三腿逼近 $B$ 时
+\[
+                     F_{AA}(s)=\frac{\RR_{AAB}}{s-B^2}+O(1).
+\]
+相应三条壳方程独立，因为动量三角形非退化。
+由 $\RR_{AAB}<0$，右端从左趋向正无穷。
+先取使 $F_{AA}(s)>0$ 的一个固定 $\vartheta$，再让 $R\to\infty$ 即矛盾。
+这个次序不需要任何在 $s\uparrow B^2$ 时一致的卷积余项。
+因此 $\RR_{AAA}\ne0$，结合第 2 节得到严格正性。\hfill$\square$
+
+\subsection{对后续四点论证的意义}
+另取 $D=2B\cos(7\pi/30)$，用四点稿 \texttt{four.tex} 中的 $A,B,A,B$ 对称构形，
+把两个夹角改为 $5\pi/30,3\pi/30$。此时横向分量为 $\pm1/2$，
+反射分割的中间质量是 $D$，交叉分割的中间质量恰为 $A$。
+本稿与第三极点稿使交叉分割两端的 $\RR_{AAA},\RR_{ABB}$ 均非零。
+但 $D>2$，四点稿的七个质量多项式在第一个分割上不能提供所需的指数衰减。
+在这一分割上还必须消去 $AA$ 连续部分，并重新证明延拓和壳上取值公式。
+
+即使反射分割检出一个范数正的中间方向，仍需它和单个磁化场配对非零，
+才能得到原问题的第四个磁化原子。本稿没有使用关于该原子的假设。
+
+\subsection{复核顺序}
+先核对混合留数定义为乘回 $s_i-m_i^2$ 而非其负数。再核对半周长稿的
+有界逼近、三腿共同消去与解析管域。本文新增的除法只在三个分母同时取第一质量的项中使用。
+主要复核点为共同零集邻域的全纯分解、凸管域的同伦以及无穷远渐近中各项指数比较。
+\end{document}
+

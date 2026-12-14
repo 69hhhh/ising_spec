@@ -1,0 +1,586 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={四倍第一质量以下的物理谱}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}四倍第一质量以下的物理谱}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用圆柱接边、局部列及波包稿，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}四倍第一质量以下的物理谱}\par
+\vspace{4pt}{\large 带重数的三粒子通道及一维、二维重合阈值的集中项}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\F}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Ze}{\mathcal Z}
+\section{结论}
+置 $A=1,\ B=(1+\sqrt5)/2$。以物理静止空间的内部正交方向标记原子，
+先按质量再按同质量内部标号排序。有限重原子用七个静止荷的共同本征标架。
+\begin{thm}\label{main}
+对任意 $b_*<4$，物理空间在 $0<\M\le b_*$ 只有有限个点谱质量，
+各自重数有限。其余部分绝对连续，在每个时间方向由下列散射通道酉给出。
+\begin{enumerate}
+\item 所有原子无序对 $i,a$，$i+a<b_*$，按内部标号计一次。
+\item $AAA$ 及 $AAY$，其中 $Y$ 遍历 $1<Y<b_*-2$ 的所有物理原子，
+亦按内部方向计。均要求质量和严格小于 $b_*$。
+\end{enumerate}
+同一标号的槽用通常置换对称性计数，不同标号的槽保留各个速度次序。
+在质量紧窗及小总动量带上，七个荷同时有界，
+在以上散射表示中为自由加法，在原子上同时对角化。
+\end{thm}
+荷的阶数取 $7,11,13,17,19,23,29$。第二项中不会有两个质量都大于一，
+因为 $1+2B>4$。本定理允许未定的低质量和嵌入原子，
+也不推断单个磁化场在任一新增方向上有非零投影。
+
+\newpage
+\section{输入与平台}
+以下以各篇文件名指代本目录研究稿。用 \texttt{seam.tex} 末节
+的圆柱计数，\texttt{below3.tex} 的低谱及原子算子，
+\texttt{multiframe.tex}（重建稿）的多通道局部列，
+\texttt{braid.tex}（对易稿）的相邻交换。
+操作局部盘及分离组时用 \texttt{triple.tex}（三粒子稿）引理 1。
+最后用 \texttt{tripleq.tex}（荷稿）和 \texttt{isolated.tex}（波包稿）
+核对无界荷。下面给出从这些输入到定理 \ref{main} 的推导。
+\par 取
+\[
+ \max(b_*,2+B)<b<2c<4,\qquad b<2c-6\epsilon,\quad
+ c+2\epsilon<2(1-\epsilon),\qquad b<4(1-\epsilon).
+\]
+另取 $\epsilon$ 足够小使 $b+3\epsilon<1+2B$，
+并选
+\[
+             b-1+\epsilon<d_0<d_1<d_2<d_3<1+c .
+\]
+标号 $i$ 取遍所有质量不大于 $c$ 的内部方向，只有有限个。
+记 $e_i(p)=\sqrt{i^2+p^2}$，式中 $i$ 也表质量。
+采用接边稿的产生列 $C^i_x$，真空值为 $\chi_i(p)e^{\ii\ell xp}$，
+$\chi_i=1$ 于 $e_i\le c$，在 $e_i<c+\epsilon$ 内支撑。
+各次升能至少 $i-\epsilon$，格距 $\ell$ 取充分小。
+\par 令 $T_1$ 表示 $\sum_{i,x} C^i_x (C^i_x)^*$。
+对任意紧能量窗 $\Pi\subset(0,b)$，几乎每个总格动量纤维上，
+按接边稿有
+\begin{equation}\label{count}
+                    \Pi\le \Pi R\Pi+\Pi T_1\Pi ,
+           \qquad \Pi R\Pi\ \text{为 Hilbert--Schmidt 算子}.
+\end{equation}
+故在证明某个补空间的低能截断紧时，只须控制一次降低后的所有输入。
+
+\newpage
+\section{原子列与两粒子列}
+取 $\rho\in C_c^\infty((0,d_0))$，在 $[1,b-1+\epsilon]$ 附近为一。
+原子列 $Y^a_y$ 在原子标架上为 $\rho(e_a(p))e^{\ii\ell yp}$，
+其它谱分量为零。所有这些列都由重建稿第 7 节给出中心在 $y$ 的局部列。
+另取 $C^{i\prime}$ 将 $C^i$ 的真空平台扩至 $e_i\le d_0$，
+支撑在 $e_i<d_1$，谱差取到充分靠近单壳，升能仍至少 $i-\epsilon$。
+可行性来自 $i<2$ 且孤立。双列在 $i\le a,\ i+a<b$ 上取
+\[
+        N^{ia}_{xy}=C^{i\prime}_x Y^a_y,\qquad
+        r^{ia}_{xy}=
+        \begin{cases}
+          e_{xy},& i\ne a,\\
+          \sqrt2 E e_{xy},& i=a .
+        \end{cases}
+\]
+这里 $i=a$ 指内部标号也相同，$E$ 为普通对称投影，
+$e_{\bf x}=\exp(\ii\ell\sum x_j p_j)$。两端都在有效能量支撑上取单位单端。
+任一允许的对至少有一端质量小于 $c$，所以第一槽总可用上述产生列。
+\subsection{低于三的连续列}
+重建稿可直接采用 $C^i$，因在 $h_2<d_3$ 的两粒子输入上
+单端能量 $<d_3-1<c$。用 $\mu(\dd p)=\ell\dd p/(2\pi)$。
+对 $AA$ 用带相位投影 $E_2=E_s$，对 $AY,\ Y>1$ 另加入
+$YA$ 副本，$E_2$ 取对易稿末尾所述两槽交换 $U$ 的 $(1+U)/2$。
+这里 $h_2$ 为两槽能量和，$Y$ 包括全部内部方向。
+
+
+\newpage
+$E_2$ 的像按 $\sqrt2$ 倍 $AY$ 分量酉到重建稿的目标表示，
+再用该稿 $W$ 酉到物理空间。$AA$ 直接用 $W$。
+记合并后的酉映射为 $W_2$。
+置
+\begin{equation}\label{two}
+           Y^{ij}_{xy}=W_2\sqrt2 E_2\rho(h_2)e^{ij}_{xy}.
+\end{equation}
+上标 $ij$ 指槽及内部输入标号，限于 $AA,AY,YA$。
+若 $x\ge y$，有
+\[
+           Y^{ij}_{xy}=\rho(\PH)C^i_x C^j_y\Omega+L^{ij}_{xy},
+\]
+余项为局部列叠加，其系数对 $|x-y|$ 及位移联合快速下降。
+这是重建稿式 (7.1)，对 $YA$ 由投影先换到 $AY$，
+得到 $s_Y$ 乘子，恰与逆序时的 $s_Y^*$ 抵消。
+分开的两个盘可换次序至快速误差。在 $x=y$ 时差是固定位置的局部列。
+若 $x<y$，可直接以 $E_2 U=E_2$ 作带矩阵的换序。
+\par 特别地，低能实际双列在连续表示中由降序位置的
+$\sqrt2 E_2\rho(h_2)e^{ij}_{xy}$ 给出主项，若原来是逆序则
+先同时交换位置与物种再用此式。其余连续分量和原子分量
+均为对相对位置快速下降的光滑核。固定位置的局部测试在此表示中也光滑。
+这些性质都含共同动量的各阶导数，因而可对原始各槽作格 Fourier 变换。
+ 
+\section{三粒子投影与列}\label{three}
+对 $AAA$ 保留三粒子稿的投影。
+对每个 $Y>1$，$2+Y<b$，取 $AAY,AYA,YAA$ 三种排列的直和，
+以对易稿的相邻交换定义 $U_\pi$，$\pi\in\mathfrak S_3$，
+记 $E_3=\tfrac16\sum_\pi U_\pi$，$h_3$ 为总能量。
+ 
+\newpage
+在 $h_3<b$ 上这是正交投影。
+映到 $\sqrt3$ 倍 $AAY$ 分量是到两 $A$ 槽带相位对称空间的酉映射，
+因为稳定首种排列的子群只交换两个 $A$。
+该子空间在一张严格有序的 $A$ 速度区域上任意给值，
+由酉相位确定另一侧，故谱重数恰当。
+\par 卷积时每个两槽交换可单独光滑延长至动量圆，
+对给定 $\pi$ 固定一次最短分解。所有置换等式只在 $h_3<b$ 使用。
+特别地，$F(h_3)E_3$ 对 $F\in C_c^\infty((0,b))$ 可直接外延零；
+其每一置换项都是光滑矩阵乘子与槽置换的乘积。
+\subsection{列的定义}
+对任一排列的基，参照列为
+\[
+                    r_{\bf x}=\sqrt6 E_3 e_{\bf x}
+\]
+（限于有效能量区，内部指标省略）。物理列 $N_{\bf x}$ 这样定义。
+将三位置降序排列，同时用 $U_\pi$ 将基送到此排列。
+得到的矩阵乘子按格 Fourier 展开作快速下降移位叠加。
+在降序槽中按最大的相邻间隔分成一个单点和一对，
+最大间隔两侧的数目分别为一和二，记单点为 $x$，
+另一对按降序记 $y,z$，相应标号为 $i,j,k$。取
+\begin{equation}\label{column}
+                       C^i_x Y^{jk}_{yz}
+\end{equation}
+并作用上述矩阵系数。并列用固定平移不变的次序。
+选定排序与分组后，卷积中的位移不重新选择。
+位置位移小于大间隔的一个固定小比例时单点仍在同侧。
+\par 任意一对的能量在 $h_3<b$ 时均小于 $b-1$，
+每个单端能量都小于 $b-2<c$。
+故式 \eqref{two} 的 $\rho$ 和 $C^i$ 的单端平台在所需区域为一。
+
+
+\newpage
+\section{位置分组与 Gram 公式}\label{gramsec}
+若三位置直径为 $D$，取任一至少为 $\eta D$ 的相邻间隔，
+$\eta>0$ 固定。在 $F(\PH)$ 的光滑内截断下，可按该间隔选单点，
+误差 $O_L((1+D)^{-L})$ 对任意 $L$ 成立。
+若选法改变，则两个间隔都如此大，此时可将式 \eqref{column}
+的双列换成两次产生，并撤去其 $\rho$，
+因为后续产生至少升能 $1-\epsilon$，而双列真空输出非零时能量至少一。
+三次产生的实际次序按三粒子稿引理 1 可任意更换。
+在同一分组内，若只换一对的次序，直接用式 \eqref{two} 的投影。
+\par 说明高能延长的影响。按固定单点分组后，若作用于位置下标的
+两个光滑矩阵乘子在 $h_3<b$ 相同，它们给出同一截断向量至上述误差。
+事实上，先舍去尺度达 $\eta D/10$ 的移位尾部，
+对差的平方范数分组，将单点与另一对放在独立空间。
+放回尾部后，由单端标架及式 \eqref{two}，
+独立乘积中出现 $F(h_3)$，故差的主项为零。
+这个证明也适用于先在两点内部作 $U$ 再比较乘子。
+所以所用的分解或卷积次序只须在低能满足置换关系。
+\begin{lem}\label{gram}
+对两列（双列或三列），令 $D$ 为两侧全部位置的直径，则
+\[
+ \la N_{\bf x},F(\PH)N_{\bf y}\ra
+     =\la r_{\bf x},F(h)r_{\bf y}\ra+O_L((1+D)^{-L}) .
+\]
+这里 $h$ 表示相应各段自由能量直和，$L$ 任意。
+\end{lem}
+\begin{proof}
+按三粒子稿引理 4 的分组，将相距小于 $D/20$ 的位置连边，
+分成至少两组。每组必须同时接触两侧。
+\renewcommand{\qedsymbol}{}\end{proof}
+ 
+\newpage
+\noindent\textbf{引理 \ref{gram} 的证明续。}
+确实，只有一侧时，若两点子列跨组，将其换为实际两次产生。
+同组的两点子列保留为正能量局部叠加。故独立空间上
+该组为真空与净升能列的配对，或与正能量向量的配对。
+参照一侧展开投影，任何跨组匹配都是光滑乘子的远 Fourier 系数。
+若仅一侧的整列集中在一个组，而另一组只含对侧的一部分，
+也可直接用后者作上述比较。
+\par 三组时只可能是两个三点列。两列均改成降序，
+留住各自的矩阵系数。三端独立，只有同标号配对，
+对应参照侧 $6E_3$ 的恒等置换。
+两组时，若两边都是双列，只有同内部标号的匹配非零，
+重复标号上的两种配对用 $2E$ 正好计一次。
+\par 若一侧为三点，将组内的一对保留为纯连续列。
+它与单端严格正交，包括在嵌入原子上。
+于是仅当两边都是三点且单点组相同才可能非零。
+此时在相同单点槽的排列上比较，保留该槽的置换有两个，
+恰给另一对的 $2E_2$，即式 \eqref{two} 的配对。
+此论证允许两侧的两点组各自按不同物种顺序给值；
+$AY$ 与 $YA$ 的非对角项正是 $U$ 中的矩阵。
+在每一组内都先保留其矩阵作用，再作内积，
+故未把内部矩阵当作标量提出。能量函数按各组之和计算。
+这就证明了引理。\hfill$\square$
+\par 在双列同标号处除以 $\sqrt2$，在所有三列处除以 $\sqrt6$，
+其它不变，所得物理合成记为 $\J$。
+将 $E,E_3$ 及其余恒等投影记为直和 $P$。
+由引理及 Schur 估计，给 $\J$ 施光滑输出内截断后有界，
+且在固定总动量上有
+\begin{equation}\label{JJ}
+                     \J^*F(\PH)\J=F(h)P+\text{光滑核}.
+\end{equation}
+ 
+\newpage
+\section{一次降低的输入}
+令 $f\in C_c^\infty((0,b))$ 为实。
+$ (C^i_x)^* f(\PH)$ 的正能量输出在 $[1,b-1+\epsilon]$。
+用重建稿第 7 节的整体下界，连同真空得到
+\begin{equation}\label{frame}
+   f(\PH) T_1 f(\PH)\le C\sum_{\bf x}
+          |f(\PH)M_{\bf x}\ra\la f(\PH)M_{\bf x}| ,
+\end{equation}
+其中 $M$ 的三类列为
+\[
+         C^i_x\Omega,\qquad C^i_x Z_y,\qquad C^i_x C^j_y C^k_z\Omega .
+\]
+$Z$ 是有限类正能量局部列，$jk$ 取重建稿的普通双列。
+在降低后的带上框架外平台为一，双列源的有界投影和乘子
+可由范数上界撤去。所有合成在输出截断后有界，
+由三粒子稿第 6 节的 Schur 估计，每个连通分量须接触两侧。
+第一类在每个总动量上有限秩。第三类若含两个非 $A$，
+由 $b+3\epsilon<1+2B$，在输出带上恒零。
+\par 对后两类构造到参照空间的有界映射 $D$ 满足
+\begin{equation}\label{lift}
+               f(\PH)M=f(\PH)\J D+\text{逐纤维紧算子}.
+\end{equation}
+两位置时，取 $x$ 为单点，另一组取 $v=\rho(\PH)Z_y$。
+三位置时按最大间隔选单点，记其位置及种类为 $x,i$，
+另两点按实际插入次序重新命名，取
+$v=\rho(\PH)C^j_y C^k_z\Omega$。若 $jk$ 逆序，
+同样用重建稿的混合 Gram 公式，两列次序可以互换至光滑余项。
+更明确地，反序列与原列的差在位置分开时有任意幂小的范数，
+由分组估计；与普通双列配对也没有 Gram 主项。
+由重建稿第 5、6 节的目标正则性和插值即有全部导数的下降。
+
+
+\newpage
+\subsection{系数映射及其常数}
+将 $v$ 写成原子系数 $v_a$ 和连续表示 $v_2$，
+后者在 $E_2$ 的像内。单端系数 $u_x=\chi_i e^{\ii\ell xp}$ 取相应内部方向。
+对每列的 $D_{\bf x}$ 用以下公式，并在最后乘支撑于 $(0,b)$、
+等于一于 $\supp f$ 邻域的共同自由能量平台。
+\begin{enumerate}
+\item 对不同标号，把 $u_x\otimes v_a$ 按较小标号在前改排到相应双列上。
+相同标号取 $\sqrt2 E(u_x\otimes v_a)$。
+\item 单点位置较大时，取 $\sqrt3 E_3(u_x\otimes v_2)$，
+较小时取 $\sqrt3 E_3(v_2\otimes u_x)$。
+直和中的物种排列按张量次序，未出现的通道丢弃。
+\end{enumerate}
+能量和不在参照范围的分量在所用平台下自动为零。
+只有有限种位置大小及分组选择，各先取源格坐标投影，
+再作张量积及有界映射，故 $D$ 有界且与共同平移相容。
+对有界直径的列也可取零，逐纤维仅有限秩。
+\par 令 $d$ 为本列直径。$D_{\bf x}$ 的普通格 Fourier 系数
+绝对和一致有界，集中在原位置的排列附近，移位尾部任意幂下降。
+对 $Z_y$ 产生的两个连续槽，它们都在 $y$ 附近。
+对两点组产生的单个原子槽，若组内距离大，
+系数还按该距离任意幂下降。
+这都由第 3 节末的光滑核及主项得出，光滑矩阵卷积保持这些性质。
+\par 将单点和另一组按空白间隔分开。在独立空间上，
+$M$ 给出 $u_x\otimes v$，因为 $\rho$ 在另一组可能的能量上为一，
+即使单点不是最后一次产生也成立。
+参照侧在双列中按内部标号配对，相同标号时
+$2E$ 只留不跨组的恒等项。
+
+\newpage
+在三列中，$3E_3$ 只留固定单点的两项，给另外两槽的 $E_2$。
+因为 $v_2$ 已在其像内，这就给相同的配对。故
+\[
+            \|f(\PH)M_{\bf x}\|^2
+                  =\|f(h)D_{\bf x}\|^2+O_L((1+d)^{-L}).
+\]
+同理，对任意 $N_{\bf y}$ 有
+\[
+      \la N_{\bf y},f(\PH)^2 M_{\bf x}\ra
+          =\la r_{\bf y},f(h)^2 D_{\bf x}\ra+O_L((1+d)^{-L}).
+\]
+这里可在空白间隔的中间一半内选一条与 $\bf y$ 各位置相距
+至少 $c_1d$ 的分割线，$c_1>0$ 为小常数。
+两侧按此线分组。若 $N$ 不跨组，则一侧缺少相应正能量向量，
+两边均无主项。若三点的 $N$ 跨组，可按该线选单点。
+当它的单点在另一侧，$M$ 的单端与 $N$ 的连续对正交。
+同侧时保留两项的归一化为
+$\sqrt6\sqrt3\cdot 2/6=\sqrt2$，与式 \eqref{two} 相符。
+对双列则匹配 $v$ 的原子分量，
+包括单点标号恰为较大标号的情形。
+若 $\bf y$ 的内部直径远大于 $d$，本处选间隔只需有 $c_1d$ 大小，
+第 \ref{gramsec} 节的换组证明仍给 $O_L((1+d)^{-L})$。
+\par 用式 \eqref{JJ} 及上述两个等式展开平方范数，
+因 $D_{\bf x}$ 中除了快速尾项外仍具有正比于 $d$ 的位置直径，得
+\[
+            \|f(\PH)(M_{\bf x}-\J D_{\bf x})\|
+                              = O_L((1+d)^{-L}).
+\]
+固定一个格位置为零，按其它位置平方求和并分解共同平移，
+在几乎每个总动量上得到 Hilbert--Schmidt 误差，证明式 \eqref{lift}。
+
+
+\newpage
+\section{自伴模型及临界坐标}
+取 $b_*<d<d'<d''<b$，取总动量 $p$ 的小开带使
+$\sqrt{b_*^2+p^2}<d$，各段阈值均不在 $[d',d'']$。
+可由有限性预选常数。按三粒子稿第 7 节，将 $\J$ 的输出先取
+包含 $[1,d'']$ 的光滑内平台，源限于 $P$ 的像及 $h\le d''$，
+记 $J_0$。式 \eqref{JJ} 给 $J_0^*J_0=1+K$，$K$ 为光滑核。
+记闭像的正交补投影为 $Q$。
+\par 取 $f$ 在 $[1,d']$ 为一，紧支在 $(0,d'')$。
+由式 \eqref{JJ}，$f(\PH)\J-\J f(h)$ 有光滑向量核，
+$\J(1-P)$ 在有关自由带上经低能截断也有光滑向量核。
+故 $\J^* f(\PH)Q$ 紧，由式 \eqref{lift} 及 \eqref{frame}，
+各次降低合成的伴随作用于 $f(\PH)Q$ 后紧。
+在式 \eqref{count} 上取 $f(\PH)Q$ 作用后的弱零序列，
+得 $f(\PH)Q$ 紧。于是逐通常纤维，能量在 $d$ 以下等价于
+\begin{equation}\label{op}
+         L=(h\oplus B_+)+V,\qquad B_+\ge(d+d')/2 .
+\end{equation}
+这里按三粒子稿的正交化，先把物理能量在高端改为有界，
+将补空间内低的有限维部分抬高，给 $J_0$ 的有限核补高能直和。
+$V$ 自伴，在各自由段间有光滑核，到高能补空间有光滑向量核，
+在高能空间内有限秩。因 $P$ 在内带保持光滑，
+上述光滑性可按投影后的空间使用。
+\par 两粒子段按分解稿取 $\tau+x^2$ 坐标，
+$\tau=\sqrt{(i+a)^2+p^2}$，相同标号取偶子空间。
+$AAA$ 段按三粒子稿第 8 节。以下为 $AAY$ 补充细节。
+
+\newpage
+\subsection{仅有一对相同的粒子}
+用第 \ref{three} 节的 $\sqrt3$ 倍 $AAY$ 分量表示整个投影空间。
+这一步及其逆均为光滑矩阵乘法和变量置换的有限和。
+此时只剩一对 $A$ 的带相位对称性。写
+\[
+        s_1(u)=-\exp(\ii\varphi(u)),\qquad
+                    u=\theta_1-\theta_2 .
+\]
+由实轴酉性、倒数关系和 $S(0)=-1$，$\varphi$ 可取为光滑实奇函数。
+乘 $\exp(-\ii\varphi(u)/2)$ 便成为普通反对称函数。
+\par 在 $\sum p_i=p$ 平面上，严格凸能量的唯一极小点为
+$p_i=a_i p/(2+Y)$。阈值
+$\tau=\sqrt{(2+Y)^2+p^2}$。
+极小点附近以偏移量 $y$ 写 $h_3-\tau=y^\mathsf t H(y)y$，
+$H$ 为沿线段积分的带权 Hessian，光滑正定且对两 $A$ 槽交换等变。
+取 $x=H(y)^{1/2}y$，再以正交基令两槽交换为 $x_1\mapsto-x_1$。
+吸收正密度平方根后，在小圆盘内有
+\begin{equation}\label{polar}
+            h_3=\tau+|x|^2,\qquad
+            g(x_1,x_2)=-g(-x_1,x_2).
+\end{equation}
+故光滑 $g$ 有 $g(x)=x_1 c+O(|x|^2)$，$c$ 为内部向量。
+$AAA$ 由三粒子稿为 $O(|x|^3)$，下文仅需前一种估计。
+远离极小点沿射线的径向导数严格为正，可直接用能量和角坐标。
+\section{阈值与点谱有限性}\label{threshold}
+若在 $[1,d]$ 内有无穷个正交本征向量 $w_n$，令本征值 $\lambda_n$
+收敛到 $\lambda_0$。先按 Hilbert 范数归一，
+$g_n=-V w_n$ 在各段的任意固定阶光滑范数及高能空间中趋零。
+ 
+\newpage
+在常规能量坐标上，若分母有根，平方可积性迫使分子在等能面消失，
+可作一次差商；无根且有正距离时直接除。
+高能分量亦有分母下界。在一维或二维段的阈值处，
+若 $\lambda_n=\lambda_0+r_n^2$，$r_n>0$，
+按穿过零点的每条直线取有符号坐标，
+$g_n$ 在两个根均为零，故可用二阶差商，
+以 $C^2$ 范数控制 $w_n$ 的上确界。
+若 $r_n=0$，一维分子须二阶消失，
+二维分子的常数项和一次项也都必须为零，
+否则除以 $|x|^2$ 后平方积分发散。
+因此上述情形均与归一性矛盾。
+\par 只须处理本征值从下方趋向某些段的共同阈值
+$\lambda_0=\tau$。取互异子列
+$\lambda_n=\tau-s_n^2,\ s_n\downarrow0$。
+以全部有限段的 $C^4$（限于各相应对称子空间）
+与高能空间的直和记为 $\X$，重新规定 $\|w_n\|_{\X^*}=1$。
+此时 $g_n$ 在各段的 $C^8$ 及高能空间相对紧，
+因为光滑核可对两端求任意阶导数。
+取子列使其收敛。非临界段的 $w_n$ 按上述除法在 Hilbert 范数收敛。
+\subsection{一维段}
+在与 $\tau$ 重合的各一维段，用对称区间写
+\begin{equation}\label{one}
+      w_n(x)=\frac{s_n a_n+x b_n}{x^2+s_n^2}
+                    +\frac{x^2 d_n(x)}{x^2+s_n^2}.
+\end{equation}
+$d_n$ 在 $C^4$ 收敛，$b_n$ 有界。
+在该段以常数测试，奇项积分为零，余项有界，
+而 $\int s_n/(x^2+s_n^2)\dd x\to\pi$，故 $a_n$ 有界。
+取子列使所有 $a_n,b_n$ 收敛，并将相应各段系数合成一个向量 $A_n$。
+
+
+\newpage
+一维临界段的内积总和为
+\[
+                \frac{\pi}{s_n+s_m}\la A_n,A_m\ra+O(1).
+\]
+这里将两个主项的同奇偶积分延长至实线，尾端一致有界；
+对含奇项的余项配对先从另一侧的 $d_m(x)$ 减去常数 $d_m(0)$，
+奇偶性消去常数部分，剩下有一致界。
+\subsection{二维段}
+在与 $\tau$ 重合的二维小圆盘，用式 \eqref{polar} 写
+\[
+           w_n(x)=\frac{x_1 c_n}{|x|^2+s_n^2}
+                  +\frac{R_n(x)}{|x|^2+s_n^2},\qquad
+                     |R_n(x)|\le C|x|^2 .
+\]
+$c_n$ 收敛，$AAA$ 时恒零。合并各段记 $C_n$。
+余项一致有界，主项绝对值至多 $C/|x|$，其一次积分一致有界。
+故含至少一个余项的内积有界。
+在半径 $\delta$ 的小圆盘上对主项配对，令 $s=\max(s_n,s_m)$，
+\[
+ \int_{|x|\le\delta}\frac{x_1^2\dd^2x}
+        {(|x|^2+s_n^2)(|x|^2+s_m^2)}
+       =\pi\int_0^\delta\frac{r^3\dd r}
+               {(r^2+s_n^2)(r^2+s_m^2)}
+       =\pi\log(1/s)+O(1).
+\]
+确实 $r<s$ 部分以 $r/s^2$ 控制；
+$r\ge s$ 时被积函数与 $1/r$ 之差至多 $3s^2/r^3$。
+故误差不依赖于 $s_n/s_m$。对 $n\ne m$，正交性于是给出
+\begin{equation}\label{both}
+  0=\frac{\pi\la A_n,A_m\ra}{s_n+s_m}
+         +\pi\la C_n,C_m\ra\log\frac1{\max(s_n,s_m)}+O(1).
+\end{equation}
+无相应临界段时，对应向量取零。
+ 
+\newpage
+\subsection{先同时取极限，再逐次取极限}
+先将 \eqref{both} 乘 $s_n+s_m$，沿互异下标同时趋于无穷，
+得 $\lim A_n=0$。然后令 $m>n$，保持 $n$ 固定，
+对 \eqref{both} 的前两项取 $m\to\infty$。
+第一项分母至少为 $s_n$，故趋零，余项有统一常数界，
+得到
+\[
+               |\la C_n,C_\infty\ra|\,\log(1/s_n)\le C,
+                    \qquad C_\infty=\lim_m C_m .
+\]
+再令 $n\to\infty$，得 $C_\infty=0$。此步骤不要求
+$A_n$ 有任何预先指定的收敛速度。
+\par 一维主项在 $(C^4)^*$ 中趋零，因偶项的一次积分有界，
+奇项可从测试中减去零点值。二维主项在 $L^1$ 中趋零。
+两种余项都由支配收敛在 Hilbert 范数中收敛。
+故 $w_n\to w$ 于 $\X^*$，$\|w\|_{\X^*}=1$，
+且 $w$ 为实际 Hilbert 向量。式 \eqref{op} 在 $\X^*$ 上连续，
+取极限有 $Lw=\tau w$，故 $\la w_n,w\ra=0$。
+\par 最后核对这个配对的极限。一维临界段上 $w$ 是式 \eqref{one}
+的 $d_n$ 的极限，在 $C^4$ 中，故可按反对偶取极限。
+二维临界段上 $w$ 由 $R_\infty(x)/|x|^2$ 给出，虽未必连续，
+但有界，故可用主项的 $L^1$ 收敛和余项的 $L^2$ 收敛。
+其余段直接在 Hilbert 范数中收敛。因此
+$\|w\|^2=0$，矛盾。点谱有限性得证。
+
+
+\newpage
+\section{连续谱、时间极限及七个荷}
+给定通常总动量，去掉上述有限个本征值和阈值，
+在剩余开集的内紧区间 $I$ 上应用三粒子稿第 10 节。
+各自由段的等能面都是正则的。
+一维段为有限点，二维段以角参数和能量取坐标，带光滑正密度。
+带相位投影已在第 \ref{three} 节和临界坐标中化为固定对称或反对称条件，
+在任意等能面上可先延拓再施对应平均，得到光滑限制的稠密性。
+\par 具体地，在 $\X\to\X^*$ 中自由预解式
+$R_0(z)=(h\oplus B_+-z)^{-1}$ 有二阶连续的上下边界，
+由一维能量 Cauchy 积分及有限个紧角积分得到。
+若 $(1+VR_0^\pm)u=0$，由 $V$ 对称，跳跃型在 $u$ 上为零，
+故所有开放段的 $u$ 在等能面消失，普通除法给出实际本征向量，
+从而 $u=0$。紧性及求逆给相互作用预解式相同的边界正则性，
+由谱反演只剩绝对连续谱。
+\par 这里还须证明指定的时间极限满射，因为角向空间无限维。
+令 $\beta$ 光滑紧支在 $I$ 内，
+对 $u\in\X$，$V\dd\E_L(\lambda)u/\dd\lambda$
+在 $\X$ 中有二阶连续导数。两次分部积分给出
+\[
+              \|V e^{-\ii tL}\beta(L)u\|=O((1+|t|)^{-2}).
+\]
+故从 $L$ 到自由算子的反向 Cook 极限存在，按稠密性延拓。
+前向极限在内带用非驻相位直接得到，两者由酉演化互逆，
+且高能补空间在 $I$ 中没有分量。
+用 $\J$ 代替正交化的 $J_0$ 时，差为紧算子作用于弱零自由演化，
+与三粒子稿第 10 节相同。由此得到所指定物理列的满射结论。
+
+\newpage
+\subsection{荷在散射表示中的作用}
+对每个自由段和每个所列阶数 $j$，取
+\[
+ b_j=\sum_i q_{j,i}
+              \left(\frac{e_i(p_i)-p_i}{a_i}\right)^j ,
+\]
+其中 $a_i$ 是该槽质量，$q_{j,i}$ 为相应标号的静止值，
+$e_i(p_i)$ 是该槽能量。相邻置换中的矩阵只在同一组静止荷内作用，
+故 $P b_j=b_jP$。
+\par 先说明用到的低能单端界。对能量 $<d_3$ 的稍小闭带，
+物理空间只有有限个有限重原子及 $AA,AY$。
+原子由 \texttt{below3.tex} 第 7 节，
+连续部分由波包稿定理 1 及低于三的两粒子完备性，
+分别在各静止标架和各入射表示中对角，乘子有界，
+故七个闭荷同时有界。这里所有有限快度都由波包稿覆盖，
+不用把有重数的通道当作标量。
+\par 对三粒子段，在速度分离的小盒上取某一时间方向，
+用 $U_\pi$ 先改为自由位置降序。投影不变，$b_j$ 同时交织。
+波包的三个格位置两两远离，故式 \eqref{column}
+可换为三次普通产生，误差任意幂小。
+对有序盒输入以 $\sqrt6 P$ 等距映入参照空间时，
+合成中的 $1/\sqrt6$ 恰好抵消。
+这是因为 $\J(1-P)$ 在内带经截断后逐纤维紧，
+可在极限中略去投影；在格 Fourier 表示中尾部由非驻相位控制。
+所以此极限即波包稿的三粒子等距在该有序盒的值，
+其荷按 $b_j$ 作用。对两个孤立标号的双列同理，
+相同标号的因子为 $\sqrt2$。
+\par 对含嵌入标号的双列，第二槽 $Y^a_y$ 由重建稿给出。
+第一槽质量不大于 $c<2$，可用分离多项式的单壳滤波精确实现。
+ 
+\newpage
+在第二槽用荷稿第 2 节的单端逼近：
+先由有限个定自旋分离盘取准该壳标架，
+再以光滑谱乘子收缩到该质量的邻域，避开其它原子。
+连续谱的误差可任意小，由上页的全单端有界性，
+可在物理范数及七个荷的图范数中同时逼近。
+\par 对每个固定单端误差 $\delta$，按荷稿第 3 至 5 节，
+在两速度组中把单端逼近写成正时间和格移位的有限和，
+对欧氏乘积作一次荷替换，作用为两个单端替换之和。
+原列的局部重建只用来比较物理范数，其内部位移可先截到
+$|t|^{1/3}$，由快速下降使尾部任意幂小。
+保留部分在两速度组间有正比于 $|t|$ 的距离，
+欧氏逼近的系数代价 $e^{O_\delta(|t|^{1/3})}$ 由指数聚类吸收。
+在独立乘积中恢复单端乘子及全部位置求和，
+物理误差和荷替换误差的上极限均不超过 $C_u\delta$，
+因自由相位模为一，$u$ 为固定光滑紧支波包。
+先取时间极限再令 $\delta\downarrow0$，按闭图即得
+$Q_j W^\pm u=W^\pm b_j u$。
+\par 最后用分解稿的快度输运将通常总动量上的谱陈述改回质量。
+取足够小的总动量开带，质量至 $b_*$ 的部分全在所论能量窗内；
+在质量与快度直积分中改用总动量时密度光滑为正，
+故通常纤维的有限性和完备分解给出相应质量结论。
+新增有限重原子的荷仍由分解稿第 7 节同时对角化。
+这证明定理 \ref{main}。\hfill$\square$
+\par\noindent\textbf{\color{rust}范围。}
+本稿所用计数与局部列均依赖前述研究输入。结论在四倍第一质量的
+每个严格内窗上成立，不含四粒子阈值本身。
+\end{document}
+

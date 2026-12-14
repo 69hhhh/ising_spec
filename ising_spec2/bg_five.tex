@@ -1,0 +1,545 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={两组三粒子与第六壳的共同曲线}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}两组三粒子与第六壳的共同曲线}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 代数续稿 \quad / \quad 含有限分圆域及素理想计算，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}两组三粒子与第六壳的共同曲线}\par
+\vspace{4pt}{\large 三条第一腿的三个壳上原像、五项最高时的分类与四条腿的约消}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\ch}{\cosh}
+\newcommand{\sh}{\sinh}
+\section{曲线结论}
+取 $A=1,\ \gamma=\pi/30,\ \zeta=e^{\ii\gamma},\
+ B=2\cos(6\gamma),\ C=2\cos\gamma,\ G=BC,\ d=B+G$。
+对质量 $N$ 的分量 $z\in\CC^*$ 置
+\[
+     F_N(z)=(z,N^2/z,(e_{N,l}z^l)_{l\in\jj}),\quad
+     \jj=\{7,11,13,17,19,23,29\},\quad e_{N,l}=\xi_{N,l}/N^l .
+\]
+前述四个质量有 $\xi_{N,l}=\sigma_l(N)$，其中 $\sigma_l$ 把 $\zeta$
+换成 $\zeta^l$。其它质量可有任意固定的静止荷 $\xi_{N,l}$。
+一组质量 $T$ 的像闭包 $V_T$ 是各 $F_N$ 独立取值后相加的
+Zariski 闭包。将向量写成 $q=(q^-,q^+,q_l)$，
+只把前两个分量相乘称为平方 $q^2$。
+\par 给定 $x\ne0,\ 0<\theta<12\gamma,\ w=x+\ii\theta$，
+\[
+      q_0=F_B(Be^w),\quad g=F_G(G),\qquad 2.418<Y<d-2 .
+\]
+研究经过 $q_0$ 的不可约代数曲线
+\begin{equation}\label{curve}
+              q\in V_T,\qquad g+q\in V_{AAY},
+              \qquad T=AA,AB,AC,AAA .
+\end{equation}
+
+\newpage
+\begin{thm}\label{main}
+在本文计算条件下，若 $(q^-,q^+)$ 在曲线上不恒定，
+则有常向量 $b$ 及非常数 $U$ 使
+\[
+            q=F_A(U)+b,\qquad
+            b^\mp=M\exp(\pm(x+\ii\beta)).
+\]
+取过目标的分支，目标点 $U=\exp(x+\ii\alpha_0)$。
+允许的常数为下表，正负号成对使用。记
+$P=(B-\zeta^4)\zeta^5=0.813\ldots$。
+\[
+\begin{array}{c|rr}
+ M&(\alpha_0-\theta)/\gamma&(\beta-\theta)/\gamma\\\hline
+ B-1&0&0\\
+ P&\pm4&\mp5\\
+ 1&\pm6&\mp6\\
+ B&\pm12&\mp6\\
+ C&\pm16&\mp5
+\end{array}
+\]
+此外，若 $X,Z>0$，$\max(X,Z)<d-1$，
+则不可能还在整条曲线上有 $g+q\in V_{XZ}$。
+\end{thm}
+在应用中，低于 $d$ 的双粒子质量和及 $X,Z\ge1$ 保证末项的严格限制。
+本篇只作几何判别，不断言任一共同曲线引起实际极点。
+\par 使用 \texttt{bg\_arc}（圆弧稿）第 3--4 节、
+\texttt{seven\_split}（分组稿）第 2 节、
+\texttt{adb\_fibers}（交点稿）及其引用的曲线估计。
+由于取了全部荷坐标，只需研究通过上述指定荷点的曲线，未允许把
+一个任意的第一端荷组在同一动量下当成 $q_0$。
+
+\section{第一端的提升}
+先固定 $q_0$。$AA,AB,AC$ 的两根公式给表中末三行，
+例如 $\zeta^{16}+C\zeta^{-5}=B$，对全部所需分圆共轭仍成立。
+沿曲线有限提升到非零分量，在目标附近不会遇到这些二次式的重根。
+
+\newpage
+对 $AAA$，以 $s_1=q^-,\ s_2=q^+$ 记两个动量，三个分量的初等对称式
+为 $s_1,s_2 a,a$。七次幂和为 $a$ 的三次式，最高系数
+$7s_2^2(1-s_1s_2)$，故 $a$ 在目标邻域有界。
+在目标用 $e^{-w}$ 归一每一分量，仍把归一后的积记为 $a$。
+若 $p_j^{(n)}$ 为 $n$ 元 Newton 幂和多项式，计算
+\[
+   \gcd_{j=7,11,13}\{p_j^{(3)}(B,Ba,a)-\sigma_j(B)\}
+                      =(a-1)(a-\zeta^6)(a-\zeta^{-6}).
+\]
+所以积不会趋零，完整的三个无序组为
+\begin{equation}\label{AAA}
+       (-12,0,12),\qquad (-16,4,6),\qquad (-6,-4,16).
+\end{equation}
+每个整数 $h$ 代表 $\zeta^h$。系数及全部正次荷直接代入验证。
+三组内的根两两互异。因而一般点有实际分量提升，
+并在曲线光滑射影模型的有限覆盖上取这些分量作亚纯函数。
+
+\subsection{输出闭包}
+$g+q$ 的平方在目标点非实。在输出的一般点，若只有闭包解，
+按 \texttt{heavy} 第 3 节，其七次到二十九次的正手征荷
+应当全部等于 $e_{N,l}(G+q^-)^l$，$N=1$ 或 $Y$。
+将 $G$ 与第一端分量同时伸缩到和为一，得到全体正次和固定。
+若所有伸缩分量均为常数，可用 $G$ 恢复共同尺度，动量也恒定。
+\par 对 $T=AA,AB$ 由圆弧稿引理 1 的边界论证排除。
+$T=AC$ 同理，因 $G,A,C$ 不能有三个首项，且两两第七系数不同，
+见第 3 节。$T=AAA$ 时有四个分量 $G,A,A,A$。
+
+\newpage
+若四项同阶发散，圆弧稿第 4 节的四项估计使一次和趋零。
+若三项最高，只能是 $AAA$。由分组稿，记尺度为 $R$，
+以 $L$ 为余项模与一的最大值，比值误差为 $O((L/R)^{17})$。
+由一次和得 $L$ 有界，余项趋于一。
+首组自身在极限比值下各指定奇次和为零。以首组一项的倒数为小参数，
+先用第 $11,13$ 次解两个比值，误差含小参数的十一次幂。
+一次式在参数零点对余项的导数为一，局部唯一性给出
+三项恒单独约消（参见第 7 节）。故 $q^-=0$，矛盾。
+若每个极点只有两项最高，则必是两个 $A$。
+二十九次给出这两项和为 $O(L^{29}/R^{28})$。
+若余下两项另有无界者，必在次尺度上相反；
+首对的二十三次贡献为 $o(L^{23})$，另两项必须同种，矛盾。
+因此对三个 $A$ 的三个二项和取积得到恒零函数，
+迫使一对相反，$q^2=1$，仍不可能。这就排除了边界。
+\par 以下在一般点用实际解，将输出 $Y$ 的分量化为 $-Y$
+（移边后再作公共伸缩），余下质量为 $G,T,A,A$，输出两个 $A$
+带负号。所用方程为
+\begin{equation}\label{system}
+   \sum v_i=Y,\qquad \sum N_i^2/v_i=Y,\qquad
+           \sum e_{N_i,l}v_i^l=\xi_{Y,l}\quad(l\in\jj).
+\end{equation}
+$T=AA,AB$ 的论证已在圆弧稿给出，约消对中可动的一项为 $A$，
+其余分量均固定，所以结论包括全部荷坐标。
+
+\section{第一端为 $AC$}
+只需给出相对于圆弧稿的补充。五个分量质量为 $G,A,C,A,A$，
+$A,C,G$ 的第七和二十三次系数均各自两两互异。
+
+\newpage
+三项最高时，将分量取为 $v,1-v,-1$，质量 $A,N,K$。
+前稿的 $7,11,13$ 次最大公因式检验给
+\[
+\begin{array}{c|ccc}
+ NK&AC&AG&CG\\\hline
+ v&\zeta^{\pm1}/C&\varnothing&\varnothing .
+\end{array}
+\]
+$AAA$ 仍用分组稿。$AAC$ 比值处第 $17,19$ 行以及
+$11,13$ 行微分各自可逆，倒数和、各正次和均为零。
+\par 四项最高时，$AAAG$ 已在圆弧稿。对 $AANK$，
+取 $L_0=2,L_1=1,L_j=L_{j-1}-z_0 L_{j-2}$，
+\[
+            f_j=L_j(z_0)-e_{N,j}v^j-e_{K,j}(1-v)^j .
+\]
+如圆弧稿，关于 $z_0$ 的两结式在 $v$ 中次数为 $35,42$。
+对 $v_h=N\zeta^h/(K+N\zeta^h)$，公因式的全部根如下。
+\[
+\begin{array}{c|cc|cc}
+ NK& 0\text{ 重数}&1\text{ 重数}&\text{单根 }h&\text{二重根 }h\\\hline
+ AC&1&8&\pm19,\pm21&\pm29\\
+ CG&0&1&\pm24,\pm26,\pm28&\text{无}
+\end{array}
+\]
+各 $v_h$ 对应的非零 $z_0$ 只有一个，圆弧稿第 4 节末的三行行列式
+均非零。在 $h=\pm29$ 另删去零根。故首组一次和趋零，
+强制余项质量为 $Y$，矛盾。
+\par
+三个首项只能是 $AAA,AAC$。另两项为 $G,N$，$N=C,A$。
+$|G-N|<Y<G+N$，圆弧稿的局部逆证明使首组恒约消。
+首组如含两条第一端腿会给 $q^2=1$，如只含一条，
+则 $G$ 与余下的第一端腿合为 $Y$，在目标处与 $x\ne0$ 矛盾。
+只有两项最高时仍只会有一对 $A$，不能有另两项在较低尺度上相反。
+故同前取积给一对恒约消。
+
+\newpage
+两个输出相反给 $(g+q)^2=Y^2$，故是一入一出。
+剩下的 $G,C,A$ 没有任何发散的可能，因至少一项有界，
+且没有可以相反的同种对。三个分量均恒定，从而得到表中最后一行。
+
+\section{五项最高的估计}
+以下 $T=AAA$，式 \eqref{system} 中有 $G$ 及五个 $A$。
+在任一极点，总有一项有界。称按最大尺度归一后的非零极限为首项。
+本节证明恰有五个首项时，首组实际一次和趋零，
+故余项质量应为 $Y$，不可能。
+
+\subsection{五个 $A$}
+记五个已按尺度归一的数的初等对称量为 $t,u,v,w',y$，
+本节用 $w'$ 区别于快度。写 $p_j=p_j^{(5)}$。
+在极限 $t=0,\ y\ne0$，七行幂和均为零。
+在 $t=0$ 时
+\[
+        p_7=7\big(v(u^2-w')-u y\big).
+\]
+若 $u=0$，则 $vw'=0$，而 $p_{11}=11v(vy+(w')^2)$，
+故 $v=0$。再用 $p_{13}=13(w')^2y$ 得 $w'=0$。
+用局部伸缩恒置 $y=1$。此处
+$p_7,p_{11},p_{13},p_{19}$ 对 $t,u,v,w'$ 的微分可逆。
+所以实际的归一化 $t=O(R^{-7})$。
+\par 若 $u\ne0$，则在邻域伸缩使 $u=1$，极限有 $y=v(1-w')$。
+以此代入得
+\[
+   p_{11}=-11vw'(v^2+w'),\qquad
+   p_{13}=13v(w')^2(v^2-w'+1).
+\]
+$v\ne0$。若 $w'\ne0$，则 $w'=1/2,\ v^2=-1/2$，
+此时 $p_{17}=17v/16$，矛盾。
+
+\newpage
+若 $w'=0$，在 $y=v$ 处，$p_j/j$ 的 $7,11,13$ 三行对
+$t,v,w'$ 的行列式为 $-v^5$。
+固定 $y$，$t=w'=0,v=y$ 已使这三行全零。
+局部逆再次给 $t=O(R^{-7})$。以上局部伸缩都只改变尺度的有界非零倍数，
+于是五项实际和趋零。
+
+\subsection{四个 $A$ 与一个 $G$}
+把 $G$ 分量规范成 $-G$，四个 $A$ 的初等对称量为 $t,u,v,w'$。
+以下采用第 5 节复核的命题。
+\begin{prop}\label{roots}
+当 $t=G$ 且
+\[
+ p_j^{(4)}(t,u,v,w')=\sigma_j(G),\qquad j=7,11,13,17 ,
+\]
+四个根按 $\zeta$ 指数给出，仅有下列三个无序组。
+\[
+           (-11,1,3,5),\qquad(-7,-5,5,7),\qquad(-5,-3,-1,11).
+\]
+每一组上这四行对 $t,u,v,w'$ 的微分均可逆。
+\end{prop}
+\noindent 对实际分量用同样归一，四行误差都是 $O(R^{-7})$，
+所以 $t-G=O(R^{-7})$，首组实际一次和趋零。
+这就证明了五项最高时的估计。
+
+\section{四个 $A$ 与一个 $G$ 的精确消元}
+本节证明命题 \ref{roots}。置
+\[
+        f_j=p_j^{(4)}(G,u,v,w')-\sigma_j(G),\qquad
+        f_7=b w'-c,\qquad b=-7(v-v_0(u)).
+\]
+$v_0$ 是一次多项式。设 $R_0(u)=c(u,v_0(u))$，
+其次数为三，常数项非零。
+
+\newpage
+写 $f_j=\sum_k a_{jk}(w')^k$，$m_j=\lfloor j/4\rfloor$，
+取
+\[
+ F_j=\sum_{k=0}^{m_j}a_{jk}c^k b^{m_j-k},\qquad j=11,13,17 .
+\]
+任何解均须使三个 $F_j$ 为零，包括 $b=0$ 的情形。
+下表为精确次数。
+\[
+\begin{array}{c|ccc}
+ &11&13&17\\\hline
+ \deg_v F_j&5&6&9\\
+ \deg_u F_j&7&9&12\\
+ \deg_u\res_v(F_{11},F_j)&-&40&59
+\end{array}
+\]
+记命题三组的第二初等对称量为 $u_1,u_2,u_3$。
+对两个结式分别在 $\mathbb Q(\zeta)$ 中除以
+\[
+                     u\, R_0(u)^6 \prod_{a=1}^3(u-u_a).
+\]
+余商互素。故只须处理上述因子的根。
+\begin{enumerate}
+ \item $u=0$ 时三个 $F_j$ 关于 $v$ 的最大公因式为一。
+ \item $u=u_a$ 时，$R_0(u_a)\ne0$，三个 $F_j$ 的最大公因式为
+ $v-v_a$，$v_a$ 是相应第三初等对称量。
+ 此处 $b\ne0$。因此 $w'$ 亦唯一。
+ 直接代入检验全部等式以及命题的行列式。
+ \item $R_0(u)=0$ 时，若 $v=v_0(u)$，
+ 取 $f_{11},f_{13}$ 对 $w'$ 的结式，使用次数 $2,3$。
+ 它在 $v=v_0$ 的取值同 $R_0$ 互素。
+ 若 $v\ne v_0(u)$，把 $F_j(u,V+v_0)$ 在模 $R_0$ 下
+ 除以 $V^{m_j}$。确有此因子，因为 $b,c$ 在该环中都被 $V$ 整除。
+ 对 $j=11,13$ 两个余商按次数 $3,3$ 求关于 $V$ 的结式，
+ 其与 $R_0$ 亦互素。此处可先丢掉低于 $m_j$ 的项再移位，
+ 只要在取值前核验所丢的系数都被 $R_0$ 整除即可。
+\end{enumerate}
+
+\newpage
+\subsection{插值次数与约化}
+以上计算的输入是 Newton 递推。对 $u,v,w'$ 取权 $2,3,4$，
+$f_j$ 权至多 $j$，$F_j$ 权至多 $j+3m_j\le29$。
+所以在 $u=0,\ldots,28$ 的取值足够，换为 $V+v_0$ 后仍适用。
+$f_{11},f_{13}$ 在 $v=v_0$ 的系数对 $u$ 次数至多 $5,6$，
+结式次数至多 $3\cdot5+2\cdot6=27$，亦可用这些点。
+对表中两个大结式，次数上界分别为
+$6\cdot7+5\cdot9$ 与 $9\cdot7+5\cdot12=123$。
+上页最后一个结式的次数界为 $3(8+11)=57$。
+\par 所有上述插值取连续整数点，先在分圆域中完成。
+互素性可用 $1000081,\ \zeta\mapsto860013$，
+核验两式次数均保持且约化后最大公因式为一。由此完成命题的证明。
+\hfill$\square$
+
+\section{两个不同发散尺度}
+以下在式 \eqref{system} 的任一极点，用 $R$ 表示最高尺度。
+若只有四项最高，首组只可能是四个 $A$，因为 $AAAG$ 已在圆弧稿
+证明无非零首项解。四个 $A$ 的极限为两对相反数。
+这里只用正次方程，参见分组稿的 $p_7,p_{13}$ 恒等式。
+\par 设余项尺度为 $L\ge1$。对 $17,19,23,29$ 四行，
+归一后误差至多 $O((L/R)^{17})$。
+当极限两对的平方不同时，解两对的和，
+微分系数两列是 $j a^{j-1},j b_0^{j-1}$，
+其中 $a,b_0$ 为两对中各一项。第 $17,19$ 两行已独立。
+实际对和均为 $O(L^{17}/R^{16})$。
+
+
+\newpage
+两对平方相同时，改号后比较两组都在 $a$ 附近的二元组。
+以平均与半差平方作坐标，$17,19$ 两行对它们的导数为
+$(2j a^{j-1},2\binom j2 a^{j-2})$，可逆。
+故两个平均以及两个半差平方的差在归一坐标下为
+$O((L/R)^{17})$。两种情形均给四项和 $o(L)$。
+余两项至少一项有界，迫使 $L=O(1)$。
+相同平方时，还可将两半差选择符号使其差为 $O(R^{-17/2})$，
+于是两对实际和均为 $O(R^{1-17/2})$。
+\par 对三个或两个首项，若余项有无界者，取第二尺度 $L\to\infty$，
+$L/R\to0$。首项为一对 $A$ 或三项 $AAA$，由圆弧稿三项检验，
+对应相反或三次单位根。首组在第 $l$ 次的归一化误差记为
+$O(\delta_R)$，其中 $\delta_R$ 可取各指定正次和绝对值的最大值
+（含一次）。按分组稿的局部逆，若首组长度为二，可用单独 $29$ 次控制，
+若为三，则用 $19,29$ 次，因次数差十不被三整除。
+所以两种情形均有
+\[
+                 \delta_R=O((L/R)^{19}) .
+\]
+若首组为二，上式指数还可取 $29$。
+\par
+至少一项有界。首组为三时，第二组只可能是两项，
+它的归一化一次和、第七次和均趋零，故亦为一对 $A$。
+首组为二时，第二组可有两项或三项，
+第 $1,7,11,13$ 次同样趋于零，故为一对 $A$ 或 $AAA$。
+记第二组以外、首组以下的剩余尺度与一的最大值为 $D_1=o(L)$。
+对第二组同样定义 $\delta_L$。
+
+\newpage
+若第二组为二，取 $a=17$；若为三，取 $a=19$ 并用 $17,19$ 次。
+对首组相应取 $b=19$（三项）或 $b=29$（两项）。
+总有 $b>a$。由高次方程和两组局部逆，
+\begin{align*}
+ \delta_R&\le C_1\big((L/R)^b\delta_L+(D_1/R)^b\big),\\
+ \delta_L&\le C_1\big((R/L)^a\delta_R+(D_1/L)^{17}\big).
+\end{align*}
+吸收 $(L/R)^{b-a}$ 后有
+$\delta_L=O((D_1/L)^{17})$，
+$\delta_R=O((L/R)^b(D_1/L)^{17})$。
+两组的实际一次和均为 $o(D_1)$，因此 $D_1$ 有界，
+因为这两组外至多只剩一个无界者。
+若两组共有五项，最后一项质量应为 $Y$，不可能。
+若各两项，则对应实际两项和分别是
+$O(L^{b-17}R^{1-b})$ 和 $O(L^{-16})$。
+至此处理了有两个不同发散尺度的情形。
+
+\section{仅三个单位质量分量发散时}
+三个首项为 $AAA$，余下 $G,A,A$ 全有界。
+为证明首组沿曲线恒单独约消，需要余组三变量的局部唯一性。
+记余组三个分量为 $g_1,a,b_1$，
+总的一次与倒数和在极限均为 $Y$。
+
+\subsection{三个非零极限}
+在本小节的秩检验中以共同伸缩把极限 $g_1$ 化成 $G$，
+可对各行作相应的非零缩放。先设 $a,b_1$ 的平方不同。
+第 $j=-1,1,7,11,17$ 行的导数除以 $j$，
+在两个 $A$ 列为 $a^{j-1},b_1^{j-1}$，
+在 $G$ 列为 $1,1,\sigma_j(G)/G$（后三行按此公式）。
+
+\newpage
+令 $u=a^2+b_1^2,\ v=a^2b_1^2$，
+并置 $S_{-1}=S_0=1,\ S_k=uS_{k-1}-vS_{k-2}$。
+若秩不足三，则 $G$ 列是其余两列的线性组合，必有
+\[
+                 S_k=\sigma_{2k+1}(G)/G,\qquad k=3,5,8.
+\]
+三个多项式对 $v$ 的次数分别是 $2,3,4$。
+用第一式与后两式求结式，关于 $u$ 次数为 $8,14$，两式互素；
+次数上界取 $4\cdot3+2\cdot8=28$ 即足。
+\par 若 $a=b_1$，改用平均和半差平方，
+第二列相当于对节点求一次导数，
+前两行在这两个坐标上的微分仍可逆。
+关于指标 $k=(j-1)/2$，两列都是 $(a^2)^k$
+及其节点导数的线性组合，服从重根的同一递推，亦矛盾。
+若 $a=-b_1$，则原坐标中余下质量为 $G=Y$，已排除。
+
+\subsection{零极限及局部方程}
+若有零极限，倒数和有界迫使恰有两项趋零，第三项趋 $Y$。
+设第三项为 $z$。若两小项均为 $A$，用它们的积 $T$ 为坐标，
+把和写成
+\[
+   T\left(Y-G^2/z-\sum_{\text{首组}}1/v_i\right) .
+\]
+所有正次和均在 $z,T$ 及首组倒数坐标中解析。
+在首组倒数为零、$z=Y,T=0$ 处，
+余组的一次、七次两行微分可逆，
+因为 $Y-G^2/Y\ne0$ 且七次对 $z$ 导数非零。
+若两小项质量为 $G,A$，以 $G$ 的分量 $T$ 为坐标，
+则另一小项为
+\[
+   T\left[T\left(Y-1/z-\sum_{\text{首组}}1/v_i\right)-G^2\right]^{-1}.
+\]
+同两行可逆，因为 $1-1/G^2\ne0$。
+
+\newpage
+
+\subsection{辨认两个高次常数}
+令首组三项为 $\tau^{-1}(1,h,k)$，极限比值为
+$(h_0,k_0)=(\omega,\omega^2)$，其中 $\omega$ 是三次本原单位根。
+置 $\Phi_j=1+h^j+k^j$，用 $d_1=\Phi_{19},\ d_2=\Phi_{29}$
+作坐标。其微分可逆。随着 $\tau\to0$，
+\[ d_1=O(\tau^{19}),\qquad d_2=O(\tau^{29}). \]
+在固定余组坐标下，归一化的两条高次方程对 $d_1,d_2$ 局部可解，
+解解析并分别有上述两个因子。这里余组若用了首组倒数和，
+其中只出现 $\tau\Phi_{-1}$，故仍然成立。
+\par 对 $j$ 与三互素，记 $r$ 为其正余数。由微分直接有
+\[
+ \Phi_j=(j/n_r)d_r+O((|d_1|+|d_2|)^2),\qquad (n_1,n_2)=(19,29).
+\]
+因此 $j=-1,1,7,11,17$ 时首组的实际贡献
+$\tau^{-j}\Phi_j$ 都是 $O(\tau^{12})$。
+这也包括 $17$，因它的线性项只用 $d_2$。
+由刚证的秩及局部逆定理，余组坐标与其极限相差
+$O(\tau^{12})$。有两项趋零时，代入小项的表示，
+首组的倒数和同样在此误差内。
+\par $13,23$ 两行的首组贡献均趋零，故余组极限满足这两行。
+余组误差为 $O(\tau^{12})$，所以
+\[
+    (13/19)\tau^{-13}d_1=O(\tau^{12}),\qquad
+    (23/29)\tau^{-23}d_2=O(\tau^{12}).
+\]
+二次余项分别是 $O(\tau^{25}),O(\tau^{15})$。
+于是 $\tau^{-19}d_1,\tau^{-29}d_2$ 均趋零，
+两条高次方程的右端也正是余组极限的对应值。
+
+\newpage
+代回已解出的 $d_1,d_2$，低次方程在 $\tau=0$ 解析，
+首组贡献在该处恒为零。取秩检验中可逆的行解余组，
+因两个高次常数已经辨认，取 $d_1=d_2=0$ 和恒定的余组极限
+就是一组解。局部唯一性迫使这就是原解。
+因此有零极限的情况实际不发生，另一个情形给出首组三项
+沿曲线恒单独约消，余组各项恒定。
+
+\section{回到目标点}
+在式 \eqref{system} 的射影模型上，若有第 7 节的情形，
+三项约消已沿整条曲线成立。否则，设五个 $A$ 的分量为 $a_i$，则
+\[
+                       \prod_{1\le i<j\le5}(a_i+a_j)
+\]
+在每个极点趋零。事实上仅两项发散时，
+一项因子是 $O(R^{-28})$，其余至多 $O(R)$。
+四项同尺度时有两项因子是 $O(R^{1-17/2})$，其余至多 $O(R)$。
+四项不同尺度时，第 6 节末的两个上界相乘为 $O(R^{-28}L^{-4})$。
+由于非常数动量保证存在极点，乘积恒为零，故某一对恒约消。
+
+\subsection{三项约消}
+若全是第一端的分量，则 $q=0$。若有两个输出，
+则余下两条输入和 $G$ 合成 $Y$。由 \eqref{AAA}，在目标点
+所余两输入的动量和为
+$M e^{\pm(x+\ii\beta)}$，其中 $M>0$，
+$-6\gamma<\beta<18\gamma$。这是因两角之差模至多 $24\gamma$，
+平均偏移在 $[-6\gamma,6\gamma]$ 中。于是
+\[
+           Y^2=G^2+M^2+2GM\ch(x+\ii\beta)
+\]
+为实只可能 $\beta=0$，将给 $Y>G$，矛盾。
+
+\newpage
+若有两个输入，则这两者之和在全部坐标上恰为一个 $F_A(U)$，
+另一个输入在恢复 $G$ 的尺度后恒定。由 $AA$ 两根公式，
+正得到表中 $M=1$ 的一行。
+
+\subsection{两项约消}
+同端两个输入约消给 $q^2=1$，同端两个输出约消给
+$(g+q)^2=Y^2$，在目标点均不成立。故是一入一出。
+余下的 $G,A,A,A$ 在式 \eqref{system} 的尺度下必为常数。
+否则在它们的极点，若三项最高则必为 $AAA$，
+一次和趋零迫使 $G=Y$。若两项最高则必为两个 $A$，
+余两项有界，因同第 6 节，首对和为余项尺度的小量，
+而余项至少有一项有界。对余下三个 $A$ 取三对之和的积，
+同样得到另一对恒约消。若剩下的 $A$ 是输出，则 $q^2=1$。
+若是输入，则它与 $G$ 合成 $Y$，但由 \eqref{AAA}
+其角度严格介于 $-\pi,\pi$，用上页实性论证仍矛盾。
+\par 因而第一端有一个自由的 $A$，其余两项之和固定。
+用 \eqref{AAA}，以自由腿角的偏移 $h$ 计算 $B-\zeta^h$，
+得到表中所有相应行。各分量恢复尺度后，
+不变的两项也给出固定的高次荷。
+
+\subsection{同时落在双粒子闭包的可能性}
+设另有 $g+q\in V_{XZ}$。记
+\[
+        P_-=G+M e^{x+\ii\beta},\qquad P_+=G+M e^{-x-\ii\beta}.
+\]
+二者非零。总动量为 $(U+P_-,U^{-1}+P_+)$。
+取 $U\to\infty$ 的分支。两根公式可用，因为总平方非常数。
+
+\newpage
+一个分量趋于无穷，另一分量趋于 $m^2/P_+$，其中 $m$ 是后者质量。
+前者质量记为 $N$。第七次恒等式为
+\[
+ U^7+\text{常数}
+ =e_{N,7}(U+P_--m^2/P_++O(1/U))^7+O(1).
+\]
+比较 $U^7,U^6$，依次得 $e_{N,7}=1$ 和 $P_-P_+=m^2$。
+但如前只有 $\beta=0$ 时此积为实，此时
+\[
+                         m>G+M\ge G+B-1=d-1 .
+\]
+这与假设矛盾，定理 \ref{main} 得证。\hfill$\square$
+
+\section{复核说明}
+\texttt{python -B bg\_five.py} 使用 \texttt{af\_known.py}
+和 \texttt{dd\_eight.py} 的分圆运算、插值和余式检验。
+依次核验五项 Newton 公式、两套余组三列的秩判据
+（第 7 节只需指标 $3,5,8$）、目标三组、$AC$ 分支和
+命题 \ref{roots}。脚本的有限域步骤只用于证明特征零的不消失。
+角的实部限制、阶数估计和射影模型的论证需另行审阅。
+\par 本文没有把共同曲线上每一点解释为谱贡献。
+应用时仍须处理消去式的除法、延拓路径和最后取壳值的合法性。
+\end{document}
+

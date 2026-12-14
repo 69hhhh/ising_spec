@@ -1,0 +1,11 @@
+Total budget [0.9990042791 +/- 1.86e-11]
+Polynomial charts ready 0.09
+Cells 4096 maximum relative error at most [0.0380030527 +/- 4.36e-11]
+Residue coefficients [3.00859920 +/- 4.38e-9] [13.5780956 +/- 4.48e-8]
+Poisson upper [8.95785777 +/- 6.57e-10]
+Residue lower [0.0200311277 +/- 2.88e-11]
+Poisson log mean >= [8.953568593 +/- 2.32e-10]
+Upper if both higher poles are absent [0.06154619280 +/- 4.50e-12]
+Upper if the B pole is absent [0.07772348623 +/- 2.58e-12]
+Hardy extrema if C, respectively D, is missing [0.146 +/- 3.76e-4] [0.310 +/- 4.81e-4]
+Pole, residue and one-pole comparisons passed.

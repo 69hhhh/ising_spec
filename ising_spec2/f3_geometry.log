@@ -1,0 +1,16 @@
+middle   [0.0, 0.0, 20.0] node upper 1.83313803 plus 0.00411565
+outer    [0.0, 0.0, 20.0] node upper 1.83313803 plus 0.00411565
+middle   [-1.0, 1.0, 19.0] node upper 1.88368743 plus 0.00411565
+outer    [-1.0, 1.0, 21.0] node upper 1.80206133 plus 0.00411565
+middle   [-2.0, 2.0, 18.0] node upper 1.92638858 plus 0.00411565
+outer    [-2.0, 2.0, 22.0] node upper 1.77402802 plus 0.00411565
+middle   [-3.0, 3.0, 17.0] node upper 1.95129050 plus 0.00411565
+outer    [-3.0, 3.0, 23.0] node upper 1.74374194 plus 0.00411565
+middle   [-4.0, 4.0, 16.0] node upper 1.96402460 plus 0.00411565
+outer    [-4.0, 4.0, 24.0] node upper 1.70118459 plus 0.00411565
+middle   [-5.0, 5.0, 15.0] node upper 1.97341099 plus 0.00411565
+outer    [-5.0, 5.0, 25.0] node upper 1.64278582 plus 0.00411565
+parallel [0.0, 0.0, 30.0] node upper 1.33333526 plus 0.03429705
+parallel [0.0, 0.0, 25.0] node upper 1.60309768 plus 0.03429705
+parallel [0.0, 0.0, 20.0] node upper 1.83313803 plus 0.03429705
+Verified: short time exponent < 1.98 for normalized shapes.

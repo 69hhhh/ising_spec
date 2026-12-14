@@ -1,0 +1,4 @@
+p7 = 7*v*(u**2 - w) and p13 at w = u^2 is 13*u**2*v**3
+monic gcd of the three resultants: v**4*(v + 60)
+at v = -60, monic gcd in u: u + 25; w = -36
+Jacobian without row factors: 4646428564377600

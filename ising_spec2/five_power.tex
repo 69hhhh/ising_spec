@@ -1,0 +1,381 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={五个第一粒子的幂和映射}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}五个第一粒子的幂和映射}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 代数补稿 \quad / \quad 含有限整数检验，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}五个第一粒子的幂和映射}\par
+\vspace{4pt}{\large 固定两条光锥分量后的一般唯一性与正维纤维的分类}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{两个性质}
+令 $S=\{7,11,13,17,19,23,29\}$，
+$p_j(z)=\sum_{i=1}^5 z_i^j$，允许 $j=-1$。
+在本篇 $h$ 为任一固定的实数，$h>3$，置
+\[
+               V_h=\{z\in(\CC^*)^5:p_1=p_{-1}=h\},\qquad
+               \Phi(z)=(p_j(z))_{j\in S}.
+\]
+这里的 $z_i$ 是五个质量为一的粒子的形式光锥分量。
+\begin{thm}\label{main}
+有以下结论。
+\begin{enumerate}
+\item $V_h$ 不可约，维数为三。存在真代数子集 $D_h\subset V_h$，
+使对每个 $z\notin D_h$，若 $w\in V_h,\ \Phi(w)=\Phi(z)$，
+则 $w$ 只是 $z$ 的排列。
+\item 任一固定 $\Phi$ 值的纤维中的不可约代数曲线，
+至排列只有以下两类，其中 $\omega$ 为本原三次单位根：
+\[
+             (t,-t,a,b,c),\qquad(t,\omega t,\omega^2 t,a,b).
+\]
+除 $t$ 外的字母为常数。所有正维分支都是这种曲线。
+\end{enumerate}
+\end{thm}
+第二项允许真实的非唯一性。两个模板的活动部分对 $1,-1$ 及七个阶数的
+贡献均为零。本篇在域 $\CC$ 上证明，最后才限制到实的二维欧氏动量。
+一般唯一性对每一个 $h>3$ 分别成立，因而没有须在实谱轴另行剔除的有限例外质量。
+
+\newpage
+\section{无穷远处的三个估计}
+本节先允许 $p_1$ 有界而不固定，
+$p_s$ 对 $s\in S$ 均有界，并设至少有一个坐标保持有界。
+取序列 $R=\max |z_i|\to\infty$，取子列使所有 $z_i/R$ 均有极限。
+称极限非零的为首组，其余为余组。首组有二、三或四个。
+其首项系数的各个正次幂和均为零，指 $1$ 及七个给定次数。
+\subsection{四个首项}
+对四个和为零的数，令 $u,v,w$ 为二、三、四次初等对称式。
+其幂和 $P_j$ 满足
+\[
+ \begin{aligned}
+ &P_0=4,\quad P_1=0,\quad P_2=-2u,\quad P_3=3v,\\
+ &P_j=-uP_{j-2}+vP_{j-3}-wP_{j-4}\quad(j\ge4),\\
+ &P_7=7v(u^2-w),\qquad P_{13}\big|_{w=u^2}=13u^2v^3 .
+ \end{aligned}
+\]
+其中最后一行由递推，见 \texttt{five\_power.py}。
+因首项系数非零，$w\ne0$。故 $P_7=P_{13}=0$ 强制 $v=0$，
+相应四次方程为偶多项式，四个系数分成相反的两对。
+
+若这两对的平方不同，以 $x,y$ 记第一对实际坐标，
+$x',y'$ 记第二对。令
+\[
+                 D_j(x,y)=(x^j+y^j)/(x+y)
+\]
+为奇数 $j$ 对应的多项式。
+除以 $R^{j-1}$ 后，此式趋于 $j a^{j-1}$，$a$ 为第一对中一个首项系数。
+第二对用 $a'$。从 $j=19,23,29$ 中可取两行使极限矩阵可逆，
+因为 $4,10$ 的最大公因数为二。
+将这两次有界幂和分别除以 $R^{j-1}$，即得
+$x+y,x'+y'=O(R^{-18})$。
+四个实际坐标的和及七次和因此均趋零。
+
+\newpage
+若两对的平方相同，将四个数除以 $R$，并将两个趋于 $-a$ 的改号。
+于是有两个二元组，都趋于 $(a,a)$。
+对任一组用平均 $m$ 和半差的平方 $d$ 作对称坐标。
+其 $j$ 次幂和为
+\[
+     2m^j+2\binom j2 m^{j-2}d+O(d^2).
+\]
+对 $j=19,29$，在 $(a,0)$ 的两行导数独立。
+两个组在这两次的幂和相差 $O(R^{-19})$，
+由局部逆，两个组的对称坐标也相差 $O(R^{-19})$。
+故还原后四个数的和与七次和仍趋零。
+
+\subsection{三个首项}
+在上面的 $P_j$ 中令 $w=0$，此时 $v$ 为三个非零系数的乘积。
+由 $P_7=0$ 得 $u=0$，三个首项系数为 $a,a\omega,a\omega^2$。
+以 $x$ 为第一实际坐标，把另外两个除以 $x$，记比值为 $u',v'$。
+设 $L$ 为余组两个数的模与一的最大值，则 $L=o(R)$。
+取 $j=19,29$，有
+\[
+                      1+(u')^j+(v')^j=O((L/R)^{19}).
+\]
+在 $(\omega,\omega^2)$ 的导数矩阵可逆，
+因为这两个指数模三分别为一、二。
+所以两个比值偏离其极限均为 $O((L/R)^{19})$。
+首组三数之和为 $O(R(L/R)^{19})=o(L)$。
+余组至少有一个有界坐标，总和有界迫使另一个也有界。
+于是 $L=O(1)$，首组的一、七次和均趋零。
+若有界余组中某一坐标趋零，且总和也趋零，
+则余组另一坐标同样趋零。
+
+\newpage
+\subsection{两个首项}
+以 $x,y$ 记这两个数，$x/R\to a,\ y/R\to-a$。
+余组模长与一的最大值为 $L=o(R)$。
+因 $D_{29}(x,y)/R^{28}$ 趋于非零常数，
+\[
+                      x+y=O(L^{29}/R^{28}).
+\]
+若 $L$ 有界，得到 $x+y=O(R^{-28})$，首组七次和趋零。
+若 $L\to\infty$，则 $x+y=o(L)$，
+余组中至少一数有界，故另两个 $u,v$ 必须在尺度 $L$ 上相反。
+取子列令 $u/L\to b'\ne0$，$v/L\to-b'$。
+用 $j=23,29$ 解
+\[
+        D_j(x,y)(x+y)+D_j(u,v)(u+v)=O(1).
+\]
+行列式的模与 $R^{28}L^{22}$ 同阶，
+因为另一个交叉项的比值为 $O((L/R)^6)$。
+故
+\[
+             x+y=O(L^6/R^{28}),\qquad u+v=O(L^{-22}).
+\]
+这四个数的和与七次和再次趋于零。
+所有情形的分析只要求相应极限，故也可用于代数曲线沿局部参数逃向无穷远的序列。
+
+\section{正维纤维}
+取固定荷纤维中的一条不可约代数曲线。
+在光滑射影模型上，某个坐标有极点。
+由倒数和为 $h$，总有一个坐标不趋于无穷。
+在任一这样的极点使用第 2 节。
+
+四个首项或两个首项外再有两个较低阶极点时，
+四个发散坐标之和趋零，余下坐标必须趋于 $h$。
+但其倒数趋于 $h$，这与 $h>3$ 矛盾。
+若某个极点有三个首项，则其余两数的和趋于 $h$，
+倒数和也趋于 $h$，故它们的乘积趋于一。
+两个极限 $a_0,b_0$ 为不同的正数，满足 $a_0+b_0=h,\ a_0 b_0=1$。
+
+
+\newpage
+由第 2.2 节，三个首项对七、十一次和的贡献均趋零，
+故这两个常数恰为 $a_0^j+b_0^j,\ j=7,11$。
+写 $t=1/x$，余组为 $a,b$，使用四个方程
+\[
+\begin{aligned}
+  1+u'+v'+t(a+b-h)&=0,\\
+  t(1+1/u'+1/v')+1/a+1/b&=h,\\
+  1+(u')^j+(v')^j+t^j(a^j+b^j-a_0^j-b_0^j)&=0,\quad j=7,11 .
+\end{aligned}
+\]
+在 $t=0$ 处第一式需取一阶信息。
+为此将最后两式先用隐函数定理解出 $u',v'$，
+其对 $a,b$ 的偏导及相对 $(\omega,\omega^2)$ 的偏离都是 $O(t^7)$。
+第一式再除以 $t$，与第二式一起在 $t=0$ 给 $a+b=h,\ 1/a+1/b=h$，
+在 $(a_0,b_0)$ 对 $a,b$ 的雅可比可逆。
+所以附近只有一个解，恰是 $u'=\omega,v'=\omega^2,a=a_0,b=b_0$。
+由不可约性，得到三次单位根的整条曲线。
+
+其余情况中，每个极点上只有两个发散坐标，且和为 $O(R^{-28})$。
+于是 $\prod_{i<k}(z_i+z_k)$ 在所有极点都趋于零，
+因为其余九个因子各为 $O(R)$。
+在整条紧曲线上无极点且有零点，故某一对恒相反。
+剩下三数不可能有一个发散；
+若有，则在相应极点两个首项的和趋零，
+余下一数及其倒数都必须趋于 $h$，矛盾。
+因此三数均为常数。
+
+这些曲线也穷尽正维分支。若有维数至少二的分支，
+在一般光滑点可按不同切向取曲线截面，
+但上述两类曲线通过某个固定点时只有有限多种，
+无法给出所有切向。这证明定理 \ref{main} 的第二项。
+
+\newpage
+\section{一个四元组的唯一性}
+置 $a=(1,2,3,-6)$，$d_j=\sum a_i^j$。
+\begin{lem}\label{four}
+若四个复数的和为零，且 $j=7,11,13,17,19$ 的幂和为 $d_j$，
+则它们是 $a$ 的排列。
+\end{lem}
+\begin{proof}
+用第 2.1 节的记号。因 $d_7\ne0$，必有 $v\ne0$ 且
+$w=u^2-d_7/(7v)$。
+将其代入 $P_j-d_j$，清去分母得 $F_j(u,v)$。
+以 $u$ 为消元变量，有首一最大公因式
+\[
+          \gcd_{j=13,17,19}\operatorname{Res}_u(F_{11},F_j)
+                                     =v^4(v+60).
+\]
+所以 $v=-60$。而
+\[
+          \gcd_u(F_{11}(u,-60),F_{13}(u,-60))=u+25 .
+\]
+因而 $u=-25,w=-36$。由四次多项式的系数即得结论。
+本目录 \texttt{five\_power.py} 从幂和递推直接在有理数域中计算这些多项式，
+检验消去的分母都只是 $v$ 的幂乘常数。
+结式的零点在此只作必要条件。
+\end{proof}
+
+\section{构造一个只有排列解的开集}
+令 $\tau>0$ 趋零，在新坐标 $x_i=\tau z_i$ 中两条约束为
+\[
+             \sum x_i=h\tau,\qquad \tau e_4(x)=h e_5(x),
+\]
+$e_j$ 为五元初等对称式。
+以 $x^0=(1,2,3,-6,0)$ 为中心。
+在 $\tau=0$，上述第二式对第五坐标的导数非零，
+对前四坐标为零。加上 $p_j(x),j=7,11,13$，
+则对前四坐标的四行（含和式）除去行常数后的行列式为
+\[
+        \det(a_i^k)_{i=1,\ldots,4;\ k=0,6,10,12}=4646428564377600 .
+\]
+
+\newpage
+由隐函数定理，这五个函数在 $x^0$ 附近给出一致的局部坐标。
+具体地，把 $\tau$ 作为附加坐标保持不动一起求逆。
+对每个小的非零 $\tau$，约束的局部解集非空，
+每一解的五个坐标均非零，因为第二式中 $e_4$ 非零。
+同样的局部唯一性适用于 $x^0$ 的各个排列。
+
+断言对于所有充分小的 $\tau$ 和上述约束中充分接近 $x^0$ 的 $x$，
+满足同样约束且有全部七个相同幂和的 $y$ 必为 $x$ 的排列。
+否则取 $\tau\downarrow0,\ x\to x^0$ 的反例序列。
+因 $\sum 1/y_i=h/\tau$，至少一个 $y_i$ 趋零，允许取子列固定其指标。
+若有 $y_i$ 发散，用第 2 节，全部正次幂和有界，且总和趋零。
+在四个首项情形，余下一数趋零，故七次和趋零。
+在三个首项情形，余组两数也都趋零，故七次和趋零。
+两个首项时若还有两个发散，结论相同。
+若余下三个数均有界，一个趋零，另两个在极限相反，
+七次和依然趋零。这与 $p_7(x)\to d_7\ne0$ 矛盾。
+
+因此 $y$ 有界。取极限并删去一个趋零的坐标，
+由引理 \ref{four}，余下四个数为 $a$ 的排列。
+于是反例序列在适当排列后进入 $x^0$ 的同一个坐标邻域，
+局部唯一性给 $x=y$，矛盾。
+固定一个足够小的 $\tau$，便在 $V_h$ 内得到一个非空的复开集，
+其每个点的七荷在整个 $V_h$ 上均只有排列解。
+这里需要排除的是位于同一个缩放纤维内但逃到远处的第二组解，
+只在 $x^0$ 附近求导不足以保证这一点。
+
+\newpage
+\section{不可约性与一般唯一性}
+先取前三个分量 $z_1,z_2,z_3$，记
+\[
+          U=h-\sum_{i=1}^3 z_i,\qquad
+          V=h-\sum_{i=1}^3 1/z_i.
+\]
+在 $UV\ne0$ 上，后两数为 $T^2-UT+U/V=0$ 的两个有序根。
+判别式 $U(UV-4)/V$ 在 $U=0$ 的一般点只有一重零点，
+因为该面上 $V$ 不恒为零。
+所以在前三变量的有理函数域上该二次式不可约，
+从而 $UV\ne0$ 的部分不可约且维数三。
+其余部分必为 $U=V=0$，前三变量只有至多一维，
+后两数相反，故至多再加一维。
+而两个方程在五维环面内的每个分支都至少三维，
+因此 $V_h$ 不可约。
+
+考虑 $V_h\times V_h$ 中满足 $\Phi(z)=\Phi(w)$，
+并去掉所有排列图的局部闭集。它在第一槽的投影是可构造集，
+由代数几何的可构造像定理。
+若稠密，就含有非空 Zariski 开集。
+由不可约性，该开集会与上节给出的非空光滑复开集相交，
+与上节的唯一性矛盾。取投影的 Zariski 闭包为 $D_h$，
+得到定理 \ref{main} 的第一项。
+
+\subsection{实值的推论}
+若全部 $\Phi_j(z)$ 为实数，则 $\bar z$ 也有相同的七个值且属于 $V_h$。
+所以至少有以下一种情况成立：
+\begin{enumerate}
+\item 五个数按重数构成共轭不变的多重集。
+\item $z$ 属于维数至多二的 $D_h$。
+\end{enumerate}
+第二种情形没有自动排除。下节只在特定动量范围内处理第一种情形，
+并检查正维纤维不会带着实荷通过所指区域。
+
+
+\newpage
+\section{两个第一粒子与另三个第一粒子}
+取以下实中心
+\[
+ \begin{gathered}
+       3.49\le h\le3.63,\quad 1.27\le E\le1.40,\quad .64\le K\le.79,
+       \qquad .69<h-2E<.99,\\
+         z_1+z_2=E-\ii K,\qquad 1/z_1+1/z_2=E+\ii K .
+ \end{gathered}
+\]
+故 $1<|E-\ii K|<2$，
+$|E-1-\ii K|<1$。特别地，两数均为单位模，均非实，
+且互不共轭。其余三数不要求为单位模。
+\begin{prop}\label{real}
+在上述中心，五元组不可能共轭不变。
+而且通过任一上述点的正维荷纤维，其荷不可能全部为实。
+\end{prop}
+\begin{proof}
+若共轭不变，余下三数中必有 $\bar z_1,\bar z_2$。
+最后一数及其倒数都等于 $h-2E$，与严格范围不符。
+
+对第二条，用定理 \ref{main} 的两个模板。
+在三次单位根的模板中，
+两个固定数的和和倒数和均为 $h>3$，
+是两个不同的正实数。
+因 $z_1,z_2$ 非实，它们须在同一三次单位根轨道中，
+其和的模为一，矛盾。
+在相反对的模板中，相反对不可能就是 $z_1,z_2$；
+也不能同时在余下三数中，因为那样 $h-E+\ii K$
+的模应为一。故固定的三数中有一个是 $z_1,z_2$ 之一。
+记它为 $\zeta=e^{\ii\theta}$，$\sin\theta\ne0$。
+令其它两个固定数为 $a,b$，则
+\[
+            a+b=h-\zeta=L e^{\ii\varphi},\qquad
+            ab=(h-\zeta)/(h-\bar\zeta)=e^{2\ii\varphi}.
+\]
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{命题 \ref{real} 的证明续。}
+因为 $L\ge2.49$，可写
+$a=R e^{\ii\varphi},\ b=R^{-1}e^{\ii\varphi}$，
+$R+R^{-1}=L$ 且 $R>1.9$。
+又 $|\varphi|\le\arcsin(1/h)<.30$，
+由从原点向以 $h$ 为心的单位圆作切线即可。
+第七次幂和的虚部为
+\[
+           \sin(7\theta)+(R^7+R^{-7})\sin(7\varphi).
+\]
+第一项绝对值至多 $7|\sin\theta|=7 L|\sin\varphi|$。
+在 $0<|\varphi|<.30$ 有
+$|\sin(7\varphi)|>2|\sin\varphi|$，
+例如用 $\sin x/x$ 在 $(0,2.1]$ 的单调性。
+由 $2(1.9)^7>7(4.63)$，第二项绝对值严格更大。
+故不能有全实的荷，证毕。\hfill$\square$
+
+\subsection{剩余的例外集}
+在上述中心的复邻域内，仍可排除共轭不变的多重集。
+为看清对另外三数的限制，若前两数保持非实且不互为共轭，
+则其共轭必须分别占去两个名额。最后一数及其倒数由剩余的一次和与倒数和决定，
+在中心两者之积严格小于一。该矛盾在小邻域内保持。
+因此若七荷全实，须落入 $D_h$。
+这一结论没有断言 $D_h$ 在两条外动量坐标上的投影有正余维。
+从三维空间中的二维代数集投到二维动量平面时，像仍可能包含开集。
+
+\par\noindent\textbf{\color{rust}本篇的范围。}
+这里证明的是代数的有限性和一般唯一性，未作闭荷算子的除法。
+要将其用于第七个质量的四点函数，还需对三个第一粒子的连续参数
+证明带参数的向量延拓，并处理例外集投影中的各支。
+本篇不推出任何质量的非零谱权重。
+\end{document}
+

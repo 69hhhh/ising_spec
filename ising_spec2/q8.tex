@@ -1,0 +1,251 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第四个候选极点的相反动量检验}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第四个候选极点的相反动量检验}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+\noindent{\small\color{jade}\bfseries 研究补记 \quad / \quad 第四个极点尚未证明 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第四个候选极点的相反动量检验}\par
+\vspace{4pt}{\large 类空点的必要条件与有限周长矩阵元的上界}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{分开看平面与圆柱}
+取 \texttt{third\_pole.tex}（以下称第三极点稿）的全部输入和记号，
+$w=2\pi,\ h=9/w,\ u=(1+\sqrt5)/2,\ B=uA,\ D=2B\cos(7\pi/30)$。
+令 $q=8$，$E_M=\sqrt{M^2+q^2}$，并置
+\[
+ s_*=(E_B-E_A)^2-4q^2,\qquad
+ X_*=\sqrt{\frac{AB}{E_AE_B}}\,\LL(s_*).
+\]
+这里两个空间动量相反。动量变量态相对于快度态各多一个 $E_M^{-1/2}$。
+因此按前稿的归一化，平面双壳值 $w\sqrt{AB}\LL(s_*)$
+除以 $w\sqrt{E_AE_B}$ 给出 $X_*$。
+
+\begin{prop}\label{necessary}
+若 $AB$ 混合函数在 $D^2$ 无极点，则 $X_*<-.0142$。
+\end{prop}
+\begin{proof}
+$5.32729<A<5.33617$，$-8.87<s_*/A^2<-8.81$。
+用第三极点稿第 8 节的 $n=3$，在 $x=z(s_*)$ 使用该稿式 (8.1)。
+令 $\delta=|(x-z_0)/(1-xz_0)|$。由于 $x<0$，
+\[
+ -\LL(s_*)\ge
+ \frac{(-x)(a_3\sqrt{1-\delta^2}-\delta\sqrt{1-a_3^2})}
+ {O(x)\sqrt{1-x^2}\prod_{M=A,B,C}|B_M(x)|}>.02230 .
+\]
+\texttt{ab\_interpolate.py} 的最后一项对整个 $A$ 区间代入，并保留乘上
+$\sqrt{AB/(E_AE_B)}$ 后的下端点，得到结论。
+\end{proof}
+
+在周长 $w$ 的圆柱上记 $V_k=w^{-1}\int_0^w e^{-\ii kx}\sigma_h(0,x)\dd x$，
+符号约定为 $V_k$ 增加动量 $k$。记 $a,b$ 为动量 $+8$ 扇区中最低和次低归一化本征态，
+$\mathcal R$ 为空间反射。令 $Y_*=\la a,V_{16}\mathcal R b\ra$。
+\begin{prop}\label{cyl}
+在前稿的圆柱构造、压力及舍入误差假设下，有 $|Y_*|<.0115$。
+\end{prop}
+\noindent\textbf{\color{rust}尚缺的比较。}
+若能独立证明 $|X_*|\le |Y_*|+.0027$，两命题即迫使 $D^2$ 为极点，
+从而 $\nu(\{D\})>0$。本稿只给出两端各自的界。圆柱激发与平面两条质量壳的
+定量比较仍是未解决的步骤。
+
+\newpage
+\section{用空间变化的磁场控制交叉项}
+\subsection{压力的空间平均上界}
+沿用 \texttt{ising\_spec1/m2\_plane.tex} 第 5、6 节及
+\texttt{ising\_spec1/transition.tex} 第 2 节。用 $D_0$ 表示零场能量，
+最低能归零。记 $V(f)=w^{-1}\int f(x)\sigma_h(0,x)\dd x$，
+这里同一等时算子用于定义变场 Hamiltonian。令
+\[
+ P(g)=1/24-\inf\operatorname{spec}(D_0-gV_0),\qquad
+ \overline{f}=w^{-1}\int_0^w f(x)\dd x .
+\]
+对有界连续实函数 $f$，有
+\begin{equation}\label{profile}
+ -\inf\operatorname{spec}(D_0-gV(f))\ \le\ \overline{P(g f)-1/24}.
+\end{equation}
+先令 $f$ 为有限分段常数，分段长度占比分别为 $p_j$，场值为 $f_j$。
+在时间周期 $T$ 的环面上交换两轴，配分函数变成
+$\Tr\prod_j e^{-wp_j K_T(g f_j)}$，其中 $K_T$ 为交换后周长 $T$ 的算子，
+取与原场强对应的物理耦合并保留共同能量常数。
+用 Schatten Hölder，指数取 $1/p_j$，得上界
+$\prod_j(\Tr e^{-wK_T(g f_j)})^{p_j}$。
+每因子再交换回来，除去零场配分函数，取对数后除以 $T$，送 $T$ 到无穷，
+即得 \eqref{profile}。分段源的环面识别沿用前稿有界源的热展开，
+也可先在格上取沿新时间方向分段的外场，再取定长宽比极限。
+连续源以阶梯函数一致逼近，有限能量核上型收敛即可传递下界，再由型核推广。
+
+\subsection{非负的两个空间轮廓}
+对 $a\ge1$，$P(9a)\le11.045\,a^{16/15}$。在 $0\le a\le1$ 上，
+由凸性和 $P(0)=1/24$ 得 $P(9a)-1/24\le11.045a$。
+又 $a-a^{16/15}\le1/15$。将 \eqref{profile} 用于 $g=9/.07$ 和
+$f=1\pm\cos(16x)$。由 $0\le f\le2$，$\overline f=1$，可得
+\begin{align*}
+ 9V(f)&\le .07D_0+11.045\left[(2/.07)^{1/15}+.07/15\right]\\
+ &< .07D_0+13.9.
+\end{align*}
+取分别在 $+8,-8$ 扇区的 $\eta_1,\eta_2$。因它们的动量差为 16，
+对 $\eta_1+\eta_2$ 使用两个符号，$V(\cos(16x))$ 的二次型恰为
+$\Re\la\eta_1,V_{16}\eta_2\ra$。若 $\lambda_i<.8$，$H=D_0-9V_0$，
+$\tau=1/9$，可得
+\begin{equation}\label{joint8}
+ \tau\sum_i\la\eta_i,(H-\lambda_i)\eta_i\ra
+ \ \pm\Re\la\eta_1,V_{16}\eta_2\ra
+ \ \ge\ \tau\sum_i\la\eta_i,(.93D_0-14.7)\eta_i\ra .
+\end{equation}
+用空间平均保留了常数部分与非零 Fourier 分量的联系。
+
+\newpage
+\section{两个真态的联合估计}
+以下将负动量扇区用反射识别到正动量扇区，记 $T=V_{16}\mathcal R$，
+它是自伴的。用实 Virasoro 坐标，矩阵全为实。$\PP$ 为动量 8 的 30 级截断，
+$\QQ=1-\PP$，$H_0=\PP H\PP$，$T_0=\PP T\PP$。置
+\[
+ U=9\PP V_0\QQ,\quad U'=9\PP T\QQ,\quad W=\QQ(.93D_0-14.4)\QQ,
+ \qquad S=UW^{-1}U^* .
+\]
+写 $e_i,u_i$ 为 $H_0$ 的 Ritz 数据，$i=1,2$ 按能量递增，$\lambda_i$ 为真能量。
+下两节的证书给出
+\begin{align*}
+ &0\le e_i-\lambda_i<.013,\qquad \lambda_i<.8,\qquad \|S\|<1.8,\\
+ &|\la u_1,T_0u_2\ra|<.00925,\qquad \|G_iS^{1/2}\|<.084 .
+\end{align*}
+$G_i$ 是以 $\lambda_i$ 为参数在 $u_i^\perp$ 上取的约化逆，在 $u_i$ 上为零。
+常数场型界 $9V_0\le .07D_0+13.5$ 给出
+$\QQ(H-\lambda_i)\QQ\ge W$。又 $.084\sqrt{1.8}<1$，
+故 $\QQ(H-\lambda_i)\QQ-U^*G_iU$ 在 $\QQ$ 上严格正。
+由投影方程，真态可以取成
+\[
+ \psi_i=u_i+\eta_i,\qquad \eta_i=z_i+G_iUz_i,\quad z_i=\QQ\psi_i .
+\]
+否则若 $u_i$ 的系数为零，该严格正的算子将消去 $z_i$，于是整个向量为零。
+真态方程还给出 $\la\eta_i,(H-\lambda_i)\eta_i\ra=\la u_i,Uz_i\ra$。
+
+令 $\varepsilon=\pm1$，$j=3-i$。对 $\varepsilon\la\psi_1,T\psi_2\ra$ 加上
+$\tau\sum_i(\la\eta_i,(H-\lambda_i)\eta_i\ra-\la u_i,Uz_i\ra)$，
+用 \eqref{joint8}。在 $\QQ$ 上 $D_0\ge31$，在 $\PP$ 上 $D_0\ge8$，
+且 $\|G_iUz_i\|\le.084\|W^{1/2}z_i\|$。故二次项下界为
+\[
+ \alpha\sum_i\|W^{1/2}z_i\|^2,\quad
+ \alpha=\frac19\left(1-\frac{.30}{.93\cdot31-14.4}-7.26\cdot.084^2\right)>.102 .
+\]
+线性项恰为 $\sum_i\la W^{1/2}z_i,l_i^\varepsilon\ra$，其中
+\[
+ l_i^\varepsilon=W^{-1/2}
+  [U^*(\varepsilon G_iT_0u_j-\tau u_i)+\varepsilon (U')^*u_j/9] .
+\]
+下文证明 $\|l_i^\varepsilon\|<.0214$。分别配方，即得
+\[
+ \varepsilon\la\psi_1,T\psi_2\ra\ge
+ -.00925-2\cdot.0214^2/(4\cdot.102)>-.0115 .
+\]
+两个符号均可取，且 $\|\psi_i\|\ge1$，故命题 \ref{cyl} 成立。
+
+
+\newpage
+\section{有限数据和无穷尾}
+\subsection{三种 Gram 矩阵}
+运行 \texttt{q8\_cylinder.py}。程序使用 \texttt{ising\_spec1/plane.py} 的标号和手征矩阵，
+将生成多项式所需的手征标号上限取到 $Q=38$。在 $+8$ 空间先取 $k+8\le30$，
+维数为 3689。对 $T$ 的矩阵元，只需把一边的左右标号交换。
+除 $S$ 外，再计算
+\[
+ R=UW^{-1}(U')^*,\qquad J=U'W^{-1}(U')^* .
+\]
+按 \texttt{m2\_plane.tex} 第 7 节，外区 $a=0,1$ 分别为 NS 和 R，
+中间态右标号为 $(2-a)m$。用 $f,P$ 表示该稿的生成因子和多项式。
+外列的左右标号为 $(l,r),(l',r')$ 时，$S$ 的元素为
+\[
+ 81\sum_{(2-a)m+8>30}
+ \frac{[\zeta^{m+8(1+a)}]fP_{ll'}\ [\zeta^m]fP_{rr'}}
+ {.93(8+(2-a)m+(1-a)/8)-14.4}.
+\]
+$R$ 将第二对交换，$J$ 将两对各自交换。中间态仍是 $+8$，
+故分母和系数提取的偏移不变。混合块 $R$ 一般无对称性，程序计算全部元素。
+外区 $a=0$ 时 $l-r$ 的手征级差为偶数，所以两边的奇偶匹配仍然成立。
+
+\subsection{误差放宽}
+按前稿的 binary64 及点积假设。手征矩阵两边均少于 450 个标号，系数的输入误差小于
+$4\cdot10^{-16}$，固定中间层的行内积误差小于 $1.4\cdot10^{-13}$。
+逆生成因子卷积的绝对和小于 5，至多 39 项，每个系数误差小于 $8\cdot10^{-13}$。
+多项式次数至多 76，绝对和小于 2，故其 $\ell^1$ 误差小于 $6.3\cdot10^{-11}$。
+
+以 $M=65536$ 为尾部起点。生成因子移位列的平方和小于 $1.4$，
+分母大于 14，带权点积用 $\gamma_{2M}\cdot1.4/14$ 再计输入误差，
+绝对误差小于 $2\cdot10^{-12}$。程序检验带权点积模小于 $.12$。
+两次收缩在乘 81 前的逐元误差小于
+\[
+ 2\cdot2.01\cdot.13\cdot6.3\cdot10^{-11}
+ +2.01^2\cdot2\cdot10^{-12}+10^{-13}.
+\]
+左右多项式绝对和的乘积矩阵，行列和均小于 450。由前稿第 10 节的尾估计，
+尾部算子范数小于
+\[
+ \frac{81\cdot451}{16\cdot.92}(1-76/M)^{-5/3}\frac35(M-1)^{-5/3}.
+\]
+两项合计，每个块的误差小于 $.00005$。
+
+\newpage
+\section{投影、约化逆和线性项}
+\subsection{检查项}
+\texttt{q8\_cylinder.py} 对 $H_0$ 和 $H_0-\widehat S$ 均检查正交残差与谱分解残差。
+按第三极点稿第 4 节的误差放宽，真坐标以数值基的正交极因子确定。
+$\widehat H_0$ 的谱分解距真截断算子小于 $10^{-6}$，前两列的误差各小于 $10^{-6}$。
+矩阵旋转在已有误差上另加 $10^{-6}$ 足够。对混合块可用
+$\|R\|\le\sqrt{\|S\|\|J\|}$，两边各乘一个基矩阵时，舍入误差以
+$\gamma_{7378}$ 乘两个 Frobenius 范数控制。以下为记录中的近似值。
+\[
+\begin{array}{c|rrr}
+ &1&2&3\\\hline
+ H_0&-1.375125&.778854&2.293586\\
+ H_0-\widehat S&-1.386847&.767087&2.282367
+\end{array}
+\]
+程序检验前两差小于 $.012$，第二行第三项大于 $2.2$。
+按 \texttt{m2\_plane.tex} 的 Schur 比较，真能量下界取 $H_0-S$ 的对应值和
+$14.4-13.5=.9$ 中的较小者。结合 Ritz 上界得前两态单重，
+$0\le e_i-\lambda_i<.013$，两者均小于 $.8$，第三态至少为 $.9$。
+
+Cholesky 检验对 $T_0,-T_0,\widehat S,\widehat J$ 的阈值为 $3.6,3.6,1.79,6$。
+投影的非对角元绝对值通过 $.00924$ 的检验，故真值小于 $.00925$。
+令 $\widehat G_i$ 为在数值 Ritz 值处约化的逆。
+用 $\|\widehat G_i\widehat S\widehat G_i\|<.0066$ 的检验，
+计入 $.00006$ 的旋转后 Gram 误差及 $10^{-5}$ 的约化逆误差，得
+$\|G_i(0)S^{1/2}\|<.082$。这里 $G_i(0)$ 在 $e_i$ 处约化。
+移到 $\lambda_i$ 只需再乘 $(1-.013/2.14)^{-1}$，故可用 $.084$。
+
+\subsection{线性项的平方}
+置 $y=\varepsilon\widehat G_i\widehat T_0\widehat u_j-\widehat u_i/9$，
+程序检验 $\|\widehat G_i\widehat T_0\widehat u_j\|<.0135$ 以及
+\[
+ y^{\mathsf t}\widehat S y+2\varepsilon y^{\mathsf t}\widehat R\widehat u_j/9+
+ \widehat u_j^{\mathsf t}\widehat J\widehat u_j/81<.000435 .
+\]
+$\|y\|<.126$。固定这些列，将矩阵换成真值，平方项放宽
+$.00006(.126+1/9)^2+10^{-7}$，末项包含点积和列运算。
+再换成真列。由约化逆恒等式，$\widehat G_i\widehat T_0\widehat u_j$ 的变化小于
+$.013\cdot.0136/1.5+10^{-5}\cdot3.6+10^{-5}<.00017$。
+对平方根再放宽 $\sqrt{1.8}(.00017+10^{-6}/9)+\sqrt{6.1}\,10^{-6}/9$，
+得到所用的 $.0214$。标量核算见 \texttt{q8\_budget.py}。
+
+\noindent\textbf{\color{rust}范围。}
+此处完成的是固定周长估计。随周长加倍时，需固定物理动量、同步加倍 Fourier 标号，
+还需控制两侧能量投影的余项。零动量的数值界不能直接移用。
+\end{document}
+

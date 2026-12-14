@@ -1,0 +1,10 @@
+quotient 7 degrees (3, 2)
+quotient 11 degrees (9, 6)
+degree 7 quotient X**3 - 2*X**2*Y - 3*X**2 + X*Y**2 + 2*X*Y + 3*X - Y**2 + Y - 1
+resultant = (X - 1)**6*(X**2 - 3*X + 1)**2*(X**4 - 8*X**3 + 14*X**2 - 7*X + 1)**2
+minus l > 6 ; minimum coefficient 6.225917898807588
+minus m > 7 ; minimum coefficient 7.600706474167516
+minus quart > 17 ; minimum coefficient 17.122340061263344
+Y-(X-1)^2 > 1.25 ; minimum coefficient 1.259310288744584
+minus q2 > 10 ; minimum coefficient 10.153236564979116
+All seven AAB identities hold modulo D.

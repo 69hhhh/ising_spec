@@ -1,0 +1,445 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖系列稿的分析输入和区间证书，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第二与第六质量的离壳矩形延拓}\par
+\vspace{4pt}{\large 变动总动量、斜截面和中间谱窗的接合}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ch}{\cosh}
+\newcommand{\sh}{\sinh}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\ee}{\mathbf e}
+\section{要延拓的推迟变换}
+以第一质量为一，取
+\[
+ \gamma=\pi/30,\quad B=2\cos6\gamma,\quad C=2\cos\gamma,\quad
+ G=BC,\quad d=B+G .
+\]
+采用 \texttt{bg\_reverse}（换序稿）、\texttt{bg\_aab}（三腿稿）、
+\texttt{bg\_window}（谱窗稿）及所引研究输入。沿用三腿稿第 2 节的
+两个理想 $I_B,I_T$，它们分别为 $BB,AAB$ 在两动量和七个正手征荷
+空间中的代数像的消失理想。
+给定一个尚未排除的非实磁化极点，按谱窗稿选定第六端的点代表 $Y$，
+以及输出 $W_0 X$，$X$ 是磁化场。记
+\[
+ i=2,\quad g=3.9562,\quad j=4.418,\quad h_*=4.99,\quad X_*=1.33 .
+\]
+$i$ 为实数，虚数单位写作 $\ii$。
+对 $U\in I_B I_T$，换序稿的推迟变换 $\RR[U]$ 已具有两端间隙
+$(g,j)$。这里不施第六端壳微分。第二质量作外态。用
+\begin{equation}\label{rad}
+ k=(\lambda,p),\qquad k^\mp=\lambda\mp p=-a e^{\pm w},
+ \qquad w=x+\ii\theta,\quad 0\le a\le G .
+\end{equation}
+
+\newpage
+\begin{thm}\label{main}
+给定有限多个 $U\in I_B I_T$。可选择谱窗稿中的一个共同幂次 $n$，
+将输出改为 $O=W^n W_0 X$，使所有 $\RR[U]$ 从 $k=0$
+沿式 \eqref{rad} 延拓至
+\[
+              0<|x|<X_*,\qquad 0<\theta<\pi .
+\]
+即对任一这样的固定 $w$，沿整个 $a$ 段有相容的全复邻域。
+两个输出乘子在给定极点的目标荷值均非零。
+\end{thm}
+这里 $W$ 的选择与 $n$ 无关。先确定实际需要的有限组 $U$，
+再提高幂次。其余推迟变换的初始线性关系均对同一输出使用。
+\par 证明思路是构造 $w$ 矩形四边上方的全纯芽，再由 $a=0$
+的共同初值填入内部。只写 $x>0$。对于 $x<0$，以 $-x>0$
+作实坐标，所有实边估计只需反转横向或复共轭几何参数。
+不用假定手征变换是实函数。
+
+\section{外侧边与上边}
+用换序稿第 3 节和 \texttt{ad\_disks} 第 3--4 节的因果表示。
+置 $L=(g+B-j)/2,\ T=B-L$，则 $0<L<T$。
+辅助真空区的半宽为
+\[
+ r(q)=\min\{\sqrt{g^2+q^2}-L,\sqrt{j^2+q^2}-T\}
+                     =\sqrt{j^2+q^2}-T .
+\]
+最后一步用 $j>g$，两项在零点相等。分母及支撑条件为
+\[
+ K=(p-v)^2+\rho^2-(\lambda-L)^2,\qquad
+ (q-v)^2+\rho^2\ge r(q)^2\quad(q\in\R).
+\]
+
+\newpage
+若 $|v|<T$，取 $q=jv/\sqrt{T^2-v^2}$ 得
+\[
+ v^2+\rho^2\ge(j-T)^2+2j(T-\sqrt{T^2-v^2}).
+\]
+在 $x=X_*,\ 0<\theta<\pi,\ a>0$，分母虚部为零要求
+$v=-L\tanh x$，故
+\[
+ K\ge g(j-B)-a^2-2La\cos\theta/\ch x
+                         +2j(T-\sqrt{T^2-v^2})>.023 .
+\]
+下界用 $a=G,\cos\theta=1$。$a=0$ 用 $q=0$ 即可。
+在 $\theta=\pi,\ 0\le x\le X_*$，取 $q=p$，
+有 $r(p)>|\lambda-L|$，因为 $r(0)>L$ 及
+\[
+          \sqrt{j^2+a^2\sh^2 x}-a\ch x>T-L .
+\]
+左侧随 $a,x$ 不增，由右上角核对。故上边及外侧开边均可用同一表示；
+$|v|\le T$ 由支撑条件得，远部减除同前稿。
+这给出全复邻域，不使用分布边值的逐点限制。
+
+\section{三点公式}
+下边和内侧边用换序稿第 4--5 节。说明有关规范。
+固定点代表的有序替换，$U$ 中的动量还原为中心微分，
+推迟分解的多项式差照旧保留。由于 $I_B I_T$ 齐次，
+可逐个自旋分量使用三点积分。两输入为
+\begin{enumerate}
+ \item 第二质量盘，其余低原子消去至 $2.61$，再在三点分离截断的外侧
+ 施 $(\Delta-B^2)/(-2)$，盘间隙为 $i$；
+ \item 带 $U$ 的 $Y$ 盘，其间隙为 $g$。
+\end{enumerate}
+第三盘为 $O$，其间隙为 $j$。
+三盘取径向平滑，保持同一个近边截断。
+
+\newpage
+按换序稿在 $k=0$ 处取第二壳留数，三点变换等于
+推迟变换乘非零常数及两个平滑因子，再加一个整函数。
+未加第二壳微分的间隙 $B,g,j$ 满足严格三角不等式且 $j>B$。
+点代表、固定次数后裔和近边项的处理均如该稿。
+可在下述所有紧参数上保持平滑因子非零。
+\par 两输入位置写为 $y\pm r/2,\ y=(t,Y_0),\ r=(\tau,u),\ R=|r|$，
+输出在零。记 $\ee=(1,0)$，
+\[
+       \alpha=(i+g-j)/2=.7691,\quad \delta=(i-g)/2 .
+\]
+按 \texttt{ad\_plane}（斜截面稿）第 3 节，绝对值衰减的指数为
+\begin{equation}\label{len}
+     \alpha R+(i-\alpha)|y+r/2|+(g-\alpha)|y-r/2|
+\end{equation}
+减任意小倍直径。近边截断导数出现时两盘相距有界，远盘间隙保留。
+\par 总静止系的两个输入动量为 $(E,K_0),(F,-K_0)$，其中
+\begin{align*}
+ m^2&=B^2+a^2+2Ba\ch w,\qquad m=E+F,\\
+ E&=\frac{m^2+B^2-a^2}{2m},\qquad
+             K_0=\pm\ii Ba\sh w/m,\qquad l=((E-F)/2,K_0).
+\end{align*}
+在 $m$ 为正实数附近选择相应平方根，符号由空间方向决定。
+按实总动量 $p'$ 作光滑平均，使用
+\[
+ z=\sqrt{m^2+(p')^2},\quad
+ l_{p'}=\frac1m
+   \begin{pmatrix}z&\ii p'\\-\ii p'&z\end{pmatrix}l,\qquad
+        zt-\ii p'Y_0+l_{p'}\cdot r
+\]
+作为总能量、相对动量和指数。乘回旋转的自旋校正，
+即 $(z-p')/m$ 的相应整数次及原坐标的旋转因子。
+均仅在非零处用此式。
+
+\newpage
+\section{圆形截面和下边}
+令 $t_*=2\lambda_0+R/2$，$\lambda_0$ 足够大。
+记 $M=\re z$，$\ell=\re l_{p'}$。
+在所用动量带上，只要
+\begin{equation}\label{circ}
+           M>g-i,\qquad 2|\ell-\delta\ee|<i+g-M
+\end{equation}
+且 $m$ 避开 $[j,\infty)$，就可用换序稿的圆形截面。
+确实短时间 $t\le t_*$ 用式 \eqref{len}，
+若 $M<j$ 可把该式中 $j$ 换为 $M$。
+因 $M-\min(M,j)\ge0$，按换序稿第 5 节，在 $R>0$ 时
+指数余量至少为
+\[
+       (i+g-M)R/2-(\ell-\delta\ee)\cdot r-O(1).
+\]
+$R=0$ 的齐次极限用 $t\le0$ 和后两边之和即可。
+当 $M<j$，把替代值从 $M$ 略微提高就给出整个积分的绝对收敛。
+\par 若 $M\le g-i$，在下边需要的只是一种情形：
+两能量 $e,f$ 均非负，$e<i,\ f<g$，横向为纯虚，
+$M=e+f,\ 2\ell=(e-f)\ee$。实际上对下边的所有 $M$
+均可直接用原 $j$。取
+\[
+        u_1=e-\alpha+\epsilon,\qquad u_2=f-\alpha+\epsilon .
+\]
+则 $|u_1|<i-\alpha,\ |u_2|<g-\alpha$，因为 $2\alpha<i,g$。
+余下的增长 $(M-u_1-u_2)t$ 在短时间至多为
+$(\alpha-\epsilon)R+O(1)$。当 $f=0$ 且 $e<i$ 时
+还可直接在式 \eqref{len} 中把第一盘指数沿两边分配，
+长达任意时间都严格收敛。
+
+\newpage
+\subsection{谱积分}
+令 $V_{t-\lambda_0}(r)$ 为带相对截断及第二壳微分的两盘物理向量，
+$w_O$ 为距截面 $\lambda_0$ 的反射侧输出向量。
+以 $\eta$ 表示积分为一的动量平均函数，略去自旋校正。
+初始绝对收敛时长时间部分为
+\begin{equation}\label{long}
+  2\pi\int_{\R^2}
+  \left\langle w_O,\eta(\PP)
+     \frac{e^{z t_*+l_{p'}\cdot r}}{H-z} V_{t_*-\lambda_0}(r)
+                      \right\rangle\dd^2r,\qquad p'=\PP .
+\end{equation}
+$H,\PP$ 是能量与总动量。分母在 $w_O$ 的实际支撑上离零，
+实质量落在割线时只取相应单侧。按斜截面稿第 5 节，
+\begin{equation}\label{full}
+ \|V_{\lambda_0+R/2}(r)\|
+ \le C_\epsilon\exp\{-\delta\tau-(i+g)R/2+\epsilon R\}.
+\end{equation}
+故式 \eqref{circ} 的第二条即足以使式 \eqref{long} 全纯。
+两能量为实且横向纯虚时，这一余量即 $\min(i-e,g-f)$。
+
+\subsection{下边的动量中心}
+在 $\theta=0,\ 0\le x\le X_*$，先固定任意 $a_0\in[0,G]$。
+取第二腿快度 $y=-.67x/X_*$，另一腿快度 $y+x=.66x/X_*$。
+于是
+\[
+ B\ch y<2,\qquad a_0\ch(y+x)<g,\qquad
+ p'_0=B\sh y+a_0\sh(y+x).
+\]
+如两条横向约定相反，全部空间动量反号即可。
+有 $|p'_0|<1.17$，因为在 $a_0=0,G$ 分别有
+$B\sh(.67)<1.17$ 和 $G\sh(.66)-B\sh(.67)<1.12$，
+后者对应的差关于 $x$ 递增。
+
+\newpage
+对固定 $x,p'$，以
+\[
+ B\sh y+a\sh(y+x)=p',\quad e=B\ch y,\quad f=a\ch(y+x)
+\]
+定义 $y$。在 $a$ 从 $a_0$ 减到零时，
+\[
+ \frac{\dd y}{\dd a}=-\frac{\sh(y+x)}{e+f},\qquad
+ \frac{\dd f}{\dd a}=\ch(y+x)-\frac{a\sh^2(y+x)}{e+f}>0 .
+\]
+$y+x$ 由 $p'+B\sh x$ 决定符号，故 $y$ 单调或恒定。
+$e$ 的最大值在两端之一。在零端 $e=\sqrt{B^2+(p')^2}<2$
+对 $|p'|\le1.17$ 均成立。因此可用支撑在 $p'_0$ 附近的一条固定平均带
+从 $a=0$ 一直比较至 $a=a_0$，并允许末端参数小变动。
+\par 零端从静止到指定动量，因 $f=0$ 且 $e<i$ 而有绝对收敛。
+故实旋转恒等式的局部复化沿此段给同一初始芽。
+在 $\theta>0$ 足够小、$x>0$ 时，$a>0$ 使 $\im m^2>0$。
+利用下边的严格余量，所有上述平均均给同一延拓，
+因为重叠处可沿同一 $a$ 线段回到零端比较。
+实参数紧性保证可取统一的单侧厚度。
+与外边因果核也可在 $x=X_*$ 沿 $a$ 作同一比较。
+$x=0$ 的角点附近，动量平均可统一选在零点附近，
+与下面内侧边的圆形截面相同。
+
+\section{内侧边的直接收敛区}
+现在 $x=0$，故 $w=\ii\theta$。
+在 $m\le4.39$ 时用原坐标的实欧氏输入
+$B(1,0),a(\cos\theta,\sin\theta)$，其中
+$m^2=B^2+a^2+2Ba\cos\theta$。
+全程无须除以 $m$，包含 $m=0$。
+
+\newpage
+为在式 \eqref{len} 中逐边严格控制增长，取向量 $v=(p_1,-q_1)$ 使
+\begin{equation}\label{ab}
+ |v|<\alpha,\quad |B\ee-v|<i-\alpha,\quad
+           |a(\cos\theta,\sin\theta)+v|<g-\alpha .
+\end{equation}
+若 $a\le2.79$，用 $(p_1,q_1)=(.388,0)$。
+否则对 $2.79\le a\le3.219$ 按步长 $.001$ 分闭区间，
+取 $q_1=k/100,\ 0\le k\le56$，逐一试
+\[
+     p_1=B-\sqrt{(i-\alpha)^2-q_1^2}+.0002 .
+\]
+第三式的平方只需验 $\theta=\pi$ 和
+$\cos\theta=(4.39^2-B^2-a^2)/(2Ba)$。
+因为 $p_1\cos\theta-q_1\sin\theta$ 在 $[0,\pi]$ 的唯一可能内极值为极小。
+程序证明每个闭盒都至少有一组严格成立。
+\par 对固定 $\theta$，从 $0$ 到给定 $a$ 都有 $m\le4.39$，
+因为 $m^2$ 关于 $a$ 凸。这证明和上边的相容，
+以及与 $k=0$ 的初值相同。
+选取静止系时用实旋转及在绝对收敛开集内的小复旋转。
+横向反号时将 $v$ 的第二分量反号。
+
+\section{内侧边的两个截面}
+在 $4.385\le m\le B+G$，记
+\[
+ E_0(m)=\frac{m^2+B^2-G^2}{2m},\quad E_0(m)\le E\le B,\quad
+ F=m-E,\quad K_0=\sqrt{B^2-E^2}.
+\]
+负横向情形反转以下所有横向坐标。置
+\[
+ D_0=i+g-m-\left|(2E-m-i+g,2K_0)\right|.
+\]
+$D_0>0$ 时用式 \eqref{circ}。$D_0<.02$ 时用斜截面。
+
+\newpage
+$D_0$ 在固定 $m$ 时对 $E$ 严格递增，因为根号内对 $E$ 的导数为
+$4(g-i-m)<0$。在 $E=B$ 处有 $D_0\ge2\min(i-B,g-G)>.02$。
+在 $E=E_0(m)$ 处，模的平方为
+\[
+ 2(B^2+G^2)+(g-i)^2-m^2+2(g-i)(B^2-G^2)/m ,
+\]
+是凹函数。故 $D_0(m,E_0(m))$ 凸。程序验证它在
+$4.385$ 为负，在 $4.64$ 小于 $.02$，在 $4.65$ 大于 $.02$。
+故只须在 $[4.385,4.65]$ 验斜截面。两公式重叠带
+$0<D_0<.02$ 连通，因各 $m$ 截面为区间，非空的 $m$ 也构成区间。
+
+\subsection{斜截面参数}
+令
+\[
+ q=(.26,1.65),\quad {\cal C}=\{r:q\cdot r\ge R\},\quad
+ t_*=2\lambda_0+\max(R,q\cdot r)/2.
+\]
+用 $p'=0$ 作严格检验。对谱能量 $h$ 定义
+\begin{align*}
+ L_h&=l+(m-h)q/2,\\
+ D_{b,c}(h)&=b+c-h-\left|2L_h-(b-c)\ee\right|.
+\end{align*}
+在 $D_0\le.02$ 的上述闭区域有
+\begin{equation}\label{gaps}
+ \begin{split}
+ 1.30<E<1.51,\quad&D_{i,g}(h_*)>.06,\\
+ D_{i,4.4}(j)>.03,\quad&D_{2.61,g}(j)>.24.
+ \end{split}
+\end{equation}
+提高任一输入间隙使相应 $D$ 不减。
+由关于 $h$ 的凹性，两种提高间隙的 $D$ 在 $[j,h_*]$ 均严格正。
+第一行还确保 $K_0>0$。
+
+\newpage
+\subsection{短时间核验}
+取 $s_0=.4,\ u_1=\sqrt{(i-\alpha)^2-s_0^2}-.001,\
+u_2=\sqrt{(g-\alpha)^2-s_0^2}-.001$。
+在以上同一闭区域有
+\begin{align*}
+ |(u_1,s_0)|&<i-\alpha,\qquad |(u_2,-s_0)|<g-\alpha,\\
+ u_1+u_2&<m,\qquad
+ \left|l-((u_1-u_2)/2,s_0)\right|+.836(m-u_1-u_2)<\alpha .
+\end{align*}
+因 $|q|<1.672$，这足以由式 \eqref{len} 得短时间严格余量。
+程序 \texttt{bg\_rectangle.py} 将 $m,E$ 置于
+$[4.385,4.65]\times[1.30,1.62]$，按长边二分，
+严格排除 $E>B,\ E<E_0(m)$ 或 $D_0>.02$ 的盒才可跳过。
+其余用 Arb 外包围直接验本段和式 \eqref{gaps}。
+访问 583 个节点，最大深度 18。所有严格界可取共同的小动量带及复邻域。
+
+\section{长时间的分解}
+设 $\Pi$ 是 $j\le H\le h_*$、小总动量且 $\M\ge j$ 的投影，
+其中 $\M=\sqrt{H^2-\PP^2}$。输出只在 $\M\ge j$ 有支撑。
+先看式 \eqref{long} 中 $H>h_*$ 的部分。
+由式 \eqref{full}，多传播的距离给衰减
+$\exp\{-h_*(q\cdot r-R)_+/2\}$。
+在 $\mathcal C$ 中，余下的总指数至多为
+\[
+     (L_{h_*}-\delta\ee)\cdot r-(i+g-h_*)R/2+\epsilon R+O(1)
+\]
+（仍先写 $p'=0$）。在补集也成立，因为 $m<h_*$ 时有
+$l\cdot r+mR/2\le L_{h_*}\cdot r+h_*R/2$。
+所以高能项全纯。
+
+\newpage
+在中间窗，写 $U(r)=e^{sH}\Pi V_s(r)$，传播去掉后与 $s$ 无关，
+这里 $s$ 取得足够大。以线性时间
+$t_q=2\lambda_0+q\cdot r/2$ 替代式 \eqref{long} 中的 $t_*$，
+把差值在 $\mathcal C^c$ 上另行计算。这一步只对有限窗进行。
+在 $\mathcal C^c$ 上原时间下限有前一段的估计，
+线性时间也有相同上界，因为
+\[
+ L_h\cdot r+hR/2=L_{h_*}\cdot r+h_*R/2+(h_*-h)(q\cdot r-R)/2 .
+\]
+这里能量分窗估计用了斜截面稿第 5 节
+\[
+ \|\mathbf1_{H\le h}U(r)\|\le C_\epsilon
+       e^{-\delta\tau-(i+g-h)R/2+\epsilon R}.
+\]
+有限分片损失可吸入严格余量。
+两项之差含
+$(e^{(z-H)t_*}-e^{(z-H)t_q})/(H-z)$，
+分母可去，沿两时间间的线段积分只多 $O(1+R)$ 因子。
+所以补集修正也全纯。
+\par 余下的完整线性项为
+\begin{equation}\label{mid}
+  2\pi\left\langle w_O,\eta(\PP)
+   \frac{e^{2\lambda_0 z-\lambda_0 H}}{H-z}
+   \int e^{(l_{p'}+(z-H)q/2)\cdot r}U(r)\dd^2r\right\rangle .
+\end{equation}
+内积分按谱窗稿延拓。先取输出 $W_0 X$ 的反射向量，
+把 $W^n$ 移入内积分；配平与实系数保证一致。
+第二壳微分打在相对截断上产生的环带项对相对变量整，
+这部分直接保留。
+
+\newpage
+\subsection{核对谱窗稿的开集}
+在 $p'=0$ 时，对应的两复动量取值有时间分量
+\[
+     E_h=h/2+(L_h)_t=E+.37(h-m),\qquad F_h=h-E_h .
+\]
+由式 \eqref{gaps} 及 $h,m$ 上下界，$E_h>1,\ F_h>2$。
+因横向为实，两个平方分别大于一、四，避开谱窗稿式 (5.1) 的例外。
+同一式 \eqref{gaps} 确保端点在两个提高域的交集中。
+因此按谱窗稿定理 1 所述的球壳除法
+（以该稿相对变换的全纯延拓定理为准），
+先对独立的相对变量延拓，再作含 $H,\PP$ 的代入。
+紧覆盖给共同幂次 $n$。将输出换为 $W^nW_0 X$ 只改变输出向量，
+内积分所用的多项式与域保持。
+高能、短时间、补集修正仍用更换后的输出计算。
+\par 由此式 \eqref{mid} 在 $m$ 避开割线时全纯，
+在 $\im m^2>0$ 的内侧邻域足够。这里未在离壳位置对谱分母取实边界值。
+
+\section{截面接合}
+在 $4.385<m<4.39,\ 0<D_0<.02$，有 $m<j$。
+$D_{i,g}(m)=D_0>0$，由凹性及 $D_{i,g}(h_*)>0$，
+整个 $[j,h_*]$ 上的线性积分都在原收敛域。
+故此开集在绝对收敛区中，两个截面与未切分积分相同。
+在两个截面的整个重叠带，沿上一节的单侧复邻域作解析延拓。
+连通性已证，取共同动量平均，故两者一致。
+这里可以先取 $m,E$ 为独立复变量，$K_0$ 的符号固定，
+在重叠带内 $K_0\ne0$，平方根可取同一支。
+
+\newpage
+在 $4.385<m<4.39$ 而 $D_0\le0$ 时，式 \eqref{ab}
+仍给未切分积分的严格绝对收敛。
+固定 $m$ 把 $E$ 增至 $0<D_0<.02$，全程 $a$ 不增，
+所以线性式的延拓与未切分积分也处处一致。
+这里比较未切分积分与小动量平均时，
+利用式 \eqref{ab} 保证的绝对收敛余量及小复旋转。
+在 $D_0\ge.02$ 的相同质量带，圆形公式直接等于未切分积分。
+在 $K_0=0$ 附近只需圆形或直接收敛，
+故可直接代入原 $a,w$ 坐标，不存在选支冲突。
+\par 以上论证给内侧 $x=0$ 全段的相应单侧邻域。
+在 $a>0,\ x>0,\ 0<\theta<\pi$，$\im m^2=2Ba\sh x\sin\theta>0$，
+故需单侧的地方均使用同一侧。上端角点落在直接收敛区，
+下端角点落在直接收敛区或圆形区域，因而与上下边公式相容。
+在实边上作紧覆盖时，估计本身都保有严格余量；
+谱分母只需在最后选取的内部紧曲线上离零。
+
+\section{矩形内的延拓}
+取充分小的 $\epsilon>0$，以
+\[
+           \epsilon\le x\le X_*,\qquad
+           \epsilon\le\theta\le\pi-\epsilon
+\]
+的正向矩形边界为 $\Gamma$。上述构造在 $[0,G]\times\Gamma$
+的复邻域给单值全纯函数 $R(a,w)$。
+在 $a=0$ 附近，整个闭矩形都落在原 $k=0$ 的解析芽内。
+故对每个整数 $n_0\ge0$，
+\[
+                \int_\Gamma R(a,w)w^{n_0}\dd w=0
+\]
+初始成立，继而由恒等定理在 $[0,G]$ 的共同连通复邻域内成立。
+
+\newpage
+由此 Cauchy 积分
+\[
+              \frac1{2\pi\ii}\int_\Gamma
+                 \frac{R(a,w)}{w-\zeta}\dd w
+\]
+在矩形外恒为零，先在无穷远展开即可。在内部给联合全纯函数，
+靠近边界的内侧等于原函数，因可将轮廓略向内移再用留数定理。
+不同 $\epsilon$ 的取值由 $a=0$ 的共同芽一致。
+对 $x<0$ 的负半矩形，取 $\im m^2<0$ 的相应一侧，
+动量和横向符号按第 1 节反转，所有估计相同。
+因为 $a>0$ 时式 \eqref{rad} 对 $(a,w)$ 的复雅可比非零，
+所得延拓确为 $k$ 的全复邻域。定理 \ref{main} 得证。\hfill$\square$
+
+\section{用途及限制}
+该结论替代三腿稿第 8 节仅适用十六组矩形的三点判据，
+给出了该稿第 2 节间隙表的第三行在全部候选非实位置的延拓。
+前两行仍由换序稿与第四腿稿的因果表示给出，
+同样是从 $a=0$ 出发。加乘输出多项式
+$W^n$ 不降低任何一行的间隙，且与三腿稿中的动量线性关系相容。
+\par 完成非实极点的排除还需对整个角带检查共同曲线。
+本稿未给出第八质量处的非零性。
+几何算术复算用 \texttt{python -B bg\_rectangle.py}。
+建议独立复核两处延拓的衔接，一处在第 4 节，
+涉及实总动量平均沿离壳半径的一致性，
+另一处在第 7--8 节，涉及带谱参数代入及线性截面在补集上的修正。
+\end{document}

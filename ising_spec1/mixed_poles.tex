@@ -1,0 +1,511 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{143255}\definecolor{teal}{HTML}{00675E}
+\usepackage[unicode,colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal,pdftitle={三点函数的半周长衰减与混合极点}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{navy},beforeskip=.95em,afterskip=.45em},subsection={format=\normalsize\bfseries\color{teal},beforeskip=.75em,afterskip=.28em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{navy}半周长衰减与混合极点}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\newcommand{\F}{\mathcal F}\newcommand{\HH}{\mathcal H}
+\newcommand{\ve}{\varepsilon}\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.18em}
+\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+
+
+\newcommand{\cR}{\mathcal R}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\begin{document}
+{\color{teal}\small\bfseries 第二质量比研究补稿 \quad / \quad 计算机辅助论证，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{navy}三点函数的半周长衰减与混合极点}\par
+\vspace{4pt}{\large 整个双粒子阈值以下的第三腿限制}\par
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}
+\section{结果}
+取 $h=9/(2\pi)$，$A=m_1$，$B=m_2$，$u=B/A$。沿用 \cite{P,C,R,H,S,Q}
+的假设及归一化，特别是
+\[
+ 5.32729<A<5.3371,\qquad 8.385<B<8.640,\qquad 1.571<u<1.622.
+\]
+两条壳上的七阶荷为 $q_M e^{-7\theta}$。置
+\[
+ X=u^2,\qquad k=-\frac{q_B/B^7}{q_A/A^7},\qquad .0212816<k<.0212909 .
+\]
+前两腿分别固定在 $A,B$ 上，第三腿取质量 $M<2A$ 的标量方向，记该顶点为 $ABM$。
+第三腿可以是 \cite{J} 的局部标量多项式，不预设它的质量重数。
+
+\begin{thm}\label{main}
+所有 $A\le M<2A$ 的 $ABM$ 三重留数都有绝对收敛的欧氏积分表示。
+若留数非零且 $M\ne A,B$，则
+\[
+ \boxed{1.935<M/A<1.994.}
+\]
+对固定模型，上述开区间内至多有一个不同的质量值能够给出非零留数。
+因此磁化三点函数取 $A,B$ 两壳的留数后，在第三腿质量平方 $0\le s<4A^2$ 上
+至多有三个极点，均为简单极点。
+\end{thm}
+
+\begin{prop}\label{exist}
+局部场族中存在另一个质量方向，其质量 $C_0$ 满足
+\[
+ 8.78<C_0<10.622<2A .
+\]
+\end{prop}
+命题 \ref{exist} 由二点变分得到，尚未确定该方向的磁化权重或三点留数。
+第 \ref{alternative} 节证明了另一组推出黄金比的充分条件，可绕开 $AAB$ 留数的非零性。
+
+\newpage
+\section{三点函数的半周长衰减}\label{perimeter}
+沿用 \cite{R,B,J} 的局部三点配对 $\mathcal G$ 及其一次荷替换。
+碰撞区域仍用 \cite{J} 第 4 节的延展。固定 $B<b<2A$。
+在有限多个局部插入及其荷替换所需的质量支撑中，
+将 $b$ 以下的不同正质量各取一次，并加上 $A,B$，记所得有限集为 $\mathcal M_b$。
+令
+\[
+ P_b(l)=\prod_{m\in\mathcal M_b}(l-m^2),\qquad
+ W=\prod_{j=1}^3 P_b(\Delta_j)\mathcal G.
+\]
+三个普通插入均已中心化。设三点 $z_1,z_2,z_3$ 的距离为 $r_{ij}$，置
+\[
+ D=\max r_{ij},\qquad \ell=(r_{12}+r_{23}+r_{13})/2.
+\]
+\begin{lem}\label{decay}
+对任意 $\epsilon>0$，存在常数 $C_{\epsilon,b}$ 使
+\begin{equation}\label{dec}
+ |W(z_1,z_2,z_3)|\le C_{\epsilon,b}\exp(-b\ell+\epsilon D).
+\end{equation}
+\end{lem}
+
+\subsection{所用的局部输入}
+先列出 \cite{R} 第 7 节、\cite{B} 第 2 节与 \cite{J} 第 4 节的结论。
+其一，式 \eqref{dec} 用 $D$ 代 $\ell$ 成立，包括碰撞延展区。
+其二，对任意固定 $\delta>0,K>0$，当 $D$ 充分大且各点分离时，可一次选定三个
+支撑在小盘内的有界插入，使原实构形下的配对与 $W$ 相差至多 $e^{-KD}$。
+各插入的上界为 $e^{\delta D}$，在任意时间方向上，距截面 $r_0=1/2$ 的端部物理向量
+投影到能量 $<b$ 的范数至多 $e^{-KD}$。这包括左端的反射共轭向量。
+
+用任意固定实正交坐标分解复中心，按实时间排序。
+对两个相邻差记时间、空间分量为 $\tau_j,\xi_j$，时间差均从左到右。
+在
+\[
+ L_j=\re\tau_j-2r_0-|\im\xi_j|>0\qquad(j=1,2)
+\]
+内，有界配对有全纯延拓，满足
+\begin{equation}\label{tube}
+ |f|\le e^{\delta D}\prod_{j=1}^2(e^{\delta D-bL_j}+e^{-KD}).
+\end{equation}
+这来自端部谱锥和两截面之间的中间算子界。虚时间只给出酉因子。
+
+\newpage
+\subsection{同时移动两个点}
+对 $D=1$ 的退化三角形，$\ell=1$。因此由紧性和直径估计，
+只需在远离退化三角形的任意固定紧集上证明齐次估计。
+取最长边为 $13$，长度为 $d=D$。令三个实中心依次为
+\[
+ (a,0),\qquad (0,H),\qquad (-c,0),
+ \qquad a+c=d,\quad a,c\ge0,\quad H>0 .
+\]
+可用适当选向及端点次序实现上述记号。设
+$r=r_{12}=\sqrt{a^2+H^2},\ s=r_{23}=\sqrt{c^2+H^2}$。
+在所取紧集上 $H/d$ 有正下界，且 $|r-s|/d$ 严格小于一并有统一余量。
+
+保持三个空间坐标不变，将第一、三点的时间改为
+\begin{equation}\label{map}
+ T_1(w)=a\cosh w+r\sinh w,\qquad
+ T_3(w)=-c\cosh w+s\sinh w,\qquad T_2(w)=0 .
+\end{equation}
+写 $w=t+\ii\phi$。两个关键性质是
+\begin{align}
+ \re(T_1-T_3)&=(d\cosh t+(r-s)\sinh t)\cos\phi>0,
+ \qquad |\phi|<\pi/2,\label{outer}\\
+ (\im T_i)^2&=\big((\re T_i/\cos\phi)^2+H^2\big)\sin^2\phi,
+ \quad i=1,3 .\label{cross}
+\end{align}
+若 $\re T_i=0$，则 $|\im T_i|=H|\sin\phi|<H$，可以略微倾斜时间方向跨过该排序变化。
+在 $t\to+\infty$ 时，第一点向正时间跑得最快，在 $t\to-\infty$ 时，第三点向负时间跑得最快。
+这两端的指数增长系数之和正好是半周长。
+
+\subsection{在复中心空间中拼接}
+固定 $N>1,\ 0<\eta<1/2$，考虑闭矩形
+\[
+ |t|\le N,\qquad |\phi|\le\pi/2-\eta.
+\]
+取上节同一组有界插入。对每个实时间轴和排序，前述两个不等式在整个复中心空间中给出凸开集。
+两个开集只要相交，将交点的所有虚部同时缩到零仍在交集中，因而交集包含实开片。
+两个全纯函数在实开片上都是原有的实配对，所以在整个交集中相等。
+
+\newpage
+注意这一步在复中心空间完成。矩形由非线性映射 \eqref{map} 给出，
+两块原像不必有连通交集，也不必同时遇到实轴。
+
+验证矩形处处落在上述开集的并中。先归一化 $d=1$，暂时把 $2r_0$ 的扣除项置零。
+若三个实时间各不相同，原轴即适用，因为虚空间差均为零。
+若 $\re T_i=0$，式 \eqref{outer} 保证恰有这一对实时间相等。
+取时间轴 $(\sqrt{1-\lambda^2},\lambda)$，$\lambda>0$ 充分小。
+该对实时间间隔为 $\lambda H$，相应虚空间差的绝对值为 $\lambda|\im T_i|$，
+由式 \eqref{cross} 两者之差严格正。
+另一段在 $\lambda=0$ 时已有严格余量，故小 $\lambda$ 仍可行。
+这些严格不等式在邻域内保持，取归一化形状与矩形的有限子覆盖，
+再放大 $d$，即可同时容纳固定的 $2r_0$。
+这证明了 $f(w)$ 在闭矩形的一个邻域全纯。
+
+\subsection{调和上界}
+记
+\[
+ U=(a+r)/2,\qquad V=(c+s)/2,\qquad
+ \Psi(w)=\re(Ue^w+Ve^{-w}).
+\]
+有 $U+V=\ell$。对 $N$ 充分大，$t=N$ 时两个非零实时间均正，
+$t=-N$ 时两者均负，且在两条竖边上都可以直接用原轴。
+这是因为 $r-a$ 与 $s-c$ 对归一化形状都有正下界，
+$\cos\phi\ge\sin\eta>0$，并且已取 $d$ 充分大。
+两条竖边的实时间跨度分别为
+\begin{align*}
+ \re T_1(N+\ii\phi)&=\Psi(N+\ii\phi)-
+          ((r-a)/2+V)e^{-N}\cos\phi,\\
+ -\re T_3(-N+\ii\phi)&=\Psi(-N+\ii\phi)-
+          ((s-c)/2+U)e^{-N}\cos\phi .
+\end{align*}
+因此在竖边上
+\[
+ L_1+L_2\ge\Psi(w)-2de^{-N}-4r_0 .
+\]
+两条横边上只需 $L_1+L_2>0$，因为
+$0<\Psi(w)\le 2de^N\sin\eta$。
+
+\newpage
+在固定矩形中，所有 $L_j\le C_N d$，可使 $K>bC_N+2b+1$。
+式 \eqref{tube} 给出边界估计
+\[
+ \log|f(w)|+b\Psi(w)
+ \le 3\delta d+2bd(e^{-N}+e^N\sin\eta)+4br_0+\log4 .
+\]
+直接对 $f(w)\exp(b(Ue^w+Ve^{-w}))$ 使用最大模原理，在 $w=0$ 取得同一上界。
+先取 $N$ 大，再取 $\eta$ 小，最后取 $\delta$ 小，使 $d$ 的系数小于 $\epsilon$。
+由于 $\ell\le 3d/2$，回到原实点时的 $e^{-Kd}$ 误差足以吸收。
+有界直径部分由原有局部估计控制。引理 \ref{decay} 得证。
+
+\section{混合质量壳的整个阈下区间}\label{analytic}
+令 $k_1+k_2+k_3=0$，用双线性平方 $k_j^2$。下列几何条件足以令
+$\widehat W$ 的双边 Laplace 积分绝对收敛，
+\begin{equation}\label{circ}
+ \{0,\re k_1,-\re k_2\}\ \text{能置于半径严格小于 } b/2\text{ 的圆盘中}.
+\end{equation}
+事实上，若圆心为 $o$，令 $h_1=\re k_1-o,\ h_2=-\re k_2-o,\ h_3=-o$，
+则
+\[
+ \sum_j\re k_j\cdot z_j=
+ h_1\cdot(z_1-z_3)+h_2\cdot(z_3-z_2)+h_3\cdot(z_2-z_1).
+\]
+这被 $2\max_j|h_j|\,\ell$ 控制，取小的 $\epsilon$ 用式 \eqref{dec} 即可。
+该条件定义了包含纯虚动量的开凸管域，凸性由对两个圆心取同一凸组合得到。
+在原点附近分部积分后，未施微分的配对延拓为
+\[
+ \frac{\widehat W(k_1,k_2,k_3)}{P_b(k_1^2)P_b(k_2^2)P_b(k_3^2)} .
+\]
+改变 $b$ 时在公共管域中是同一解析芽。每个所需的阈下点单独选择 $b<2A$ 即可。
+
+\newpage
+\subsection{实动量三角形的覆盖圆}
+取 $v=M/A\in[1,2)$。由于 $1<u<\sqrt3$，边长 $1,u,v$ 给出非退化三角形。
+将实动量三角形缩放 $1/A$ 后，其最小覆盖圆的半径严格小于一。
+对直角、钝角三角形，这是最长边小于二的直接结果。
+对锐角三角形，以边长 $1,u$ 之间的夹角 $\gamma$，有
+\[
+ 0<\cos\gamma=\frac{1+u^2-v^2}{2u}<1/u .
+\]
+其中右端不等式由 $u^2<1+v^2$。
+外接圆半径平方为
+\[
+ \frac{1+u^2-2u z}{4(1-z^2)},\qquad z=\cos\gamma.
+\]
+在 $0\le z\le1/u$ 上函数不增，因为导数符号为 $-(u-z)(1-uz)$。
+故该半径平方至多 $(1+u^2)/4<1$。
+同一证明也适用于 $u=1$ 的非退化情形，直接用 $z<1$ 即可。
+因此 $AAM$ 的留数在 $A\le M<2A$ 同样存在。
+
+回到原量纲，条件 \eqref{circ} 对充分接近 $2A$ 的 $b$ 成立。
+在实三角形处三条壳方程的微分独立，三重留数可写为
+\begin{equation}\label{residue}
+ \cR_{ABM}=\frac{\widehat W(k_1,k_2,k_3)}
+ {P_b'(A^2)P_b'(B^2)P_b'(M^2)}.
+\end{equation}
+若 $M$ 不在支撑中，可把它额外并入 $\mathcal M_b$，相应留数为零。
+式 \eqref{residue} 不要求第三腿的任何非零性。
+
+\subsection{取两条腿后的单变量函数}
+若三腿均为同一径向平滑的磁化场，按 \cite{M} 取
+\[
+ k_1=A(1,0),\qquad k_2=A(-x,\sqrt{u^2-x^2}),\qquad
+ s=k_3^2=A^2(1+u^2-2x).
+\]
+取前两腿留数后，第三腿函数局部为
+\[
+ F_{AB}(s)=\frac{\widehat W(k_1,k_2,-k_1-k_2)}{P_b'(A^2)P_b'(B^2)P_b(s)} .
+\]
+这里 $x$ 是动量参数，与磁化场的缩放维数无关。
+
+\newpage
+当 $A^2\le s<4A^2$，所选实三角形的开邻域直接给出亚纯性。
+当 $0\le s\le A^2$，对应 $u^2/2\le x\le(1+u^2)/2$，
+可用 \cite{M} 第 1 至 3 节的椭圆。对 $x<u$ 也可直接使用上述覆盖圆证明，其锐角情形只需 $0<\cos\gamma<1/u$。
+对于 $x\ge u$，三条动量的实部共线，所需覆盖半径是 $Ax/2<A$。
+$x=u$ 时由空间反射对平方根取偶，函数单值。
+各处定义在重合处一致。唯一可能的极点为第三腿的简单壳因子，
+其留数正是式 \eqref{residue}。
+
+\section{第三条质量壳上的厄米性}\label{ward}
+取 \cite{J} 第 2 节的标量局部多项式空间 $\mathcal P$，
+以 $M$ 壳上的原子矩阵为内积，除去零方向后记为 $\mathcal V_M$。
+第三腿用 $F\in\mathcal P$，前两腿固定为径向磁化测试。依 \cite{J} 第 2 至 4 节，
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item $\mathcal V_M$ 有限维，$T_M[F]=[(-2\bar\partial/M)^7\mathcal Q F]$
+定义其上的厄米矩阵。这里 $\mathcal Q F$ 表示将各因子轮流换为一次荷作用后求和。
+\item 对固定的实动量三角形，三重留数给出 $\mathcal V_M$ 上的线性型 $\Lambda$。
+若第三腿动量为 $M(\cos\phi,\sin\phi)$，换为荷作用后，留数为
+$e^{-7\ii\phi}\Lambda(T_M[F])$。
+\end{enumerate}
+说明引用的范围。有限维只用到 $M<b<2A$ 的局部质量计数。
+厄米性来自在有界快度段上比较对称算子 $e^{7\theta}Q_7$，再以普通多项式逼近标量化的荷。
+对留数的代表无关性，若某代表在 $M$ 壳的投影为零，
+对该腿先施 $P_b(\Delta)/(\Delta-M^2)$，对其余两腿施完整多项式。
+在固定另外两点后，该腿及所需导数按 $e^{-b|z|}$ 衰减，
+对最后一个 $\Delta-M^2$ 分部积分得零。用引理 \ref{decay} 保证全施微分后的绝对收敛。
+因此原来的证明对当前 $M$ 原样适用。特别是，$\Lambda$ 的定义没有把第三腿限制在磁化场的单一方向。
+
+\newpage
+\subsection{写成六次多项式}
+将平面向量 $(p_1,p_2)$ 写成复数 $p_1-\ii p_2$。
+把第三条动量放在负实轴，依次把三条动量写成 $Mz,M(1-z),-M$。
+此处 $z$ 非实，置 $Y=(M/A)^2$，则
+\[
+ z\bar z=1/Y,\qquad (1-z)(1-\bar z)=X/Y,\qquad
+ z+\bar z=(Y+1-X)/Y .
+\]
+前两腿的乘子由 \cite{Q}、\cite{H} 的单重性确定。
+三项荷替换的和为零，因此
+\begin{equation}\label{eigen}
+ \Lambda(T_M v)=M^7 R_A\big(z^7-k(1-z)^7\big)\Lambda(v),
+ \qquad R_A=q_A/A^7 .
+\end{equation}
+若 $\Lambda$ 非零，右边的乘子必须是实数，因为它是厄米矩阵的一个特征值。
+这一步允许第三壳简并。
+
+令
+\[
+ \begin{aligned}
+ p(t,m)&=t^6-5mt^4+6m^2t^2-m^3,\\
+ j(t,m)&=t^5-4mt^3+3m^2t,\\
+ a_0&=Y+1-X,\qquad b_0=Y-1+X,\\
+ f&=p(a_0,Y),\qquad g=p(b_0,XY).
+ \end{aligned}
+\]
+对根和为 $t$、根积为 $m$ 的任一根 $\zeta$，
+逐次用 $\zeta^2=t\zeta-m$ 得 $\zeta^7=p(t,m)\zeta-mj(t,m)$。
+应用于 $Yz,Y(1-z)$，得到
+\begin{align}
+ Y^6 z^7&=f z-j(a_0,Y),\label{reduce}\\
+ Y^6 (1-z)^7&=g(1-z)-Xj(b_0,XY).\notag
+\end{align}
+现在对式 \eqref{eigen} 的特征值取虚部并除以 $\im z$，得到必要条件
+\begin{equation}\label{poly}
+ \boxed{\mathcal D(Y):=f+k g=0 .}
+\end{equation}
+$\mathcal D$ 是次数恰为六的实多项式，首项系数为 $1+k$。
+此条件中已消去第三腿的荷与重数。
+
+\newpage
+\section{六个根的分离与极点数}\label{roots}
+以下用精确有理数比较。对
+\[
+ 1.571^2\le X\le1.622^2,\qquad .0212816\le k\le .0212909
+\]
+的整个矩形，$\mathcal D(v^2)$ 在下表各端点的符号固定。
+最后一栏给出左右两端分别乘所列符号后，全部 Bernstein 系数的共同严格下界。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$v$ 左端 & 右端 & 左符号 & 右符号 & 系数下界\\
+\midrule
+$.610$ & $.690$ & $+$ & $-$ & $.048$\\
+$.750$ & $.830$ & $-$ & $+$ & $.022$\\
+$.950$ & $1.005$ & $+$ & $-$ & $.009$\\
+$1.540$ & $1.627$ & $-$ & $+$ & $.098$\\
+$1.935$ & $1.994$ & $+$ & $-$ & $.120$\\
+$2.360$ & $2.420$ & $-$ & $+$ & $24$\\
+\bottomrule
+\end{tabular}
+\end{center}
+具体地，因表达式关于 $k$ 仿射，只需取其两个端点。
+将 $X$ 的区间仿射变换为 $0\le t\le1$，设所得多项式为 $\sum_{\ell=0}^n c_\ell t^\ell$。
+其 Bernstein 系数为
+\[
+ d_i=\sum_{\ell=0}^i\frac{\binom i\ell}{\binom n\ell}c_\ell,\qquad 0\le i\le n.
+\]
+原多项式是这些系数以 $\binom ni t^i(1-t)^{n-i}$ 为权的凸组合。
+故表中六个不交区间各有一个正根，按次数已列尽且全是单根。
+
+由 \cite{S} 的谱计数，除 $A,B$ 外的任何正质量方向必须大于 $8.78$，
+而 $1.627A<1.627\cdot5.3371<8.78$。
+第六个区间在阈值之外，故只剩第五个区间的唯一根。
+这证明定理 \ref{main}。
+
+记第五根为 $Y_*$，则在实区间 $0\le s<4A^2$ 的开邻域中，
+\begin{equation}\label{three}
+ (s-A^2)(s-B^2)(s-A^2Y_*)F_{AB}(s)
+\end{equation}
+全纯。无须预先知道其它阈下质量的数目或位置。
+若黄金比不成立，按 \cite{Q} 至少一个前两壳的极点可去，故实际极点至多两个。
+
+\newpage
+\section{第三个阈下质量方向的存在}\label{existence}
+这一步不使用三点函数。依 \cite{H} 第 2 至 4 节，在真空手征模第二十四层取
+$\Gamma$ 为正矩阵值质量测度，$G,H$ 为有理矩阵，满足
+\[
+ \int\Gamma=G,\qquad \int m^2\Gamma=\pi h\mu H,\qquad
+ \pi h\mu\le c_*=\frac8{15}\left(11.00112+\frac1{24}\right).
+\]
+压力上界由 \cite{S} 第 8 节给出。$G$ 严格正定。
+在同 \cite{Q} 第 6 节的 $87$ 维基底上计算，有
+\[
+ n_-(H-19.156 G)=3,\qquad
+ 19.156 c_*<10.622^2<4\cdot5.32729^2.
+\]
+第一式用有理对称消元，每步取首对角元为枢轴并作 Schur 补，所有枢轴非零。
+程序同时列出全部符号。
+
+若 $10.622$ 以下仅有 $A,B$ 的两个方向，
+在上述三维负子空间中必有非零向量 $v$ 使两处原子投影都为零，
+因为两原子矩阵的秩分别至多为一。
+于是
+\[
+ 10.622^2 v^*Gv
+ \le\int m^2 v^*\Gamma(\dd m)v
+ =\pi h\mu\,v^*Hv
+ <19.156 c_* v^*Gv ,
+\]
+矛盾。阈下支撑局部有限，所以存在一个不同于 $A,B$ 的质量原子。
+再由 \cite{S} 的第三方向排除界得命题 \ref{exist}。
+
+\subsection{此原子与第五根的关系}
+新方向在某个手征后裔的二点函数中可见。
+对插入施加中心导数将它变为标量，不改变秩。
+用 \cite{J} 第 2、3 节的逼近和旋转平均，可以在标量局部多项式的质量空间中检出该方向。
+但目前没有证明该空间上的混合三点线性型非零。
+若它非零，则这个质量必等于 $A\sqrt{Y_*}$。
+反过来，落在第五根处也只会使式 \eqref{poly} 成立，尚不足以推出非零性。
+
+\newpage
+\section{通过另一质量方向推出黄金比}\label{alternative}
+设 $B<M<2A$，在同一质量空间 $\mathcal V_M$ 上取两个线性型
+$\Lambda_{AA}$、$\Lambda_{AB}$，前两腿分别取 $AA$ 和 $AB$，
+第三腿均取负实轴。用内积在第二变量线性的约定，取
+$\Lambda_{AA}(v)=\langle l,v\rangle$。
+
+\begin{prop}\label{alt}
+若有某个上述 $M$ 满足
+\[
+ \Lambda_{AB}(l)\ne0,\qquad \cR_{BBA}\ne0 ,
+\]
+则
+\[
+ \boxed{\frac BA=2\cos\frac{\pi}{5},\qquad \frac MA=2\cos\frac{\pi}{30}.}
+\]
+不需另设 $\cR_{AAB}\ne0$。若 $M$ 壳单重，第一个前提等价于两线性型均非零。
+\end{prop}
+\begin{proof}
+按第 \ref{analytic} 节，两个顶点的留数均可定义。记
+\[
+ r(Y)=Y^3-7Y^2+14Y-7 .
+\]
+对 $AA$ 的等长三角形，两条腿夹角的一半为 $\alpha$，$2\cos\alpha=\sqrt Y$。
+式 \eqref{eigen} 对应的实乘子是 $2q_A\cos(7\alpha)$。
+以 $M^7R_A$ 为单位，其值为 $r(Y)/Y^3$。
+所以 $T_M l=M^7R_A r(Y)l/Y^3$。
+对 $\Lambda_{AB}$ 代入 $l$，利用假定非零得
+\begin{equation}\label{match}
+ z^7-k(1-z)^7=r(Y)/Y^3 .
+\end{equation}
+由定理 \ref{main}，$1.935^2<Y<1.994^2$。
+在该区间和原 $X$ 区间中 $g<0$。由 $f+kg=0$ 可取 $-k=f/g$，
+再将式 \eqref{reduce} 代入式 \eqref{match}，得到
+\[
+ -g j(a_0,Y)+f(g-Xj(b_0,XY))-Y^3r(Y)g=0 .
+\]
+其左侧恰有以下因式分解
+\begin{equation}\label{fact}
+ 7Y^3(X-1)(Y-1)\big(X-(Y-1)^2\big)\,D_*(X,Y)\,L_*(X,Y),
+\end{equation}
+其中两个因子在下一页给出。
+
+\newpage
+具体地，
+\begin{align*}
+ D_*&=X^2-XY-2X+Y^2-2Y+1,\\
+ L_*&=X^2Y-X^2-XY^2-2XY+2X+Y^3-3Y^2+3Y-1 .
+\end{align*}
+在上述矩形中，按第 \ref{roots} 节的公式对两变量依次换成 Bernstein 基底，得到
+\[
+ -g>885,\quad -L_*>9,\quad (Y-1)^2-X>4.8,\quad Y-(X+2)/2>1.4 .
+\]
+因而只可能 $D_*=0$，且
+\begin{equation}\label{upper}
+ Y=\frac{X+2+\sqrt{3X(4-X)}}2 .
+\end{equation}
+另一方面，直接按 $Y$ 作多项式除法有
+\[
+ D_*\ \bigm|\ \big(X^3 f-g r(X)\big).
+\]
+因此 $-k=f/g=r(X)/X^3$，即
+$q_B=2T_7(u/2)q_A$。这正是通常由 $AAB$ 非零推出的第一条等式。
+$\cR_{BBA}\ne0$ 给出第二条 $q_A=2T_7(1/(2u))q_B$。消去两个非零荷，
+\[
+ (X-1)^2(X^2-3X+1)(X^2-4X+1)=0.
+\]
+由 $1.571<u<1.622$，得 $X=(3+\sqrt5)/2$。
+故 $u=(1+\sqrt5)/2=2\cos(\pi/5)$。将 $X=2+2\cos(2\pi/5)$
+代入式 \eqref{upper}，
+\[
+ Y=2+\cos(2\pi/5)+\sqrt3\sin(2\pi/5)
+   =2+2\cos(\pi/15)=4\cos^2(\pi/30).
+\]
+取正根即得结论。
+\end{proof}
+
+\subsection{逻辑范围}
+命题 \ref{alt} 把 $AAB$ 留数非零这一条件换成了另一个三点条件。
+在 $M$ 壳有简并时，两个线性型分别非零仍可能满足 $\Lambda_{AB}(l)=0$。
+命题 \ref{exist} 也未证明这个方向上的任一非零性。
+故以上结果限制了可能的极点及其位置，仍未推出无条件的精确质量比。
+
+\newpage
+\section*{复算与审阅}
+在本目录运行 \texttt{python -B mixed\_poles.py}。
+程序使用同目录的有理 Virasoro 矩阵构造与 SymPy，输出见
+\texttt{mixed\_poles.log}。
+\begin{itemize}[leftmargin=2em,itemsep=4pt]
+ \item \texttt{roots()} 对第 \ref{roots} 节的六个区间检查符号，
+ 对第 \ref{alternative} 节检查四个矩形下界、因式分解与整除。
+ \item \texttt{extra()} 在第二十四层对质量二次型作有理数消元，复核三个负方向及数值上界。
+\end{itemize}
+程序无法检验前稿的连续极限。建议特别审阅第 \ref{perimeter} 节
+在全复中心空间中的拼接、在固定矩形上选择同一组有界插入的顺序，
+以及第 \ref{ward} 节对未知重数的质量空间的应用。
+本稿的半周长估计直接从有界近似物的欧氏谱表示推导，
+没有使用散射振幅、三点函数的全局割平面表示或已知的粒子质量表。
+
+\begin{thebibliography}{9}
+\bibitem{P} 本目录 \texttt{m2\_plane.tex}，《从欧氏关联函数检出第二个阈下质量》，研究稿。
+\bibitem{C} 相邻目录 \texttt{ising\_spec/ising\_currents.tex}，研究稿。
+\bibitem{R} 本目录 \texttt{mass\_ratio.tex}，第 5 至 8 节，研究稿。
+\bibitem{B} 本目录 \texttt{bba\_strip.tex}，第 2、3 节，研究稿。
+\bibitem{J} 本目录 \texttt{shell\_pairing.tex}，第 2 至 4 节，研究稿。
+\bibitem{H} 本目录 \texttt{second\_shell.tex}，第 2 至 4 节及第 8 节，研究稿。
+\bibitem{M} 本目录 \texttt{mixed\_shell.tex}，第 1 至 4 节，研究稿。
+\bibitem{S} 本目录 \texttt{subthreshold.tex}，第 8 节，研究稿。
+\bibitem{Q} 本目录 \texttt{shell\_charge.tex}，前两个质量壳的七阶荷，研究稿。
+\end{thebibliography}
+\end{document}
+
+

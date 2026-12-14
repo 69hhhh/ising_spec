@@ -1,0 +1,444 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第七质量附近的两盘向量}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第七质量附近的两盘向量}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖两种粒子的分解，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第七质量附近的两盘向量}\par
+\vspace{4pt}{\large 未知第二槽原子的静止荷、四变量的无穷远分析与临界曲线}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结论}
+采用 \texttt{fifth.tex}（两变量稿）、\texttt{ad4\_region.tex}（区域稿）、
+\texttt{physical6.tex}（第六质量稿）、\texttt{colors.tex}（双种稿）及其研究输入。
+设
+\[
+ \gamma=\pi/30,\quad A=1,\quad B=2\cos(6\gamma),\quad
+ D=2B\cos(7\gamma),\quad H_7=BD,\quad \delta=(D^2-B^2)/H_7.
+\]
+写 $q_{j,A}$ 为第一粒子静止荷，$j$ 遍历 $7,11,13,17,19,23,29$。
+采用归一化荷 $Q_j/q_{j,A}$。对 $B,D$ 选第六质量稿的标量代表，
+壳上的荷为 $\sigma_j(B),\sigma_j(D)$。第四端允许该稿选定的不同复合盘。
+以 $P_i=\Delta_i-M_i^2$，$M_1=B,M_2=D$，记 $Y_i=P_i X_i$。
+将两个代表再以质量多项式滤去 $2.998$ 以下其它原子，保持原壳上不变。
+第四端仍去掉 $AA$ 连续谱。单端余项还包括
+\[
+             Z_{j,i}=(C_{j,i}-\sigma_j(M_i)(-2\partial_i/M_i)^j)X_i
+\]
+及上述余项的有限次中心微分、荷替换和线性组合。
+\begin{thm}\label{main}
+在第 2 节的整段参数上，只要 $3.70\le h\le4.617$，两个余项的
+相对变换都有全纯延拓。对 $H_7$ 附近足够小的质量窗和总动量带，
+其取壳值 $v$ 满足
+\[
+      \M v=H_7 v,\qquad Q_jv=q_{j,A}\sigma_j(H_7)
+                 \left(\frac{H-\PP}{H_7}\right)^jv .
+\]
+\end{thm}
+允许 $v=0$。本篇不依赖未知原子静止荷的数值，
+也不预设 $H_7$ 附近的完整谱分解。
+
+\newpage
+\section{路径及所需的间隙}
+以 $m$ 记四点函数外部的分割质量，$h$ 记中间能量中心值，
+在中心总动量为零时就是中间质量。用
+\[
+   b=2,\quad c=2.618,\quad e_*=2.998,\qquad 3.59\le m\le H_7 .
+\]
+取 $l=(-\delta,1)/2$，
+$Q=1.001\,(-\delta+c-b,1)/(b+c-m)$。
+在中间能量 $h$ 处取相对动量 $l_h=l+(m-h)Q/2$。
+设
+\begin{align*}
+ r&=1+\frac{1.001(m-h)}{4.618-m},&
+ E&=\frac{h-.618-(\delta-.618)r}{2},&
+ F&=h-E,\qquad K=r/2.
+\end{align*}
+于是两个二维动量为 $(E,K),(F,-K)$。
+附近的相对变换按两变量稿式 (4.1) 及区域稿第 7 节定义，
+在中间谱小窗先把 $x=E-\ii K,y=E+\ii K$ 视作独立复变量，
+再作带谱参数代入。所需总动量小带在整个路径上可共同选取。
+
+\begin{lem}\label{geo}
+在上述参数矩形有
+\[
+   0<t=E^2+K^2<4,\qquad 1<v_2=F^2+K^2<(1+B)^2 .
+\]
+若 $(i,j)=(c,c)$ 或 $(b,e_*)$，则
+\begin{equation}\label{gap}
+            E<i,\qquad F<j,\qquad (i-E)(j-F)>K^2 .
+\end{equation}
+当 $m=3.59$ 或 $h=4.617$ 时，$(b,c)$ 也满足此条件。
+\end{lem}
+\begin{proof}
+$\ 3.89115<H_7<3.89116,\ .81347<\delta<.81348$，
+可由 $\pi$ 取 $3.14159265$ 到 $3.14159266$ 和余弦的交错 Taylor 界验证。
+对固定 $h$，$r$ 随 $m$ 增加；固定 $m$ 则关于 $h$ 仿射。
+因而 $(E,F,K)$ 属于四角取值的凸包。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{geo} 的证明续。}
+给出按 $m,h$ 为小、大端点时的外包络。
+\[
+\begin{array}{cc|ccc}
+ m&h&E&F&K\\\hline
+ -&-& (1.4536,1.4539)&(2.2461,2.2464)&(.4463,.4466)\\
+ +&-& (1.4174,1.4177)&(2.2823,2.2826)&(.6315,.6318)\\
+ -&+& (1.99948,1.99952)&(2.61748,2.61752)&(-.00002,0)\\
+ +&+& (1.99944,1.99949)&(2.61751,2.61756)&(.00017,.00021)
+\end{array}
+\]
+在第二行，$(c,c)$ 下的末式余量大于 $.003$，
+$(b,e_*)$ 下大于 $.017$。末两行即使 $(b,c)$ 也有严格余量。
+第一行对 $(b,c)$ 余量大于 $.003$。
+条件 \eqref{gap} 等价于对称矩阵
+$\left(\begin{smallmatrix}i-E& K\\ K&j-F\end{smallmatrix}\right)$
+正定，故可用凸包。两个模长上界也用凸性，下界用时间分量即可。\hfill$\square$
+
+按两变量稿，原余项在两端的间隙为 $b,c$。
+第一端消去 $AA$ 后升至 $c$。第四端在已去掉 $AA$ 后，
+再去掉 $AX$ 到 $e_*$ 即可。这里 $X$ 遍历
+\[
+                   B\le X<1.998
+\]
+的全部原子和内部方向。双种稿给出这种分解及荷取值。
+这个有限列表可包含任意多个未知质量。每个方向的归一化静止荷记为
+$\xi_s$，不假设任何不同阶间的公式。
+在 $e_*$ 以下没有 $BB$ 或三粒子段。
+故只要任一端已如上提高间隙，相对积分就沿所需路径全纯。
+其余工作是同时去掉两端的附加条件。
+
+\newpage
+\section{固定荷的四变量方程}
+以下代数引理对复数系数也成立。设 $M_i>0$，
+$M_1=M_2=M_3=1,\ M_4=X$，
+$c_{s,1}=c_{s,2}=c_{s,3}=1,\ c_{s,4}=\xi_s/X^s$。
+固定 $h\ne0$ 且 $h^2\notin\{1,X^2\}$ 和任意常数 $d_s$，考察 $z_i\in\CC^*$ 中的方程
+\begin{equation}\label{mom}
+       \sum_i z_i=h,\qquad \sum_i M_i^2/z_i=h,\qquad
+                   \sum_i c_{s,i} z_i^s=d_s .
+\end{equation}
+这里 $z_i$ 是实际负光锥分量，未除以质量。
+\begin{lem}\label{infty}
+方程 \eqref{mom} 的每个正维不可约分支上，
+至少有一个 $z_i+z_k$ 恒为零。
+\end{lem}
+\begin{proof}
+只须对任一不可约代数曲线证明。
+若一个正维分支在所有这六个超平面外有点，
+在该开集内取一般光滑点并以线性切片即可得到反例曲线。
+在曲线的光滑射影模型上把各 $z_i$ 看成亚纯函数。
+取至少一个 $z_i$ 有极点的地方。用局部参数的负整数幂 $P$
+表示最大极阶，记相应首项为 $a_i P$。
+由第一式，最大极阶至少出现两次，由第二式至多出现三次。
+总有一个变量在该点有界。以下大 $O$ 均按局部参数趋零理解。
+
+若只有两个首项，记它们为 $x,y$，首项系数相反。
+由各奇次方程，所涉两列 $c_{s,i}$ 必须相等，从而都是一。
+记其余两变量为 $u,v$，其中 $v$ 有界。
+若 $u$ 有极点，则 $u=o(P)$，第一式给 $x+y\sim-u$。
+因
+\[
+                   \frac{x^{29}+y^{29}}{x+y}\sim29a_x^{28}P^{28},
+\]
+它们的二十九次和不可能由 $u^{29}$ 的常数倍及有界量抵消，矛盾。
+故 $u,v$ 均有界，并有 $x+y=O(P^{-28})$。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+
+\newpage
+\noindent\textbf{引理 \ref{infty} 的证明续。}
+设有三个首项。记其中两个第一粒子为 $x,y$，第三个变量为 $z$。
+记三者首项系数为 $a,b',d$。令 $u=y/x,w=z/x$，则
+\[
+       1+u^s+c_s w^s=O(P^{-s}).
+\]
+由倒数和式，其余变量有非零极限。具体地，若第四变量为 $v$，其质量为 $M_v$，则
+\begin{equation}\label{residue}
+        1+u+w=\frac{h-v}{x},\qquad v\longrightarrow M_v^2/h .
+\end{equation}
+下文只需要 $h^2\ne M_v^2$，在本篇 $h\ge3.70$ 时自动满足。
+
+若 $1+u^s+c_s w^s$ 在极限 $(b'/a,d/a)$ 的微分秩为二，
+取两个作局部坐标，得到两个比值均以误差 $O(P^{-7})$ 趋于极限，
+与 \eqref{residue} 矛盾。
+若秩为一，三维行
+\[
+                     (1,(b'/a)^{s-1},c_s(d/a)^{s-1})
+\]
+也只有秩一，因每行与 $(1,b'/a,d/a)$ 的内积均为零。
+由首列为一，第二列随 $s$ 不变，取 $7,11,13$ 知 $b'/a=\pm1$。
+负号会使 $d=0$，故 $b'=a,\ d=-2a,\ c_s=2^{1-s}$。
+置 $v_0=(1+u)/2,\ \eta=(1-u)/(1+u),\ -w/(2v_0)=1+\lambda$，
+则 $\eta,\lambda\to0$，对 $s=7,11$ 有
+\[
+      \frac{(1+\eta)^s+(1-\eta)^s}{2}-(1+\lambda)^s=O(P^{-7}).
+\]
+两左端对 $\eta^2,\lambda$ 的一次系数为 $(\binom{s}{2},-s)$，
+可逆，故 $\lambda=O(P^{-7})$，仍与 \eqref{residue} 矛盾。
+
+
+
+
+\newpage
+只剩两个首项的情形。在每个极点
+$\prod_{i<k}(z_i+z_k)=O(P^{-28+5})$，故此函数在整条紧曲线上无极点，
+且在至少一点为零，因非恒定坐标必有极点。
+该乘积恒零，曲线不可约便有一个因子恒为零。证毕。\hfill$\square$
+
+\begin{prop}\label{fin}
+在第 2 节的实路径附近，把 $(x,y)$ 对应的第一动量分成 $AA$，
+第二动量分成 $AX$，取任一局部解析支。七个总荷函数
+$\Phi_s=\sum c_{s,i} z_i^s$ 在二维复邻域内没有共同取常数的解析曲线。
+\end{prop}
+\begin{proof}
+两对光锥分量分别满足
+\[
+ z_1+z_2=x,\quad 1/z_1+1/z_2=y,\qquad
+ z_3+z_4=h-x,\quad 1/z_3+X^2/z_4=h-y.
+\]
+由引理 \ref{geo}，$0<t<4$，$(X-1)^2<v_2<(X+1)^2$。
+所以所有分解在实路径上都是非退化的平面三角形，
+每个 $|z_i|=M_i$，各局部支全纯。
+若两个分量相反，只能都是第一粒子。
+那样 $h$ 为剩下两分量之和，$h\le1+X<3$，矛盾。
+缩小邻域后对所有有限个选择都保持无相反对。
+若有一条解析曲线使七荷同时为常数，则其像在 \eqref{mom} 的代数集中，
+且 $x,y$ 可由前两分量复原，故该代数集有正维分支经过无相反对的点。
+这与引理 \ref{infty} 矛盾。
+\end{proof}
+该论证不用判定 $\Phi_s$ 的雅可比在每个特殊点的秩。
+以下解释这种较弱结论如何用于延拓。
+证明中对第七阶以外的指数只用了 $11,13,29$；保留全部七个便于最后取壳。
+
+\newpage
+\section{临界曲线处的闭图延拓}
+设中心谱参数为 $h_0$，$L_j$ 是在相应小窗中的闭对称算子，
+与谱参数按图对易。记 $\phi_j(z;h)$ 为在 $z\in\CC^2$ 及参数上局部全纯的函数。
+参数可有多维，实际使用中以相应的谱乘子代入。
+\begin{lem}\label{chart}
+设中心函数 $\phi_j(\cdot;h_0)$ 在连通域内没有共同取常数的局部解析曲线。
+若在一个非空开集上已给出全纯向量 $W$，且
+\[
+               (L_j-\phi_j(z;h))W=G_j,\qquad 1\le j\le n ,
+\]
+各 $G_j$ 均在整个域内全纯，则沿任一给定紧路径，
+缩小中心谱窗后有唯一的全纯延拓。方程在延拓后仍成立。
+\end{lem}
+\begin{proof}
+先取中心函数的最大秩。若小于二，
+在最大秩的开集上用常秩定理即有共同常值曲线，矛盾。
+因此所有二行列式的公共零集 $C$ 是真解析子集。
+在其补集内，用两变量稿引理 2 及带谱参数的逆函数代入。
+具体地，沿任一紧路径用有限个坐标邻域，
+每个邻域取两行作坐标，延拓解后用闭图传递其余方程。
+补集道路连通，故可从给定开集到达任一点。
+若有两种延拓到达相同的小开集，
+可在其中取一个中心函数不实的点。
+对所取非实值 $w$，$L_j-w$ 有范数至多 $1/|\im w|$ 的有界左逆。
+缩窗并作 Neumann 级数即有 $L_j-\phi_j$ 的全纯左逆，
+故两个解一致。用恒等定理和有限覆盖，可在补集的任一指定紧集附近拼接。
+这里窗可随紧集缩小。若在一个已选窗内比较，
+也可在各个谱中心重复上述唯一性再作可数分片。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{chart} 的证明续。}
+在 $C$ 的一般光滑曲线点附近取坐标 $(u,v)$ 使曲线为 $u=0$。
+沿曲线至少一个 $\phi_j(\cdot;h_0)$ 非恒定，
+故任意小的曲线开段内都有一个点使其非实。
+在这一点附近，利用同一有界左逆可从曲线外延拓过来。
+闭图投影的恒等定理保证所有方程。
+要延拓到原来的曲线点，取小双盘及柱面
+$|u|=r,\ |v|\le r'$，并保留在双盘内的一处上述非实点的小邻域。
+在柱面和连接这个邻域的有限条路径附近取共同谱窗，
+使补集内的解已拼好。
+用环变量 $u$ 作 Laurent 展开，各负次系数在 $v$ 的开集上为零，
+故恒为零。更详细地，在非实点处先把柱面半径取得足够小，
+使该点的 $v$ 小邻域上整个 $u$ 盘均可用左逆，
+再在同一半径上沿 $v$ 方向移回所求位置。
+这样只需紧柱面上的已有解，避免对趋近 $C$ 的无穷多紧集取谱窗的交。
+填入的解满足原方程，仍由闭图性。
+
+在两个曲线支交叉、奇点或孤立点处，余下集合局部离散，
+先在一个小球的边界邻域取有限覆盖与共同小窗，
+再由 Hartogs 延拓填满球。Hilbert 空间值的结论也可用双盘上的
+Cauchy 公式直接得到。由有限覆盖完成任意指定紧路径上的延拓。\hfill$\square$
+
+\subsection{参数拼接}
+若需要同时处理一个紧的实谱参数段，
+在每个中心附近先固定一条参数路径和其全纯邻域。
+参数变化时，只需新路径保持在这些邻域的并内并按原顺序通过相交开集。
+闭图代入及上述唯一性使各窗的限制相容。
+取该段有限个窗，分为互不相交的 Borel 集再相加即可。
+在本文实际使用时，$\phi_j$ 为根式的有理组合，
+对中心附近的参数仍无共同常值曲线，因命题 \ref{fin} 用到的
+无相反对条件为开条件。
+
+
+\newpage
+\section{有限多种静止荷的共同消去}
+令 $W[J,K]$ 表示相对变换，带固定内环截断并取 $h$ 附近小谱窗。
+$J,K$ 均为第 1 节的余项。令 $L_s=(\M/(H-\PP))^s Q_s/q_{s,A}$，
+$D_{s,i}$ 为两变量稿第 5 节的同一输出归一化乘第 $i$ 端的荷替换。
+在两个复变量中，记第一端 $AA$ 的荷函数为 $a_s$，
+第二端有限列表中每个 $X$ 的两个取向分别记为 $b_{r,s}$，
+$r=1,\ldots,N$。选择指标包括质量、内部方向和根的取向。
+记 $W[P]$ 为对 $W[J,K]$ 在第二端施形式多项式 $P$ 的结果，
+变量 $Z_s$ 表示 $D_{s,2}$，系数可为全纯函数及带谱参数的乘子。
+下列恒等式先在起始小开集使用。
+\begin{enumerate}
+\item 对每个 $P$，
+\[
+      (L_s-a_s-b_{r,s})W[P]=W[(Z_s-b_{r,s})P]+G_{s,P}
+\]
+其中 $G_{s,P}$ 已全纯延拓。确实先用闭荷的两处替换之和。
+第一处替换与 $a_s$ 的差，按两变量稿式 (5.1) 用消去 $AA$ 的局部多项式实现。
+按引理 \ref{geo}，间隙 $(c,c)$ 足够。
+相对导数击中截断的项均为固定环带上的整函数。
+\item 对任意 $s_1,\ldots,s_N$，
+\[
+               W\left[P\prod_{r=1}^N (Z_{s_r}-b_{r,s_r})\right]
+\]
+已全纯延拓。对每个 $X$ 的每个方向先把其两取向成对处理，
+两阶可以不同。把两根交换后的式子与原式取平均及差商，
+如两变量稿式 (5.2)。在实际连续谱的该方向上，
+两项都为零，因为某个取向给出全部阶的值。
+\end{enumerate}
+
+\newpage
+在第二项中，平均及差商系数为质量平方的有理函数，
+因为除以根差前的分子是反对称多项式。
+恢复普通光锥微分和质量多项式并清分母，
+所得是两种同自旋的局部替换与微分。
+对每个方向各取其中一种，再按全部方向相乘，
+就同时消去第四端在 $e_*$ 以下的全部非原子谱。
+该端已无此区间的原子。故可用引理 \ref{geo} 的 $(b,e_*)$，
+在相对变换上分部积分后恢复系数与各根取向。
+需要除回的光锥分量和质量平方在本路径上都非零。
+这里的 $D_{s,i}$ 与输出作用的标量先提出，
+局部消去使用未归一化的单端操作，
+步骤与两变量稿完全相同。
+
+对
+\[
+           P_k=P\prod_{r=1}^k (Z_{s_r}-b_{r,s_r})
+\]
+从 $k=N$ 向 $k=0$ 反向归纳。若所有 $W[P_{k+1}]$ 已延拓，
+对 $W[P_k]$ 用第一条，取 $r=k+1$。
+右端在每个 $s$ 均为已延拓项，
+左端的系数函数正是命题 \ref{fin} 的 $\Phi_s=a_s+b_{k+1,s}$。
+应用引理 \ref{chart} 得 $W[P_k]$ 的延拓。
+为给定的有限组 $J,K$ 及多项式，整个归纳只有有限多个式子，
+可以缩到共同的小窗。
+对第一端的其它荷替换直接并入 $J$ 即可。
+这个次序没有在已延拓的非齐次项上再作用未验证定义域的闭荷。
+
+最后，初始区域中全部 $W[J,K]$ 与一次替换满足的闭图恒等式
+在整段上仍成立，由恒等定理即可。
+即使本次延拓中某个荷仅充当辅助坐标，
+最后仍可对原始两处替换之和恢复它的作用。
+于是得到定理 \ref{main} 的相对变换部分。
+中间谱窗中的能量不要求按 Lebesgue 测度有密度。
+
+\newpage
+\section{第七个指定壳}
+在 $m=H_7$ 且中心 $h=H_7$ 时，
+\[
+             (E,K)=(B\cos(3\gamma),1/2),\qquad
+             (F,-K)=(D\cos(2\gamma),-1/2).
+\]
+这里 $B\sin(3\gamma)=D\sin(2\gamma)=1/2$。
+取以 $H_7$ 为中心的小窗，令 $\mu=\M$，
+在上述独立复变量的终点邻域中改用
+\[
+ E_\mu=\frac{\mu^2+B^2-D^2}{2\mu},\quad
+ K_\mu=\sqrt{B^2-E_\mu^2},\quad
+ x=E_\mu-\ii K_\mu,\quad y=E_\mu+\ii K_\mu .
+\]
+令
+\[
+                v=W[Y_1,Y_2]-C_{P_1P_2}(X_1,X_2),
+\]
+其中 $C$ 为两变量稿第 7 节的分部积分环带项，所有量都作上述代入。
+同一节的两个环带恒等式适用，因为相关 $Y_i,Z_{s,i}$ 和各次替换
+都已在上一节延拓。故
+\begin{equation}\label{on}
+ L_jv=\left(\sigma_j(B)(x/B)^j+
+                 \sigma_j(D)((\mu-x)/D)^j\right)v .
+\end{equation}
+
+右端在 $\mu=H_7$ 的值由
+$B e^{-3\ii\gamma}+D e^{2\ii\gamma}=H_7$
+施分圆自同构得到 $\sigma_j(H_7)$。
+对 $j=7$，该乘子的虚部在此处有简单零点。
+事实上令 $x=B e^{-\ii\alpha}$，$\mu-x=D e^{\ii\beta}$，
+则 $\alpha'=-F/(\mu K_\mu)$，$\beta'=-E_\mu/(\mu K_\mu)$，
+其中 $F=\mu-E_\mu$。相应虚部导数为
+\[
+       \frac{7}{\mu K_\mu}
+       \left[\sigma_7(B) F\cos(7\alpha)-
+                      \sigma_7(D) E_\mu\cos(7\beta)\right].
+\]
+
+\newpage
+在目标点，$\sigma_7(B)=2\cos(42\gamma)<0$，
+$\sigma_7(D)=4\cos(42\gamma)\cos(49\gamma)<0$。
+又 $\cos(21\gamma)<0$ 而 $\cos(14\gamma)>0$，故上式严格为正。
+将 \eqref{on} 限制到任一 Borel 子窗，
+由 $L_7$ 的对称性，右端乘子在 $v$ 的谱测度下必须几乎处处为实数。
+缩小原窗即只剩 $\mu=H_7$，再代入七个等式，证明定理 \ref{main}。
+
+\section{在四点论证中尚缺的部分}
+本篇的路径涉及三种不同的量。
+\begin{enumerate}
+\item 分割质量 $m$ 为外部复动量的参数。
+\item 谱中心 $h$ 来自中间转移算子。取窄动量带时，
+能量 $H$ 和质量 $\M$ 的区分按区域稿第 7 节的复旋转处理。
+\item $X$ 为第四端低能连续谱中与第一粒子配对的原子。
+无穷远的论证只用 $X<1.998$，
+不要求这些原子都已由磁化场检出。
+\end{enumerate}
+在 $H_7$ 处的投影公式给出一个候选向量。
+要像第六质量稿那样证明其非零性，
+还须把四点变换从交叉壳的初始开集延拓到此处，
+控制短时间积分、较低的中间谱和附加消去因子的除法。
+本篇只处理其中一段中间谱的相对变换。
+特别地，仅凭 \eqref{on} 的七条等式不能断言 $H_7$ 在谱中。
+即使证明 $v\ne0$，磁化测度 $\nu(\{H_7\})$ 在当前单位下的正性
+也还需要一个额外的非零配对。
+\end{document}
+

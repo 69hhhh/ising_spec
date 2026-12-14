@@ -1,0 +1,424 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第三质量上的两个融合向量}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第三质量上的两个融合向量}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Del}{\Delta}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前稿分析输入，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第三质量上的两个融合向量}\par
+\vspace{4pt}{\large 三个第一质量外腿和一个任意的第三质量测试盘}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{一个向量等式}
+令 $\gamma=\pi/30,\ s_k=\sin(k\gamma),\ n_k=(\cos(k\gamma),s_k)$，
+$A=1,\ B=2\cos(6\gamma),\ C=2\cos\gamma$。
+散射乘子 $S$ 按 \texttt{aa\_fusion.tex}（自融合稿），$S_8=S(8\ii\gamma)$。
+用 \texttt{adc.tex}（四边形稿）的三点值 $\RR$，三条腿取单位壳系数，
+或标明所用内部向量。记
+\[
+ h_{ijk}=\RR(i,j,k)/(8\Del_{ijk}),\qquad
+ \Del_{ijk}=\text{三角形面积的两倍}.
+\]
+$C$ 腿允许任一第 2 节的标量盘系数 $v$。取两组角度
+\[
+ \begin{array}{c|rrr}
+           &\text{第一腿}&\text{第二腿}&C\\\hline
+      B,A,C&6&20&41\\
+      A,A,C&10&12&41
+ \end{array}
+\]
+各行三动量之和为零。
+\begin{thm}\label{goal}
+在第 2 节所列研究输入下，有
+\[
+      \boxed{\displaystyle
+          h_{AAB}\,h_{BAC}(v)=S_8\, h_{AAA}\,h_{AAC}(v).}
+\]
+两个取向均成立。特别地，在完整的第三质量内部空间，
+$AB$ 与 $AA$ 的取壳耦合向量成比例，前者也只有反射偶部分。
+此结论没有要求第三质量单重。
+\end{thm}
+因子 $S_8$ 来自两个第一外腿次序的交换。以下会在两条不同超曲面上
+计算一个二变量函数的同一系数。
+
+\newpage
+\section{输入与可用的测试盘}
+使用本目录以下研究稿和它们列明的输入。
+\begin{enumerate}
+\item \texttt{aa\_poles.tex}（阈下稿）、\texttt{aa\_divisor.tex}（极点稿）
+和自融合稿。对 $0<k<30$，实轴外 $S$ 在 $k\ii\gamma$ 的极点仅有
+$2,10,12,18,20,28$，$S_8>0$。
+\item \texttt{f3\_geometry.tex}（三腿区域稿）、\texttt{ab\_fusion.tex}（混合稿），
+用四点估计和两个第一外腿平行附近的局部谱积分。
+\item \texttt{ad4\_region.tex}（区域稿）、\texttt{ad4\_threshold.tex}（阈值稿），
+用分离盘的估计、额外替换及阈值边界识别。
+\item 四边形稿、\texttt{physical6.tex}（第六壳稿）、
+\texttt{abd.tex} 和 \texttt{below3.tex} 的有限重谱及双壳取值。
+\end{enumerate}
+按 $2\pi\delta$ 归一化。在 $C$ 内部空间取分离的 $AA,AB$ 两盘、
+普通磁化盘和所需的荷替换、旋转 Fourier 平均、配平自旋的导数所得向量的张成。
+每盘均可使用固定大小的径向小平滑。按第六壳稿第 2 节，这个有限维空间
+包含以下两类双壳向量。第一类的角为 $\pm1$，第二类为 $-5,9$（依次为 $B,A$）
+及其反射。确实，两盘在施外壳因子后间隙均为二，相对积分按圆环稿范数收敛：
+\[
+     (2-C/2)^2>s_1^2,\qquad
+     (2-\cos(9\gamma))(2-B\cos(5\gamma))>s_9^2 .
+\]
+第一式中的 $s_1$ 是横向动量。固定动量带充分小时仍有余量。
+取闭图及相对积分，七个静止荷在两类向量上都为 $\sigma_j(C)$，
+即将 $e^{\ii\gamma}$ 提到 $j$ 次幂所给的分圆共轭。由有限维谱插值，可在开始就
+只取这组荷的投影。与它正交的其余系数在两种三点值中均无贡献。
+
+\newpage
+\subsection{输出腿的一个选择}
+令 $Y$ 是上述共同空间中系数 $v$ 的标量盘；在 $2.75$ 以下以质量多项式
+去掉其余原子及真空。用 $Y$ 表示所选的盘本身，允许它包括复系数。
+相应三点值对盘线性。按四边形稿第 6 节，投影配对一侧的代表取反射共轭，
+在原欧氏配对上就是该处实际使用的盘。更换同系数代表的差在二以下无谱，
+去掉其壳因子再分部积分即知三点值相同。上述张成性也可用于反射的取向，
+因为可将反射的原始盘对一并列入，再投影到指定共同荷。
+\par 关键在于，可不用 $\Delta_4-C^2$ 就将第四端的间隙提升到 $2.61$。
+在该端使用
+\[
+ \mathcal R_{\!4}=(\partial_+)^7\mathsf C_7
+   -(\Delta_4^7-7\Delta_4^6+14\Delta_4^5-7\Delta_4^4),
+\]
+其中 $\partial_+$ 的符号是 $q^+=q_t+\ii q_x$，$\mathsf C_7$ 指
+第七阶替换除以第一粒子的静止荷，和四边形稿同号。
+真空上这一式消去 $AA$，在目标原子上也为零，因为
+\[
+     \sigma_7(C) C^7=C^{14}-7C^{12}+14C^{10}-7C^8 .
+\]
+除去点谱后 $1+B$ 以下只余 $AA$。反射共轭侧的同一间隙由标量配平
+和实谱乘子给出。使用 $Y$ 的内部盘对时，总荷分给两个内部盘后求和，
+见第六壳稿第 2 节和 \texttt{visible5.tex} 第 3 节。
+\par 以下将该算子简写成 $R_4$。若这里还额外乘了第四端的壳因子而未能除去，
+则在比较两个系数时会多出一条经过交点的可能极面。
+
+\newpage
+\section{四点函数和分母}
+第一至第三腿都取同一标量代表 $X_1$，用普通磁化作双重平滑及中心微分，
+在二以下只留第一质量，壳系数一。取 $X_1,X_1,X_1,Y$ 的四点期望，
+乘区域稿的全部分离截断。令
+\[
+ P(u)=u\prod_{0<M<2}(u-M^2),\qquad
+ \mathcal P=\prod_{i=1}^3(\Delta_i-1)
+                  \prod_{1\le i<j\le3}P(\Delta_{ij}).
+\]
+记 $N$ 是将 $Y$ 换成 $R_4Y$ 后施 $\mathcal P$ 的变换。
+纯中心微分也可在总截断后施加。这里和下文统一使用后者，即
+先在带替换的期望上乘全部截断，再施各中心微分。
+若微分打到第四端的分离权，此端必在有界距离内与别的盘同组，
+所以不改变它作为孤立端时的估计。
+记 $W$ 是使用原 $Y$、施 $\mathcal P(\Delta_4-C^2)$ 的变换。
+\par 在前三腿的质量壳上取
+\[
+  q_1=n_0,\quad q_2=n_\alpha,\quad q_3=n_\beta,\quad q_4=-\sum_{i=1}^3q_i.
+\]
+参数 $\alpha,\beta$ 是角度单位数，允许复化。置
+\[
+   s=(q_1+q_2)^2,\quad t=(q_1+q_3)^2,\quad u=(q_2+q_3)^2,
+   \qquad r=q_4^2=s+t+u-3 .
+\]
+以 $x_i=q_i^-$ 表示负光锥坐标，定义
+\[
+ K=\left(\sum_{i=1}^3 x_i^{-1}\right)^7\sum_{i=1}^3 x_i^7
+                       -r^7+7r^6-14r^5+7r^4 .
+\]
+在普通收敛开集内，四腿的总荷为零，前三腿的荷可换成壳上符号，
+故 $(r-C^2)N=K W$。严格地说，先给第四腿及其替换保留 $\Delta_4-C^2$；
+此时每一项间隙均为二。前三端用区域稿第 9.3 节的撤因子论证即可。
+于是同一亚纯函数有两个表达式
+\begin{equation}\label{def}
+ \G=\frac{N}{K P(s)P(t)P(u)}
+      =\frac{W}{(r-C^2)P(s)P(t)P(u)} .
+\end{equation}
+
+\newpage
+\section{角度路径和阈值}
+比较点是 $(\alpha,\beta)=(12,20)$。下表列出三条路径，角度仍用 $\gamma$ 为单位：
+\[
+\begin{array}{c|c|c}
+ \text{固定量}&(\alpha,\beta)&\text{起点到终点}\\\hline
+   s=B^2 &(12,j)& j:30\to20\\
+   t=1   &(j,20)& j:30\to20^+,\quad20^-\to12\\
+   u=2+2\cos(8\gamma)&(j,j+8)&j:22\to12
+\end{array}
+\]
+\begin{lem}\label{region}
+$N$ 在每行各实段有全纯邻域，第二行的平行点另按下节处理。
+各行起点附近可同时使用式 \eqref{def} 的两个表示。
+\end{lem}
+\begin{proof}
+$N$ 的四个单端间隙可取 $2,2,2,2.61$，三个分割均为二。
+第一、三行用下页的独立检验。
+第二行是三腿区域稿的自融合两族：以前两条接近平行的腿
+$q_2,q_3$ 作该稿的前两腿，共同转动后剩下一条方向为
+$-(20+(j-20)/2)$。时间轴翻转横向时界不变。令
+$v=|j-20|\gamma/2\le\pi/6$，长时间绝对收敛条件为该稿第 6 节的
+\[
+ \cos v+\sin v<1.37,\qquad
+ \cos v+|n_{-(20+(j-20)/2)}+(\cos v-.305)n_0|<2.22 .
+\]
+短时间证书仍是该稿第 5 节的原证书，因为间隙 $2.61$ 足够。
+在各行起点，两条第一腿相反，第三腿不共线，
+三腿区域稿的普通积分严格收敛，允许对各个动量独立微扰。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+
+\newpage
+\noindent\textbf{引理 \ref{region} 的证明续。}
+第一、三行按混合稿第 3 节的上界法，归一到 $\Lambda_{.305}=2$。
+使用全部四个三角形周长至多二，以及三组对边和 $F_i$ 中最大者的三种选择。
+后一选择提供的组心长度约束不含第四腿间隙，照搬该稿。
+对单位方向 $e$ 和前三点中的 $y$，补充
+\[
+ e\cdot X_g+r_{gy}+1.305\,r_{4y}
+       +.305\min_{i\le3}(e\cdot X_i-r_{iy})\le 2,\qquad 1\le g\le3.
+\]
+这里 $X_4=0,\ r_{ij}=|X_i-X_j|$。
+这是取 $v_i=r_{iy}$ 时，对第四点的额外投影距离作下界。
+最小值可在 $i\ne y$ 中取，故每次只分两个分支。
+\par 脚本 \texttt{c\_direction.py} 对两个闭段每个整数节点使用
+\texttt{data/c\_direction.json} 中的有理系数。
+将线性不等式作非负组合，长度项用范数不超过该项系数的二维向量，
+再将余项按 $|X_i|\le1,\ r_{ij}\le1$ 和三组组心长度至多二计入。
+方向用有理圆参数，正弦余弦按三腿区域稿的三十阶展开，
+计入总误差 $10^{-11}$。线性插值误差分别至多
+$\gamma^2/8,\ \gamma^2/4$。共 22 个节点、34 个末端，
+含插值误差后的界分别小于 $1.99042,\ 1.99179$。
+这给出第一、三行所需的严格余量。
+\par 在使用指数衰减时，各中心分离截断在孤立组间取值一，
+其余截断只依赖组内相对位置。含 $Y$ 的盘组可在足够大的固定半径内截面化，
+内盘之间仍有固定余量。所用的谱隙均只在单端或整组真空波函数上，
+不要求复合盘的实时间点场有全局能量型界。\hfill$\square$
+
+\newpage
+\section{在第二行传递留数}
+取 $w_j$ 为复快度，欧氏角为 $w_j/\ii$。
+用
+\[
+    \sigma=w_2-w_3,\qquad
+    \eta=w_1-(w_2+w_3)/2 .
+\]
+在第二行，$\sigma=\ii(j-20)\gamma$，
+$\eta=-20\ii\gamma-\sigma/2$。特别地 $t=1$ 是一条横向全纯图，因
+$2\sinh(w_3-w_1)\ne0$。
+\begin{lem}\label{jump}
+在 $\sigma$ 为充分小非零实数时，$N$ 的两侧有共同参数 $\eta$ 的
+分布边界，$N_+=S(\sigma)N_-$。下标为 $\im\sigma$ 的符号。
+因此 $\G$ 在 $\sigma$ 上半侧的 $t=1$ 简单极点界
+传到下半侧，留数在下半侧为上半侧留数之延拓乘 $1/S(\sigma)$，
+只要上半侧留数本身有亚纯延拓。
+\end{lem}
+\begin{proof}
+前两句话中的 $\eta$ 可取在 $-20\ii\gamma$ 附近。
+先沿三腿区域稿的平行族取 $\eta$ 从 $-\ii\pi$ 到 $-20\ii\gamma$。
+用第 4 节第二行的短时间和长时间余量，得该稿第 7 节的局部谱表示。
+具体而言，长时间传递在 $23$ 分割，分母为
+$\M-2\cosh(\sigma/2)$，紧质量部分的分子为对 $\eta$ 全纯的有限测度配对。
+相对位置有统一指数余量，故附加的固定阶微分也有同一局部表示。
+两侧在离开 $\sigma=0$ 的小实段有一致有限阶分布边界。
+\par 在 $\eta$ 接近 $-\ii\pi$ 时，另两盘的相对指数
+$q_1+(q_2+q_3)/2$ 接近零，可先对它们的相对位置加紧支测试。
+此时阈值稿第 3--6 节的计算适用。两条接近平行的外腿为 $X_1$，
+另一组是 $X_1$ 和带 $R_4$ 的输出盘。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{jump} 的证明续。}
+在此计算中，两个交叉分割的微分以及输出盘的中心微分可先移给
+紧支测试和第一对的平移变量。因截断全在微分里面，没有附加边界项。
+这一组只作为固定区域的物理向量，故可使用第 2 节的复合盘。
+先取第一个邻近外壳，再在总能量的上下侧作 Abel 极限，
+阈值稿的配对分别为入、出态乘同一平移因子及 $P(\M^2)$。
+该稿中承担消去低质量任务的多项式在这里用 $P$，因只须消去二以下。
+对 $\sigma>0$，总能量上侧给入态，故相差 $S(\sigma)$；
+对 $\sigma<0$ 两侧互换，用幺正性得到同一式。
+\par 恢复全部微分后去掉相对位置大截断，统一指数余量允许按分布半范数取极限。
+测试中相对指数若随外快度变化，可先在一个小圆盘展开再在较小圆盘取值，
+固定阶导数只增加级数指标的固定次幂。按阈值稿第 6 节取回组心静止系，
+得到 $N_+=S N_-$。对非零实段上的测试作 $\eta$ 的全纯唯一延拓，
+边界等式传到所需点。这里 $S$ 沿实轴正则，故可直接乘在分布上。
+\par 因而 $N_+$ 和 $S N_-$ 在小穿孔圆盘上全纯拼接，且关于 $\eta$ 联合全纯。
+可用阈值稿的原函数及 Morera 证明。除以同一全纯分母后，即得
+$\G_+$ 和 $S\G_-$ 的亚纯拼接。
+沿 $t=1$ 在一般点取 Laurent 系数。两重及更高极点的系数在一侧恒零，
+就沿整条图恒零；一次项按拼接因子延拓。分母在图上的一般消失阶
+由解析因子分解固定，个别额外零点处对系数用亚纯延拓。
+这证明引理。\hfill$\square$
+
+\newpage
+\section{普通起点的两次投影}
+给 $M=1,B$，用 $J_M(r)$ 表示三腿 $M,A,Y$ 的变换，
+施三个单端因子 $\Delta-M^2,\Delta-1,\Delta-C^2$；
+前两腿取壳，最后一腿平方为 $r$。
+用第 1 节的取向继续角度，从外侧走到所需的取值：
+\[
+\begin{array}{c|c|c}
+    M &\text{前两腿夹角（单位 $\gamma$）}& r\\\hline
+ B & j-6,\quad j:30\to20 &1+B^2+2B\cos((j-6)\gamma)\\
+ 1 & j-10,\quad j:30\to12 &2+2\cos((j-10)\gamma)
+\end{array}
+\]
+为简洁将函数写成 $r$ 的函数。每一行角度严格在 $(0,30)$，
+只沿该分支取值。
+\par 两行在整个闭段均有三角形周长的严格余量。
+事实上边长为 $M,1,\sqrt r$ 的三角形在半径严格小于一的圆盘内：
+钝角或直角时用最长边为直径，三边均低于二。
+锐角时令 $v$ 是两动量夹角的余弦，则 $-1/M<v<0$，
+外接半径平方是 $r/(4(1-v^2))$。
+对 $B$ 行，$4v^2+2Bv+B^2-3<0$，在两端检查再用凸性即可。
+对第一质量行只须 $v\ge -1/2$，亦满足同一严格不等式。
+按半周长估计，以上圆盘中心给出三条边上的指数分配，每个模长小于一。
+\par 在两行末端 $J_M(C^2)$ 就是 $\RR(M,A,C(v))$，
+此处重新用 $v$ 表示测试盘系数。
+分离截断的选择不影响该端值。
+为了计算 $J_M$ 在路径中的值，固定承袭自四点投影的截断。
+只有在取壳端点才需要它与任意三点代表的结果相同。
+
+\newpage
+\subsection{计算普通变换的限制}
+在第一行的起点附近令 $s=B^2$，在第二行的起点附近令 $t=1$。
+以 $\lambda$ 代表所固定的 $s$ 或 $t$，$M$ 分别是 $B,1$。
+使用式 \eqref{def} 的第二个表示。在各自的一般点，
+\begin{equation}\label{initial}
+   \res_{\lambda=M^2}\G=-\frac12\RR(A,A,M)\frac{J_M(r)}{r-C^2} .
+\end{equation}
+说明这个投影公式。先独立固定组总动量 $M n$，两组相对指数从零开始。
+四个动量共线，各真空外端施因子后间隙为二，所有分割亦为二。
+任一前缀动量和的绝对值至多 $M<2$。
+保持组总动量而将两组相对动量线性移到起点附近，
+普通收敛性由第 4 节及凸性成立。在零相对指数时，两组去阻尼向量收敛，
+时间分部积分如四边形稿第 6 节，系数为
+$-P'(M^2)/2$ 乘两组三点值，另有其余两个分割的多项式。
+\par 三点积分可沿同一路径计算。在初始共线点由上述前缀估计，
+在末点用上页的检验和 $AAM$ 三角形的余量，中间仍用凸性。
+投影给出的相对截断可在加上中间单盘后补成三边截断。
+因为先固定相对坐标，改变的部分在中间单盘位置紧支，
+在这一端分部积分给零；在零相对指数的小邻域先取该等式，
+以后用三边截断的积分延拓。这样无需在终点使用右侧两盘向量的范数积分。
+其它分割的多项式及 $P'(M^2)$ 在式 \eqref{def} 中消去，得式 \eqref{initial}。
+在起点上另一对恰相反的情形，取该点附近的一般点即可。
+
+\newpage
+\subsection{第三行的作用}
+记 $u_0=2+2\cos(8\gamma)$。有 $1.827<\sqrt{u_0}<1.828$。
+若 $P(u_0)\ne0$，则第三行无需使用。否则在其起点附近，
+用 $u=u_0$ 的投影公式。输入对是 $AA$，壳上内角为 $8\gamma$。
+它的整个取壳向量为零。
+\par 事实上由极点稿，$S$ 在 $8\ii\gamma$ 正则。按阈下稿定理 1，
+该壳上的 $g_{\sqrt{u_0}}=0$。
+将这个向量同欧氏两盘变换对应，使用 \texttt{abd.tex} 第 2 节的
+静止带配对，两个内腿现在同为第一质量、两盘系数均为一。
+相对指数模长是 $\sqrt{1-u_0/4}$，加 $\sqrt{u_0}/2$ 后小于 $\sqrt 2$。
+所以 Wick 比较和相对积分都严格在收敛范围内，取壳系数为
+$-2g_{\sqrt{u_0}}/f_A$。这里 $f_A$ 为原磁化的壳系数。
+\par 更具体地，在零相对指数计算 $W$ 的 $u$ 限制，
+将 $AA$ 端按它的有限维张成空间展开。另一侧与每个基向量的三点值
+可延拓到起点附近，因为那里最后一腿模长为一，
+三边长为 $1,1,\sqrt{u_0}$ 的三角形有严格余量。
+因此在起点附近 $W|_{u=u_0}=0$。又 $r=1$ 在起点，
+故 $N|_{u=u_0}=0$ 也成立，并沿引理 \ref{region} 的第三行延拓到交点。
+于是在交点附近，$N$ 中可消去分母 $P(u)$ 的可能一次因子。
+这里未排除该质量上所有与 $AA$ 正交的原子。
+
+\newpage
+\section{比较同一二重系数}
+在交点，$s,t$ 为独立坐标，$r=C^2$。
+当 $t=1$ 时，$x_1,x_3$ 的和是单位方向，
+且 $x_1^7+x_3^7=(x_1+x_3)^7$。因此 $K$ 在 $t=1$ 恒零，
+因其余计算就是这条方向和 $x_2$ 的 $AA$ 符号。
+对 $\beta\gamma$ 求导，分圆域计算得交点上的导数模大于 $4200$。
+故 $K=(t-1)K_1$，其中局部 $K_1$ 可逆。
+\par 在第二行的一般点，式 \eqref{initial} 表明 $\G$ 在 $t=1$
+至多一阶。此结论先沿普通连通段传播，在平行点按引理 \ref{jump} 传播，
+再沿内侧段传播。因此 $N$ 在 $t=1$ 恒零至交点。
+第 6 节的 $u-u_0$ 和 $t-1$ 是不同的不可约因子，可同时除去。
+由式 \eqref{def} 的第一个表示，
+\[
+              (s-B^2)(t-1)\G\quad\text{在交点全纯}.
+\]
+这一步正是第四端没有另乘 $\Delta_4-C^2$ 的用途。
+\par 在第一行，留数按式 \eqref{initial} 延拓。第二行通过平行点后，
+原式须乘 $1/S(\sigma)$。在终点 $\sigma=-8\ii\gamma$，
+因子就是 $S_8$。两行的 $J_M$ 在整个路径全纯，
+分母 $r-C^2$ 在终点以前非零。
+对 $r=s+t+u-3$ 分别求导得
+\[
+     \left.\partial_t r\right|_s=1+s_8/s_{20},\qquad
+     \left.\partial_s r\right|_t=1-s_8/s_{12}.
+\]
+两数均非零。将上述全纯函数限制到两条坐标线上，再取交点，有
+\[
+ \frac{\RR(A,A,B)\RR(B,A,C(v))}{1+s_8/s_{20}}
+       =S_8\,\frac{\RR(A,A,A)\RR(A,A,C(v))}{1-s_8/s_{12}} .
+\]
+
+\newpage
+\section{取向、范数和复核}
+用精确三角恒等式
+\[
+             (s_{20}+s_8)s_2=(s_{12}-s_8)B s_{14}
+\]
+及 $\Del_{AAB}=s_{12},\ \Del_{BAC}=B s_{14},
+\ \Del_{AAA}=s_{20},\ \Del_{AAC}=s_2$，
+即得定理 \ref{goal} 的等式。
+对反射取向，可以先反射全部普通盘，再以反射的输入作同一论证。
+也可将反射的测试系数代入原式：若反射代表不保持所选荷空间，
+先投影到该空间，因第 2 节两种双壳向量均已落在其中，
+三点值不会改变。$AA$ 两腿可交换，故 $h_{AAC}(v)$ 的反射值相同。
+由有限维张成和两个向量均属于该空间，线性泛函的比例给出向量本身的比例。
+\hfill$\square$
+\par 特别地，设 $R_j=-\ii\res_{w=\ii j\gamma} S(w)$。
+按阈下稿 $AA$ 在 $C$ 上的耦合向量范数平方为 $R_2$，
+$h_{AAA}^2=R_{20}$，$h_{AAB}^2=R_{12}$。
+由自融合及交叉，$R_{12}=R_2S_8$。故 $AB$ 在 $C$ 上的耦合向量范数平方为
+\[
+                  \frac{S_8^2 R_{20}R_2}{R_{12}}=S_8 R_{20}.
+\]
+此时不必从两取向的内积反推单个范数。
+\par 运行 \texttt{python -B c\_direction.py}，可核查角度恒等式、
+分母导数、$AB$ 取壳余量以及第 4 节的 34 个末端。
+这些有限检验不包括解析延拓。独立复核宜特别检查第 3 节第四端
+消去因子的放置、第 5 节对复合盘的两侧边界识别、
+第 6 节普通起始区的中间投影。
+\par 本文给出了第三壳方向的等式。它还须与含第四质量的两个四边形结合，
+才能对第六个磁化原子作定量检验。
+\end{document}
+

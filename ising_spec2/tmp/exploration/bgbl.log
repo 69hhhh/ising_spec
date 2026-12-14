@@ -1,0 +1,244 @@
+AAA
+19 content [] n 3 other [] inf 0
+21 content [] n 3 other [] inf 0
+23 content [] n 3 other [] inf 0
+25 content [] n 6 other [] inf 0
+27 content [] n 3 other [] inf 0
+29 content [] n 9 other [] inf 0
+0 content [] n 1 other [] inf 0
+ [0, 0] [3, 5, 6] tan [91682] vertical False
+-1 content [] n 1 other [] inf 6
+ [-1, 386704] [3, 5, 6] tan [457476] vertical False
+   [-1, 386704, 457476] [1, 1, 1] tan [] vertical True
+     [-1, 386704, 457476, 'inf'] [1, 1, 1] tan [0] vertical False
+ [-1, 'inf'] [1, 1, 1] tan [] vertical True
+   [-1, 'inf', 'inf'] [1, 1, 1] tan [0] vertical False
+     [-1, 'inf', 'inf', 0] [1, 1, 1] tan [0] vertical False
+       [-1, 'inf', 'inf', 0, 0] [1, 1, 1] tan [0] vertical False
+         [-1, 'inf', 'inf', 0, 0, 0] [1, 1, 1] tan [0] vertical False
+-2 content [] n 0 other [] inf 3
+ [-2, 'inf'] [2, 4, 5] tan [] vertical True
+-3 content [] n 1 other [] inf 6
+ [-3, 405798] [3, 5, 6] tan [325307] vertical False
+   [-3, 405798, 325307] [1, 1, 1] tan [] vertical True
+     [-3, 405798, 325307, 'inf'] [1, 1, 1] tan [0] vertical False
+ [-3, 'inf'] [1, 1, 1] tan [] vertical True
+   [-3, 'inf', 'inf'] [1, 1, 1] tan [0] vertical False
+     [-3, 'inf', 'inf', 0] [1, 1, 1] tan [0] vertical False
+       [-3, 'inf', 'inf', 0, 0] [1, 1, 1] tan [0] vertical False
+         [-3, 'inf', 'inf', 0, 0, 0] [1, 1, 1] tan [0] vertical False
+-4 content [] n 1 other [] inf 6
+ [-4, 14467] [3, 5, 6] tan [0] vertical False
+ [-4, 'inf'] [6, 10, 12] tan [712337, 379427] vertical False
+AAB
+15 content [] n 1 other [] inf 0
+17 content [] n 1 other [] inf 0
+19 content [] n 5 other [] inf 0
+21 content [] n 3 other [] inf 0
+23 content [] n 3 other [] inf 0
+25 content [] n 8 other [] inf 0
+27 content [] n 2 other [] inf 0
+29 content [] n 7 other [] inf 0
+0 content [] n 1 other [] inf 0
+ [0, 0] [3, 5, 6] tan [91683] vertical False
+-2 content [] n 0 other [] inf 4
+ [-2, 'inf'] [3, 5, 6] tan [] vertical True
+-4 content [] n 1 other [] inf 7
+ [-4, 285022] [3, 5, 6] tan [0] vertical False
+ [-4, 'inf'] [7, 11, 13] tan [808791, 191291, 91682] vertical False
+   [-4, 'inf', 91682] [1, 1, 1] tan [0] vertical False
+     [-4, 'inf', 91682, 0] [1, 1, 1] tan [0] vertical False
+       [-4, 'inf', 91682, 0, 0] [1, 1, 1] tan [0] vertical False
+         [-4, 'inf', 91682, 0, 0, 0] [1, 1, 1] tan [0] vertical False
+           [-4, 'inf', 91682, 0, 0, 0, 0] [1, 1, 1] tan [0] vertical False
+             [-4, 'inf', 91682, 0, 0, 0, 0, 0] [1, 1, 1] tan [0] vertical False
+AAC
+13 content [] n 3 other [] inf 0
+15 content [] n 1 other [] inf 0
+17 content [] n 1 other [] inf 0
+19 content [] n 4 other [] inf 0
+21 content [] n 2 other [] inf 0
+23 content [] n 3 other [] inf 0
+25 content [] n 7 other [] inf 0
+29 content [] n 8 other [] inf 0
+0 content [] n 1 other [] inf 0
+ [0, 0] [3, 5, 6] tan [393585] vertical False
+-2 content [] n 0 other [] inf 4
+ [-2, 'inf'] [3, 5, 6] tan [] vertical True
+-4 content [] n 1 other [] inf 7
+ [-4, 765038] [3, 5, 6] tan [0] vertical False
+ [-4, 'inf'] [7, 11, 13] tan [889279, 281795] vertical False
+AAD
+9 content [] n 1 other [] inf 0
+13 content [] n 5 other [] inf 0
+15 content [] n 1 other [] inf 0
+19 content [] n 8 other [] inf 0
+21 content [] n 2 other [] inf 0
+23 content [] n 3 other [] inf 0
+25 content [] n 7 other [] inf 0
+29 content [] n 8 other [] inf 0
+0 content [] n 3 other [] inf 0
+ [0, 0] [3, 5, 6] tan [222594] vertical False
+-2 content [] n 0 other [] inf 3
+-4 content [] n 1 other [] inf 7
+ [-4, 41931] [3, 5, 6] tan [0] vertical False
+ [-4, 'inf'] [7, 11, 13] tan [755279, 34583] vertical False
+-5 content [] n 1 other [] inf 0
+ [-5, 801662] [3, 5, 6] tan [959879] vertical False
+   [-5, 801662, 959879] [1, 1, 1] tan [] vertical True
+     [-5, 801662, 959879, 'inf'] [1, 1, 1] tan [0] vertical False
+-6 content [] n 1 other [] inf 0
+ [-6, 18304] [3, 5, 6] tan [738379] vertical False
+   [-6, 18304, 738379] [1, 1, 1] tan [] vertical True
+     [-6, 18304, 738379, 'inf'] [1, 1, 1] tan [0] vertical False
+BBA
+11 content [] n 1 other [] inf 0
+13 content [] n 4 other [] inf 0
+15 content [] n 3 other [] inf 0
+19 content [] n 4 other [] inf 0
+21 content [] n 5 other [] inf 0
+23 content [] n 6 other [] inf 0
+25 content [] n 8 other [] inf 0
+27 content [] n 2 other [] inf 0
+29 content [] n 10 other [] inf 0
+0 content [] n 1 other [] inf 0
+ [0, 0] [3, 5, 6] tan [91682] vertical False
+   [0, 0, 91682] [3, 5, 6] tan [0] vertical False
+-1 content [] n 1 other [] inf 0
+ [-1, 386704] [3, 5, 6] tan [457476] vertical False
+   [-1, 386704, 457476] [1, 1, 1] tan [] vertical True
+     [-1, 386704, 457476, 'inf'] [1, 1, 1] tan [0] vertical False
+-2 content [] n 0 other [] inf 4
+ [-2, 'inf'] [3, 5, 6] tan [] vertical True
+-3 content [] n 1 other [] inf 0
+ [-3, 405798] [3, 5, 6] tan [325307] vertical False
+   [-3, 405798, 325307] [1, 1, 1] tan [] vertical True
+     [-3, 405798, 325307, 'inf'] [1, 1, 1] tan [0] vertical False
+-4 content [] n 3 other [] inf 6
+ [-4, 405798] [1, 1, 1] tan [0] vertical False
+   [-4, 405798, 0] [1, 1, 1] tan [0] vertical False
+     [-4, 405798, 0, 0] [1, 1, 1] tan [0] vertical False
+       [-4, 405798, 0, 0, 0] [1, 1, 1] tan [0] vertical False
+         [-4, 405798, 0, 0, 0, 0] [1, 1, 1] tan [0] vertical False
+ [-4, 386704] [1, 1, 1] tan [0] vertical False
+   [-4, 386704, 0] [1, 1, 1] tan [0] vertical False
+     [-4, 386704, 0, 0] [1, 1, 1] tan [0] vertical False
+       [-4, 386704, 0, 0, 0] [1, 1, 1] tan [0] vertical False
+         [-4, 386704, 0, 0, 0, 0] [1, 1, 1] tan [0] vertical False
+ [-4, 14467] [2, 4, 5] tan [0] vertical False
+ [-4, 'inf'] [6, 10, 12] tan [903627, 188136] vertical False
+ABC
+7 content [] n 2 other [] inf 0
+9 content [] n 2 other [] inf 0
+11 content [] n 1 other [] inf 0
+13 content [] n 4 other [] inf 0
+15 content [] n 2 other [] inf 0
+17 content [] n 2 other [] inf 0
+19 content [] n 6 other [] inf 0
+21 content [] n 4 other [] inf 0
+23 content [] n 4 other [] inf 0
+25 content [] n 5 other [] inf 0
+27 content [] n 2 other [] inf 0
+29 content [] n 11 other [] inf 0
+0 content [] n 3 other [] inf 0
+ [0, 0] [7, 11, 13] tan [393585] vertical False
+-2 content [] n 0 other [] inf 9
+ [-2, 'inf'] [7, 11, 13] tan [] vertical True
+-4 content [] n 3 other [] inf 13
+ [-4, 689635] [1, 1, 1] tan [0] vertical False
+   [-4, 689635, 0] [1, 1, 1] tan [0] vertical False
+     [-4, 689635, 0, 0] [1, 1, 1] tan [0] vertical False
+       [-4, 689635, 0, 0, 0] [1, 1, 1] tan [0] vertical False
+         [-4, 689635, 0, 0, 0, 0] [1, 1, 1] tan [0] vertical False
+ [-4, 123912] [1, 1, 1] tan [0] vertical False
+   [-4, 123912, 0] [1, 1, 1] tan [0] vertical False
+     [-4, 123912, 0, 0] [1, 1, 1] tan [0] vertical False
+       [-4, 123912, 0, 0, 0] [1, 1, 1] tan [0] vertical False
+         [-4, 123912, 0, 0, 0, 0] [1, 1, 1] tan [0] vertical False
+ [-4, 765038] [6, 10, 12] tan [0] vertical False
+ [-4, 'inf'] [13, 21, 25] tan [889279, 281795] vertical False
+4A
+13 content [] n 4 other [] inf 0
+15 content [] n 4 other [] inf 0
+17 content [] n 4 other [] inf 0
+19 content [] n 11 other [] inf 0
+21 content [] n 11 other [] inf 0
+ [21, 573301] [3, 3, 3] tan [] vertical True
+23 content [] n 11 other [] inf 0
+25 content [1, 1, 1] n 12 other [] inf 0
+27 content [] n 9 other [] inf 0
+29 content [1, 1, 1] n 15 other [] inf 0
+0 content [] n 1 other [] inf 0
+ [0, 0] [9, 11, 16] tan [91682] vertical False
+-1 content [] n 1 other [] inf 6
+ [-1, 'inf'] [1, 2, 1] tan [] vertical True
+   [-1, 'inf', 'inf'] [1, 2, 1] tan [0] vertical False
+     [-1, 'inf', 'inf', 0] [1, 2, 1] tan [0] vertical False
+       [-1, 'inf', 'inf', 0, 0] [1, 2, 1] tan [0] vertical False
+-2 content [] n 0 other [] inf 8
+ [-2, 'inf'] [5, 6, 12] tan [] vertical True
+-3 content [] n 1 other [] inf 6
+ [-3, 'inf'] [1, 2, 1] tan [] vertical True
+   [-3, 'inf', 'inf'] [1, 2, 1] tan [0] vertical False
+     [-3, 'inf', 'inf', 0] [1, 2, 1] tan [0] vertical False
+       [-3, 'inf', 'inf', 0, 0] [1, 2, 1] tan [0] vertical False
+-4 content [] n 3 other [] inf 26
+ [-4, 848102] [1, 1, 2] tan [0] vertical False
+   [-4, 848102, 0] [1, 1, 2] tan [0] vertical False
+ [-4, 214955] [1, 1, 2] tan [0] vertical False
+   [-4, 214955, 0] [1, 1, 2] tan [0] vertical False
+ [-4, 14467] [8, 10, 14] tan [0] vertical False
+ [-4, 'inf'] [26, 32, 46] tan [928732, 903627, 450776, 373252, 339085, 188136, 1, 712337, 379427] vertical False
+   [-4, 'inf', 712337] [2, 3, 3] tan [0] vertical False
+     [-4, 'inf', 712337, 0] [1, 1, 2] tan [0] vertical False
+       [-4, 'inf', 712337, 0, 0] [1, 1, 2] tan [0] vertical False
+   [-4, 'inf', 379427] [2, 3, 3] tan [0] vertical False
+     [-4, 'inf', 379427, 0] [1, 1, 2] tan [0] vertical False
+       [-4, 'inf', 379427, 0, 0] [1, 1, 2] tan [0] vertical False
+4B
+7 content [] n 1 other [] inf 0
+9 content [] n 2 other [] inf 0
+11 content [] n 2 other [] inf 0
+13 content [] n 8 other [] inf 0
+15 content [] n 4 other [] inf 0
+17 content [] n 4 other [] inf 0
+19 content [] n 13 other [] inf 0
+21 content [] n 7 other [] inf 0
+23 content [] n 9 other [] inf 0
+25 content [] n 17 other [] inf 0
+27 content [] n 8 other [] inf 0
+29 content [] n 18 other [] inf 0
+ [29, 877380] [1, 1, 1] tan [91683] vertical False
+0 content [] n 5 other [] inf 0
+ [0, 0] [9, 11, 16] tan [91683] vertical False
+-1 content [] n 0 other [] inf 5
+ [-1, 'inf'] [1, 1, 2] tan [] vertical True
+   [-1, 'inf', 'inf'] [1, 1, 2] tan [0] vertical False
+-2 content [] n 0 other [] inf 11
+ [-2, 'inf'] [8, 10, 14] tan [] vertical True
+-3 content [] n 0 other [] inf 5
+ [-3, 'inf'] [1, 1, 2] tan [] vertical True
+   [-3, 'inf', 'inf'] [1, 1, 2] tan [0] vertical False
+-4 content [] n 3 other [] inf 33
+ [-4, 676353] [1, 1, 2] tan [0] vertical False
+   [-4, 676353, 0] [1, 1, 2] tan [0] vertical False
+ [-4, 657259] [1, 1, 2] tan [0] vertical False
+   [-4, 657259, 0] [1, 1, 2] tan [0] vertical False
+ [-4, 285022] [8, 10, 14] tan [0] vertical False
+ [-4, 'inf'] [33, 40, 52] tan [683929, 620655, 407834, 287745, 808791, 191291, 91682] vertical False
+   [-4, 'inf', 808791] [2, 3, 3] tan [0] vertical False
+     [-4, 'inf', 808791, 0] [1, 1, 2] tan [0] vertical False
+       [-4, 'inf', 808791, 0, 0] [1, 1, 2] tan [0] vertical False
+   [-4, 'inf', 191291] [2, 3, 3] tan [0] vertical False
+     [-4, 'inf', 191291, 0] [1, 1, 2] tan [0] vertical False
+       [-4, 'inf', 191291, 0, 0] [1, 1, 2] tan [0] vertical False
+   [-4, 'inf', 91682] [5, 6, 8] tan [0] vertical False
+     [-4, 'inf', 91682, 0] [3, 3, 3] tan [0] vertical False
+       [-4, 'inf', 91682, 0, 0] [3, 3, 3] tan [0] vertical False
+         [-4, 'inf', 91682, 0, 0, 0] [3, 3, 3] tan [0] vertical False
+           [-4, 'inf', 91682, 0, 0, 0, 0] [3, 3, 3] tan [0] vertical False
+             [-4, 'inf', 91682, 0, 0, 0, 0, 0] [3, 3, 3] tan [0] vertical False
+               [-4, 'inf', 91682, 0, 0, 0, 0, 0, 0] [3, 3, 3] tan [0] vertical False
+                 [-4, 'inf', 91682, 0, 0, 0, 0, 0, 0, 0] [3, 3, 3] tan [0] vertical False
+                   [-4, 'inf', 91682, 0, 0, 0, 0, 0, 0, 0, 0] [3, 3, 3] tan [0] vertical False
+                     [-4, 'inf', 91682, 0, 0, 0, 0, 0, 0, 0, 0, 0] [3, 3, 3] tan [0] vertical False

@@ -1,0 +1,473 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={沿三粒子公共零曲线移动一条腿}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}沿三粒子公共零曲线移动一条腿}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 使用前稿的谱论与解析输入，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}沿三粒子公共零曲线移动一条腿}\par
+\vspace{4pt}{\large 第二、第六质量的非实极点所需满足的角度和质量不等式}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\ch}{\cosh}
+\newcommand{\sh}{\sinh}
+\section{结论}
+沿用 \texttt{bg\_cone}（双粒子稿）和 \texttt{bg\_global}（整轴稿）。
+在第一质量单位下，令
+\[
+ \gamma=\pi/30,\quad\zeta=e^{\ii\gamma},\quad
+ A=1,\quad B=2\cos(6\gamma),\quad G=2B\cos\gamma,\quad d=B+G.
+\]
+置 $I=2.989,\ j_0=4.418$。取 $w=x+\ii\theta,\ 0<\theta<\pi,\ x\ne0$，令 $s=G^2+B^2+2BG\ch w$。
+对两端谱隙 $i,j$ 写
+\[
+ L=(i+G-j)/2,\quad D_0=G-L,\quad H=\ch x,\quad
+ E_i(j)=i(j-G)-B^2-\frac{2BL\cos\theta}H+
+                \frac{j L^2}{D_0}(1-H^{-2}).
+\]
+匹配指双粒子稿第 1 节的代数像闭包条件，仍只用正手征。
+\begin{thm}\label{main}
+在前述研究输入和下文计算条件下，若 $s$ 是磁化函数 $\LL$ 的非实极点，
+则
+\[
+ .01<|x|<1.02,\qquad 0<\theta<12\gamma,\qquad E_I(j_0)\le0 .
+\]
+对每一取向，在匹配的未知 $AAY$ 中选最小 $Y$，还必有
+\[
+                 12.905/5.33617<Y<d-2,\qquad E_I(2+Y)\le0 .
+\]
+\end{thm}
+
+\newpage
+这里不要求两个方向给出同一个 $Y$。
+本篇使用双粒子稿的 Jost--Lehmann--Dyson 型波动方程表示、离壳消去与双粒子检验，
+\texttt{adb\_fibers}（交点稿）、\texttt{seven\_split}（分组稿）和
+\texttt{bbb\_fibers}（三第二腿稿）的曲线论证以及各自采用的输入。
+特别是五倍以下的分解、有限性及荷的移位按这些研究稿使用。
+\par
+双粒子稿最后一步把一条共同零曲线约化为一个严格三角形。对三粒子，
+约消后所余的三个非固定分量不再有相同的模长限制。
+这里证明若这样的曲线通过目标点，必能把它沿一条质量为一的
+复壳延至商已正则的位置。为此先处理第二端只差 $AAY$ 的情形，
+最后才撤掉双粒子乘子。
+
+\section{离壳恒等式与路径上的收敛判据}
+写 $k=(\lambda,p)$，$t=k^2$，$k^\pm=\lambda\pm p$。
+取 $k^-= -B e^w,\ k^+=-B e^{-w}$ 为目标。反向匹配的分析
+可对实系数方程取共轭，再取 $-x+\ii\theta$。
+整轴稿实结构使共轭点亦须检验。
+记 $\RR,P(t),Z_l$ 如双粒子稿第 4 节，
+$P(t)$ 消去真空和 $I$ 以下质量原子。以下所有分拆对同一有序单项式
+只选一次，动量多项式在变换上乘。
+\par 令 $W$ 消去第二端全部低于 $d$ 的谱，但允许放过一张有限通道表。
+$R$ 再消去此表。把第一端分为 $AM,\ M=1,B$，
+将荷 $Z_l$ 代为二根的相应加法荷，总共三个取值 $R_\alpha$。
+在 $t=B^2$ 三者均等于壳符号 $R_*$。写
+\[
+ \prod_{\alpha=0}^2(R-R_\alpha)=R U-H_R,\qquad H_R=\prod_\alpha R_\alpha .
+\]
+
+\newpage
+按双粒子稿第 6 节，对于 $N=P(t)\RR[W]$ 有
+\begin{equation}\label{division}
+ H_R N=P(t)\RR[W R U]-P(t)\RR[W\prod_\alpha(R-R_\alpha)] .
+\end{equation}
+清去 $k^+$ 幂次的分母后，右侧第一项的两端间隙为 $(2,d)$，
+第二项为 $(I,j)$，$j$ 可取任何不大于所放过通道的最小阈值的数
+（下文限于双粒子稿允许的范围）。
+也允许在 $W$ 上任加固定荷词和动量多项式。
+取有限个 $R$ 即可检出共零集。事实上每个通道的闭包理想有限生成，
+可用生成元的实线性组合。因各通道独立相乘，三个取值之积在每个系数
+上的次数至多三，四点格足够。在目标点附近两根均为解析分支，
+故共同零曲线上有固定分解和固定通道恒匹配。
+若 $H_R$ 的一项选择不恒零，则式 \eqref{division} 给出亚纯商，
+在真实开隙或因果管中用同一恒等式识别，交叉相乘后各商相容。
+\par 具体地，在间隙 $2\le i\le j$ 的表示中设
+\[
+        -k=(a\ch x+\ii c\sh x,-a\sh x-\ii c\ch x),
+                      \qquad a\in\R,\quad c>0 .
+\]
+此时 $t=a^2+c^2$。分母及辅助变量的支撑满足
+\[
+ K=(p-v)^2+\rho^2-(\lambda-L)^2,\qquad
+ v^2+\rho^2\ge (j-D_0)^2+jv^2/D_0 .
+\]
+对后一式，双粒子稿通过全体实动量的下界优化，
+还给出 $|v|\le D_0$。这里 $L>0,\ j>D_0$。
+
+\newpage
+当 $\im K=0$ 时 $v=-L\tanh x$，所以
+\begin{equation}\label{disk}
+ K\ge \mathcal E_{ij}(a,c):=
+ i(j-G)-a^2-c^2-2La/H+(j L^2/D_0)(1-H^{-2}).
+\end{equation}
+在 $a+\ii c=B e^{\ii\theta}$ 就是 $E_i(j)$。
+上式严格为正给出全复邻域。如双粒子稿，远部减除以后在紧集上一致成立。
+对 $j>G$，若式 \eqref{disk} 为正，沿 $k\mapsto r k,\ 0\le r\le1$
+仍可用同一表示，因关于 $r$ 凹而零端严格为正。
+在 $k=0$ 直接用实开隙。若在三种间隙
+$(2,d),(I,j),(2,j)$ 下均满足该条件，则由共同的径向路径，
+式 \eqref{division} 的商必等于 $(2,j)$ 的全纯 $N$。
+\par
+另一种识别区域是 $\im k$ 严格类时。
+这里两因果管中的原推迟或超前分解本已全纯，
+乘子恒等式直接成立。波动方程表示在各管中与对应分解一致，
+这是由实开隙处的拼接和管内唯一性得到的，接触项按同一约定保留。
+实际应用只需固定一个管。即使选择反向管，也在同一开隙上比较。
+以后谈到沿路径的商，均可使用清去分母后的多项式，
+所以不必让路径避开取根的支点。
+
+\section{三粒子表的几何}
+这一节先设表中只有匹配的未知 $AAY$，记 $j_0\le j\le \min(2+Y)$，
+并设 $E_I(j)>0$。由于 $E_2(d)>0$，式 \eqref{division} 在目标点附近
+给亚纯商。分母非恒零由整轴稿的单手征结论保证。
+下面只需研究经过该点的共同零曲线。
+
+\newpage
+\begin{lem}\label{line}
+每条这样的曲线芽落在某条下式的曲线上，
+\begin{equation}\label{q}
+       -k^\mp=M e^{\pm(x+\ii\beta)}+e^{\pm u},\qquad u\in\CC ,
+\end{equation}
+上号与上号相配。目标点 $u=x+\ii\alpha_0$，允许的角为
+\[
+  (M,\alpha_0,\beta)
+   =(1,\theta\pm6\gamma,\theta\mp6\gamma)
+   \quad\text{或}\quad
+   (B,\theta\pm12\gamma,\theta\mp6\gamma).
+\]
+\end{lem}
+\begin{proof}
+在曲线上伸缩前，把两条第一端腿改号，负分量记作 $a,b$，质量 $1,M$。
+另外三条输出分别为 $c_1,c_2,y$，质量 $1,1,Y$。
+总平方 $s=(G-k^+)(G-k^-)$ 在目标点非实，可限制在非实小邻域。
+按 \texttt{heavy} 的三粒子闭包引理，除有非零有限原像的情形，
+只可能配平的七个荷为 $e_{N,l}s^l$，
+$N=1,Y$，其中 $e_{N,l}=\xi_{N,l}/N^l$。
+此时将 $(G,a,b)$ 伸缩至和为一，
+七个正次和均为常数，$l\in\jj=\{7,11,13,17,19,23,29\}$。
+在曲线光滑射影模型上不可能有三项同阶发散，
+因为 $G,A,M$ 的三个首项无解，见下节。
+只有两项最高则必为同种 $A$，其和按第二十九次估计为
+$O(L_0^{29}/P_0^{28})$，$P_0$ 为最高尺度，$L_0=o(P_0)$
+为余项模与一的最大值。因此余项有界。
+该对之和在各极点均趋零，必恒为零，导致 $t=0$。
+若无极点则三者全常数，亦不成曲线。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+在实际原像的一般点取函数域的有限提升。以 $Y/y$ 同时乘
+$(G,a,b,-c_1,-c_2)$，记为 $v_i$，其质量序列为 $G,A,M,A,A$，
+故
+\begin{equation}\label{system}
+     \sum v_i=Y,\qquad\sum M_i^2/v_i=Y,\qquad
+                  \sum e_{M_i,l}v_i^l=\xi_{Y,l}\quad(l\in\jj).
+\end{equation}
+在任一极点处至少有一项有界。四项最高时，由下节估计这四项的和趋零，
+余项趋于 $Y$，倒数和要求它的质量是 $Y$，矛盾。
+\par 三项最高时按下节只可能是 $AAA,AAB$，
+比值误差 $O((L_0/P_0)^{17})$，$L_0$ 为余两项模与一的最大值。
+故三项和为 $o(L_0)$，另两项至少一项有界，迫使 $L_0$ 有界。
+余项为 $G,N$，$N=1,B$，极限非零（否则倒数和及一次和不能同时成立）。
+因 $|G-N|<Y<G+N$，对这两项的一次及倒数方程微分可逆。
+按交点稿第 9 节，将首组一项倒数记为 $\tau$，
+用乘过 $\tau^{11},\tau^{13}$ 的两荷方程先解两个首组比值。
+它们离极限为 $O(\tau^{11})$，且一次式在除回 $\tau$ 后解析。
+首组三项本身在极限比值时两光锥和均为零。
+所以两比值和余两项恒取极限常数已是这四个方程的解，
+局部唯一性使首组三项恒单独约消。
+若首组含 $a,b$ 两者，则 $t=1$。否则余项的 $N$ 是第一端的一条腿，
+与 $G$ 合成质量 $Y$，严格三角形要求在 $G$ 静止系
+该腿负分量模为 $N$。目标点该模是 $Ne^x$，矛盾。
+
+\newpage
+两项最高时必是两个 $A$，由二十九次得
+$v_i+v_k=O(L_0^{29}/P_0^{28})$。若余下三项仍有无界者，
+其中有两项在次尺度 $L_0$ 同阶相反，最后一项有界。
+首对的二十三次贡献 $O(L_0^{29}/P_0^6)=o(L_0^{23})$，
+故次对亦同种，只能是 $A$。
+用 $23,29$ 两行解两对和，行列式模与 $P_0^{28}L_0^{22}$ 同阶，
+得到两对和分别是 $O(L_0^6/P_0^{28}),O(L_0^{-22})$。
+仍然要求最后一项的质量是 $Y$，矛盾。
+因此在每个极点只有两项发散，且两项和是 $O(P_0^{-28})$。
+\par 对所有质量为一的对，将两项和相乘。至多六个因子，
+故此积处处全纯，在极点趋零。必有极点，因为所有分量若为常数，
+可用第一项恢复伸缩，$k$ 亦恒定。所以某一对恒相反。
+若两输入相反，$t=0$；若两输出相反，$s=Y^2$。均不可能。
+故第一端一条质量为一的腿与一条输出腿抵消。
+剩余三项为 $G,M,1$。这三个分量在式 \eqref{system} 中都为常数。
+确实若还有极点，只能有两个最高，且必须是同种相反，
+余项又将有质量 $Y$。回到原系，$G$ 固定了伸缩，
+余下那条第一端的腿也固定。
+最后把目标点的 $AM$ 分解代入，正是引理中的四个选择。
+这证明引理。\hfill$\square$
+
+\section{首项的有限检验}
+凡提及首项，取最大尺度作除数后所有被列入的分量都要非零。
+$A,B,G$ 三者的 $e_{M,7}$ 两两不同，$e_{M,23}$ 亦然。
+对三个首项 $A,N,K$，以 $v,1-v,-1$ 表示分量。
+
+\newpage
+取
+\[
+      v^l+e_{N,l}(1-v)^l-e_{K,l},\qquad l=7,11,13
+\]
+的首一最大公因式，删去 $v=0,1$。结果为
+\[
+\begin{array}{c|cccc}
+ NK&AA&AB&AG&BG\\\hline
+ v&\zeta^{\pm10}&\zeta^{\pm6}/B&\varnothing&\varnothing .
+\end{array}
+\]
+每个所列非零解在两个光锥的动量及七个正次上都约消。
+对两个比值的 $17,19$ 两行微分可逆，$11,13$ 亦可逆，
+故分组稿的局部估计适用。
+
+四个首项不含 $G$ 时用分组稿第 2 节末的正次估计。
+含 $G$ 则为 $AANG$，$N=A,B$。两个 $A$ 之和不为零，
+否则其余两项的第七次不能约消。
+按交点稿第 7 节，用两个 $A$ 的实际和作尺度，积记为 $z_0$，
+另两个分量改号记为 $v,w$。极限 $v+w=1$。
+取 $L_0(z_0)=2,L_1(z_0)=1,L_l=L_{l-1}-z_0 L_{l-2}$，
+\[
+            f_l=L_l(z_0)-e_{N,l}v^l-e_{G,l}(1-v)^l .
+\]
+计算 $f_7$ 和 $f_{11},f_{13}$ 关于 $z_0$ 的两个结式，
+作为 $v$ 多项式次数为 $35,42$。
+设 $v_t=N\zeta^t/(G+N\zeta^t)$，最大公因式全部根列于下表。
+\[
+\begin{array}{c|cc}
+ N&1\text{ 的重数}&\text{其它单根 }v_t\text{ 的 }t\\\hline
+ A&8&\text{无}\\
+ B&1&\pm25,\ \pm29
+\end{array}
+\]
+在每个 $v_t$ 三式公因式一次，根非零。
+
+\newpage
+相应公共根上
+\[
+      \det\left(L'_l(z_0),\,l e_{N,l}v_t^{l-1},\,
+                 l e_{G,l}(1-v_t)^{l-1}\right)_{l=7,11,13}\ne0 .
+\]
+在极点附近 $w$ 独立，三式右边至多 $O(P_0^{-7})$，
+故局部逆给 $1-v-w=O(P_0^{-7})$，四个实际分量之和趋零。
+\par 上述运算用 \texttt{bg\_arc.py} 复核，分圆域、结式插值及
+模素数除余检验沿用交点稿和 \texttt{dd\_eight}。
+结式次数上界为 $3l+7\lfloor l/2\rfloor$，据此在连续整数点插值。
+表内根用特征零除法，余式用保持次数的素理想约化检验互素。
+三项检验和行列式则直接用分圆域。
+
+\section{移动曲线}
+\begin{lem}\label{move}
+设 $j_0\le j\le d$，且 $E_I(j)>0$。
+在引理 \ref{line} 的每条曲线上，从目标出发，可使
+式 \eqref{division} 右侧两项沿途都有全复邻域，
+并到达式中商必全纯的某个开集。
+\end{lem}
+\begin{proof}
+如 $E_2(j_0)>0$，用 $(2,j_0)$ 的表示和第 2 节的径向比较即可。
+特别地，$\theta\ge17\gamma$ 都是这种情形。
+确实在 $\theta=17\gamma$ 对 $1/H$ 的凹二次式两端均为正。
+以下只考虑 $0<\theta<17\gamma$。
+\par 沿式 \eqref{q} 先令 $u=x+\ii\alpha$，
+于是 $a+\ii c=M e^{\ii\beta}+e^{\ii\alpha}$。
+对 $(i,j')=(2,d),(I,j)$，各有 $0<L<.896<\sin(12\gamma)$。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+在 $c>0$ 内以 $\alpha$ 参数化，式 \eqref{disk} 右端的导数为
+\[
+       2M\sin(\alpha-\beta)+2(L/H)\sin\alpha .
+\]
+\textbf{较大的初始角。}
+若 $\alpha_0>\beta$，则 $-6\gamma<\beta<11\gamma$，
+$0<\alpha_0<\pi$。令 $\alpha$ 增至 $\pi$，
+或在先遇 $c=0$ 时停下。
+若 $\beta\ge0$，两正弦都非负。若 $\beta<0$，
+在 $\alpha=\beta+\pi$ 已有 $c=(M-1)\sin\beta\le0$，
+故到停点前两正弦亦均非负。
+\par
+能走到 $\pi$ 时，$a=M\cos\beta-1$，
+$t=1+M^2-2M\cos\beta<2.399$。
+记 $L_0=(2+G-j_0)/2<.401$。若 $a\le0$，
+$t+2L_0 a/H<2.399$。若 $a>0$，用
+$t=M^2-1-2a$ 仍得同一结论。因 $2(j_0-G)>2.399$，
+在到达前已有式 \eqref{disk} 对 $(2,j_0)$ 严格为正，
+可作径向比较。
+若在此前遇 $c=0$，则 $\beta<0$ 且
+\[
+             a=M\cos\beta-\sqrt{1-M^2\sin^2\beta}.
+\]
+这里 $\alpha_0<\pi/2$，故是取负根的一侧先达到零。
+$M=1$ 时 $a=0$。$M=B$ 时
+$0\le a\le B\cos(6\gamma)-\sqrt{1-B^2\sin^2(6\gamma)}=1$，
+用右边作为 $-\beta$ 的递增函数。
+仍有 $a^2+2L_0 a/H<2.399$。
+
+\newpage
+\textbf{较小的初始角。}
+若 $\alpha_0<\beta$，则 $6\gamma<\beta<23\gamma$。
+令 $\alpha$ 减至 $\beta-\pi$，亦在先遇 $c=0$ 时停下。
+在非正的 $\alpha$ 上两正弦都非正。
+若 $\alpha_0>0$，在 $0,\alpha_0$ 处导数均严格为负，
+后一处用了 $\sin(12\gamma)=\sin(18\gamma)>.896$。
+因导数是单一频率的正弦且区间长度小于 $\pi$，中间也严格为负。
+两种间隙的下界均沿路径不减。
+\par 若可至 $\beta-\pi$，则 $|a+\ii c|=M-1$，
+$(M-1)^2+2L_0(M-1)<2.399$，仍然足够。
+最后考虑在到达前 $c=0$ 的情形，停点记为 $\alpha_*$。
+这里 $\beta<\pi/2$，否则 $\sin\alpha$ 在
+$[\beta-\pi,0]$ 上递增，不会提前达到零条件。
+因此 $\sin\alpha_*=-M\sin\beta<0$，并有
+\[
+         a_*=M\cos\beta+\cos\alpha_*>0 .
+\]
+确实从非负角开始下降时先遇到非负余弦的根。
+若起点角已为负，则 $\alpha_0>-12\gamma>-\pi/2$，
+同样先遇到该根。此时不能保证 $(2,j_0)$ 的下界。
+
+\subsection{到达因果管}
+令 $u=y+\ii\alpha$，$y$ 在 $x$ 附近实变。
+以 $-k$ 的两光锥分量写
+\[
+       A_+=\im(-k^-)=M e^x\sin\beta+e^y\sin\alpha,\qquad
+       A_-=-\im(-k^+)=M e^{-x}\sin\beta+e^{-y}\sin\alpha .
+\]
+从停点前充分近的位置（固定 $\alpha$，$c>0$）开始，
+若 $x>0$，减小 $y$ 直到 $A_-$ 刚变负，$A_+$ 始终为正。
+若 $x<0$，增加 $y$ 使 $A_+$ 刚变负。
+所需改变量随 $c\downarrow0$ 趋零。
+
+\newpage
+在变号前令
+\[
+       q=\frac{A_+-A_-}{A_++A_-}.
+\]
+于是 $q$ 自 $\tanh x$ 起与 $x$ 同号，绝对值增至一。
+写 $\lambda,p$ 为 $k$ 的两个分量，则在虚部为零处有
+\[
+   v=-Lq-\frac{\im t}{A_++A_-},\qquad
+   K\ge i(j'-G)-\re t+2L\re\lambda-2v\re p+
+                             (j'/D_0)v^2 .
+\]
+这里必须一并处理 $\im t$，因为 $y$ 不再等于 $x$。
+由 $\im\lambda=-q\im p$，
+$\im t=2\im p(-q\re\lambda-\re p)$，故实际有
+\begin{equation}\label{v}
+                v=(\re\lambda-L)q+\re p .
+\end{equation}
+在 $c\downarrow0$ 的极限，
+$\re\lambda\to-a_*H,\ \re p\to a_*\sh x,\ \re t\to a_*^2$。
+因此
+\[
+ v\longrightarrow -Lq-a_*H(q-\tanh x)
+\]
+按 $q$ 一致。它与 $x$ 异号，模至少 $L|\tanh x|$。
+上面 $K$ 的下界不小于在 $q=\tanh x$ 的极限，
+即式 \eqref{disk} 在 $(a_*,0)$ 的值。该值严格为正，
+因为自目标点起沿圆弧没有减小。
+这给出两种间隙一致的严格余量，亦包括 $|q|=1$ 的位置。
+\par 进入严格类时的虚部后，到达共同因果管，
+此处原 $N$ 全纯。以上证明了移动引理。\hfill$\square$
+
+\newpage
+\section{消除极性并撤销双粒子乘子}
+式 \eqref{q} 的曲线是平移后的光滑双曲线，
+$u$ 在每个有限点都是局部参数。
+在引理 \ref{move} 的紧路径上，取连通的逐片邻域。
+由第 2 节，清分母后的右侧定义同一个亚纯商，
+在可除处由恒等式拼接。任一恒等式在路径开头成立即可传到末端。
+若起点有以此曲线为分量的极点，则沿曲线的极性必须传到末端。
+具体地，每个小片用横向坐标
+\[
+       (-k^--M e^{x+\ii\beta})(-k^+-M e^{-x-\ii\beta})-1 .
+\]
+把分子、分母各自沿横向坐标展开，
+先在一般点比较首个非恒零系数的阶，
+这些阶的差在相交小片一致。
+即使某点有其它共零曲线通过，或首系数在该点恰巧消失，
+也不能改变沿原曲线的一般阶。末端有开集全纯，故不可能有此极性。
+由引理 \ref{line} 已穷尽候选分量，余下孤立点可去。
+所以允许放过三粒子表时，$P(t)\RR[W]$ 在目标点附近全纯。
+该结论对第 2 节允许的全部附加替换成立。
+
+\subsection{两次使用同一恒等式}
+反设有非实极点。按双粒子稿，某取向下有非空的三粒子匹配表，
+且 $|x|>.01$。只需证明在
+\[
+      j=j_0\quad\text{或}\quad j=\min_{\text{三粒子匹配表}}(2+Y)
+\]
+时 $E_I(j)>0$ 不可能。
+令 $W_0$ 消去所有低于 $d$ 的谱，但放过全部匹配通道。
+可取 $(W_0)_*\ne0$，且放过的只有上述表和未知双粒子表。
+单原子平方全实，这里也不放过。
+
+\newpage
+若双粒子表空，前面的结论已使 $P(t)\RR[W_0]$ 正则。
+否则取双粒子表的消去式 $R_2$，先应用刚证明的结论于
+$W=W_0R_2$ 以及所有附加替换。再以 $W_0,R_2$ 为式 \eqref{division}
+中的 $W,R$。右侧第一项刚证全纯，第二项的第二端间隙可取
+\[
+                  j'=\min\{j,\min_{\text{双粒子表}}(X+Y)\}.
+\]
+如 $j'=j$，由反设 $E_I(j')>0$。
+若更小，双粒子稿第 5 节同样给 $E_I(j')>0$。
+故第二项亦全纯。两次延拓都可由双粒子稿第 4 节的路径
+（角先增至近 $\pi$，再收实部）识别，
+三粒子表的商在路径上允许亚纯值。
+由该稿第 7 节，关于 $R_2$ 的共同零集不含经过目标点的曲线，
+故 $P(t)\RR[W_0]$ 还是全纯。此处无须宣称 $(R_2)_*$ 不消失。
+\par
+回到 $t=B^2$，按双粒子稿的磁化取值公式除以 $(W_0)_*$，
+得 $\LL$ 正则，矛盾。因此所述两个 $E_I$ 均非正。
+\par 对 $j=j_0$，在 $\theta\ge12\gamma$ 用 $\theta=12\gamma$，
+对 $1/H$ 的凹二次式两端均严格为正。
+在 $|x|\ge1.02$ 时用 $\theta=0,\ |x|=1.02$ 的下界即可。
+定理 \ref{main} 得证。\hfill$\square$
+
+\section{数值余量和结论的界限}
+\texttt{python -B bg\_arc.py} 核验第 4 节的代数和本文角度、
+动量及间隙的严格数值比较。最后四行数值对应
+$(|x|,\theta/\gamma)=(1.02,0),(0,12),(.8,9),(.6,10)$，
+给 $E_I(j_0)>.022,.073,.366,.185$。
+后两组同理排除向右上方的矩形。
+小角且实部较小时此判别仍可失败，因而尚未得到只含实极点的插值问题。
+\end{document}

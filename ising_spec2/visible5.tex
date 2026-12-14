@@ -1,0 +1,508 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第五个指定质量的磁化投影}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第五个指定质量的磁化投影}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\nr}{\mathcal N}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\bl}{\mathfrak b}
+\newcommand{\wt}{\mathcal W}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 含计算机辅助不等式，所依赖的分析稿待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第五个指定质量的磁化投影}\par
+\vspace{4pt}{\large 第四外腿取两个融合方向的线性组合，分别控制反射奇偶部分}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{第五处非消失}
+取 $\gamma=\pi/30,\ w=2\pi,\ h=9/w$。记真实第一质量为 $a_*$，
+$5.32729<a_*<5.33617$。除以 $a_*$ 后的质量比为
+\[
+ A=1,\quad B=2\cos(6\gamma),\quad C=2\cos\gamma,\quad
+ D=2B\cos(7\gamma),\quad F=2B\cos(4\gamma),\quad G=BC .
+\]
+主稿的 $\nu$ 由
+$w^{-1}\int H_h(t,x)\dd x=\int e^{-tm}\nu(\dd m)$ 给出。
+\begin{thm}\label{main}
+在第 2 节的前稿输入下，有
+\[
+                         \boxed{\nu(\{a_* F\})>0.}
+\]
+而且该壳上有一个与磁化场投影非正交的共同荷方向，
+其七个静止荷除以第一粒子的相应值后为 $\sigma_j(F)$。
+\end{thm}
+这里 $\sigma_j$ 是第六十次单位根的第 $j$ 次幂共轭，
+$j=7,11,13,17,19,23,29$。
+\par 假设没有第五个磁化原子。用第一、第四外腿的混合函数得到两个
+$H^2$ 函数，一者范数至多一，另一者范数小于 $.001$。
+在两个实点求值后，低端留数界要求一个差大于 $.04245$，
+而两个函数能给出的总上界小于 $.041024$。
+证明允许第六极点及额外位置 $1+D^2$ 的极点均存在。
+不假定第四壳单重，也不把第五质量的物理投影非零当作磁化投影非零。
+
+\newpage
+\section{输入和外腿}
+逐项采用下列研究稿和它们明确使用的输入。
+\begin{enumerate}
+ \item \texttt{ad\_window.tex}、\texttt{ad\_plane.tex}、\texttt{ad\_disks.tex}、
+ \texttt{ad\_edge.tex}（依次简称区间、斜截面、外腿、边界稿）。
+ 用到分离盘变换、输出荷消去、两侧的解析拼接以及一条嵌入壳的散射极限。
+ \item \texttt{physical6.tex} 第 2 节的标量盘选取，\texttt{abd.tex}
+ （取向稿）的范数与内积，\texttt{adc.tex} 的低端三点值和
+ \texttt{ab\_adc.tex}（定量稿）的两个留数界。
+ \item \texttt{energy.tex} 的能量型界与应力张量微分恒等式，
+ 主稿 \texttt{spectrum.tex} 的第 40、48 级内积及第 14、15 节正谱不等式。
+\end{enumerate}
+以下写 $X$ 为中心化磁化场。用取向稿的 $D$ 壳向量 $v_+,v_-$，范数均为 $N$，
+由 $AB$ 动量角 $5,-3$ 选 $v_+$，角单位为 $\gamma$。
+令 $\mathcal P$ 为空间反射，取
+\[
+ u=\frac{v_+}{N},\qquad
+ u_{\rm e}=\frac{v_++v_-}{2N},\qquad u_{\rm o}=\frac{v_+-v_-}{2N}.
+\]
+这三个向量均在指定的共同荷空间内，且
+\begin{equation}\label{size}
+       \mathcal P u_{\rm e}=u_{\rm e},\quad
+       \mathcal P u_{\rm o}=-u_{\rm o},\quad
+             \|u_{\rm e}\|\le1,\quad \|u_{\rm o}\|<.001 .
+\end{equation}
+$u_{\rm o}$ 允许为零。用直积测度 $\dd p/(2\pi\sqrt{D^2+p^2})$
+与该壳内部空间作波函数标架。
+对上述任意 $v$，以系数 $v$ 作第四外腿，按 \texttt{adc.tex} 第 2 节
+定义混合函数 $L_v(s)$。第一腿在第四腿静止系取负横向分量，
+$L_u=\ell_{AD,+}$。约定 $L_v$ 随盘系数线性变化，零向量给零函数。
+
+\newpage
+\section{更换第四腿时的延拓}
+先说明使用边界稿的范围。令 $b=1.9999,\ c=2.618,\ d=2.753$。
+\begin{lem}\label{cont}
+对第 2 节的 $v$，记 $s_0=(D-1)^2,\ T=(1+D)^2$。
+$L_v$ 在 $\CC\setminus[T,\infty)$ 的两种横向取值相应的二重覆盖上亚纯。
+在 $s=s_0$ 以 $\sqrt{s-s_0}$ 为局部坐标全纯，两层互换即取 $L_{\mathcal Pv}$。
+至多有一阶极点，且只可能在
+\[
+             B^2,\ C^2,\ D^2,\ 1+D^2,\ F^2,\ G^2 .
+\]
+若 $F^2$ 为极点，则有定理 \ref{main} 的磁化投影及荷结论。
+\end{lem}
+\begin{proof}
+按 \texttt{physical6.tex} 第 2 节，第四腿选用由分离 $AB$ 两盘、
+旋转平均和总荷替换得到的局部标量代表。
+其中 $R_7$ 在目标方向非零，消去 $AA$。再取质量多项式，
+使 $d$ 以下只保留所选点谱向量及 $AB$ 连续通道；
+对所有额外替换保留同样的点谱消去。
+$AB$ 连续谱的起点 $1+B>c$。
+第一腿用磁化盘的质量多项式，$d$ 以下也去掉其余原子，取壳系数为一。
+当外系数按此配平时，在初始实段上更换代表的差为零。
+理由是相应端去掉 $\Delta-M^2$ 后仍有初始加权周长估计的间隙，
+分部积分给零，详见 \texttt{adc.tex} 第 3 节。
+所以可用共同的充分大分离半径。在原磁化的三点值上作空间反射，
+第四系数随之反射，其余两腿不变。
+反射代表即便未作相同的手征滤波，也可在初始收敛段比较后再延拓。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{cont} 的证明续。}
+详细检查复合盘对原证明的影响。
+\begin{enumerate}
+ \item 区间稿的谱分解仅用单端的消去、两端总荷求和公式和紧谱上的闭图。
+ 在第四端把各个荷替换分给内部两个分离盘。
+ 固定取向时，外围道可分为两个小围道；随后在紧旋转族上作积分，
+ 平移及各固定次数替换的图范数都连续。
+ 每个后裔可先按原稿作高阶同心逼近，再在两内部盘间的固定余量内去掉逼近。
+ 因此两个单端余项的间隙仍为 $b,c$，再消去 $AA,AB$ 后分别为 $c,d$。
+ 共同旋转下相应的标量性和自旋因子也不变。
+ \item 斜截面稿的短时间及长时间界允许任意固定盘宽。
+ 对内部的两个插入，截断后上界的乘积仍可取为 $e^{\epsilon R}$，
+ 只须先将每处的指数预算减半。若端间距有界则用合盘的反射范数。
+ 长时间下限整体增加一固定常数足以容纳全部盘。
+ 余下的中间能量解析延拓只依赖上一项的谱条件。
+ 相对动量的另一横向符号用相反的横向坐标和相应的共轭根，
+ 表内的衰减余量及荷的分离条件不变。
+ \item 外腿稿第 2--4 节及边界稿第 3--5 节只把第四端用作
+ 平移不变的质量投影和一个标量盘。因果表示中的两个局部插入仍是
+ 普通磁化及输出后裔。实动量小带中的第四端仅给指定波函数，
+ 中心去阻尼及相对接触项的处理不涉及第四腿的盘内结构。
+ 外腿稿第 5--9 节的三个区域及 Cauchy 积分可逐个横向号使用。
+ 在 $s_0$ 处由边界稿第 4 节的实开隙公式，两支按横向动量
+ $p$ 接合，$p^2=(s-s_0)(s-T)/(4D^2)$。
+\end{enumerate}
+由此没有增加新极点。特别是边界稿第 5 节在 $s=1$ 的荷差
+对两种横向号相同，故两者在这一点都正则。
+
+\newpage
+在 $s=F^2$ 若有极点，用斜截面稿第 8--10 节的消去因子，
+在该点选壳上乘子非零的一个。对 $m=\sqrt s$ 的留数为非零常数乘
+\[
+       \left\langle w_X,\eta(\PP)e^{\lambda H}
+                      \frac H F\,\mathbf1_{\M=F} v_I\right\rangle .
+\]
+这里质量算子以第一质量为单位，$w_X$ 是磁化小盘在紧窗的波函数，
+$v_I$ 为双壳变换，$\lambda$ 为固定时间下限参数。
+按区间稿，右槽在指定的共同荷空间内，故有定理的两项结论。
+这也证明无磁化原子时两个取向在 $F^2$ 都正则。\hfill$\square$
+
+\subsection{两岸的正谱不等式}
+对单位向量 $v$，边界稿第 6--8 节构造的入、出射极限仍是等距。
+其中 $\Psi_r$ 的第一场为紧能量转移的普通磁化，第二端只在真空上投影。
+第二端用本节的标量盘，固定盘宽若较大，则将正常时间阻尼 3 改为
+充分大的常数并在紧能窗的乘子中除去它。
+有序两个真空向量的近似仍由同一双变量多项式给出，
+因两个变量记录的是两组之间和共同的平移，
+内部两盘共同平移没有新增转移变量。
+范数平方按速度组聚类时，每组多了有限个固定分离的内部盘，
+由上页的截断估计可用同一指数误差。
+导数的乘子在张量积上为零、荷导出的乘子为两壳之和，
+故原稿的强极限和荷移位逐项成立。
+\par 于是边界稿第 9 节式 (9.1) 可用于任一岸，右边换成 $\|v\|^2$；
+这是将单位系数放大所得。若 $v$ 有确定空间宇称，
+这同一岸的两种取值只差该宇称的符号，因在实初值就有反射关系，
+延拓后两支仍满足该关系。因此两根的权重可直接取算术平均。
+下文将同时使用两张不同阶数的正矩阵。
+
+
+\newpage
+\section{质量平方零点}
+\begin{lem}\label{zero}
+两个横向取值均满足 $L_v(0)=0$。
+\end{lem}
+\begin{proof}
+用边界稿第 4 节普通磁化输出的单壳公式。固定第四外态静止，
+令 $k=(\lambda,p),\ t=k^2,\ s=((D,0)-k)^2$，平方取 Minkowski 号。
+边界稿的 $P(t)$ 在 $t=1$ 有一次零点，消去质量 $b$ 以下各原子，
+$P_0(s)$ 可取消去该范围全部正原子、在零不为零的多项式。
+记 $\RR_X$ 为未滤波磁化双插入的推迟分解，第一腿带入 $k$。
+则在 $s=0$ 的两点
+\[
+    \lambda=\frac{D^2+1}{2D},\qquad p=\pm\frac{D^2-1}{2D}
+\]
+附近，$L_v(s)$ 在 $t=1$ 等于 $P(t)P_0(s)\RR_X$ 的限制除以非零解析因子，
+见该稿第 4 节的普通输出讨论。
+两个实点都在滤波后的开隙，因 $\lambda<b,\ D-\lambda<b$。
+
+\par 把输出腿换为能量稿的中心化能量密度 $\EE$，取推迟分解 $\RR_E$。
+以下只在上述小开隙内需要它。说明其存在和 Ward 等式。
+对实际排序中位于中间的 $\EE$，能量稿定理 1 给出空间平滑后
+相对于 $1+H$ 的型界，先对实测试的两个符号用小系数，
+再极化并按测试的上确界及导数二范数缩放。
+若 $\EE$ 与真空相邻，则 $T_h,\bar T_h$ 的二点质量矩和 $X$ 的谱界
+给出加固定逆能量幂后的真空向量。按外腿稿第 2 节，分能量块得两排序的
+实时间温和边界。类空区一致性用该节的四盘两常数论证，
+因能量场是固定级局部后裔的线性组合。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{zero} 的证明续。}
+这里还可全程保留一个紧的外快度平均，在实验室坐标中使用同一能量分量。
+对小快度的外动量 $P_D$，$s$ 变成 $(P_D-k)^2$，
+$p^2$ 在下式换成 $(P_D^1-p)^2$。所有开隙均可在固定小邻域内共同使用。
+在每个外快度纤维，分离插入上的应力张量微分恒等式按能量稿第 8 节给
+\[
+             s\,\RR_E - \frac{15h}8\,p^2\,\RR_X
+                       =\text{关于 }k\text{ 的多项式}
+\]
+（写的是外态静止值）。
+确实，导数等式先在两种严格欧氏时间排序成立，对复时间延拓再取边界，
+故对两种实时间排列分别成立。取差后支撑在因果锥，
+两种推迟分解的差又同时支撑于正、负锥，因而只剩原点分布。
+无需规定 $\RR_E$ 的接触项。
+\par 将上式乘 $P(t)P_0(s)$。两项各自的跳跃在开隙中为零，
+这是与真空相邻的一端先使用其质量消去的结果，能量密度已中心化。
+按边缘楔定理，乘回的两项在该处全纯。
+取 $t=1,\ s=0$，右边消失，第二项的 $p^2\ne0$，得所需零值。
+若使用外快度平均，先将内动量随外实快度作同一 boost，
+在静止坐标中取共同的 $t=1,\ s=0$。
+对能量密度的两手征分量，boost 的协变因子是固定快度指数，
+标量分量不变。该分布输运可如外腿稿第 2 节由旋转微分式得到，
+仅多各自的自旋项。于是也可分别与外快度测试配对后再取开隙值，
+此时 $(P_D^1-p)^2$ 在紧段非零。磁化项为标量，
+故同样推出两点的结论。\hfill$\square$
+\par 这里没有在未滤波分布上直接除以 $s$。这个零点使下文可除去一个圆盘变量。
+
+\newpage
+\section{两个单值函数}
+反设 $\nu(\{a_* F\})=0$。置
+\[
+ z(s)=\frac{1-\sqrt{1-s/T}}{1+\sqrt{1-s/T}},\qquad
+ s(z)=\frac{4Tz}{(1+z)^2},\qquad z_0=z(s_0),\qquad
+ \bl_p(z)=\frac{z-p}{1-pz}.
+\]
+第一条割线为 $[T,\infty)$，取根在 $s=0$ 为正。
+在二重覆盖上令 $\zeta^2=\bl_{z_0}(z)$，在 $z_0<z<1$
+按第 2 节的负横向取值取 $\zeta>0$。
+记
+\[
+ \mathcal J=\{B,C,D,\sqrt{1+D^2},G\},\qquad
+ p_i=z(i^2),\qquad \mathcal B(z)=\prod_{i\in\mathcal J}\bl_{p_i}(z).
+\]
+这五个实点按所列顺序严格递增，均大于 $z_0$。
+令 $O$ 为第 7 节权重的外函数，在实区间正。
+按引理 \ref{cont}、\ref{zero}，下列是开圆盘上的单值全纯函数：
+\begin{equation}\label{two}
+ g_{\rm e}(z)=O(z)\mathcal B(z)\frac{L_{u_{\rm e}}(s(z))}{z},\qquad
+ g_{\rm o}(z)=O(z)\mathcal B(z)\frac{L_{u_{\rm o}}(s(z))}{z\,\zeta}.
+\end{equation}
+的确，取 $\zeta\mapsto-\zeta$ 时第二个分子反号，
+在 $\zeta=0$ 的幂级数只含奇次项；另一个分子只有偶次项。
+$z=0$ 的两个原像都与该处分歧无关，分别有引理 \ref{zero} 的零点。
+在圆周上 $|\zeta|=1$。
+\par 需要证明
+\begin{equation}\label{ball}
+           \|g_{\rm e}\|_{H^2}\le1,\qquad \|g_{\rm o}\|_{H^2}<.001.
+\end{equation}
+为此选择同一个权重，使相应两个留数的圆盘值之差有足够大的下界。
+
+\newpage
+\section{两组词的正谱界}
+采用主稿第 40 级的 49 个词 $\wt_0$，未作逐列缩放。
+在每个词前再加一个 $7$，仅保留原表中没有的新词，
+按原表次序接在末尾。所得 $\wt_1$ 有 71 列。
+手征升至 48 级后总内积矩阵记 $G_1$；
+其左上块 $G_0$ 是原 49 列内积，交叉和右下块分别取主稿的
+$C_7,D_7$ 的相应行列，见 \texttt{seventh.py}。
+原 49 列质量二阶矩以 $b_* H_0$ 上界，
+$b_*=(8/15)(11.00112+1/24)$。
+记
+\[
+      A_0=b_*H_0-28G_0,\qquad A_1=G_1 .
+\]
+给定两个实半正定矩阵 $Q_i$，要求
+$\Tr(Q_0 A_0)+\Tr(Q_1 A_1)=1$。
+第一项用实际正谱乘 $m^2-28$，第二项用不加权的谱。
+这里 $m$ 是真实质量，$a_*^2>28$。
+同一投影的两个估计先分别取迹再相加，未要求两组词正交。
+
+\subsection{带荷的两粒子权重}
+令 $y_\omega$ 为第一壳对应的静止荷乘积，空词取一，
+具体地每个字母 $j$ 给第一壳 $Q_j/(H-\PP)^j$ 的值，
+此处的 $Q_j$ 表示守恒荷。置
+\[
+   P_\omega(x)=\prod_{j\in\omega}
+             \left[x^j+\frac{\sigma_j(D)}{D^j}(1-x)^j\right],\qquad
+   U_i(x)=\big(y_\omega P_\omega(x)\big)_{\omega\in\wt_i}.
+\]
+按主稿第 14、15 节及边界稿第 9 节，
+每个 $j$ 在两粒子投影上给出括号内的因子及第一壳静止值。
+对新增的 $7$，同一紧谱带上的移荷再作一次就够了。
+在任一固定快度窗中全部光锥逆幂有界，除窗后由正性单调极限。
+因此该结论同样适用于 71 列，只需它们的总内积。
+
+
+\newpage
+对圆周点 $e^{\ii t}$，令 $v=\cos^2(t/2),\ \lambda_1=(D-1)^2/T$。
+两根 $x_\pm$ 的和及积为
+\[
+       x_++x_-=1+(1-D^2)v/T,\qquad x_+x_-=v/T .
+\]
+记
+\[
+  \mathcal Y_i(y;v)=\tfrac12\sum_{x=x_+,x_-}U_i(x)^{\mathsf t}Q_i U_i(x)
+\]
+（重根计两次）。
+对反射有确定宇称的第四系数 $u'$，第 3 节末的边界积分给
+\begin{equation}\label{bd}
+ \int_{-\pi}^\pi |L_{u'}(s(e^{\ii t}))|^2
+        \sqrt v\,\frac{D_*wD}{T\sqrt{1-\lambda_1 v}}
+     \left[\left(1-\frac{28v}{a_*^2 T}\right)\mathcal Y_0+
+                 \frac v{a_*^2 T}\mathcal Y_1\right]\frac{\dd t}{2\pi}
+       \le\|u'\|^2 .
+\end{equation}
+第二项的因子也可由边界稿式 (9.1) 将
+$S-28/a_*^2$ 改为 $1/a_*^2$ 后令 $S=T/v$ 得到。
+每一岸先对两种速度顺序求和，再对两岸平均。
+令
+\[
+     h_0=1-\frac{28v}{5.32729^2 T},\qquad
+     h_1=\frac{v}{5.33617^2 T}.
+\]
+用这两个非负数分别换掉方括号内两系数，式 \eqref{bd} 仍然成立。
+
+\section{不确定的静止荷与固定权重}
+\texttt{data/ad5\_rows.json} 的两张整数表各除以 $10^{82}$ 得 $V_0,V_1$，
+置 $Q_i=V_i^{\mathsf t}V_i/\nr$，
+$\nr=\sum_i\Tr(V_i^{\mathsf t}V_i A_i)$。
+检验给 $.999<\nr<1$。下面给出不依赖实际 $y$ 的统一下界。
+
+\newpage
+按第一壳单重性及主稿总内积，$G_1\succeq p\,yy^{\mathsf t}$，
+$p=.929895$。列向量 $y$ 对应全部 71 个词。
+令
+\[
+   r=.72478146\cdot1.0000000325,\qquad \delta=.0000022 .
+\]
+由 $|R_{7,A}-.72478146|<.00000148$，
+$R_{7,A}=r(1+\delta t_*)$，$|t_*|<1$。
+取矩阵 $E,F_0$ 首行分别为空词坐标行及零行，
+以后每个词 $(7,\omega)$ 各给一行
+\[
+            e_{(7,\omega)}^{\mathsf t}-r e_\omega^{\mathsf t},
+                      \qquad r e_\omega^{\mathsf t}.
+\]
+故 $Ey=e+\delta t_*F_0y$，$e$ 是首坐标向量。定义
+\[
+  V=G_1E^{\mathsf t}(EG_1E^{\mathsf t})^{-1},\quad
+  c=Ve,\quad J=\delta V F_0,\quad R=G_1-VEG_1 .
+\]
+逆矩阵由 Arb 成功包含的逆运算验证。
+令 $\eta=(1-VE)y$，则
+\begin{equation}\label{ell}
+      y=c+t_*Jy+\eta,\qquad
+                 \eta\eta^{\mathsf t}\preceq (1/p-1)R .
+\end{equation}
+因空词行和 $1-VE$ 的各行在 $G_1$ 下正交，
+以空词和任意一条余项行组合使用两行的半正定检验即可。
+第一行的取值恒一，因此可得 $1/p-1$。
+
+\subsection{一次矩阵运算控制全部误差}
+令 $\alpha=(.50,.45,.05/8,\ldots,.05/8)$，共十项。置
+\[
+   B_j=\begin{cases}cc^{\mathsf t},&0\le j<4,\\G_1/p,&j=4,\end{cases}
+ \quad
+   \Sigma=\sum_{j=0}^4
+   \left\{\frac{(1/p-1)J^jR(J^j)^{\mathsf t}}{\alpha_{2j}}
+     +\frac{J^{j+1}B_j(J^{j+1})^{\mathsf t}}{\alpha_{2j+1}}\right\}.
+\]
+下标从零开始。迭代式 \eqref{ell} 五次，对十个余项用加权 Cauchy 不等式，
+得 $(y-c)(y-c)^{\mathsf t}\preceq\Sigma$。
+
+\newpage
+把 $h_0\mathcal Y_0+h_1\mathcal Y_1$ 中的 $yy^{\mathsf t}$
+分别换成 $cc^{\mathsf t}$ 和 $\Sigma$，得 $Y(v)$ 和 $E_*(v)$。
+两者都是实多项式。脚本 \texttt{ad5\_hardy.py} 给出
+\begin{equation}\label{err}
+      Y(v)>0,\qquad \sqrt{E_*(v)/Y(v)}<.005
+                                  \qquad(0\le v\le1).
+\end{equation}
+具体地，每个 $P_\omega$ 次数至多 45，内积乘开后至多 90。
+以 $x_++x_-$ 和 $x_+x_-$ 的递推计算两根幂的平均，
+先在 $v$ 上的 128 个等分段中心作多项式平移。
+再将 $[0,\pi]$ 分为 16384 段，逐段以实球代入 $v$；
+每一段取最近的一个展开中心，全部使用原多项式，故跨越分段边界无需截断误差。
+所得最大比值的平方根小于 $.00107$。
+\par 在两组矩阵的各行和两个速度根的直和中用反三角不等式，
+得到
+\[
+        h_0\mathcal Y_0(y;v)+h_1\mathcal Y_1(y;v)\ge .995^2 Y(v).
+\]
+选用外函数 $O$，令
+\[
+      |O(e^{\ii t})|^2=.995^2\sqrt v\,
+                  \frac{D_*wD\,Y(v)}{T\sqrt{1-\lambda_1 v}} .
+\]
+除去 $\sqrt v$ 的显式因子，其余函数严格正且实解析。
+故 $O$ 有界，除 $-1$ 外可局部延拓。
+由式 \eqref{bd} 得到所需边界平方可积估计。
+在割线开段上物理边界是局部 $L^2$ 分布，故乘法确有此边界。
+在端点，按边界稿第 5 节的距离幂界，式 \eqref{two} 的两函数有分布边界，
+因为 $\zeta$ 在端点的任一局部分支也有界且非零。
+与上述 $L^2$ 函数之差支撑在 $\{1,-1\}$。
+其负频系数为多项式及交错多项式之和，又须平方可和，故全零。
+于是式 \eqref{ball} 成立。
+
+\newpage
+\section{两个实点上的矛盾}
+设 $p=p_B,\ q=p_C$ 表示第 5 节的两个圆盘点。
+对实 $x=p,q$，外函数由
+\[
+ O(x)=.995\sqrt{\frac{1+x}2}\,
+  \exp\left[\frac12\int_0^\pi
+    \frac{1-x^2}{1+x^2-2x\cos t}
+        \log\frac{D_*wD\,Y(v)}{T\sqrt{1-\lambda_1 v}}\frac{\dd t}{\pi}\right]
+\]
+给出。这里 $\sqrt{(1+x)/2}$ 来自权中的 $\sqrt v$。
+按上节的 16384 个实球，逐段对整个被积函数 取包络并乘格长。
+对 $i=B,C$ 置 $a_B=.67118,\ a_C=8.2406$，
+\[
+  k_i=\frac{a_i O(p_i)\prod_{j\in\mathcal J\setminus\{i\}}
+                              |\bl_{p_j}(p_i)|}
+              {4T(1-p_i)(1+p_i)^{-3}p_i(1-p_i^2)} .
+\]
+得到 $0<k_B<.01758,\ k_C>.06992$。
+分母用到 $s'(p_i)$ 及 $\bl_{p_i}'(p_i)=1/(1-p_i^2)$。
+写
+\[
+         H(x)=g_{\rm e}(x)+\sqrt{\bl_{z_0}(x)}\,g_{\rm o}(x),
+                                      \qquad z_0<x<1 .
+\]
+五个 Blaschke 因子的其余四个在 $p$ 的乘积为正，在 $q$ 为负。
+故用定量稿的两个实数 $Y_B=\res_{B^2}L_u/a_B$、
+$X_C=-\res_{C^2}L_u/a_C$，得
+\[
+              H(p)=k_B Y_B,\qquad H(q)=k_C X_C .
+\]
+特别地，由 $0<Y_B<1.001,\ X_C>.860$，
+\begin{equation}\label{lower}
+         H(q)-H(p)>.860\, k_C-1.001\, k_B>.04245 .
+\end{equation}
+最后一步在脚本中直接使用 $k_B,k_C$ 的未放宽球值。
+注意 $H$ 只需在分歧点右方的两点取值，
+并没有把指定取向的原函数当成全圆盘单值函数。
+
+\newpage
+对 $H^2$ 的实点求值核 $K_x(z)=1/(1-xz)$，
+\[
+ \|K_q-K_p\|=
+     \sqrt{\frac1{1-q^2}+\frac1{1-p^2}-\frac2{1-pq}}<.04065.
+\]
+式 \eqref{ball} 因此给
+\[
+ \begin{aligned}
+ |H(q)-H(p)|&\le \|K_q-K_p\|
+       +.001\left[\sqrt{\frac{\bl_{z_0}(q)}{1-q^2}}
+                   +\sqrt{\frac{\bl_{z_0}(p)}{1-p^2}}\right]\\
+       &<.04065+.000374=.041024 .
+ \end{aligned}
+\]
+这与式 \eqref{lower} 矛盾。故引理 \ref{cont} 中至少一个取向必须在 $F^2$
+出现不可去的一阶极点。相应磁化投影和指定荷方向的非正交性即得。
+定理 \ref{main} 得证。\hfill$\square$
+
+\section{复核范围}
+\begin{itemize}
+ \item \texttt{python -B ab\_adc.py} 核对定量稿的两个留数界。
+ \item \texttt{python -B ad5\_hardy.py} 从两组整数行和第 40、48 级数据复算
+ 式 \eqref{err}、两个外函数值及最后的不等式。
+ 整数行只是检验向量，证明不依赖它们是否为某个优化问题的极值。
+ \item 有限计算不检验第 3 节中复合外腿的散射极限、
+ 第 4 节的能量密度因果分布或各前稿的平面构造。
+ 这些分析步骤及四边形稿的归一化需独立审阅。
+\end{itemize}
+\par 本篇只处理第五个指定位置，未由它推出质量排序。
+在第 5 节保留第六极点是允许该处有主部；
+上述矛盾未证明第六个主部存在。
+\end{document}
+
+
+

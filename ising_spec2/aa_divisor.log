@@ -1,0 +1,7 @@
+j 7 degrees (24, 26)
+j 11 degrees (40, 42)
+gcd mod 1000081 equals 1
+both orders: common Ward polynomial, degree 12 angles [2, 4, 6, 8, 12, 14, 16, 18, 22, 24, 26, 28]
+unmodified residue [205.1392046931326305583811288160426837771334048402762 +/- 6.20e-50]
+one extra divisor costs a factor at most [0.5360702110479441307705762948641719163780559599617167 +/- 8.83e-53]
+upper with any extra imaginary divisor [109.9690167540550203703959887733842684570004750548395 +/- 6.36e-50]

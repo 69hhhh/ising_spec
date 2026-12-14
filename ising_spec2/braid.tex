@@ -1,0 +1,287 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={三次相遇与透射矩阵的对易性}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}三次相遇与透射矩阵的对易性}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用孤立波包和局部重建，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}三次相遇与透射矩阵的对易性}\par
+\vspace{4pt}{\large 在自由波包上加入七阶荷相位，比较两种相遇次序}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\F}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\B}{\mathcal B}
+\section{结论}
+取 $A=1$。本文采用 \texttt{isolated.tex}（波包稿），
+\texttt{smooth.tex}（接合稿），\texttt{multiframe.tex}（重建稿）
+和 \texttt{triple.tex}（三粒子稿）的分组估计。
+固定 $1<Y<2$ 为物理原子，允许重数。取 $A,A,Y$ 三槽，
+$e_i=\sqrt{a_i^2+p_i^2}$，$p_i=a_i\sinh\theta_i$，
+$a_1=a_2=1,\ a_3=Y$，令 $h=e_1+e_2+e_3$。
+\begin{thm}\label{main}
+在 $h<4$ 的区域，接合稿的空间次序乘子满足
+\begin{equation}\label{comm}
+    s_Y(\theta_1-\theta_3)s_Y(\theta_2-\theta_3)
+      =s_Y(\theta_2-\theta_3)s_Y(\theta_1-\theta_3).
+\end{equation}
+在两两不同的速度上，三粒子从入射到出射的变换为
+\[
+    S(|\theta_1-\theta_2|)\,
+        S_Y(\theta_1-\theta_3) S_Y(\theta_2-\theta_3).
+\]
+这里 $S_Y$ 是有符号快度差的时间散射乘子。等式按波算子的向量关系成立，
+不以三粒子通道的完备性为前提。
+\end{thm}
+每对的能量均小于三，正是接合稿和重建稿的适用范围。
+第二个等式中各乘子在有序小盒上使用，两个 $A$ 的交换不影响乘积。
+
+\newpage
+\section{三条直线}
+先选 $Y$ 的同一组静止荷空间，记第七阶值为 $q$，
+$A$ 的值归一为一。令
+\[
+        b=\sum_i b_i(p_i),\qquad b_i=q_i e^{-7\theta_i},\qquad
+        q_1=q_2=1,\quad q_3=q .
+\]
+在三个速度分开的动量小盒上，用该盒上的波包 $u$ 等距表示已对称化的输入，
+即在 $A$ 槽取 $\sqrt2$ 乘普通对称投影，另一个盒上的值由交换给出。
+波包稿给三粒子等距 $W_3^\pm$。在这些表示之间，对任意实数 $N$，
+\begin{equation}\label{shift}
+   \la W_3^+e^{-\ii N b}v,W_3^- e^{-\ii N b}u\ra
+                 =\la W_3^+v,W_3^-u\ra .
+\end{equation}
+直接微分，利用 $Q_7W_3^\pm=W_3^\pm b$ 和对称性即可。
+并未在全物理空间中取无界荷的指数。
+\par 考虑自由波包
+\[
+                  u_{t,N}=\exp(-\ii t h-\ii N b)u .
+\]
+与格 Fourier 基配对时，位置 $x_i\ell$ 的中心按下式运动：
+\[
+       X_i(t)=-t v_i-N d_i,\qquad
+       v_i=p_i/e_i,\qquad d_i=b_i'(p_i)=-7q_i e^{-7\theta_i}/e_i .
+\]
+令 $t=|N|\sigma$。固定中心动量时，三条缩放后的直线
+$-\sigma v_i-\operatorname{sgn}(N)d_i$ 各对相交一次，
+相遇时间为 $-\operatorname{sgn}(N)(d_i-d_j)/(v_i-v_j)$。
+若三个平面点 $(v_i,d_i)$ 不共线，三次相遇时刻互异。
+改变 $N$ 的符号恰将相遇先后倒转。
+
+\newpage
+\subsection{可用的小盒}
+速度相等和三点共线的情形构成零测集。在 $A$ 槽，
+\[
+                 d_A(v)=-7(1-v)^4/(1+v)^3 .
+\]
+此函数在 $(-1,1)$ 的任何开段均非仿射。固定不同速度的第二和第三点，
+共线要求第一点落在一条固定直线上，故可用一维实解析性及 Fubini。
+不需要对 $q$ 另加假设。
+\par 固定一个非例外点，在两种符号下分别选三个不相交的短闭区间，
+各含对应相遇时刻于内部。区间内，第三槽与相遇两槽所在的位置区间
+保持正距离（这里第三槽指旁观者，未必是 $Y$）。
+缩小动量盒，可使该叙述在整个盒上一致成立。
+更确切地，在每个短区间，可将旁观者的全部缩放位置放在一个小区间中，
+相遇两槽的全部缩放位置放在另一个与之分开的区间中。
+在各短区间端点，三者又可分别放入三个分开的小区间。
+在短区间外的有界时间段，各时刻三槽的位置也有一致正的间隔；
+在足够大的 $|\sigma|$ 时，间隔至少为 $c|\sigma|$。
+\par 取光滑紧支于该盒的 $u$，允许矩阵乘子改变其内部向量。
+后面始终只乘光滑且与 $N,t$ 无关的矩阵，
+不改变 $q$ 和动量支撑。缩放位置用上面区间的稍大邻域。
+在实际格位置上，舍去这些邻域以外的 Fourier 系数，
+其任意给定阶位置加权绝对和为
+\begin{equation}\label{tail}
+             O_L((|N|+|t|)^{-L})\qquad(L\text{ 任意}).
+\end{equation}
+这是因为舍去的位置至少有一个变量的相位导数
+绝对值有 $c(|N|+|t|)$ 的下界。
+若位置本身大于 $C(|N|+|t|)$，取最大位置的变量，还有相应的位置下界。
+多次分部积分即得，适用于乘有固定光滑能量因子和时间微分时。
+
+
+\newpage
+\section{两次相遇之间}
+以 $\J_3$ 记在有序小盒上直接使用三次单端产生的合成，
+格 Fourier 基送到
+\[
+              C^1_{x_1}C^2_{x_2} C^3_{x_3}\Omega .
+\]
+上标在本文按槽计，各槽单端真空值均在目标动量盒的邻域为一，
+动量基与重建稿相同。取固定的紧能量平台覆盖全部乘积。
+在两个相遇区间之间及两端的半无限区间上，
+\begin{equation}\label{away}
+    \|(\PH\J_3-\J_3 h)u_{t,N}\|
+                       =O_L((|N|+|t|)^{-L}) .
+\end{equation}
+如波包稿引理 1，先用 \eqref{tail}，再对平方范数按三组位置聚类，
+独立张量积上的差为零。每个时刻所用的相同槽在配对两侧按同组处理，
+不同槽组间距至少为 $c(|N|+|t|)$。
+乘积次序也可任意更改到此误差。
+\par 所以在这些区间上，
+$e^{\ii t\PH}\J_3 u_{t,N}$ 的两端值相差 $O_L(|N|^{-L})$，
+直接积分 \eqref{away} 并多取两阶。首尾在无穷远的取值为
+$W_3^\pm e^{-\ii N b}u$，因为固定 $N$ 时为波包稿的定义。
+\section{穿过一次相遇}\label{pass}
+固定相遇的一对 $i,j$ 和旁观者 $k$。若为异种，按 $A,Y$ 排列该对。
+令 $M_{ij}$ 是该对从入到出的矩阵，即 $S(|\theta_i-\theta_j|)$
+或 $S_Y(\theta_A-\theta_Y)$。
+记 $W_{ij}^-$ 为入射等距，在 $AA$ 情形从小盒输入时
+已包括 $\sqrt2$ 倍对称投影。
+ 
+\newpage
+\subsection{含旁观者的列}
+在相遇短区间的实际时间段 $[t_-,t_+]$ 上，考虑向量
+\begin{equation}\label{pair}
+          \Psi(t)=\sum_z C^k_z W_{ij}^- (u_{t,N})_z .
+\end{equation}
+下标 $z$ 表示只对第 $k$ 槽取格 Fourier 系数，
+内部指标按相应产生算子求和。对有限参数求和及微分均收敛。
+我们证明
+\begin{align}
+       \|(\PH-\ii\partial_t)\Psi(t)\|&=O_L(|N|^{-L}),\label{evolve}\\
+       \|\Psi(t_-)-\J_3 u_{t_-,N}\|&=O_L(|N|^{-L}),\label{start}\\
+       \|\Psi(t_+)-\J_3 M_{ij}u_{t_+,N}\|&=O_L(|N|^{-L}).\label{end}
+\end{align}
+\par 取 $\rho$ 支撑在能量三以下，在该对小盒的能量附近为一。
+用重建稿的记号 $W=W^- I^{-1}$，令 $I_{\rm box}$ 是 $I$
+在所用有序小盒上的固定一支。$AY$ 时有
+\[
+         W_{ij}^- f=W\rho(h_{ij}) I_{\rm box} f,\qquad h_{ij}=e_i+e_j .
+\]
+$AA$ 时，相应表达式为
+\[
+         W_{ij}^- f=W\sqrt2 E_s\rho(h_{ij}) I_{\rm box} f .
+\]
+后式由 $I E=E_s I$ 在完整圆的两张小盒上成立得出，
+$E$ 是普通偶投影。故两种情形都可以将 $I_{\rm box}u_{t,N}$ 的
+三个自由位置的 Fourier 系数，配以 $C^k_z$ 乘重建稿的纯连续位置列。
+这些连续列在两个位置附近有局部表示，所有移位尾部一致快速下降。
+对逆序的 $AY$ 列用 $s_Y^*$ 卷积，对 $AA$ 列用三粒子稿引理 2。
+ 
+\newpage
+\subsection{余项的一致性}
+式 \eqref{tail} 对 $I_{\rm box}u_{t,N}$ 有效，因为在初始动量盒上
+两速度始终分离。相遇过程中两位置可以重合，但与旁观者的间隔
+始终大于 $c|N|$。局部表示中的快速下降移位也可先限制到
+该距离的小固定比例，舍去的总误差为任意幂小。
+这些操作同样适用于 $\ii\partial_t$，它只给原波包乘 $h$。
+\par 在 \eqref{evolve} 左边的平方范数中按旁观者及相遇对分组。
+三粒子稿引理 1 适用于重建稿的局部列，所有盘数和测试固定，
+两个自由位置靠近时的修正也是一致快速下降的位移叠加。
+保留的格位置数至多多项式，故分组误差仍任意幂小。
+在独立的两组中放回全部尾项。
+主项中，旁观者在真空上给自己的单端向量，
+相遇对由整个 $W_{ij}^-$ 表示。前者交织 $e_k$，
+后者交织 $h_{ij}$，二者之和正是时间微分所得的 $h$。
+于是平方范数的主项为零，得 \eqref{evolve}。
+\par 这一比较中，$C_z^k$ 用能量差与格动量差乘子。
+在张量积中，未动的相遇对的能量、动量在该次差分中抵消。
+若对中间能量使用截断，平台选为一于全部相关的转移范围，
+因为原列有固定的紧支谱差测试；或先在整个相遇对列的输出加
+较大的紧平台。故单端的交织不受该对的能量分布影响。
+\subsection{两端的次序}
+在 $t_\pm$，相遇对的两个位置彼此也以 $c|N|$ 分离。
+记 $x_i,x_j$ 为这两槽的位置。此时
+\[
+     \operatorname{sgn}(x_i-x_j)=
+     \begin{cases}
+          \operatorname{sgn}(v_i-v_j),&t=t_-,\\
+         -\operatorname{sgn}(v_i-v_j),&t=t_+ .
+     \end{cases}
+\]
+
+
+\newpage
+以 $i,j$ 的原始槽顺序写两端的物理双列，若 $x_i>x_j$，
+重建稿式 (7.1) 的主项乘子为一；若 $x_i<x_j$，为 $s^*$，
+其中 $s=s_Y$ 或 $s_1$。
+后者在 $AA$ 时也成立，因 $E_s=E_s s\RR$，
+对原输入先乘 $s^*$ 再交换位置等于 $s\RR$，
+而已经有序的两盘可在远处再交换插入次序。
+卷积的移位只保留使两位置仍有序的项，其余任意幂小。
+故连同 $I_{\rm box}$ 后，
+\[
+\begin{array}{c|cc}
+              &t_-&t_+\\ \hline
+ v_i>v_j &1 &s^*\\
+ v_i<v_j &s^*s &s
+\end{array}
+\]
+恰为入端一，出端 $M_{ij}$。
+这里 $\rho(H)$ 可在波包上撤去到所需误差，方法是在平方范数中将
+三个远离的单端独立，$\rho$ 即在小盒上取一。
+也可在旁观者作用前逐个 $z$ 用双列比较；
+真空乘积的次序最后由三组分离调整。
+这证明 \eqref{start}、\eqref{end}。
+\par 由 \eqref{evolve} 积分，区间长度为 $O(|N|)$，所以
+\[
+ e^{\ii t_-\PH}\J_3 u_{t_-,N}
+     = e^{\ii t_+\PH}\J_3 M_{ij}u_{t_+,N}+O_L(|N|^{-L}).
+\]
+该式只利用单次相遇时两粒子的精确散射关系及其位置局部性。
+没有在同一时刻对三个未分开的粒子作张量积分解。
+
+\newpage
+\section{两种顺序的比较}
+固定 $N$ 的符号，令三个矩阵按时间先后为 $M_1,M_2,M_3$，
+置 $P=M_3 M_2 M_1$，先作用的矩阵放在右侧。
+这些矩阵均在原动量盒上光滑且在同一 $q$ 子空间酉。
+将第 \ref{pass} 节的比较逐次用于 $u,M_1u,M_2M_1u$，
+中间接以式 \eqref{away}，得到
+\[
+        W_3^- e^{-\ii N b}u
+                  = W_3^+ e^{-\ii N b}P u+O_L(|N|^{-L}).
+\]
+取 $v=Pu$ 代入 \eqref{shift}，由两侧等距知
+$\la W_3^+ Pu,W_3^-u\ra=\|u\|^2$，
+故 $W_3^-u=W_3^+Pu$。
+\par 改变 $N$ 的符号得到倒序的矩阵积，同一个 $W_3^+$ 等距，
+两积作用在所有盒内输入上必相同。
+其中 $AA$ 因子为非零标量，消去后得到两次 $AY$ 散射矩阵对易。
+两个酉矩阵对易则其伴随也两两对易，
+所以接合稿的空间次序乘子在该盒上对易。
+由全体非例外小盒及乘子连续性得到式 \eqref{comm}，包括相同速度。
+不同静止荷的空间分别取直和。定理 \ref{main} 得证。\hfill$\square$
+\subsection{相邻交换}
+把 $AAY,AYA,YAA$ 三种槽排列取直和。
+从 $YA$ 槽交换到 $AY$ 槽时，同步交换两个动量变量并在输出乘
+$s_Y(\theta_A-\theta_Y)$，反向用逆矩阵。
+$AA$ 槽按 $s_1$ 换序。两种三次相邻交换经过同三对，
+其中一对为标量，另外两对的矩阵或其逆由式 \eqref{comm} 对易。
+所以在 $h<4$ 内给出置换群的酉表示。
+这里的结论不涉及在高能区延长的矩阵之间是否对易。
+\end{document}
+

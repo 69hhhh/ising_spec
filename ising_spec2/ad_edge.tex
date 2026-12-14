@@ -1,0 +1,553 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第四质量作为外态的物理边界}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第四质量作为外态的物理边界}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 使用斜截面和外腿延拓，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第四质量作为外态的物理边界}\par
+\vspace{4pt}{\large 去掉接触项、一个嵌入壳的两粒子极限与磁化谱界}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{目标}
+采用本目录 \texttt{ad\_plane.tex}（斜截面稿）、
+\texttt{ad\_disks.tex}（外腿稿）及其全部分析输入。
+另用主稿 \texttt{spectrum.tex} 的第 14 节和相邻目录
+\texttt{ising\_spec1} 的 \texttt{vertex.tex}（割面稿）、
+\texttt{golden.tex}（黄金比稿）。这些研究稿仍需独立审阅。
+几何计算取 $A=1$，用 $s$ 表示输出的质量平方，
+\[
+      w=\frac{1+D^2-s}{2D},\qquad T=(1+D)^2,\qquad D=r_4.
+\]
+第四外腿取外腿稿选出的方向，快度态用 $2\pi\delta$ 归一。
+$F$ 为下节去掉平滑和外壳常数后的混合函数，
+$F_{\rm e}$ 表示将两种横向取值等权平均。
+\begin{thm}\label{main}
+在上述输入下，$F_{\rm e}(s)$ 在 $\CC\setminus[T,\infty)$ 亚纯。
+可能的极点至多一阶，且仅有
+\[
+           r_2^2,\quad r_3^2,\quad r_4^2,\quad 1+D^2,\quad r_5^2,\quad r_6^2.
+\]
+后两处任一为极点即有对应磁化原子。其物理边界满足第 9 节的正谱界。
+\end{thm}
+\par\noindent\textbf{\color{rust}未完成的部分。} 本文没有得到留数非零的下界。
+$1+D^2$ 是代数消去所允许的位置，不作为单粒子认定。
+对称化只用于得到关于 $s$ 的单值函数，证明不要求第四壳单重。
+第四质量高于 $2A$，在物理边界的构造中只在真空上隔离它。
+
+\newpage
+\section{归一化及滤波}
+用 $X$ 表示未平滑的中心化磁化场，
+$f_A=\la A,0|X(0)|\Omega\ra>0$。
+第一腿选 $X_1=\widetilde P(\Delta)X_{\psi_1}$，
+$P(t)=(t-1)\widetilde P(t)$ 为消去 $d=2.753$ 以下全部所需原子的多项式，
+$P'(1)\ne0$。令 $\phi_i$ 为径向平滑的 Laplace 因子。
+设 $f_4\ne0$ 是第四腿局部代表在所选第四壳方向的系数，取相位使其为正。
+记斜截面稿的磁化函数为 $\mathcal F$，其中输出用平滑 $\psi_0$。
+定义
+\begin{equation}\label{normal}
+      F(s)=\frac{\mathcal F(\sqrt{s})}
+         {4f_A f_4 P'(1)\phi_1(1)\phi_0(s)} .
+\end{equation}
+式子先在 $\sqrt s=1.7$ 附近使用。对间隙 $d$ 的输出
+$J=R(\Delta,Z)X_{\psi_0}$，以 $F_J$ 表示分子换为 $N_J$ 的同一式子。
+由斜截面稿引理 4，
+\begin{equation}\label{factor}
+       F_J(s)=R(s,\varphi(\sqrt s))F(s).
+\end{equation}
+选择横向号后，$\varphi$ 是代数函数。所有壳系数只从真空到所选方向计算。
+
+\subsection{接触项的问题}
+以 $D$ 方向的静止投影定义两个有序乘积。
+第一腿先不乘任何多项式，第二腿取未平滑的 $J^\circ$ 或 $X$。
+取 Minkowski 动量 $(\lambda,p)$，
+$t=\lambda^2-p^2,\ s=(D-\lambda)^2-p^2$。
+相应推迟变换记为 $R_{XJ,+}$ 和 $R_{XX,+}$，
+符号与黄金比稿第 2 节一致，允许原点接触多项式。
+\par 目标是将壳上取值识别为 $P(t)R_{XJ,+}$ 的延拓除以
+$-2 f_A P'(1)$。这里不能只比较两个跳跃，因为一旦先滤波再选接触多项式，
+壳上可能留有未定的整项。下面在滤波之前统一处理原点。
+在 $XX$ 情形，两种未滤波频率支撑可以重叠。
+
+\newpage
+\section{先分出低频再作 Wick 比较}
+固定静止外态。按割面稿约定，将第一排序的频率记为 $\omega$，
+第二排序的频率也用同一坐标，前者在 $\omega\ge\sqrt{1+p^2}$，
+后者在 $\omega\le D-\sqrt{1+p^2}$。对 $XJ$，后一式将 1 换为 $d^2$。
+以 $\lambda_*=D/2$ 为对称中心。分别从两种排序减去光滑低频部分，
+其支撑满足
+\[
+       D-b<\omega<b,\qquad b=1.9999,
+\]
+并在 $[1,D-1]$ 稍大邻域内等于原分布。
+可以取两个新支撑分别严格在 $\lambda_*$ 的两侧。
+低频部分在 $(\omega,p)$ 紧支，$XJ$ 时只有第一排序可能需要减。
+余下两种谱可直接以 $e^{-(\omega-\lambda_*)\tau}$ 在各自半轴上配对。
+
+\subsection{变换的一致延展}
+对低频部分用未减除的有序 Cauchy 核
+\[
+     \frac{1}{\omega-\lambda},\qquad
+                 -\frac{1}{\omega-\lambda}
+\]
+分别配第一、第二谱；$\im\lambda>0$ 和 $<0$ 对应推迟与超前。
+这里符号由 $\ii$ 乘交换子及 $\exp(\ii\lambda t)$ 决定。
+记所得为 $R_{\rm lo}$。它在 $\lambda=\lambda_*+\ii y$、
+$|y|\ge1$ 时对空间测试为 $O(|y|^{-1})$。
+定义 $R_{\rm hi}=R_{\rm raw}-R_{\rm lo}$。
+高频的跳跃在 $\lambda_*$ 附近为零，故同一式子在竖线中间拼接。
+具体地，与任一空间 Schwartz 测试配对后，实时间上可先对两种高频谱
+各用足够多次在 $\lambda_*$ 的 Taylor 减除作 Cauchy 变换。
+这给出两个半平面内的温和边界，且与 $R_{\rm hi}$ 相差关于 $\lambda$ 的多项式，
+系数为 $p$ 的温和分布，因为时间逆变换的差支撑在时间零。
+以上说法在联合分布中也成立，所用减除阶由原始分布的固定半范数选取。
+
+\newpage
+\noindent 对 $R_{\rm hi}(\lambda_*+\ii y,p)$ 以 $y$ 作逆变换后，
+在 $\tau\ne0$ 得到去低频的两个排序的欧氏值。
+这可先给全部谱加紧截断，半轴上的正时间余量允许去截断；
+减除多项式只作用在 $\tau=0$。把低频两种排序的直接指数
+$e^{-(\omega-\lambda_*)\tau}$ 各在自己的半轴加回，得到原始欧氏延展 $U$。
+低频指数可在一侧增长，此时仅将 $U$ 当作局部分布。
+\par 该构造在 $x\ne0$ 的等时面没有附加分布。
+对空间支撑与原点分离的测试，原始因果分解沿大 $|y|$ 指数衰减至多乘幂，
+来自时空锥上的 $|t|\ge |x|$。减去低频后至多 $O(|y|^{-1})$，
+在有限 $y$ 区间光滑。因此逆变换在 $\tau=0$ 附近是局部 $L^2$。
+加回的低频部分局部有界，外腿稿第 2 节给分离点上的共同解析值，故无等时附加项。
+更改原始因果分解只给原点分布。
+\subsection{多项式移位}
+$XX$ 情形取 $B(t,s)=P(t)P_0(s)$，$P_0$ 为斜截面稿的输出多项式。
+$XJ$ 情形取 $B(t,s)=P(t)$。这两种 $B$ 在各自的低频谱上为零。
+对 $U$ 施相应的欧氏中心微分，取出时间中心权重时也须平移微分符号。
+在高频部分变为 $B R_{\rm hi}$。在低频部分，半轴指数经微分后
+除零点边界项外均为零，边界项的变换恰为 $B R_{\rm lo}$。
+事实上每个单频半轴指数先在其收敛半平面上给上述 Cauchy 核，
+分部积分的接触项就是以 $\omega-\lambda$ 作除法的多项式部分。
+合并后余数为零。此论证对谱分布成立，因为低质量有限且
+真空相邻腿的质量谱为测度，壳法向没有导数。
+由此，滤波后的欧氏分布变换准确等于 $B R_{\rm raw}$ 的对应分支。
+
+\newpage
+\section{两种单壳公式}
+\subsection{带荷输出}
+采用外腿稿第 3 节的静止投影。
+对投影中的第一盘，$P_1=\Delta_1-1$ 在相对截断外，
+而 $\widetilde P$ 作用于盘本身。与第 3 节的欧氏延展平滑并对第一腿施
+$\widetilde P$ 后相比，作用 $P_1$ 前的差是相对坐标有界区域上的分布。
+因为两者在分离处相同，所以在变换端的差为 $(t-1)$ 乘一个整函数。
+在离壳邻域用外腿稿的公式，得到
+\begin{equation}\label{off}
+      N_J^{\rm off}=-2 f_4\phi_1(t)\phi_0(s)P(t)R_{XJ,+}
+                            +(t-1)K_J .
+\end{equation}
+$K_J$ 在两动量分量上整。等式先在因果间隙给出，再按外腿稿第 4 节
+的椭圆及第 7 节的单侧邻域延拓。
+在 $t=1$，结合式 \eqref{normal} 得
+\[
+             F_J(s)=-\frac{[P(t)R_{XJ,+}]_{t=1}}{2f_A P'(1)} .
+\]
+因此各 $F_J$ 与平滑无关。对任一非实 $s$ 可将输出盘支撑缩小，
+使 $\phi_0$ 在所需有界域内处处非零。
+不同平滑的商在初始开集相同，再由唯一性相符。
+结合外腿稿第 9 节，可知去平滑的 $F$ 在非实处无新增极点。
+
+\subsection{普通磁化输出}
+在 $m=1.7$ 附近，$s=m^2$，取第四腿静止坐标，
+$\lambda=(1+D^2-s)/(2D)$。两盘 $Y_1,J_0$ 均有间隙 $b$。
+静止投影的余量为
+\[
+       b-D/2-\sqrt{1-D\lambda+D^2/4}>0 .
+\]
+斜截面稿引理 2 也给原三点取壳的绝对收敛。
+以下说明此处可用同一静止留数方法。
+
+\newpage
+\noindent 在 $P_4$ 尚未施加时，三端间隙为 $b,b,D$，
+对另两端间距 $R$ 以及其中心相对第四端的位移 $y$，
+加权长度至少为 $(b-D/2)R+D|y|$。
+短时间 $y_t\le R/2+O(1)$ 时，由
+$|l_D|=\sqrt{1-D\lambda+D^2/4}<b-D/2$ 留下严格余量，
+其中 $l_D$ 是静止系半差。取第四腿质量从下方趋近 $D$，
+长时间的有界和高能向量界及单壳系数按外腿稿第 3 节。
+在相对截断外的普通微分仍给 $(t-1)$ 乘紧支修正。
+所以
+\begin{equation}\label{xx}
+             F(s)=-\frac{[P(t)P_0(s)R_{XX,+}]_{t=1}}
+                                {2f_A P'(1)P_0(s)} .
+\end{equation}
+式中静止外态仍是第四壳的所选方向。
+两种单壳公式的右侧均按滤波后的解析延拓取值，
+不在原始推迟分布上直接作壳限制。
+
+\subsection{低质量的实区间}
+当 $(D-1)^2\le s\le1.7^2$，上面静止投影的余量保持严格正。
+更小时 $p$ 实，$w=\lambda\ge1$。在整个 $w\ge1$ 处，
+对称中心的因果表示无分母零点，因割面稿第 5 节的下界为
+$(b-1)(b+1-D)>0$。两式在 $w=1$ 处按 $p$ 作局部坐标相符。
+取两横向号的平均后只含偶次项。
+\par $P_0$ 中为消去真空加入的 $s$ 因子可省去，
+因为 $X$ 已经中心化；按斜截面稿在初始点对额外质量因子分部积分，
+取商不变。$m\le1.7$ 的磁化原子只有 $1,B$，
+这里用了主稿第 1 节的 $9.11/5.33617>1.7$ 及两条已知曲线。
+也可在 $P_0$ 中只保留磁化场有权重的质量，
+对 $P_0 X$ 的后续荷替换不产生新的支撑。
+因此低端只须另行处理 $s=1$。
+
+
+\newpage
+\section{第一极点消去与增长}
+在 $s=t=1$，两条第一壳动量在第四腿静止系为
+$(D/2,\pm p)$，$p=\sqrt{D^2/4-1}$，故相对欧氏指数为纯虚。
+两盘都可先用普通磁化平滑，再除去非零的壳平滑因子。
+式 \eqref{xx} 分子的取值等于两个第一壳余项的静止相对积分乘常数。
+两个壳因子的符号为零，因而其余接触项均不贡献。
+按圆环稿第 3、4 节的分部积分，将更大半径的截断移到两个壳因子外。
+荷作用后的余项在两端均有间隙 $b$，指数绝对值为一，
+所以所有远环带误差趋于零。按外腿稿的快度输运在小带取共同外动量，
+或以相对转动的导数先作 Sobolev 取值，所得静止系的荷等式是
+\[
+   \left[\sigma_7(D)-(D/2-p)^7-(D/2+p)^7\right]
+                     [P(t)P_0(s)R_{XX,+}]_{t=s=1}=0 .
+\]
+第一项为负，后两项被减的数均正。因此 $s=1$ 的分母可去。
+结合斜截面稿和外腿稿，在 $1.7^2\le s\le3.25^2$ 只有定理所列的另外五处可能极点。
+$3.25^2<s<T$ 时圆形时间下限的余量为正，因全区间稿的
+$R_{bc}>0$。按斜截面稿第 8 节取出中间谱，
+这一段全区间稿的候选点为空。恢复磁化场的线性因子在此处没有共同零点。
+\par 在 $s=T$ 附近，同一圆形公式在 $k=0$ 的平方根坐标上有严格余量，
+非实侧为 $O(1+|\im s|^{-1})$。对称化后在阈值左侧没有平方根歧义。
+按割面稿第 7 节在离割线距离一半的小盘对 $|F_{\rm e}|^\delta$ 用次调和性，
+$0<\delta<1$，得到关于离割线距离的逆幂界。
+在无穷远用式 \eqref{xx} 及外腿稿第 4 节的对称表示。
+$\cosh x\ge2.5$ 时 $-1-b+(b^2-1)\cosh x/D$ 有正下界，
+故割面稿第 5 节的分母分区论证给出多项式界。
+
+\newpage
+\section{一个嵌入质量的入射向量}
+回到快度归一化 $\la M,\alpha|M,\beta\ra=2\pi\delta(\alpha-\beta)$。
+紧支光滑波包 $g,l$ 的速度支撑分离。只对第一质量使用普通磁化场的实时间产生算子
+\[
+ C_{A,r}(g)=f_A^{-1}\int G_{A,r}(x)X_{h_A}(r,x)\dd x,
+ \quad G_{A,r}(x)=\int\frac{\dd p}{2\pi}
+       g(\operatorname{arsinh}(p/A))e^{-\ii rE_A(p)+\ii p x}.
+\]
+$h_A$ 的 Fourier 乘子紧支，在相关第一壳段附近为一，
+避开磁化场的其余真空谱。令
+\[
+   \Psi_r(g,l)=C_{A,r}(g)|D,l\ra,\qquad
+   |D,l\ra=\int l(\theta)|D,\theta\ra\frac{\dd\theta}{2\pi}.
+\]
+\begin{lem}\label{scat}
+当 $r\to-\infty$，$\Psi_r$ 有强极限 $\mathcal I(g\otimes l)$。
+它延伸为平移等变的等距嵌入，且在紧快度支撑上
+\[
+ Q_j\mathcal I u=\mathcal I\big((q_{j,A} e^{-j\alpha}
+                             +q_{j,D} e^{-j\theta})u\big).
+\]
+当 $r\to+\infty$ 也有相同形式的结论。
+\end{lem}
+\begin{proof}
+先说明这里可将第一算子施于第四壳。由外腿稿第 2 节，空间平滑的 $X$
+有能量型界。再以时空 Schwartz 核平滑并限于紧能量转移，
+对紧能量输入的输出能量有界，因此实际给出物理向量。
+对时间平移或波包求导也同样成立。第四壳用选定的局部代表 $X_4$
+及只作用于真空向量的光滑能量动量乘子 $h_D$。
+这个乘子在相应壳段为一，避开该代表在 $D$ 以外的真空谱，
+因其余正质量支撑至少为 $c>D$。
+实际乘子中包括除去壳系数 $f_4$ 及固定欧氏时间阻尼的因子。
+这一选择不要求第四壳在完整物理谱中孤立。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{scat} 的证明续。}
+用 $k_1,k_2$ 分别表示第一场的转移和第二场的真空动量。
+$e=k_1^0+k_2^0,\ u=k_2^0$ 都非负。以 $r$ 为共同实时间，
+$\Psi_r$ 等于两个空间波包和一个时空乘子的作用，再乘共同的 $e^{\ii rH}$。
+乘子是 $h_A(k_1)h_D(k_2)$ 除以两壳常数。
+若第二个真空向量已经平滑并放在欧氏时间 3，
+就把乘子乘 $e^{3u}$。在真空谱上，
+$G_{D,r}$ 的时间相位恰好抵消这条壳的共同时间因子。
+对 $\partial_r\Psi_r$ 只多出乘子
+\[
+          \ii(e-E_A(k_1^1)-E_D(k_2^1)).
+\]
+固定空间动量号沿用主稿第 14 节。
+\par 这一有序乘积确为转移变量上的向量值温和分布。
+为见此点，按总能量和第二能量的单位区间分块。
+在两个固定块上，对第一场的时空测试，能量型界只付两块能量的固定次幂；
+第二场已是一个固定的真空向量。
+空间平移及时间平移为酉，故与两个时空 Schwartz 测试配对只需有限半范数。
+对非张量测试可在两个能量和动量的单位盒上用略大盒的平滑截断和 Fourier 级数，
+固定阶导数控制系数绝对和。谱锥把各块所需动量盒数控制为能量的多项式。
+平移协变性使变量支撑在所述谱块，故可按 Schwartz 衰减求和。
+这证明主稿第 14 节的有序乘子逼近在这里也可用。
+\par 具体地，第一端用时间 1 附近的磁化小盘，除掉其平滑乘子，
+第二端直接用时间 3 的 $X_4$。在 $e^{-e},e^{-u}$ 上取
+$n=\lceil |r|^{1/3}\rceil$ 级 Chebyshev 逼近，空间位移截到 $[-n,n]^2$。
+误差在任意固定 Schwartz 半范数中快于任意幂，
+因为恢复两个盘的平滑及有序时间阻尼后有关于 $e+u$ 的严格指数余量。
+对第二端使用谱锥 $|k_2^1|\le u$ 吸收空间幂，故无需其平滑乘子在全空间可逆。
+
+\newpage
+\noindent 每项代表共同欧氏时间增加 $a$，第二端再增加 $b'$，
+$0\le a,b'\le n$，总变差至多 $e^{O(n)}$。
+在波包速度邻域外由分部积分截断，误差仍快于任意幂。
+两盘之间的空间距离至少 $\epsilon |r|$。
+对逼近向量的平方范数按两组空间位置聚类，等于两个独立物理空间上的
+张量积计算，误差 $O(e^{-c'|r|+O(n)})$。
+所需聚类与主稿第 14 节相同，只在第二速度区用了固定级后裔。
+确实，反射后同组间隔至少一个固定正数，
+四处均可用高阶径向近似和有界截断，令总截断代价小于聚类的严格指数余量。
+按两速度组之间的空间方向作时间转移，平面谱隙给出指数衰减。
+\par 在张量积恢复原乘子，只留下第一、第四壳。
+对导数列，额外乘子在此为零，故
+$\|\partial_r\Psi_r\|=O(|r|^{-N})$ 对每个 $N$ 成立，给出强极限。
+对原列，得到范数 $\|g\|\,\|l\|$。
+对多组速度矩形的有限和，可先按所有速度支撑的共同细分做配对。
+若有孤立速度组，聚类使其单盘期望为零。
+两对匹配时，反向匹配因两种质量不同给零，正向匹配给张量内积。
+具体地可先在任意两个待比较的分离矩形上同时分解四个波包，
+令每小片宽度小于原两处分离距离最小值的十分之一。
+以支撑距离小于该宽度为邻接，连通分量至多含各矩形的一个因子，
+故确实只需上述情形。由稠密性得到等距性。
+对平移多乘共同的转移相位，其壳上取值给平移等变性。
+\par 对荷，逼近向量在定义域内；平方范数比较仍可将荷替换放在任意一端。
+按主稿第 14 节把目标波包乘两个光锥荷之和，张量积差为零，
+再由闭图性得引理。这个论证同样适用于正时间无穷。\hfill$\square$
+
+
+\newpage
+\section{物理边界的取法}
+用 $k_\epsilon=(-\sqrt{1+p^2}+\ii\epsilon,p)$，
+$P_\theta=D(\cosh\theta,\sinh\theta)$，
+$\alpha=\operatorname{arsinh}(-p)$。
+暂在 $\alpha>\theta$ 的小紧矩形上取值。令
+\[
+          S(\delta)=1+D^2+2D\cosh\delta,\qquad \delta=\alpha-\theta.
+\]
+相应横向号取为静止系中 $\lambda=\cosh\zeta,\ p=\sinh\zeta$，
+$\zeta$ 从 $x+\ii\pi$ 向条带内部移动，$x=\delta>0$。
+记 $R_{\theta,+}$ 为 $R_{XJ,+}$ 按外快度输运的函数。我们断言在局部分布意义下
+\begin{equation}\label{edge}
+   \lim_{\epsilon\downarrow0}(k_\epsilon^2-1)R_{\theta,+}(k_\epsilon)
+            =-2 f_A(F_J)_-(S(\delta)).
+\end{equation}
+此式只先对具有间隙 $d$ 的带荷输出使用。
+
+\subsection{有限快度段}
+设 $\theta=0$，$V=\cosh x\le2.5$。
+沿 $(\lambda,p)=(-aV+\ii\epsilon,-a\sinh x)$，
+$0\le a\le1$，有 $\im s=-2(D+aV)\epsilon<0$。
+外腿稿第 7 节的时间积分有严格余量，
+长时间分母取 $\im\sqrt{s}<0$ 的一侧。
+实际使用的两变量是 $(\lambda,p)$，在各局部平均中
+按总动量和质量确定共同 boost，取变换自静止系的两个入腿动量。
+在 $a=0$ 也然，因为此处 $s=D^2\ne0$，
+无须由 $(\lambda,p)$ 反解 $(a,x)$。
+式 \eqref{off} 在起点附近成立，沿此线两边都有全纯邻域，
+所以在终点附近成立。平滑核可在紧参数段上取得足够小，保持分母非零。
+
+\par 现将 $p$ 在 $k_\epsilon$ 的两分量中一同换为 $p+\ii h$。
+在 $\epsilon=h=0$，$\im s$ 对 $h$ 的导数为 $2Dp/\sqrt{1+p^2}<0$。
+故小的非负 $\epsilon,h$ 满足
+$\im s\le-c_1(\epsilon+h)$。由式 \eqref{off} 和时间积分，
+$P(t)R_{\theta,+}$ 延至此楔形，至多按 $(\epsilon+h)^{-1}$ 的固定幂增长，
+对固定 $h>0$ 收敛到式 \eqref{normal} 所给的壳值乘 $-2f_A P'(1)$。
+
+\newpage
+\subsection{大快度段及分布边界}
+$V\ge2.5$ 时用对称中心 $D/2$ 的因果核。设其横向变量为 $v$，
+$v_0=(D/2)\tanh x$。对 $v\ge v_0$，在实边上的分母满足
+\[
+ K\ge b^2-1-2b\sqrt{D^2/4-v^2}-DV+2v\sinh x .
+\]
+这里辅助资料支撑在 $|v|\le D/2$，由割面稿第 4 节。
+右侧在 $v_0$ 已严格正，因 $-1-b+(b^2-1)V/D>0$，且随 $v$ 递增。
+故可能为零的紧部分有 $v<v_0-c_2$。
+对 $h,\epsilon$ 的虚部导数分别是 $2(v_0-v),2(V+D/2)$，均严格正。
+配合辅助变量远端的有限减除，得到同一延拓和幂界。
+\par 非零 $\theta$ 时，逆 boost 把原 $\epsilon$ 方向变成未来类时方向，
+对有限快度段的 $\im s$ 导数仍严格负，因 $P_\theta-k_0$ 未来类时。
+大快度段在分母零点处的相对向量为过去类时，虚部导数仍严格正。
+壳切向偏移在逆 boost 后是静止系壳切向偏移的正倍数。
+对 $\alpha<\theta$ 取相反横向号和 $p-\ii h$，同一证明适用。
+\par 对任一紧支测试在 $p$ 方向作截断的有限阶几乎解析延拓，
+使其 $\bar\partial$ 为 $O(h^{N+1})$，$N$ 超过上述幂界。
+在小固定高度的条带上用 Cauchy--Green 公式，面项可支配收敛，
+上横边直接取极限，得到实边分布趋于壳值的同侧边界。
+再除去 $\widetilde P(t)$，即得式 \eqref{edge}。
+以超前分解、$-\ii\epsilon$ 和相反空间偏移得到上岸公式。
+两个横向号在上下岸分别按相同的实动量标记；
+在各岸求其平均恰为 $F_{\rm e}$ 的边界。
+
+
+\newpage
+\section{由单壳极限取出磁化投影}
+令 $\widehat H_0$ 为总动量上的光滑紧支函数，在所考察的总动量段附近为一。
+记 $U_J=J^\circ(H_0)\Omega$。由式 \eqref{edge}，
+在上述矩形上有
+\begin{equation}\label{lsz}
+       \mathcal I^* U_J(\alpha,\theta)=(F_J)_-(S(\delta)).
+\end{equation}
+为说明所用的长时间极限，取 $\chi$ 光滑，在负半轴为零，在 $t\ge1$ 为一。
+推迟分解与 $\ii\chi$ 乘交换子的差为紧支分布。
+第一排序只有 $\lambda'\ge\sqrt{1+p^2}$ 的频率。
+第二排序可在 $\lambda'=-\sqrt{1+p^2}$ 附近换为
+\[
+       \la D,\theta|X_{h_A}(-t,-x)^* U_J\ra .
+\]
+换前换后的差在此开集上的 Fourier 变换为零，
+因两个乘子都在相应段为一。乘 $\chi$ 并按式 \eqref{edge} 取值，
+在离开该开集处只需用
+$\int_0^1\chi'(t)e^{-(\epsilon+\ii u)t}\dd t/(\epsilon+\ii u)$，
+$u=\lambda'+\sqrt{1+p^2}$。它和有限阶导数均一致快速衰减，
+故这些余项经壳因子后趋于零。
+
+\par 用 $\overline{g(\alpha)l(\theta)}\dd p\,\dd\theta/((2\pi)^2\sqrt{1+p^2})$
+配对，第二排序的贡献为
+\begin{align*}
+   &-2 f_A\epsilon\int_0^\infty\chi(t)e^{-\epsilon t}
+          \la\Psi_{-t}(g,l),U_J\ra\dd t\\
+   &\qquad+\ii f_A\epsilon^2\int_0^\infty\chi(t)e^{-\epsilon t}
+          \la\Psi_{-t}(g/\cosh,l),U_J\ra\dd t .
+\end{align*}
+第一项的系数由 $(-2\ii\epsilon)(-\ii)$ 给出。
+用引理 \ref{scat} 取 Abel 极限，与式 \eqref{edge} 对照得式 \eqref{lsz}。
+取相反时间的极限得到上岸及出射等距。此处只用了 $J^\circ$ 的真空向量，
+带荷的中间插入在另一排序里，由外腿稿定义为温和分布。
+
+\newpage
+\subsection{除去带荷乘子}
+用斜截面稿的归一化荷，即把 $Q_j$ 除以 $q_{j,A}$，
+再用总光锥动量的 $j$ 次幂归一到零自旋。
+在波包上，引理 \ref{scat} 给出相应的乘子
+\[
+       z_j(\delta)=\frac{e^{-j\delta}+\sigma_j(D)}
+                             {(D+e^{-\delta})^j}.
+\]
+在总动量静止系，第一腿光锥分量占比是
+$e^{-\delta}/(D+e^{-\delta})$。故这是式 \eqref{factor} 中
+$\varphi_j$ 在相应横向号的边界值。
+用荷的对称性，逐个将 $R$ 中的荷移至波包，
+$\mathcal I^* U_J=R(S,z)\mathcal I^* X(H_0)\Omega$。
+这一移位可先用固定欧氏正时间的盘，按主稿第 14 节移位，
+再在紧总动量上除去非零的时间及平滑因子。
+\par 对每个 $S>T$，由斜截面稿第 10 节的最大公因子，
+至少一个消去多项式在该处取值非零。
+其余用于消去低质量的因子在此处也非零。
+因此可在开邻域除去 $R$，得到
+\begin{equation}\label{xedge}
+      \mathcal I^* X(H)\Omega=
+        \widehat H(P_\alpha^A+P_\theta^D)\,F_-(S(\delta);\operatorname{sgn}\delta).
+\end{equation}
+这里按总动量的平移等变性把 $H_0$ 换成了任意测试 $H$。
+式子在非等速开集为局部 $L^2$ 等式。
+总快度与 $\delta$ 的坐标变换 Jacobian 绝对值为一。
+两种次序分别用 $\delta>0$ 和 $\delta<0$ 的小区间，
+$S'(\delta)\ne0$，故各岸的各个横向值在 $S>T$ 都局部平方可积。
+\par 这里的对称化在式 \eqref{xedge} 后进行。
+在同一岸，两种次序的投影可不同。
+在另一岸，即使不作任何反射识别，也有单独一份完全相同的谱上界。
+
+
+\newpage
+\section{正谱权重与圆盘界}
+恢复物理单位，前文的无量纲 $s$ 对应质量平方 $A^2s$。
+快度态和场的系数按原单位保留，所以推迟变换在无量纲动量中带 $A^2$，
+两次积分的三点变换带 $A^4$，分别抵消相应壳因子。
+定义
+\[
+  L(s;\pm)=\frac{F(s;\pm)}{w A\sqrt D},\qquad
+  L_{\rm e}(s)=\frac{F_{\rm e}(s)}{w A\sqrt D},\qquad w=2\pi .
+\]
+此处 $w$ 恢复为周长，$D$ 仍为比值。
+用主稿第 15 节的词列、$G,H,y_a$ 和 $D_*=675\cdot81/8$。
+可取任意实半正定矩阵 $Q$，满足
+$\Tr Q(b_*H-28G)\le1$，$b_*$ 为 $\pi h\mu$ 的上界。
+定义
+\[
+ u_a(x)=y_a\prod_{j\in a}\{x^j+\sigma_j(D)D^{-j}(1-x)^j\},
+ \quad W(x)=u(x)^{\mathsf t}Q u(x),\qquad x=\frac{e^{-\delta}}{e^{-\delta}+D}.
+\]
+对每一岸 $\ell$，有
+\begin{equation}\label{weight}
+ D_*wD\int_\R \frac{S-28/A^2}{S^2}
+    |L_\ell(S;\operatorname{sgn}\delta)|^2 W(x)
+                      \frac{\dd\delta}{2\pi}\le1 .
+\end{equation}
+事实上式 \eqref{xedge} 使磁化质量测度在相应空间上的贡献为
+$|F_\ell|^2\dd\delta/(2\pi w A\sqrt{S})$ 在 $A\sqrt S$ 下的推前。
+在空词的质量测度上还要乘 $D_*/(A\sqrt S)^3$。
+由引理 \ref{scat} 把词中的荷逐一移到波包上得到 $u_a$。
+将此矩阵测度乘 $A^2S-28$，由主稿第 15 节的矩阵积分支配得式 \eqref{weight}。
+使用 $m^2-28$ 的正性时，最低质量为 $A>5.32729$。
+
+\newpage
+\subsection{对称化后的权重}
+取 $z=(1-\sqrt{1-s/T})/(1+\sqrt{1-s/T})$，$v=\cos^2(t/2)$。
+圆周 $z=e^{\ii t}$ 对应 $S=T/v$。令 $\lambda_1=(D-1)^2/T$。
+取 $x_\pm$ 为
+\[
+ x^2-\left(1+\frac{1-D^2}{T}v\right)x+\frac{v}{T}=0
+\]
+的两根，$W_\pm=W(x_\pm)$，$Y=2W_+W_-/(W_++W_-)$，分母为零时取零。
+对任意两个数 $a,b'$，有
+\[
+ W_+|a|^2+W_-|b'|^2\ge 2Y\, |(a+b')/2|^2.
+\]
+用 $\left|\dd\delta/\dd t\right|=1/\sqrt{v(1-\lambda_1v)}$，
+对式 \eqref{weight} 的两岸结果取平均，得
+\begin{equation}\label{disk}
+ \int_{-\pi}^{\pi}|L_{\rm e}(T/v)|^2
+ \underbrace{\sqrt v\,\frac{D_* wD}{T}
+       \frac{1-28v/(A^2 T)}{\sqrt{1-\lambda_1v}}\,Y(v)}_{W_{\rm e}(t)}
+                       \frac{\dd t}{2\pi}\le1 .
+\end{equation}
+圆周值取相应的岸。至此定理 \ref{main} 的正谱界得证。
+
+\par 若 $W_{\rm e}$ 不恒零，则除有限个零点外为正，且对数可积，
+因为 $Y$ 是 $v$ 的有界有理函数。取模平方为 $W_{\rm e}$ 的外函数 $O$，
+再以 $B_0$ 为定理中可能极点的有限 Blaschke 积。
+则 $O B_0 L_{\rm e}$ 属于单位球 $H^2$。
+确实，$O$ 有界，在各开放弧内部的权重零点也可分出有限阶的解析零因子，
+剩下的局部实解析正权对应可延拓的外因子。
+第 5、7 节的幂界给出整圆分布边界。
+在两端点外它由式 \eqref{disk} 的平方可积函数表示。
+差分布若支撑在两点，其负频系数为
+$P_1(n)+(-1)^nP_2(n)$，平方可和迫使两个多项式均为零。
+这就排除了端点项。
+\par 尚缺的非消失论证需要对同一混合函数给出足量的独立约束。
+单独的式 \eqref{disk} 也允许零函数，不能由它宣称第五或第六极点存在。
+\end{document}
+

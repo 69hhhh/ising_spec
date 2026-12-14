@@ -1,0 +1,26 @@
+Three triangles, their area identity and seventh charge verified
+Nonzero transverse derivative at the double point [4221.908871 +/- 8.24e-8]
+The two other divisors are not components, and the AB norm has slack
+first    20 full    5 1.990416108
+first    21 full    3 1.954049151
+first    22 full    1 1.963051725
+first    23 full    1 1.920105185
+first    24 full    1 1.880835162
+first    25 full    1 1.845606500
+first    26 full    1 1.814030672
+first    27 full    1 1.782106926
+first    28 full    1 1.749742114
+first    29 full    1 1.717879139
+first    30 full    1 1.687697071
+other    12 full    5 1.991787990
+other    13 full    3 1.952904827
+other    14 full    1 1.963840313
+other    15 full    1 1.927245283
+other    16 full    1 1.897923750
+other    17 full    1 1.875269578
+other    18 full    1 1.857774187
+other    19 full    1 1.843299187
+other    20 full    1 1.833294378
+other    21 full    1 1.829835563
+other    22 full    1 1.829835945
+PASS: nodes, leaves, upper bound including interpolation: 22 34 1.9917879898869817

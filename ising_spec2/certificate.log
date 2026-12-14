@@ -1,0 +1,7 @@
+level 32 size 25 rate 19.23105 mass < 10.64242 LDL --++++++++++++++++++++++-
+level 40 size 49 rate 4.83482 mass < 5.33617 LDL +++++++++++++++++++++++++++++++++++++++++++++++-+
+level 40 size 49 rate 12.66316 mass < 8.63595 LDL -+++++++++++++++++++++++++++++++++++++++++++++++-
+level 40 size 49 rate 19.16133 mass < 10.62311 LDL --++++++++++++++++++++++++++++++++++++++++++++++-
+mass window (9.11,10.652), normalized weight > 10^-104, LDL --++++++++++++++++++++++++++++++++++++++++++++-++
+joint test at 13, scale 36239073/50000000 shift 1/500 penalty 180000, dimension 27 LDL ++++-++++++++++-++++++++-++
+All rational comparisons passed.

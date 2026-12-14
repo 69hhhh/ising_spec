@@ -1,0 +1,562 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第一、第三质量向第五质量的融合}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第一、第三质量向第五质量的融合}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用三腿延拓与第三质量散射各稿，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第一、第三质量向第五质量的融合}\par
+\vspace{4pt}{\large 两个取向相等，交叉内积与第五壳混合函数的第一个系数}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\G}{\mathcal G}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\Del}{\Delta_*}
+\newcommand{\Kf}{\K_F}
+\newcommand{\ee}{\boldsymbol e}
+\section{结论}
+以第一质量 $a_*$ 为单位，令
+\[
+ A=1,\quad\gamma=\pi/30,\quad B=2\cos(6\gamma),\quad
+ C=2\cos\gamma,\quad F=1+2\cos(2\gamma).
+\]
+写 $s_j=\sin(j\gamma)$，$n_j=(\cos(j\gamma),s_j)$，
+$\sigma_j$ 为第六十次单位根取 $j$ 次幂的共轭。
+$\Del=C s_3=F s_2$。用 \texttt{ac\_res.tex}（系数稿）的 $S$、
+$R_2=-\ii\res_{2\ii\gamma}S>0$ 和 $v_C$。记 $S_4=S(4\ii\gamma)>0$。
+$X$ 为中心化的磁化场，$f_A>0$，快度归一为 $2\pi\delta$。
+\par 在第五壳 $\Kf$ 中，静止荷 $\sigma_j(F)$ 的共同
+正交投影为 $E_*$。$j$ 取 $7,11,13,17,19,23,29$，各荷以第一质量的值为单位。
+写
+\[
+ M(\theta)=E_*\la F,0|X(0)|v_C,\theta\ra,\qquad
+ t=F^2+C^2-2FC\cosh\theta .
+\]
+\begin{thm}\label{main}
+在下列研究输入下，从 $\theta=0$ 附近沿纯虚线段有
+\[
+       g_\pm=\lim_{\theta\to\mp\ii\gamma}
+                \frac{t-1}{2\Del f_A}M(\theta),\qquad
+        g_+=g_-=g_F,\qquad \|g_F\|^2=R_2 S_4 .
+\]
+$g_F$ 为空间反射偶向量。无须假设第五壳单重。
+\end{thm}
+
+\newpage
+\subsection{磁化留数}
+取 $N_F=\sqrt{R_2 S_4}$，从现在起在 $AF$ 通道用 $v_F=g_F/N_F$。
+置 $f_C=\la v_C|X|\Omega\ra$，$f_F=\la v_F|X|\Omega\ra$，
+均取静止系。以 $\LL_Y=\ell_{AY}/a_*$ 表示磁化矩阵元除以 $2\pi a_*^2\sqrt Y$，
+并取
+\[
+ u_Y(h)=1+Y^2+2Y\cos(h\gamma),\qquad
+                 \rho_{Y,h}=\res_{s=u_Y(h)}\LL_Y(s).
+\]
+\begin{prop}\label{res}
+在定理 \ref{main} 的条件下，有
+\begin{align}
+ \rho_{C,3}&=\frac{\sqrt C\,s_3}{\pi a_*^2}N_F f_F,\label{rC}\\
+ \rho_{F,28}&=\frac{\sqrt F\,s_2}{\pi a_*^2}N_F f_C
+     =\sqrt F\,\sqrt{S_4}\,\rho_{A,2}.\label{rF}
+\end{align}
+两点均至多一阶。第二式的留数非零。
+\end{prop}
+这里 $u_C(3)=F^2,\ u_F(28)=C^2$。
+没有把第五壳的磁化投影事先定为 $v_F$ 的倍数。
+\subsection{使用的研究输入}
+\begin{enumerate}
+ \item \texttt{virial\_count.tex} 的单重性及 \texttt{below3.tex} 的谱分解。
+ 三以下仅有连续道 $AA,AB,AC$。$C$ 的磁化系数非零，
+ 见 \texttt{third\_pole.tex} 及系数稿采用的第三质量结论。
+ \item \texttt{f3\_all.tex}（全角稿）、\texttt{ac\_local.tex}（局部稿）
+ 和 \texttt{ac\_global.tex}（全轴稿）及其输入。
+ \item \texttt{adc.tex}（三角稿）、\texttt{abd.tex}（取向稿）的三点约定和
+ 中间壳计算，\texttt{heavy.tex} 及次阶计数给出的 $AF$ 整带延拓。
+\end{enumerate}
+
+\newpage
+\section{输出盘和选取第五方向}
+写 $d=1+C,\ e=(1,0)$。普通标量盘 $O$ 按局部稿第 2 节，允许任意有限分离乘积、
+旋转 Fourier 平均以及配平自旋的微分。
+以 $o\in\Kf$ 表示其对应的去阻尼壳系数。
+盘在输出侧时，先取时间反射共轭后的向量，再放在内积第一槽。
+以下记 $o$ 为这一槽所用的系数。内积对第二槽线性。
+\par 这样的 $o$ 张成整个 $\Kf$。确实若有正交方向，以实共同 boost 输运，
+则其紧窗波包与所有此类盘及平移乘子正交。
+用局部稿第 7 节的 Fourier 复原，波包即为零。
+这里只使用各固定质量壳上的有限维性，不要求在质量轴上隔离 $F$。
+\par 如局部稿，写 $s$ 为质量平方，$U_j=(P^+)^j Q_j/q_{j,A}$，其中
+$P^+$ 是总正光锥分量。取输出多项式 $W(s,U)$，使
+\begin{enumerate}
+ \item 在质量 $<d$ 的谱上除 $F$ 外为零，在 $F$ 上为 $E_*$；
+ \item 代入 $AC$ 壳的符号，在两个取向 $w=\pm3\ii\gamma$ 都等于一。
+\end{enumerate}
+先乘 $s$ 及其余不同原子的 $s-m^2$，再消去 $AA,AB$。
+对 $Y=1,B$，令 $y_{11}=\sigma_{11}(Y)$。取
+\[
+  \prod_{\xi}\left(U_{11}-\xi^{11}
+                      -y_{11}Y^{-11}(s-\xi)^{11}\right),\qquad
+       \xi^2-(s+1-Y^2)\xi+s=0.
+\]
+两个根都计，故为实多项式。在 $s=F^2$，两个粒子能量分量皆正，
+$y_{11}>0$，而 $\sigma_{11}(F)<0$。上述乘积在目标荷上非零。
+再对其余有限联合荷值插值并归一即可。
+
+\newpage
+第二点来自
+\[
+          n_2+C n_{-1}=F e,\qquad n_{-2}+C n_1=F e .
+\]
+在共同静止系，给负光锥分量的等式取各分圆共轭，恰是各阶荷守恒。
+$W$ 施于普通盘按局部稿的总荷替换，标量微分一律先规定在分离截断外。
+令 $Y_O=WO$，则 $Y_O$ 在 $d$ 以下只有 $F$ 的 $E_*o$ 分量，
+$J=(\Delta-F^2)Y_O$ 有间隙 $d$。加上其它固定的手征荷替换时，
+紧谱上的作用仍用同一闭图和低谱公式。
+\par 有时会对全部操作只保留第七阶。记 $E_7$ 为对应 $\sigma_7(F)$ 的投影。
+在 $F$ 处，$AA,AB$ 的第七阶取值也与 $\sigma_7(F)$ 不同，
+见第 \ref{sec:res} 节。故将上面的 $11$ 换成 $7$，
+只给第七阶各值插值，得到同样性质的 $W_7$ 和 $Y_O^{(7)}$。
+这一选择用来在前向散射中只保留一组荷幂。
+
+\section{三个单端因子的积分}
+在二以下只留 $A,v_C$ 各单位系数的普通盘分别记为 $X_A,X_C$，
+用磁化场的小径向平滑和中心微分得到。由单重性可直接取
+\[
+     X_i=\psi_i(\Delta)X,\qquad \psi_i(i^2)f_i=1,\qquad i=A,C.
+\]
+此处 $\psi_i$ 包括平滑核变换，记号仅指平移乘子。
+$X_A$ 在其余两个低壳处取零，$X_C$ 也如此。
+在 $[0,1]$ 上给 $X_A$，在 $[(F-1)^2,C^2]$ 上给 $X_C$，
+可使 $\psi_i$ 无零点。若还需真空处的质量因子，
+可只要求第一个区间下端取任意小正数。
+\par 对 $(X_A,X_C,Y_O)$ 的分离三点期望，施
+$(\Delta_A-1)(\Delta_C-C^2)(\Delta_F-F^2)$。
+固定最后一盘中心为零，积分指数为 $q_A\cdot a+q_C\cdot c$，
+其中 $a,c$ 为两个输入中心，动量和 $q_A+q_C=Fe$。
+记积分为 $\RR_O(q_A,q_C)$。
+
+\newpage
+\subsection{两条路径}
+取以下两条实欧氏路径及其空间反射，均以 $q_A=n_2,\ q_C=Cn_{-1}$ 为终点。
+\[
+ \begin{array}{c|cc|c}
+        &q_A&q_C&\text{参数}\\\hline
+ {\rm I}&Fe-Cn_{-h}&Cn_{-h}&0\le h\le1\\
+ {\rm II}&n_h&Fe-n_h&0\le h\le2
+ \end{array}
+\]
+按 \texttt{ad\_plane.tex} 和局部稿，三个间隙为 $2,2,d$，
+衰减率为
+\[
+       (2-d/2)|a-c|+(d/2)(|a|+|c|)
+\]
+减去任意小的直径倍数。令 $u=q_C/|q_C|$。
+把指数写成
+\[
+       (Fe-1.49u)\cdot a+1.49u\cdot c+
+                              (|q_C|-1.49)u\cdot(c-a).
+\]
+全段上有 $|Fe-1.49u|<1.483,\ 0<|q_C|-1.49<2-d/2$，
+而 $1.49<d/2$。程序 \texttt{acf.py} 将两段各分成一千份，
+对 $|Fe-1.49u|^2=F^2+1.49^2-2\cdot1.49F(e\cdot u)$ 作实球检验。
+因此有联合复邻域的绝对收敛，反射后同样成立。
+\par 在终点，$Y_O$ 可改用任一 $d$ 以下只有相同 $F$ 系数的代表。
+差的壳因子可以移去，因为差本身仍有间隙 $d$，
+故分部积分得到零。输入代表的更换同理，空间分离截断的更换按三角稿第 3 节。
+如果某一盘为带荷词，先施替换再对截断后的期望施中心微分；
+将壳因子外的微分挪进截断时，差支撑在该端和另一端相距有界的部分。
+固定近边上一端为原点，把第三盘的单端因子移给指数即为零。
+这只在第三盘已取壳时使用。
+
+
+\newpage
+\subsection{从两个起点取壳}
+在路径 I 的起点只让 $A$ 离壳，$q_A=(F-C)e$，
+$0<F-C<1$。先不施 $\Delta_A-1$，这一腿间隙一。
+另外两腿仍有间隙 $2,d$。全部共线前缀都有严格余量，
+因为 $C<2,F<d$。等价地，沿时间轴给三边分配共线指数，
+三条单端严格不等式保证存在严格分配。
+因而可在复邻域内先把 $\Delta_A-1$ 移到指数。
+\par 把 $X_A$ 放在原点，两个外盘的能量取
+$C\cosh\theta$ 和 $-F$，空间分量为 $\theta$ 实且近零的壳动量
+对应的纯虚变换参数。外快度还可独立地在小实段变化。
+两个外盘分别在正负时间无穷处投影，因单端质量多项式已经消掉
+相应壳，积分只留壳系数。具体地，先固定另一盘，
+对正时间端的单端因子分部积分，靠近该端的分离截断在无穷处为一。
+剩下的谱因 $2>C$ 消失。第二次在负时间端分部积分，
+$d>F$ 给同一结论。靠近原点的截断始终在所移的导数内。
+\par 为说明迭代，第一次分部积分可按紧动量波包作，
+归一化给 $-2E_C/E_C=-2$。其后负时间尾由谱投影直接计算，
+正时间尾的外态已是 $C$，增长至多 $e^{(C+\epsilon)T}$，
+由 $e^{-FT}$ 吸收。后一个增长界可在最上外盘的上方固定余量处
+用 $C$ 波包配对，再对两个分离盘用反射平方范数及分离盘的有界逼近。
+故在外动量小带仍可作第二次分部积分，系数也为 $-2$。
+两次投影方向相反，留下的是同一磁化场的真实转移矩阵元。
+原分离积分在复邻域全纯，故此计算同时给出波包核的解析代表。
+
+\newpage
+以空间 Fourier 约定令 $\theta=-\ii h\gamma$ 给 $q_C=Cn_{-h}$，
+反向约定只互换两个符号。因平滑测试作用在真实转移上，
+在路径 I 的起点有
+\begin{equation}\label{realC}
+           \RR_O=4(t-1)\psi_A(t)\la o,M(\theta)\ra .
+\end{equation}
+这在实快度小段先成立。因 $o$ 张成全部内部空间，式 \eqref{realC}
+沿第一路径延拓 $(t-1)M$，给出定理 \ref{main} 中两个极限的存在性。
+于是
+\begin{equation}\label{vertex}
+        \RR_O(n_{\pm2},Cn_{\mp1})=8\Del\la o,g_\pm\ra .
+\end{equation}
+\par 路径 II 的起点是让 $C$ 离壳，$q_C=(F-1)e$，$F-1<C$。
+不施 $\Delta_C-C^2$ 时这腿间隙为 $C$，另两腿为 $2,d$。
+同一投影论证中把上方外盘改为 $A$，得到
+\begin{equation}\label{realA}
+ \RR_O=4(s-C^2)\psi_C(s)
+          \la E_*o,\la F,0|X(0)|A,\theta\ra\ra,
+             \qquad s=F^2+1-2F\cosh\theta .
+\end{equation}
+内层括号表示 $\Kf$ 中的列向量。两个公式在共同终点使用的是
+\emph{同一}三点积分，这避免了在 $F$ 静止系直接对两个输入取无限相对积分。
+事实上直接估计会要求
+\[
+                 (2-\cos(2\gamma))(2-C\cos\gamma)>s_2^2 ,
+\]
+但左边小于 $.023$，右边大于 $.043$。
+\subsection{只取第七阶时}
+上述构造也适用于 $W_7$，给 $E_7$ 版本的向量。
+在终点它们已落入 $E_*$。为证此事，按联合荷分解 $E_7$，
+用有限插值选择一个静止荷方向。
+
+\newpage
+每个方向都可以用 $W_7$ 再乘一个插值多项式，
+因为 $W_7$ 已从真空端消去 $AA,AB$。
+三端的总荷为零，把每次荷替换换成所取壳上的符号。
+差的目标壳系数为零，仍有原来间隙，
+故可去掉该壳因子再分部积分。因第 2 节的动量等式，
+若有一个静止荷不同于 $\sigma_j(F)$，则三点值为零。
+对相同方向两种代表给相同的值。于是
+\begin{equation}\label{seven}
+    \lim_{\theta\to\mp\ii\gamma}(t-1)E_7\la F,0|X(0)|v_C,\theta\ra
+                       =2\Del f_A g_\pm .
+\end{equation}
+
+\section{三个第一腿与两个取向}
+现在对任意普通标量盘 $O$，用局部稿第 3 节的四点商 $\G^O$，
+即三个输入盘 $X_A$ 各保留一个 $\Delta-1$，不除以 $(-2)^3$。
+设 $L_\pm^O(w)$ 为先融合一对成 $C$ 的留数，
+$w$ 为旁观第一腿减去融合中心的快度，取正负两段长弧。
+用 $R=(s-F^2)W$，而 $R_*$ 记按 $AC$ 总动量、总荷代入的值。
+$J=RO$ 在真空端的间隙为 $d$。
+据局部稿第 3--4 节，按其记号有
+\begin{equation}\label{local}
+       R_*(w)L_\pm^O(w)=k_0\,\mathcal A_J(w),\qquad
+              k_0=-\tfrac12\RR(A,A,C)=-4s_2\sqrt{R_2}.
+\end{equation}
+这里 $\mathcal A_J$ 是 $(X_A,X_C,J)$ 的双输入取壳积分。
+局部稿用第七阶构造 $R$，其投影等式只用输出的间隙、壳上代值和
+$R_*$ 不恒为零，故也适用于这里的 $R$。
+另需 $R$ 含二以下各壳因子，这由 $W$ 的选择保证。
+
+
+\newpage
+在 $w=\pm3\ii\gamma$，将三动量同时转到 $F$ 静止系，
+$\mathcal A_J$ 恰是式 \eqref{vertex}。因 $W_*=1$，
+以总质量平方 $u$ 为变量，
+\begin{equation}\label{L}
+                  \res_{u=F^2} L_\pm^O=8k_0\Del\la o,g_\pm\ra .
+\end{equation}
+下面比较同一四点商的两个二重系数。
+\par 取三条第一腿按角度 $2,0,-2$ 排列，置
+\[
+    r=(q_2+q_3)^2,\quad p=(q_1+q_2)^2,\quad
+    v=(q_1+q_3)^2,\quad u=r+p+v-3.
+\]
+此时 $r=p=C^2$，$v=2+2\cos(4\gamma)$ 与三种阈下质量平方均不同。
+$r,p$ 是两独立局部坐标。
+全角稿第 6--7 节的共同零集和一般阶数结论对 $\G^O$ 给出
+\begin{equation}\label{hol}
+                    (r-C^2)(p-C^2)\G^O\ \text{在交点全纯}.
+\end{equation}
+说明这一引用。第四端可用任意固定替换，所有消去三以下的输出乘子在壳上
+同样给 $K_R$，故共同零集证明照用。在每个有关分割面的一般点，
+先将余下腿移到普通起点，局部稿保证横向至多一阶；
+再沿长弧传回。选定分割的 $P(s_{ij})$ 在商的分母本已含一次因子，
+不能把它和 $K_R$ 的消失阶直接相加。这里使用的是一般点实际的
+Laurent 阶数。无其它极面后，交点用 Hartogs 定理补上。
+\par 固定 $r=C^2$，旁观腿相对于融合中心的角为 $3$。
+固定 $p=C^2$ 时，另一旁观腿相对于中心的角为 $-3$。
+两者均在普通长弧，不经过换序。由余弦微分，
+\[
+       \left.\frac{\partial u}{\partial p}\right|_r
+          =\left.\frac{\partial u}{\partial r}\right|_p
+          =\frac{C s_3}{s_2}.
+\]
+
+\newpage
+在 \eqref{hol} 中分别先取 $r$ 和先取 $p$ 的极限。
+由 \eqref{L}，结果为
+\[
+            8k_0 s_2\la o,g_+\ra=8k_0 s_2\la o,g_-\ra .
+\]
+于是 $g_+=g_-$。虽然只对磁化输出计算时等式两侧只是同一个标量，
+这里的 $O$ 张成 $\Kf$，故确定的是完整向量。
+\par 设 $\mathcal P$ 为空间反射。对普通盘 $O$ 空间反射，在 $\G^O$
+中等于同时反转三个角，因 $X_A$ 是反射偶。于是
+$L_+^{\mathcal P O}$ 的上述系数等于 $L_-^O$ 的系数。
+由 \eqref{L} 得 $\mathcal P g_+=g_-$，即公共向量 $g_F$ 为偶。
+这里未假设 $\mathcal P$ 保持整个 $E_*$ 空间。
+同样用普通盘的实共轭，或令 $O$ 为实磁化盘，
+在三个实欧氏角代入原公式的实性，得到 $g_F$ 与磁化壳系数的配对为实数。
+实性亦从普通起点传回，因为取实盘时三条腿及所有普通收敛积分都是实的。
+
+\section{前向核的离壳除法}\label{sec:res}
+取全轴稿的静止 $v_C$ 外态。用
+$k=(\lambda,p),\ t=k^2,\ x=\lambda-p,\ y=\lambda+p$，
+$s_\epsilon=T_\epsilon U_\epsilon,\ T_\epsilon=C+\epsilon x,\
+U_\epsilon=C+\epsilon y$，$\epsilon=\pm1$。
+以 $\RR_0[V]$ 表示该稿第 2 节带共同因子 $t$ 的线性推迟分解。
+实际中间谱的质量平方为 $s_\epsilon$，
+荷变量 $Z_j=\epsilon(Q_{j,\mathrm{mid}}/q_{j,A}-c_j)$，
+$c_j=2\cos(j\gamma)$。在 $k=P_w=(\cosh w,\sinh w)$
+上代 $Z_j=x^j$，所得以星号表示。
+\par 仍按全轴稿取 $d'=d+2a<3,\ a>0$。由次阶计数可取
+$C+2a<2$，故低于 $d'$ 的非原子谱只有 $AA, AB, AC$。
+对 $Y=1,B,C$ 取 $z$ 的两个根
+
+\newpage
+\[
+     U_\epsilon z^2-(s_\epsilon+1-Y^2)z+T_\epsilon=0,
+\]
+以及
+\[
+ H_{\epsilon,Y,j}=U_\epsilon^{2j}
+       \prod_z\left[Z_j-\epsilon\left(z^j+
+        \frac{\sigma_j(Y)}{Y^j}(T_\epsilon-z)^j-c_j\right)\right].
+\]
+因 $U_\epsilon z$ 满足首一方程，确为多项式。置
+$H_{\epsilon,j}=H_{\epsilon,C,j}$。
+\subsection{选择只带第七阶的基础乘子}
+以 $L(s)$ 记真空及 $d'$ 以下所有原子的质量平方各取一次的首一乘积。
+定义
+\begin{align}
+      V&=B_7\prod_{\epsilon=\pm1}L(s_\epsilon)
+                       H_{\epsilon,1,7}H_{\epsilon,B,7},\qquad
+      \widehat V=V/(s_+-F^2).\label{V}
+\end{align}
+$B_7$ 是 $U_+^7(Z_7+c_7)$ 的插值多项式，
+在 $s_+=F^2$ 上对第七阶静止值 $\sigma_7(F)$ 给一，
+对其余静止值给零。这里只要求在正排序上作此插值。
+\par 取 $w_0=3\ii\gamma$。正侧总动量 $P_C+P_{w_0}=F P_{\ii\gamma}$，
+故 $B_{7,*}(w_0)=1$。负侧 $1<s_-<B^2$，
+没有原子。$\widehat V_*(w_0)\ne0$ 还需要四个低通道因子不为零。
+在 $\mathbb Z[\zeta]$ 的分式域中令 $\zeta=e^{\ii\gamma}$，以 $\xi=U_\epsilon z$
+代换，用
+\[
+  \xi^2-(s_\epsilon+1-Y^2)\xi+s_\epsilon=0.
+\]
+将
+\[
+   \xi^7+\sigma_7(Y)Y^{-7}(s_\epsilon-\xi)^7
+                 -(c_7+\epsilon\zeta^{-21})U_\epsilon^7
+\]
+化为 $l+k'\xi$，核对 $l^2+(s_\epsilon+1-Y^2)lk'+s_\epsilon(k')^2\ne0$。
+\texttt{acf.py} 检查两侧的 $Y=1,B$，也验证了第 2 节 $W_7$ 所需条件。
+
+\newpage
+\subsection{两个结式}
+令
+\[
+        D_j=\operatorname{Res}_{Z_j}(H_{+,j},H_{-,j}),\qquad j=7,11 .
+\]
+全轴稿第 4 节的二次接触对这两个阶数都给
+$D_j=(xy-1)^2 G_j$。具体地令 $y=(1+h)/x$，在一般 $x$ 上，
+从 $z=\epsilon x$ 出发的根为
+$z=\epsilon x+\epsilon xh/(x^2-1)+O(h^2)$。
+两荷根常数项均为 $x^j$，一次项均为
+$j(x^{j-1}-c_j/C)x/(x^2-1)$。因而多项式整除。
+\par 在 $w_0$ 本身两 $G_j$ 都为零，单个结式不能直接相除。
+\texttt{acf.py} 核对下表。模数 $1000081$，$\zeta$ 送到 $860013$。
+程序检验素性和根的阶。分母只涉及 $C$ 的幂，在此像非零。
+\[
+\begin{array}{c|rrrr}
+    j&\deg_xG_j&\deg_yG_j&G_j(0,\zeta^3)&G_j(\zeta^{-3},\zeta^3)\\\hline
+ 7&24&54&328293&0\\
+ 11&40&86&959571&0
+\end{array}
+\]
+最后一列在特征零也为零。正侧第二根
+$(C+x)/(1+Cx)$ 在该点为 $\zeta$，与第一根 $\zeta^{-3}$
+对应的总荷由 $F$ 的两个取向给出，相等。
+它与负侧的指定根额外重合，且动量二次式两根分开。
+\par 关于 $x$，原 $G_j$ 的次数至多 $4j-4$。固定一般 $y$，$x$ 趋于无穷，
+二次式两根为 $O(1)$ 与 $T_\epsilon+O(1)$。
+两侧的两个荷根首项分别是 $(c_j/C^j)x^j,x^j$，
+乘结式的四个差至多得 $4j-2$ 次，余下还要除二次因子。
+降模后的 $x$ 次数达到上界，两式模素数的最大公因子双次数为 $(0,28)$。
+
+
+\newpage
+所以在特征零中，对 $x$ 的 Sylvester 行列式也不是零多项式。
+共同零点的 $y$ 坐标只有有限种。
+表中 $x=0$ 的检验排除了整条 $y=\zeta^3$，
+故目标点附近共同零点至多孤立。程序另验两个 $G_j$ 限制到 $xy=1$
+时都不恒为零。
+\subsection{补掉共同点}
+按 \texttt{aa\_divisor.tex} 第 2 节和全轴稿第 2--5 节，
+对每个 $j$ 以结式的 Bézout 表示写
+\[
+  D_j=E_{+,j} H_{+,j}+E_{-,j} H_{-,j}.
+\]
+在共同推迟管上得到
+\begin{equation}\label{two}
+  \TT_V=(t-1)^2\RR_0[V]
+       =\frac{\RR_0[V E_{+,j}H_{+,j}]+\RR_0[V E_{-,j}H_{-,j}]}{G_j}.
+\end{equation}
+第一项分子的两间隙为 $d',d$，第二项为 $d,d'$，
+包括全轴稿的真空减项。因为 $V$ 已处理 $AA,AB$ 和点谱，
+$H_{\epsilon,j}$ 只需消去对应排序的 $AC$。
+对同时出现七和十一阶时，按散射极点稿的固定词次序约定，
+每个 $Z_7^l Z_{11}^k$ 用同一替换次序的因果分解。
+在低能转移上联合谱给乘法，在高能不交换两个未截断的荷。
+结式消去是形式多项式的线性组合，故 \eqref{two} 只需此种分解。
+\par 全轴稿第 5 节两个偏置中心 $\pm a$ 的严格余量，使两个分子
+沿 $k=\tau P_w,\ 0\le\tau\le1,\ 0<\im w<\pi$ 全纯到离壳邻域。
+两表示在共同域由原始恒等式相同。故在 $(x,y)=(\zeta^{-3},\zeta^3)$
+附近由上一页的离散性和 Hartogs 定理，$\TT_V$ 在两个变量联合全纯。
+
+\newpage
+\section{同一核的两个限制}
+\subsection{第一腿转移取壳}
+由全轴稿第 6--7 节，开带中按亚纯函数有
+\begin{equation}\label{scat}
+ \TT_V(P_w)=-4\ii f_A^2 C\sinh w\ V_*(w)
+       \left(S(w+\ii\gamma)S(w-\ii\gamma)-1\right).
+\end{equation}
+与该稿相比，实际限制只在 $V$ 里多出一个 $B_7$，仍然只有第七阶。
+对 $Y=1$ 用两根的积而非一次式亦只改变此固定多项式。
+在全轴稿的长度极限中，把 $k^2V$ 展开成固定的动量乘子及荷幂，
+在入、出等距上求和仍给 $V_*$，因此那里的对角估计及实轴识别原样适用。
+在一个实小段匹配分布边界就够了。
+\par 在 $w=w_0$，
+$S(w-\ii\gamma)$ 有留数 $\ii R_2$，
+$S(w+\ii\gamma)$ 的值为 $S_4$，
+$s_+'(w_0)=2\ii C s_3$。
+所以
+\begin{equation}\label{first}
+          \TT_V(P_{w_0})=-8 f_A^2\Del^2\,\widehat V_*(w_0) R_2 S_4.
+\end{equation}
+
+\subsection{中间态取第五壳}
+改取 $k=F P_\theta-C P_0$，$\theta$ 为近零实数。
+先对 $\widehat V$ 考虑中间谱。
+正排序在 $s_+=F^2$ 附近只留第五壳，
+其连续部分因 $AA,AB$ 的消去而有间隙 $d>F$。
+负排序也至少有间隙 $d$，真空减项无支撑，因为 $t<1$。
+$B_7$ 将所取第五壳限制在 $E_7$。
+\par 以 $M_7(\theta)=E_7\la F,0|X(0)|v_C,\theta\ra$，
+$\widehat V_7(\theta)$ 表示将 $k$ 的真实值及
+$Z_7=e^{-7\theta}\sigma_7(F)-c_7$ 代入 $\widehat V$。
+则
+
+\newpage
+\begin{equation}\label{Cauchy}
+      \TT_V(k)=-2t\,\widehat V_7(\theta)
+                 \la (t-1)M_7(-\theta),(t-1)M_7(-\theta)\ra .
+\end{equation}
+具体地，按取向稿第 4 节，先对两外快度作波包，在紧中间窗上作谱乘法。
+点谱项除去共同的 $\dd p/(2\pi)$ 后留下
+\[
+        \frac1{\sqrt{F^2+p^2}(\sqrt{F^2+p^2}-C-\lambda)}.
+\]
+乘 $s_+-F^2$ 后在壳上是 $-2$。其余项在实开隙全纯，
+乘该因子后为零。式 \eqref{realC} 的实段解析性允许取外对角。
+两外场相对中间态的快度是 $-\theta$。
+共同的二阶微分只给一个 $t$。
+\par 将 $\theta$ 从零走到 $\ii\gamma$。
+在终点前，$\RR_0[V]$ 零中心表示的间隙为 $d-C=1$，
+辅助分母的实部至少 $1-t>0$。
+沿从零到此 $k$ 的径向段也有此余量。
+终点的径向段由式 \eqref{two} 两个偏置表示覆盖，
+故在重叠处由原始管中的恒等式接合到同一个全纯芽。
+右边取内积第一槽的参数为 $-\bar\theta$，
+该槽的 $t-1$ 也取共轭，使用式 \eqref{seven}。
+终点 $k=P_{w_0},\ t=1$，
+$\widehat V_7(\ii\gamma)=\widehat V_*(w_0)$。
+因此
+\begin{equation}\label{second}
+       \TT_V(P_{w_0})=-8 f_A^2\Del^2\,\widehat V_*(w_0)
+                                       \la g_-,g_+\ra.
+\end{equation}
+由两式 \eqref{first}、\eqref{second}，因 $\widehat V_*(w_0)\ne0$，
+得 $\la g_-,g_+\ra=R_2 S_4$。结合两个取向相等，
+定理 \ref{main} 得证。\hfill$\square$
+
+\newpage
+\section{两处磁化留数}
+\subsection{第一与第五腿}
+在式 \eqref{realA} 选 $E_*o=v_F$，两取向的值相同。
+左边在路径 II 整段全纯，右边的商由重壳稿
+\texttt{heavy.tex} 的上边真实矩阵元沿同一路径延拓。
+这里 $\theta$ 对应重壳稿的 $\ii\pi-w$ 或其反号。
+在终点，式 \eqref{vertex} 给 $\RR_O=8\Del N_F$，
+而 $\psi_C(C^2)=1/f_C$。故真实矩阵元关于 $s$ 的留数是
+$2\Del N_F f_C$。除以 $2\pi a_*^2\sqrt F$，
+得到 \eqref{rF} 的第一等式。由第一粒子双壳的归一化
+\[
+           \rho_{A,2}=\frac{s_2\sqrt{R_2}}{\pi a_*^2}\, f_C ,
+\]
+也得到第二等式。$f_C\ne0$，故此处确实有极点。
+
+\subsection{第一与第三腿}
+在式 \eqref{L} 取 $O$ 为径向小平滑的 $X$，平滑乘子为 $\phi$。
+由局部稿的未除常数约定和全角稿的商，在融合面上
+\[
+      L_+^O=(-2)^3\phi(u)\,2s_2\sqrt{R_2}\,F_{AC}(w)
+           =4k_0\,\phi(u) F_{AC}(w).
+\]
+具体地，可取前三盘为同一平滑乘上中心质量多项式，
+在第一壳的系数归一到一。在普通起点分部积分掉多余的壳外因子，
+前三腿各留下 $-2$，第四盘保留 $\phi(u)$，再沿长弧作唯一延拓。
+系数稿第 2 节的长弧公式给上式的 $2s_2\sqrt{R_2}$。
+代入 \eqref{L}，
+$F_{AC}$ 的留数即为 $2\Del N_F f_F$。转为 $\LL_C$ 得 \eqref{rC}，
+命题 \ref{res} 得证。\hfill$\square$
+\par 这里确定了 $AC$ 选择的归一化方向、与磁化投影的比例及 $AF$ 的一个留数。
+尚未识别该方向与由第四质量融合产生的方向之间的内积，也未得到
+$AF$ 通道在第七质量处的磁化留数非零。
+\end{document}
+
+
+

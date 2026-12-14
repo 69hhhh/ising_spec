@@ -1,0 +1,375 @@
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 含区间计算，前稿分析输入待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第六个指定质量的磁化投影}\par
+\vspace{4pt}{\large 用三个两粒子通道的四个线性不等式消去两个未知留数}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\bl}{\mathfrak b}
+\newcommand{\wt}{\mathcal W}
+\section{结论}
+令 $w=2\pi,\ h=9/w$。磁化谱测度按主稿
+$w^{-1}\int H_h(t,x)\dd x=\int e^{-mt}\nu(\dd m)$ 定义。
+以实际第一质量 $a_*$ 为单位，记 $\gamma=\pi/30,\ s_k=\sin(k\gamma)$，
+\[
+ A=1,\quad B=2\cos(6\gamma),\quad C=2\cos\gamma,\quad
+ D=2B\cos(7\gamma),\quad F=2B\cos(4\gamma),\quad G=BC .
+\]
+\begin{thm}\label{main}
+在本文所列前稿输入下，
+\[
+                     \boxed{\nu(\{a_*G\})>0.}
+\]
+该壳上有一个与磁化投影非正交的共同荷方向，七个静止荷与第一粒子
+相应静止荷的比为 $\sigma_j(G)$，其中 $\sigma_j$ 表示第六十次单位根的
+第 $j$ 次幂共轭，$j=7,11,13,17,19,23,29$。
+\end{thm}
+假设第一、第四质量的混合函数在 $G^2$ 的两种取向都无极点。
+对 $AA,AB,AD$ 三通道使用四个圆盘线性泛函。
+它们都至多为一。第三、第四壳的两个传递等式使这些泛函只依赖
+低端权重、散射系数及两个共同的未知数。
+在两段参数区间分别取三个泛函的凸组合，精确消去这两个未知数；
+所得下界分别大于 $1.0137,1.0252$。整个论证保留 $F^2$ 的可能极点，
+也保留第四外腿反射奇部分的误差。
+
+\newpage
+\section{三条割面上的输入}
+取 $b=1,B,D$，令 $T=(1+b)^2$。
+以 $s$ 为输出质量平方（除以 $a_*^2$）。用 $\ell_{Ab}$ 表示快度态
+$2\pi\delta$ 归一化的磁化矩阵元除以 $w a_*\sqrt b$。
+第四腿按 \texttt{visible5.tex}（第五极点稿），取 $u=v_+/N$，
+其 $AB$ 融合角为 $5,-3$，第四腿静止，第一腿取负横向分量。
+其余两通道均为反射偶。采用以下前稿及其研究输入。
+\begin{enumerate}
+\item \texttt{aa\_poles.tex}（阈下稿）、\texttt{aa\_fusion.tex}（自融合稿）、
+\texttt{aa\_divisor.tex}（散射极点稿）和相邻目录
+\texttt{ising\_spec1/second\_shell.tex} 的同壳零值公式。
+\item \texttt{third\_pole.tex}、第五极点稿及 \texttt{ad\_plane.tex}
+的混合函数、边界和极点判据。
+\item \texttt{ab\_adc.tex}（定量稿）、\texttt{abd.tex}（取向稿）、
+\texttt{adc.tex}、\texttt{c\_direction.tex} 和 \texttt{add.tex}
+的三点值、散射界、方向等式和第一、二壳权重界。
+\end{enumerate}
+在 $\mathbb C\setminus[T,\infty)$ 中，按下表保留至多一阶的极点。
+表中列的是质量，极点在质量的平方。
+\[
+\begin{array}{c|l|l}
+ b&\mathcal J_b & \text{原点及分支}\\\hline
+ 1&A,B,C&\ell_{AA}(0)=-8a_*/135\\
+ B&A,B,C,D&\ell_{AB}(0)=0\\
+ D&B,C,D,\sqrt{1+D^2},F,G&
+ \ell_{AD}(0)=0,\ \text{在 }(D-1)^2\text{ 二重分支}
+\end{array}
+\]
+最后一行用第五极点稿第 3、4 节。该稿第 3 节末的极点判据
+对 $G$ 同样成立，因为斜截面稿在 $F,G$ 各选了非零分母；
+在 $G$ 处的留数也含原磁化向量与指定荷投影的配对。
+有一个取向出现该极点即足够。
+
+\newpage
+\section{同种粒子的核对}
+\subsection{阈下极点及原点}
+按阈下稿第 2、3 节取外壳 $m=1$，
+$M(\theta)=\langle A,0|X(0)|A,\theta\rangle$，$X$ 是中心化磁化场。
+在 $s=2-2\cosh\theta$ 下，$w a_*\ell_{AA}(s)=M(\theta)$。
+乘上阈下稿消去全部 $m<2$ 的多项式 $P_0(s)$ 后，
+由自融合稿引理 1 的核公式得全纯性。在 $s\le0$ 处由反射及
+实开隙接合，特别在 $\theta=0$ 为偶全纯函数。
+
+对 $m<2$ 的每个正原子，将三条腿的因子乘回，在
+$A,A,m$ 三角形取值。阈下稿第 6 节的三重留数论证可将最后一个
+$f_m g_m$ 换成内部向量的配对。这里说明在一般 $m$ 的适用性。
+消去阈下原子的三个盘在乘回后间隙均至少二。
+用斜截面稿的三盘周长估计。三条间隙均取二时，衰减指数可取
+三边长之和减去任意小倍直径。以第三盘为原点，线性指数最多为
+两条邻边之和。若对边长度为零，则线性指数至多为 $m$ 倍邻边长，
+仍严格小于周长（将直径归一）。紧性给出统一余量。对取外态 $m$ 的计算，
+$m/2+\sqrt{1-m^2/4}\le\sqrt2$，故该稿所用的因果限制有余量。
+对取第一外态的计算，其余两腿的时间投影为 $1-m^2/2,m^2/2$，
+横向分量模为 $m\sqrt{1-m^2/4}$。
+相对变换可用两端间隙二，因为
+\[
+ (2-1+m^2/2)(2-m^2/2)-m^2(1-m^2/4)=2-m^2/2>0 .
+\]
+由同一三点值在两个方向取壳，得
+$\res_{s=m^2}M(\theta(s))=\langle f_m,g_m\rangle/f_A$
+（实标架）。这里 $g_m$ 是阈下稿式 (3.2) 的向量。
+故若 $g_m=0$，该点可去。阈下稿定理 1 及散射极点稿
+仅留下 $A,B,C$。
+
+\newpage
+在 $s=0$，相邻目录同壳稿的常源变分给两腿取壳值
+$-4a_*^3\rho_A\phi(a_*^2)^2/((15/8)h)$，
+此处用真实动量及该稿径向平滑 $\phi$，$\phi(0)=1$。
+因 $f_A^2=a_*\rho_A$，除以 $4 f_A^2\phi(a_*^2)^2$
+即 $M(0)$。具体地，在小转移动量处先取外态，再取内端的第一壳
+Cauchy 项，两个壳各给 $-2 f_A\phi(a_*^2)$，输出平滑在原点取一。
+再除 $w a_*$ 得表中值。
+
+\subsection{割线及增长}
+自融合稿引理 1 在 $t>0$ 的入、出射边界识别，
+可用于任意紧段 $0<t_1\le t\le t_2<\infty$。
+确实，该引理的核符号判定和能量侧极限只用 $\cosh t>1$；
+紧支动量转移与速度分离的波包可在每个小段选取。
+取极限至入、出等距之后即停止，无需弹性区间的散射关系。
+在两外腿同种时，按相对快度正的次序计算等距的范数平方。
+若改写为对两个次序的和，须乘 $1/2$。两项因反射相等。
+因此第五极点稿第 6 节的正谱式用于 $b=1$ 时，须将右侧所允许的
+单位范数保持不变，左边的权重乘 $1/2$。
+
+为记录端点增长，在自融合稿的核中取 $\theta=x+\ii y$，$0<y<\pi$。
+令 $a=v^2+\rho^2-5/4\ge1,\ d=\sinh x-2v\cosh x$，则
+\[
+ K=a+\cos y/\cosh x+d(\tanh x\cos y+\ii\sin y).
+\]
+后项方向的模至多一，故
+$|K|\ge (1+\cos y/\cosh x)\sin y$。
+当 $y\le\pi/2$ 时，直接用 $|v|\le1/2$ 得 $\re K\ge1$。
+这两个界对核的有限次导数也给出逆幂控制。
+
+\newpage
+确实，$s(z)=16z/(1+z)^2$ 时，
+$\cosh(\theta/2)=\sqrt{1-s/4}=(1-z)/(1+z)$。
+所以 $\cos(y/2)=\re((1-z)/(1+z))/\cosh(x/2)$，
+而 $\cosh(x/2)\le1+|(1-z)/(1+z)|$。
+在 $y\ge\pi/2$ 时上页的下界至少为 $2\cos^3(y/2)$。
+对 $\rho^2$ 大于常数乘 $1+\cosh x$ 的尾端，直接用
+$|K|\ge\rho^2/2$ 及阈下稿的有限阶减除。
+从而去极点后的圆盘函数至多有边界距离的逆幂增长。
+依第五极点稿第 7 节的负频论证，后文乘外函数后的边界
+平方积分不漏两个端点处的奇异分布。
+
+\section{联合使用三个通道}
+置
+\[
+ D_*=\frac{675\cdot81}8,\quad
+ P_i=\sqrt{\frac{D_*\nu(\{a_*i\})}{(a_*i)^3}}\quad(i=A,B),
+ \qquad k_0=\frac{\sqrt{w/D_*}}\pi .
+\]
+故 $f_i=(a_*i)^2\pi k_0 P_i$。用定量稿的界
+\[
+  l=5.32729<a_*<5.33617=L,\qquad P_A<.9717,\quad P_B>.19360 .
+\]
+定义 $\rho_i^{Ab}=a_*^{-1}\res_{s=i^2}\ell_{Ab}$，
+$\rho_0^{AA}=\ell_{AA}(0)/a_*$，以及
+\[
+     x=-\rho_C^{AB},\qquad y=\rho_D^{AB}.
+\]
+用 $R_j=-\ii\res_{\theta=\ii j\gamma}S$、
+$S_j=S(\ii j\gamma)$（在正则点），记
+\[
+     g=\sqrt{R_{20}},\quad m=\sqrt{R_{12}},\quad
+     H=\sqrt{R_{12} S_6},\quad P=\sqrt{R_2 S_{14}} .
+\]
+取向稿及定量稿给第四壳耦合范数 $P\le N<1.0000011P$。
+下面只用 $P_A,P_B$ 的单侧界，无须预设 $x,y$ 的正负。
+
+
+\newpage
+\subsection{留数表}
+按上一节的记号，三个通道在指定位置的值如下：
+\begin{align}
+ \rho_A^{AA}&=k_0s_{20}g P_A,\qquad
+ \rho_B^{AA}=-k_0s_{12}m B^2 P_B,\notag\\
+ \rho_C^{AA}&=\frac{s_2m}{\sqrt B\,s_{14} S_8 g}\,x,\qquad
+ \rho_0^{AA}=-8/135,\label{aa}\\
+ \rho_A^{AB}&=-k_0\sqrt B\,s_{24}m P_A,\qquad
+ \rho_B^{AB}=k_0\sqrt B\,s_{18}B^2 H P_B,\notag\\
+ \rho_C^{AB}&=-x,\qquad \rho_D^{AB}=y,\label{ab}\\
+ \rho_B^{AD}&= k_0\sqrt D\,s_5 B^2 P^2 P_B/N,\notag\\
+ \rho_C^{AD}&=-\sqrt{D/B}\,\frac{s_9 H}{s_{14}N}\,x,\qquad
+ \rho_D^{AD}=\sqrt{D/B}\,\frac{s_{17} S_8 g}{s_8 N}\,y .\label{ad}
+\end{align}
+核对式 \eqref{aa}。归一化三点值按 \texttt{adc.tex}，
+$h_{ijk}$ 为单位外腿三重留数除以八倍的三角形双面积。
+阈下稿的范数式和符号给 $h_{AAA}=g,\ h_{AAB}=-m$。
+两条第一腿的留数为 $s_k h_{AAi}(f_i)/(\pi a_*)$，
+其中 $k$ 为两腿夹角的 $\gamma$ 单位数。
+对 $C$ 取 $k=2$，按 \texttt{c\_direction.tex}，
+\[
+    -m h_{ABC}(f_C)=S_8 g h_{AAC}(f_C),\qquad
+    -x=\frac{\sqrt B\,s_{14}}{\pi a_*^2}h_{ABC}(f_C).
+\]
+于是有式 \eqref{aa} 的正号，并未假定第三壳单重。
+式 \eqref{ab} 前两项来自定量稿最后一节；
+式 \eqref{ad} 前两项来自 \texttt{adc.tex}，最后一项来自
+\texttt{add.tex}，其中三项使用同一取向。
+
+\newpage
+\section{四个圆盘泛函}
+作反设，$G^2$ 两取向均正则。令
+\[
+ z(s)=\frac{1-\sqrt{1-s/T}}{1+\sqrt{1-s/T}},\quad
+ p_i=z(i^2),\quad \bl_p(z)=\frac{z-p}{1-pz},\quad
+ \mathcal B=\prod_{i\in\mathcal J_b}\bl_{p_i},\qquad e_b=\mathbf1_{b\ne1}.
+\]
+按表中顺序选以下四组点及整数向量 $10^8d$。
+整数和加权矩阵都在 \texttt{data/ad6\_rows.json}，各组互相独立。
+\[
+ \begin{array}{c|c|l}
+ \text{泛函}& b &\text{取值点的下标}\\ \hline
+ L_0&1&A,B,C,0\\
+ L_1&B&A,B,C,D\\
+ L_2&B&A,B,C,D\\
+ L_3&D&B,C,D,G
+ \end{array}
+\]
+对前面三行使用 $g_0=O\mathcal B\ell_{Ab}/z^{e_b}$。
+最后一行令 $z_0=z((D-1)^2),\ \zeta^2=\bl_{z_0}(z)$，
+在各取值点选 $\zeta>0$ 的支。用第五极点稿的两个函数
+\[
+ g_{\rm e}=O\mathcal B\ell_{\rm e}/z,\quad
+ g_{\rm o}=O\mathcal B\ell_{\rm o}/(z\zeta),\quad
+ g_0(p_i)=g_{\rm e}(p_i)+\zeta(p_i)g_{\rm o}(p_i).
+\]
+特意保留 $\bl_{p_G}$，故反设给 $g_0(p_G)=0$。
+这允许用 $p_G$ 的求值核压低范数。置
+\[
+  K(d)=\left(\sum_{i,j}\frac{d_i d_j}{1-p_i p_j}\right)^{1/2},\qquad
+  U=K(d)+\mathbf1_{b=D}\,.001\,K(d\zeta).
+\]
+在前三行仅取首项。下面选取的外函数使普通或偶函数的
+$H^2$ 范数至多一，奇函数的范数小于 $.001$。
+因此每个泛函 $L_j=l\sum_i d_i g_0(p_i)/(a_* U)$ 均不超过一。
+
+\newpage
+\subsection{权重和误差}
+复用第五极点稿第 6、7 节的 $49,71$ 列、内积界 $A_0,A_1$、
+第一壳静止荷的中心向量 $c$ 和误差矩阵 $\Sigma$。
+对每一行，把两组整数矩阵除以 $10^{82}$ 得 $V_0,V_1$，置
+\[
+     Q_i=\frac{V_i^{\mathsf t}V_i}
+           {\sum_{k=0}^1\Tr(V_k^{\mathsf t}V_k A_k)}.
+\]
+分母介于 $.999$ 和 $1.001$ 之间。第五极点稿的计算作如下替换。
+对词 $\omega$ 及 $v=\cos^2(t/2)$，令
+\[
+ \begin{split}
+  P_\omega(X)&=\prod_{k\in\omega}\left(X^k+
+                       \frac{\sigma_k(b)}{b^k}(1-X)^k\right),\\
+  X_++X_-&=1+(1-b^2)v/T,\qquad X_+X_-=v/T,\\
+  h_0&=1-28v/(l^2 T),\qquad h_1=v/(L^2 T).
+ \end{split}
+\]
+记 $D_i(X)$ 为第 $i$ 组词的对角矩阵，对角为 $P_\omega(X)$。
+置
+\[
+ Y_Z(v)=\tfrac12\sum_{\pm}\sum_{i=0}^1 h_i
+             \Tr(D_i(X_\pm)Q_i D_i(X_\pm) Z_i),
+ \qquad Y=Y_{cc^{\mathsf t}},\quad E=Y_\Sigma ,
+\]
+$Z_i$ 取相应的主块。实边界上两根给两个速度次序。
+$AB$ 的反射偶性、$AA$ 的重复计数及 $AD$ 的奇偶分开计算，
+均允许在这个公式中使用算术平均。
+按第五极点稿的半正定估计及反三角不等式，
+只要 $Y>0,\ E\le\delta^2 Y$ 且 $0\le\delta<1$，
+实际两项的加权和就至少为 $(1-\delta)^2 Y$。
+这里每组取各自检验得到的上端点 $\delta$。
+
+\newpage
+令 $\lambda_1=(1-b)^2/T$，$\kappa_b$ 在 $b=1$ 时为 $1/2$，其余取一。
+取实轴上正的外函数
+\[
+   |O(e^{\ii t})|^2=(1-\delta)^2\sqrt v\,e^{f(v)},\qquad
+   f(v)=\log\frac{D_*w\kappa_b b Y(v)}{T\sqrt{1-\lambda_1v}} .
+\]
+按以上边界估计及第五极点稿第 7 节的端点论证，得到所用的
+$H^2$ 范数界。各求值点为
+\[
+ O(p)=(1-\delta)\sqrt{\frac{1+p}2}\exp\left\{
+  \frac12\int_0^\pi J_p f(v)\frac{\dd t}{\pi}\right\},\qquad
+ J_p=\frac{1-p^2}{1+p^2-2p\cos t}.
+\]
+每组都使用 $128$ 个平移中心、$8192$ 个等长角区间。
+多项式不截断，区间代入给 $Y>0$，四组 $\delta$ 分别小于
+$.00400,.00336,.00318,.00250$。
+为减少抵消时的绝对误差，对积分用中点值，另加二阶导数的
+绝对上界乘 $(\pi/8192)^2/24$。记 $r=4p/(1+p^2-2p\cos t)$，
+则二阶导数为
+\[
+ \partial_t^2(J_p f)=J_p\left[
+ (f''+2r(f'+rf)) v(1-v)-(f'+rf)\cos(t)/2\right],
+\]
+撇号为 $v$ 导数，脚本在整个角区间计算此式的包络。
+
+\subsection{泛函的系数}
+写 $L_j=\sum_i c_{ji}\rho_i^{Ab}$，依第 5 节表格的顺序。
+除原点及最后一行的 $G$ 外，
+\[
+ c_{ji}=\frac{l\,d_i O(p_i)}{U}
+ \frac{\prod_{k\in\mathcal J_b,\ k\ne i}\bl_{p_k}(p_i)}
+ {4T(1-p_i)(1+p_i)^{-3}(1-p_i^2)p_i^{e_b}} .
+\]
+原点的第二因子改为 $\prod_{k\in\mathcal J_1}(-p_k)$；
+最后一行的 $G$ 系数取零。
+
+\newpage
+\section{消去两个留数}
+四行近似为
+\[
+\begin{pmatrix}
+-125.4930&-108.3632&-882.802&-91.0387\\
+252.0526&98.3198&64.1080&33.1363\\
+-24.0632&-28.2919&-39.7594&-89.8615\\
+14.0861&7.0307&1.8699&0
+\end{pmatrix}.
+\]
+下面使用未舍入的实球。按取向稿及定量稿，
+$R_2,S_6,S_8,R_{12},S_{14},R_{20}$ 的真实值为
+$[2][10][12]$ 的相应参考值乘
+\[
+   \exp(-\lambda s_j+\epsilon_j),\qquad
+        0\le\lambda\le.348,\quad |\epsilon_j|\le5.6\cdot10^{-7}.
+\]
+对正则点，参考值是三个 $(s_j+s_k)/(s_j-s_k)$ 的乘积。
+对极点，去掉 $k=j$ 或 $k=30-j$ 的项并乘 $2\tan(j\gamma)$。
+将式 \eqref{aa}--\eqref{ad} 代入，令 $a,b',c'$ 是以下三行在
+$(P_A,P_B,x,y,1)$ 上的系数：
+\[
+   \begin{cases}
+     L_1,L_2,L_3,&0\le\lambda\le.072,\\
+     L_0,L_2,L_3,&.072\le\lambda\le.348 .
+   \end{cases}
+\]
+在各段令 $w_1,w_2$ 由
+\[
+ \begin{pmatrix} b'_x&c'_x\\ b'_y&c'_y\end{pmatrix}
+ \binom{w_1}{w_2}=-\binom{a_x}{a_y}
+\]
+决定。用 Cramer 公式，在 $3480$ 个宽 $.0001$ 的闭格中逐格验证
+行列式非零，$w_1,w_2>0$。这是对每组实际数据定义精确的两个权重，
+区间计算只负责界定它们。因此组合中的 $x,y$ 系数严格为零。
+
+\newpage
+置
+\[
+  (u_A,u_B,0,0,u_0)=\frac{a+w_1 b'+w_2 c'}{1+w_1+w_2}.
+\]
+同一计算验证 $u_A<0,\ u_B>0$ 以及
+\[
+\begin{array}{c|r|c}
+ \lambda &\text{格数}&.9717 u_A+.19360 u_B+u_0\text{ 的严格下界}\\ \hline
+ [0,.072]&720&1.0137\\
+ {[.072,.348]}&2760&1.0252
+\end{array}
+\]
+在每一格，对各个散射系数允许独立的误差球，对 $N/P$ 允许
+$[1,1.0000011]$ 全区间。
+现在每一行泛函至多为一，故其凸组合满足
+\[
+    1\ge u_A P_A+u_B P_B+u_0
+           \ge .9717u_A+.19360u_B+u_0>1 .
+\]
+矛盾。由第 2 节的留数判据，定理 \ref{main} 得证。\hfill$\square$
+
+\section{复算和结论范围}
+在本目录执行 \texttt{python -B ad6\_hardy.py}，使用与
+\texttt{reproduce.ps1} 相同的依赖路径。脚本先重算四个权重、
+误差和积分，再用这些实球进行最后的消元。输入为两级的内积、
+质量矩界及整数试探矩阵，优化过程无需复现。
+\par 计算检验不覆盖阈下三点值的两种限制、嵌入壳的散射极限、
+两个四边形的符号及其余前稿的场论构造。这些仍需独立复核。
+本篇证明的是第六个指定比值处的原子，未断定它恰为第六小的谱点。
+第七、第八壳的物理投影与磁化投影仍须区别。
+\end{document}
+
+
+

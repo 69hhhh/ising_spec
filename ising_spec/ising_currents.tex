@@ -1,0 +1,1040 @@
+% !TeX program = xelatex
+% A standalone companion to ising_e8.tex.  Optional publishing script: build_currents.py.
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{183552}
+\definecolor{pine}{HTML}{006C66}
+\definecolor{clay}{HTML}{994624}
+\usepackage[unicode,colorlinks=true,urlcolor=pine,citecolor=pine,linkcolor=pine,
+pdftitle={磁性 Ising 模型的八个欧氏 Ward 恒等式},pdfauthor={研究草稿}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.95em,afterskip=.48em},
+subsection={format=\normalsize\bfseries\color{pine},beforeskip=.82em,afterskip=.28em}}
+\setlist{nosep,leftmargin=2.2em}
+\ifdefined\OverlayPDF\pagestyle{empty}\else
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}二维磁性 Ising 模型}
+\fancyhead[R]{\small\color{ink}欧氏守恒流与自旋谱}\fancyfoot[C]{\thepage}
+\fi
+\setlength{\parskip}{.25em}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\newtheoremstyle{cjk}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{cjk}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{prop}[theorem]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\flag}[1]{\textbf{\color{clay}#1}}
+\numberwithin{equation}{section}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vac}{\mathbf{1}}
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bp}{\bar\partial}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sfield}{\sigma}
+\newcommand{\pr}{\mathsf P}
+\newcommand{\sA}{\mathcal A}
+\begin{document}
+\noindent{\color{pine}\small\bfseries 数学物理 \quad / \quad 研究续稿二 \hfill 2026 年 12 月 13 日}\par
+\vspace{.6em}
+\noindent{\LARGE\bfseries\color{ink} 磁性 Ising 模型的八个欧氏 Ward 恒等式}\par
+\vspace{.28em}
+\noindent{\large 从临界自旋矩、径向估计到常磁场下的围道作用}\par
+\smallskip\noindent{\color{pine}\rule{\linewidth}{.8pt}}
+
+\section{结论与质量谱问题}
+设 $\Phi^\eta$ 为正方格 $\beta=\beta_c$、格距 $a$、外场 $\eta a^{15/8}$ 的平面磁化场极限。
+沿用前两稿 \cite{mass,e8}。取 $A_0>0$ 使 $\sigma=\Phi^0/A_0$ 的二点核为
+$|z-w|^{-1/4}$。写 $\sigma_h=\Phi^{h/A_0}/A_0$，$h>0$，并记
+\[
+ b=1/16,\qquad x=2b=1/8,\qquad y=2-x=15/8,\qquad
+ \cS=\{1,7,11,13,17,19,23,29\}.
+\]
+$\partial=(\partial_1-\ii\partial_2)/2$，$\bp=(\partial_1+\ii\partial_2)/2$。
+本文在欧氏关联函数中定义插入。$P$ 表示有限个紧支光滑函数测试的磁化场的乘积及其线性组合。
+在 $\ang{A(z)P}_h$ 中，$z$ 要避开所有测试函数的支撑。
+
+\begin{theorem}[本稿的推导，待独立核查]\label{main}
+对每个 $s\in\cS$，构造自旋分别为 $s+1,s-1,s$ 的三个插入 $J_h,K_h,C_h$，
+下标 $s$ 省略。令 $\omega_h=J_h\dd z-\pi h K_h\dd\bar z$。则
+\begin{align}
+ \bp_z\ang{J_h(z)P}_h&=-\pi h\,\partial_z\ang{K_h(z)P}_h,\label{ward}\\
+ \frac1{2\pi\ii}\oint_\Gamma\ang{\omega_h(z)\sigma_h(f)P}_h
+ &=\ang{C_h(f)P}_h .\label{action}
+\end{align}
+这里 $\Gamma$ 是正向圆周，$f$ 支撑在圆内，$P$ 支撑在圆外。$C_h$ 非零。
+对支撑两两分离的测试函数还有
+\begin{equation}\label{global}
+ \sum_{i=1}^n\left\langle C_h(f_i)\prod_{j\ne i}\sigma_h(f_j)\right\rangle_h=0 .
+\end{equation}
+\end{theorem}
+
+\noindent\textbf{精确代数部分。}
+自旋 $1\le s\le29$ 逐一计算临界留数映射的核，非零恰在 $\cS$，均为一维。
+特别是 $s=23,29$ 不能仅靠维数差看出。$s=1$ 时 $J=T$，
+$K=-15\sigma/16$，$C=\partial\sigma$，式 \eqref{global} 退化为平移不变性。
+
+\noindent\flag{距离八个原子还有缺口。}
+证明目标为截断二点函数的质量测度在 $m_1 r_j$ 均有正权重。
+第 \ref{operator}--\ref{multipliers} 节给出对称算子与质量谱上的作用，第 \ref{moments}--\ref{bound} 节给出精确负次矩。尚未证明高自旋荷在最低质量壳上非零。
+第 \ref{limits} 节给出一种即使假定两条融合关系仍无法区分的第二质量比。
+上述推导不用散射假设。涉及前稿最低质量原子结论的推论另行注明。
+
+\noindent\textbf{与原问题最直接的联系。}
+若只关心质量谱，可先读第 19--21 页。以原稿格点场强 $\eta$ 计，本稿推得
+$\int m^{-3}\rho_\eta(\dd m)=4/(675\pi\eta^2)$，由此对谱底和区间谱权给出限制。
+第 22 页解释为何这些限制仍不能确定指定单点的谱权。
+
+\newpage
+\section{从平面场取局部极限}\label{tilt}
+设 $Z(g)=\E_0\exp\sigma(g)$，$g$ 有界、紧支、非负，$\E_g$ 表示相应的归一化倾斜。
+先用分片光滑实函数，边界零面积。由临界自旋关联的全平面公式 \cite{CHI}，
+奇数阶矩为零，偶数阶矩核为
+\begin{equation}\label{spin}
+ G_n(Z)^2=2^{-n/2}\sum_{\epsilon_i=\pm1,\ \sum\epsilon_i=0}
+       \prod_{i<j}|z_i-z_j|^{\epsilon_i\epsilon_j/2},\qquad G_n\ge0 .
+\end{equation}
+$Z$ 作为点列时依上下文区别于配分函数。不同点上使用此式，积分时对角线无额外项。
+这也可由零场奇偶性、配对上界和二点核的局部可积性作一致可积逼近。
+零场磁化积分的指数矩收敛见 \cite{CGN} 及 \cite{e8} 第 9 节。
+因而矩与紧支外场均可先在格上操作。以下列明需要的三条控制。
+
+\subsection{局部常数与边界}
+\begin{enumerate}[label=(\roman*),itemsep=.42em]
+\item 在非负场下，非负测试函数的自旋乘积之期望非负，并随场单调。
+这是两条 Griffiths 不等式的积分形式。固定紧集 $B$，若 $g$ 在 $B$ 的一个固定邻域有统一上界，
+$0\le u\le M\ind_B$，则
+\begin{equation}\label{local}
+  1\le Z(g+u)/Z(g)\le C(B,M,\text{邻域及其场界}) .
+\end{equation}
+在格上条件化邻域外自旋，FKG 用全正边界给指数函数上界，再以该邻域的零场全正边界作倾斜，
+分母至少为 $1$。分子由固定区域的正边界指数矩控制，可用有限个小方框覆盖 $B$ 后用 Hölder。
+只需在每个较大方框内部控制测试函数，局部场可先用常数放大。
+当 $u$ 一致趋零时上界可取 $1+o(1)$。对带符号测试函数用正负部分和指数矩控制绝对矩。
+\item 若 $g_1,g_2$ 支撑在同心半径 $r,R$ 的内、外侧，$R/r$ 足够大，则
+\begin{equation}\label{buffer}
+ C_{R/r}^{-1}\le\frac{Z(g_1+g_2)}{Z(g_1)Z(g_2)}\le C_{R/r},
+ \qquad C_t\longrightarrow1\quad(t\to\infty).
+\end{equation}
+同样的联合分布密度比界在任意共同背景场下也成立。
+用 \cite{mass} 引理 2 的格上证明，即分别收缩两端后用 \cite{DSS} 比较有效耦合，
+再在缓冲带反复放临界 FK 对偶回路。圆环可在其中套入方环。固定各截断后取连续极限。
+\item 置 $h_L=h\ind_{[-L,L]^2}$。由上条，对固定区域的观测，外场在大框之外从 $0$ 换成 $h$
+的误差由趋于 $1$ 的密度比控制。配合 \eqref{local}，先取格距趋零再取 $L\to\infty$，
+$\E_{h_L}$ 在所有局部自旋矩上给出 $\sigma_h$ 的平面定律。见 \cite{CJN0,e8}。
+挖去固定圆盘后同理。无穷体积下再取 $h\downarrow0$，先固定大框再用紧支倾斜，极限为零场矩。
+\end{enumerate}
+
+\newpage
+\section{由自旋矩构造径向空间}\label{radial}
+用单位圆内互异点列 $Z$ 定义向量 $\ket Z$。空列为 $\ket0_{\rm vac}$，下文记 $\Omega$。
+反演 $\iota z=1/\bar z$，令
+\[
+ \langle Y| Z\rangle=\prod_{w\in Y}|w|^{-2x} G_{|Y|+|Z|}(\iota Y,Z).
+\]
+原点用极限。矩阵半正定，因为格上关于直线的反射正性先传到分离支撑的平滑乘积，
+再用 \eqref{spin} 的连续性取点极限，最后用该式的 Möbius 协变性把直线送到圆。
+商去零模并完备化得 $\HH$。分离支撑的平滑乘积在这里稠密。
+令 $p=|Z|\bmod2$，两种奇偶正交。记
+\[
+ U_\theta\ket Z=\ket{e^{\ii\theta}Z},\qquad
+ A(t)\ket Z=e^{-t x|Z|}\ket{e^{-t}Z}\quad(t\ge0).
+\]
+$U_\theta=e^{\ii\theta S}$ 酉，$S$ 取整数。$A(t)$ 对称，满足半群律，
+$\|A(t)v\|^2\le\|v\|\|A(2t)v\|$。下述展开给出每个有限线性组合在 $t\to\infty$ 有界，
+迭代即得压缩性。连续性给 $A(t)=e^{-tD}$，$D\ge0$ 与 $S,p$ 对易。
+
+\begin{lemma}[能量与自旋]\label{energy}
+在奇偶 $p$ 和自旋 $k$ 的子空间中，
+$\operatorname{spec}D\subset px+|k|+\Z_{\ge0}$。能量 $0$ 的空间由 $\Omega$ 张成。
+\end{lemma}
+\begin{proof}
+取 $q=e^{-t}$。把 $\langle Y|A(t)U_\theta|Z\rangle$ 的平方按 \eqref{spin} 展开。
+设内点的符号和为 $a$，内点间距离与缩放因子合计给
+$q^{2x|Z|+(a^2-|Z|)/4}=q^{a^2/4}$。
+跨圆项是 $qe^{\pm\ii\theta}$ 的收敛幂级数，总次数不小于角频率的绝对值。
+若奇偶相同，最小 $|a|=p$ 的项存在且首项和严格正。除去 $q^{p/4}$ 后
+各基次 $a^2/4-p/4$ 是非负整数。取正平方根，在充分小的 $q$ 一致收敛，
+故频率 $k$ 只能有幂 $q^{px+|k|+j}$，$j\ge0$。异奇偶矩元为零。
+先对对角元作 Fourier 投影，平移 $t$ 至绝对收敛区后用有限测度 Laplace 变换唯一性，
+再用稠密性，得到谱断言。常数项是两组零场矩的乘积。
+\end{proof}
+
+\subsection{换圆}
+把圆盘 $B(c,r)$ 的构形按 $w\mapsto(w-c)/r$ 送回单位圆，每个自旋附 $r^{-x}$。
+小圆盘包含于大圆盘时，同一构形由小圆状态到大圆状态的映射是压缩。
+确实，在单位圆坐标中它由全纯仿射嵌入 $f$ 和各点 $|f'|^x$ 给出。
+任一圆盘自同构按同一规则给酉算子，直接代入反演内积可验。
+严格内含的两圆可由 Möbius 变换化为同心，故映射分解为两个酉算子与一次径向压缩。
+相切时取极限。映射的复合律已在点列上成立。
+
+\newpage
+\section{一条不依赖后裔阶数的插入界}\label{point}
+用 $V_\theta$ 表示单位圆上角度 $\theta$ 的一个自旋。只通过两侧有正间距的表达式定义它。
+例如 $A_t=e^{-tD}V_0 e^{-tD}$ 在点列上把原点列缩至 $e^{-2t}Z$，添加点 $e^{-t}$，
+系数为 $e^{-tx-2t x|Z|}$。它由反演对称，保持代数定义域，
+因而保持零模。角平均另记为 $V_{\rm av}$。
+\begin{lemma}\label{boundV}
+存在绝对常数 $c$，使
+\[
+ \|e^{-tD}V_\theta e^{-tD}\|\le c(1+t^{-x}),\qquad t>0.
+\]
+两侧间距不等时可用较小者。$V_{\rm av}$ 保持自旋，反转奇偶。
+\end{lemma}
+\begin{proof}
+固定 $t$ 和有限线性组合 $v$，先避开原点。$\langle v,A_t^{2n}v\rangle$ 的每一项，
+写成柱面矩 $\prod|z_i|^x G_{2m}$，除两端固定的系数外，中间 $2n$ 个点在同一射线上，
+对数半径间距 $2t$，与两端点组的对数半径距离至少 $t$。$2m=2n+O_v(1)$。
+在 \eqref{spin} 中以 $I,J$ 表示正负号两组。由 Cauchy 行列式公式，
+\[
+ \left(\prod_i|z_i|^x G_{2m}\right)^2
+   =2^{-m}\sum_{I\sqcup J,\ |I|=|J|=m}
+   \left|\det\left(\frac{\sqrt{|z_i z_j|}}{z_i-z_j}\right)_{i\in I,j\in J}\right|^{1/2}.
+\]
+对数半径差为 $d$ 时，矩阵元的模至多 $(2\sinh(|d|/2))^{-1}$。
+中间行只计中间列，平方和不超过
+$2\sum_{j\ge1}(2\sinh(jt))^{-2}\le c/t^2$。
+按整列点中从左到右的位置 $l$ 编号，两端列对该行的额外贡献至多
+$c_{v,t}(e^{-2t(l-1)}+e^{-2t(2n-l)})$。
+所以各行范数相乘时，以 $c(1+t^{-1})$ 为基准，额外因子之积有与 $n$ 无关的上界。
+两端行数固定，范数有界，同半径而不同点用实际距离。Hadamard 不等式及至多 $4^m$
+种选法给出
+\[
+ 0\le\langle v,A_t^{2n} v\rangle
+ \le c_{v,t}\{c(1+t^{-1/8})\}^{2n}.
+\]
+反复用 $\|A_t^jv\|^2\le\|v\|\|A_t^{2j}v\|$，取二次幂次极限便消去 $c_{v,t}$。
+旋转共轭及稠密性给出结论。角平均在有正间距时以强积分定义。
+\end{proof}
+
+\noindent\textbf{用途。}
+后面会用到 $V_\theta v$ 作为边界数据。若 $Dv=Ev$，则对 $0<t\le1$，
+$\|e^{-tD}V_\theta v\|\le c e^E(1+t^{-x})\|v\|$。
+不同 $t$ 的正则化由半群律相容，因而任一有限能量投影都有确定意义。
+这里没有假定裸的点场是有界算子。
+
+\newpage
+\section{从自旋对取出手征留数}\label{res}
+本节均在零场。用 $\delta=r e^{\ii\theta}$，在其他点之外定义
+\[
+ T(w)=4\lim_{r\downarrow0}r^{-2}\int_0^{2\pi} e^{-2\ii\theta}
+       r^{1/4}\sigma(w+\delta)\sigma(w)\frac{\dd\theta}{2\pi}.
+\]
+在归一化矩的平方中，新两点异号给常数项。按 $\delta,\bar\delta$ 展开并对两种符号平均，
+纯 $\delta^2$ 的相对系数是
+$(\sum_i\epsilon_i/(w-z_i))^2/32$。
+新两点同号带额外 $r$，无法贡献二阶频率 $2$。取根号再乘 $4$，
+和 \eqref{spin} 的对数导数比较，得到
+\begin{equation}\label{T}
+ \left\langle T(w)\prod_i\sigma(z_i)\right\rangle_0
+ =\sum_i\left(\frac b{(w-z_i)^2}+
+       \frac1{w-z_i}\partial_{z_i}\right)G_n .
+\end{equation}
+同时在分离的若干点取对时，在偶数矩中除去各对首项后常数严格正。
+多变量展开按各个 $r,\delta,\bar\delta$ 收敛，奇数矩恒零。
+对反射侧也作提取便有范数收敛。Möbius 协变性在二阶纯全纯项中给权 $2$，
+因为 Möbius 变换 $f$ 满足
+$(f(u)-f(w))^2=f'(u)f'(w)(u-w)^2$。
+
+对另一对 $u,w$ 应用 \eqref{T} 后提取。作用于首项的系数为
+$b(u-w)^2/((z-u)^2(z-w)^2)$。作用于二阶项还产生权重和位置导数，故奇部为
+\[
+ T(z)T(w)\sim\frac{1/4}{(z-w)^4}
+       +\frac{2T(w)}{(z-w)^2}+\frac{\partial T(w)}{z-w}.
+\]
+含 $r$ 的非全纯项不混入，因两点导数的差附带因子 $u-w$。
+所有提取均在互异点的紧集一致。于是以嵌套圆定义
+$L_j=(2\pi\ii)^{-1}\oint z^{j+1}T(z)\dd z$。
+对调两圆，取上式留数，再对圆反演，分别得
+\[
+ [L_j,L_k]=(j-k)L_{j+k}+\frac{j^3-j}{24}\ind_{j+k=0},
+ \qquad L_j^*=L_{-j}.
+\]
+这里伴随指有限后裔间的矩元，反演给 $T(w)^*=\bar w^{-4}T(1/\bar w)$。
+$\Omega$ 和 $\ket{\sigma}=\ket{\{0\}}$ 是权 $0,b$ 的最高权向量，
+$L_{-1}$ 是对插入位置的 $\partial$，由包住所有内点的小圆对 \eqref{T} 取留数得到。
+对真空的全纯后裔还有 $\bp=0$。在这两族的层 $l$，缩放和旋转给
+$(D,S)=(l+px,l)$，$p=0,1$。以上只用有限个分离的围道。
+
+\newpage
+\section{两种次序的留数}\label{Bsec}
+用 $\mathcal V_a(l)$ 表示最高权 $a$ 的全纯后裔层 $l$ 的实际向量空间，即已除去零模。
+设 $v\in\mathcal V_0(N)$。在 $\sigma(w)v(0)$ 中记纯全纯项 $w^{l-N}$ 的系数为 $B_l(v)$。
+具体地，
+\begin{align}
+ B_l(\Omega)&=L_{-1}^l\ket{\sigma}/l!,\qquad B_{l<0}=0,\notag\\
+ B_l(L_{-k}v)&=L_{-k} B_{l-k}(v)
+           -\{l-N+(1-k)b\} B_l(v),\qquad k\ge1 .\label{B}
+\end{align}
+确实，对外圈的任意分离自旋构形，$\sigma(w)\Omega$ 的矩元在原点实解析，
+纯全纯项由平移给出。把 $L_{-k}$ 的小圆推过 $w$，减去
+$w^{1-k}\partial_w+(1-k)b w^{-k}$ 作用在原矩元上的结果，就得到递推。
+外圈 $L_{-k}$ 可先保留在固定半径，展开一致，故全过程只有 $w$ 可能出现负次。
+这也说明 $B_l(v)$ 属于 $\mathcal V_b(l)$。
+
+\begin{lemma}\label{ident}
+$B_l(v)$ 等于 $V_0v$ 在 $(D,S)=(x+l,l)$ 上的投影。令 $N=s+1$，
+则相反次序的留数为
+\begin{equation}\label{C}
+ C=\Res_{z=0}J(z)\sigma(0)
+ =\sum_{l=0}^s(-1)^{l-N}\frac{L_{-1}^{s-l}}{(s-l)!}B_l(J).
+\end{equation}
+\end{lemma}
+\begin{proof}
+在单位盘坐标中，$\sigma(w)v(0)$ 是
+$r^{-x-N}r^D e^{\ii\theta(S-N)}V_0v$，$w=r e^{\ii\theta}$。
+引理 \ref{energy} 配合引理 \ref{boundV} 允许固定频率后取最小幂，
+给出第一断言。把 $J$ 平移至原点，先展开 $\sigma(-z)J(0)$，再整体平移回去。
+取纯 $z^{-1}$ 项即得 \eqref{C}，其余反全纯项不能贡献。左侧本身对 $z$ 亚纯。
+\end{proof}
+
+对 $v\in\mathcal V_0(s)$，式 \eqref{B} 给
+$B_s(L_{-1}v)=L_{-1}B_{s-1}(v)$。因此有确切定义的映射
+\begin{equation}\label{map}
+ \mathcal B_s\colon
+ \frac{\mathcal V_0(s+1)}{L_{-1}\mathcal V_0(s)}
+ \longrightarrow
+ \frac{\mathcal V_b(s)}{L_{-1}\mathcal V_b(s-1)},\qquad [J]\longmapsto[B_s(J)].
+\end{equation}
+若 $[J]$ 在核中，取 $K\in\mathcal V_b(s-1)$ 满足 $B_s(J)=L_{-1}K$。
+注意 $C$ 和 $B_s(J)$ 只在模掉全导数后互为相反数。
+例如 $J=L_{-2}\Omega$ 给 $B_1=-15 L_{-1}\ket\sigma/16$，
+而 $C=L_{-1}\ket\sigma$。
+
+\newpage
+\section{在有理数上验算八个核}\label{algebra}
+取 Clifford 生成元 $\{\psi_j,\psi_k\}=\delta_{j+k,0}$，$\psi_j^*=\psi_{-j}$。
+真空用半整数指标的偶部分，磁化场用整数指标，正指标消灭基态，零模为
+$\psi_0=(-1)^{\#}/\sqrt2$。负指标按占据数构造正定空间。令
+\[
+ L_{-k}=\sum_{j>-k/2}(j+k/2)\psi_{-k-j}\psi_j,\quad
+ L_k=L_{-k}^*,\quad L_0=a+\sum_{j>0}j\psi_{-j}\psi_j,\qquad k>0 .
+\]
+直接反对易得 $[L_n,\psi_r]=(-n/2-r)\psi_{n+r}$。
+故 Virasoro 交换子的差在整个 Clifford 空间为标量。按能级，只有指标和为零才须计算。
+基态上 $\|L_{-k}\Omega_a\|^2$ 为
+$\sum_{0<j<k/2}(k/2-j)^2$，整数情形另加 $k^2/8$。
+两种和均为 $(k^3-k)/24+2ka$，其中 $a=0,b$。
+最高权、内积及交换子决定所有词的 Gram 矩阵，因此这些词与第 \ref{res} 节的实际后裔等距。
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}rrrrr@{\qquad\qquad}rrrrr@{}}
+\toprule
+$s$&源维数&靶维数&秩&核维数&$s$&源维数&靶维数&秩&核维数\\
+\midrule
+\textbf{1}&\textbf{1}&\textbf{0}&\textbf{0}&\textbf{1}&16&3&5&3&0\\
+2&0&0&0&0&\textbf{17}&\textbf{7}&\textbf{6}&\textbf{6}&\textbf{1}\\
+3&1&1&1&0&18&4&8&4&0\\
+4&0&0&0&0&\textbf{19}&\textbf{9}&\textbf{8}&\textbf{8}&\textbf{1}\\
+5&1&1&1&0&20&6&10&6&0\\
+6&0&1&0&0&21&11&12&11&0\\
+\textbf{7}&\textbf{2}&\textbf{1}&\textbf{1}&\textbf{1}&22&9&13&9&0\\
+8&0&1&0&0&\textbf{23}&\textbf{15}&\textbf{15}&\textbf{14}&\textbf{1}\\
+9&2&2&2&0&24&11&18&11&0\\
+10&1&2&1&0&25&19&20&19&0\\
+\textbf{11}&\textbf{3}&\textbf{2}&\textbf{2}&\textbf{1}&26&16&23&16&0\\
+12&1&3&1&0&27&24&27&24&0\\
+\textbf{13}&\textbf{4}&\textbf{3}&\textbf{3}&\textbf{1}&28&21&30&21&0\\
+14&2&4&2&0&\textbf{29}&\textbf{31}&\textbf{34}&\textbf{30}&\textbf{1}\\
+15&5&5&5&0&&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{可复核的秩证明。}
+\texttt{check\_ising\_currents.py} 使用二倍指标升序列，整数模的奇长度基向量再乘 $1/\sqrt2$。
+$4L_{-k}$ 为整数矩阵。每层先选 $L_{-1}$ 像，再补基，模素数 $1000003$ 的主元数达到整层占据数维数，
+故在 $\Q$ 上张满。对长 $d$ 的词按 \eqref{B} 计算 $16^d4^l l!B_l$，
+按最大占据指标逐一消去 $4L_{-1}$ 像。模素数非零子式给秩下界，
+每个亏秩另用有理向量回代验证 $[J]\ne0,\ B_s(J)=L_{-1}K$ 及 $C\ne0$。
+三者的坐标见 \texttt{ising\_currents\_certificate.json}。例如
+\[
+ J_8=(-2049 L_{-2}L_{-1}^4 L_{-2}+1720 L_{-2}L_{-1}^2 L_{-2}^2)\Omega .
+\]
+
+
+\newpage
+\section{同心圆中的常磁场求和}\label{dyson}
+固定角动量 $k\ge0$，起始奇偶 $p$，$E=k+px$。记 $\pr_{E,k,p}$ 为相应投影。
+圆盘半径 $R$，挖掉半径 $\epsilon$ 的同心盘，$T=\log(R/\epsilon)$。
+对 $D=E$ 的起始向量 $v$，初值为 $\epsilon^{-E}v$。令 $g=2\pi h R^y$。
+从外向内排序，令 $0=t_0<t_1<\cdots<t_n<t_{n+1}=T$，$d_j=t_{j+1}-t_j$。
+外圆状态是 $R^{-E}\mathcal U_E(T)v$，其中
+\begin{equation}\label{series}
+ \mathcal U_E(T)v=\sum_{n\ge0}g^n\int
+ e^{-y\sum_{i=1}^n t_i}
+ e^{-d_0(D-E)}V_{\rm av}e^{-d_1(D-E)}\cdots V_{\rm av}e^{-d_n(D-E)}v
+ \prod_{i=1}^n\dd t_i .
+\end{equation}
+这来自 $\exp(h\int\sigma\,\dd^2z)$ 在环带上的展开。每点的面积乘柱面因子为
+$(R e^{-t})^y\dd t\dd\theta$；同半径集合为零测集。第零项约定为 $e^{-T(D-E)}v$。
+
+\begin{lemma}\label{evolve}
+对 $T\ge1$，级数在有界 $g$ 集合一致绝对收敛。
+起点也可为固定 $(k,p)$ 的边界数据 $v$，满足
+$\|e^{-uD}v\|\le M(1+u^{-x})$，$0<u\le1$。
+此时 $T\to\infty$ 的强极限等于以 $\pr_{E,k,p}v$ 为起点的极限。
+若保持 $k$ 而允许任意奇偶的普通起点，$\|\mathcal U_E(T)\|\le c e^{xT}$。
+\end{lemma}
+\begin{proof}
+记 $a(d)=1+d^{-2x}$。$n\ge1$ 时，不计磁场和指数权的算子串作用后的范数至多
+\begin{equation}\label{product}
+ M c_E^{n+1}e^{x t_n}\prod_{j=0}^n a(d_j).
+\end{equation}
+每段两端各分 $\min(d_j/3,1/3)$ 的热时间给相邻自旋或边界数据。
+引理 \ref{boundV} 用两侧较小的热时间，每段最多付两次指数 $x$，移去的 $E$ 只花有界因子。
+余下部分由引理 \ref{energy} 最多增长 $e^{x d_j}$。最内段奇偶正确，故该段没有增长。
+若允许任意奇偶，改为 $e^{xT}$ 即可。
+
+以 $\lambda=y-x>0$ 吸收 $e^{x t_n}$。前 $n-1$ 个间距用
+$\int_0^\infty e^{-j\lambda d}a(d)\dd d\le c j^{2x-1}$，$j=n,\ldots,2$。
+余下两段用
+\[
+ \sup_{U>0}\int_0^U e^{-\lambda d}a(d)a(U-d)\dd d<\infty ,
+\]
+因为 $4x<1$。合计至多 $M c_E^{n+1}(n!)^{2x-1}$。对 $t_n>T-1$ 保留一半指数权即可得趋零上界。
+其余区域最内段由谱定理收敛到所述投影，用同样的可积界支配收敛。第零项直接取极限。
+\end{proof}
+
+\newpage
+\section{外侧向量和无限体积}\label{ext}
+以 $z$ 为心，固定 $R$ 使所有外部测试支撑在 $B(z,2R)$ 之外。
+$g_L=h_L\ind_{B(z,R)^c}$。在该圆的径向空间中，把
+\[
+ \frac{P\exp\sigma(g_L)}{Z(h_L)}
+\]
+看作外侧泛函 $W_L(P)$，即与任一内侧构形配成零场矩。$P$ 中的场此处也取零场。
+\begin{lemma}\label{outside}
+$\|W_L(P)\|$ 对充分大 $L$ 一致有界，在 $z$ 的许可紧集上局部一致。
+$L\to\infty$ 时有弱极限 $W_h(P)$。$h\downarrow0$ 时它弱趋于零场外侧泛函。
+\end{lemma}
+\begin{proof}
+写 $I(w)=z+R^2/\overline{(w-z)}$，
+$g_L^*(w)=|I'(w)|^y g_L(Iw)$，这里 $|I'|$ 表示长度伸缩率。
+对测试函数作同一变换并共轭系数记作 $P^*$。固定 $L$ 时反演的支撑避开中心。
+由反射内积，
+\begin{equation}\label{normout}
+ \|W_L(P)\|^2=\frac{Z(g_L+g_L^*)}{Z(h_L)^2}
+               \E_{g_L+g_L^*}[P P^*].
+\end{equation}
+可先将支撑与圆隔开，展开指数，再由 \eqref{spin} 的非负性及紧支指数矩移除间隙；
+两种截断的交叉内积给出范数收敛。
+
+固定大常数 $a$。在 $R/a\le|w-z|\le aR$ 内删去两种场，代价由 \eqref{local} 控制，
+因为在稍大的环上反射场也有统一上界。余下两部分由 \eqref{buffer} 拆开。
+各自配分函数至多 $Z(h_L)$，内侧用反演再用单调性。因此上式的比值有界。
+$P$ 的二阶绝对矩由局部估计控制，$P^*$ 的二阶绝对矩由反演等于 $P$ 的。
+此处不能把靠近中心的整个反射场看成一致有界。
+
+对稠密的内部平滑乘积取配对。归一化到 $Z(g_L)$ 后，正测试乘积的期望随 $L$ 单调有界，
+而 $Z(h_L)/Z(g_L)$ 是同一倾斜下固定内盘指数的期望，也单调有界且至少为 $1$。
+故有弱极限。由第 \ref{tilt} 节的局部极限和一致范数界得零场断言。
+\end{proof}
+
+\noindent\textbf{定义。}
+对第 \ref{res} 节的最低允许能量后裔 $v$，以 $W_h(P)$ 配对
+$R^{-E}\mathcal U_E(\infty)v$ 定义 $\ang{v_h(z)P}_h$。
+分割环带由 \eqref{series} 的有序积分复合，故与 $R$ 无关。对于原始自旋，
+固定外截断后可直接用全盘幂级数积分，内端极限由引理 \ref{evolve} 给出。
+对位置作平滑后，由零场矩的正性和指数可积性可交换积分，恰好得到第 \ref{tilt} 节的实际磁化场。
+
+\newpage
+\section{移动挖孔的边界项}\label{hole}
+先固定 $L$，在插入点附近外场恒为 $h$。$F_{v,\epsilon}(z)$ 表示第 \ref{ext} 节定义中
+尚未取两个极限的配对，归一化分母始终为 $Z(h_L)$。在与 $P$ 分离的开集上，
+$J$ 的临界矩元全纯，所以
+\begin{equation}\label{moving}
+ \bp F_{J,\epsilon}(z)=-\frac{h\epsilon}{2}
+    \int_0^{2\pi}e^{\ii\theta}F_{J,\epsilon}
+              (z\mid\sigma(z+\epsilon e^{\ii\theta})P)\dd\theta .
+\end{equation}
+右侧表示原先的 $P$ 换成所列乘积。这是
+$\bp_z\ind_{\{|w-z|>\epsilon\}}=-e^{\ii\theta}\delta(|w-z|-\epsilon)/2$
+的弱导数，$\theta=\arg(w-z)$。
+
+\subsection{积分的合法性}
+先对有限阶矩使用分部积分。可将径向指示函数光滑化，求导后再取薄层极限。
+在固定 $\epsilon>0$ 下，以 $z$ 为中心把所有点按对数半径排序，取比全部支撑大的固定外圈。
+用引理 \ref{boundV} 逐段估计，未平均的角度也有 \eqref{product} 型界，
+此时区间有限，可直接用 $D\ge0$。每个间距的奇性至多为 $d^{-2x}$。
+若有一个自旋固定在薄层上，在它两边分别积分，或在它的内侧预留半径 $\epsilon/2$。
+由单纯形积分，长度 $A$ 上 $n$ 个变点的间距乘积积分至多
+$c_A^{n+1}/\Gamma((n+1)(1-2x))$。固定数目的外部测试只增添多项式因子。
+故在位置的紧集上各阶及边界级数绝对可积。对薄层取极限可先排除相邻间距小于 $\delta$ 的集合，
+其贡献由同一界的一致可积性趋零，余下使用矩元连续性。这也证明 $K$ 的对应式，
+其内点导数为 $L_{-1}K$。
+
+\subsection{两种不同的缩放幂}
+令 $\pr_s$ 为角动量 $s$ 投影，$N=s+1$。式 \eqref{moving} 右侧角平均在内圆给出
+$\epsilon^{-N-x}\pr_s V_0 J$，因为旋转因子为 $e^{\ii\theta(S-N)}$。
+按 $E=s+x$ 演化到 $R$，总的 $\epsilon$ 幂是 $1-N-x+E=0$。
+由引理 \ref{boundV}、\ref{evolve}、\ref{ident}，留下
+$-\pi h(B_s(J))_h$。对 $\partial F_{K,\epsilon}$，边界权为 $e^{-\ii\theta}$，
+仍投影到 $s$，这次输出为偶，$E=s$，总幂为
+\[
+ 1-(s-1+x)-x+s=2-2x=7/4>0 .
+\]
+故边界项消失。先取 $\epsilon\downarrow0$ 再取 $L\to\infty$，
+引理 \ref{outside} 允许在弱导数下取极限。
+于是 $\partial K_h=(L_{-1}K)_h$，配合 $B_s(J)=L_{-1}K$ 即得 \eqref{ward}。
+
+\newpage
+\section{磁化场上的实际围道作用}\label{contour}
+为处理两个不同中心，先给出一个局部拼接估计。取长度单位 $r$，将被围自旋放在 $0$，
+流放在 $\zeta$，$|\zeta|=1$，外圈 $B(0,4)$。
+内圈 $B(\zeta,1/2)$ 的场按第 \ref{dyson} 节求和。
+其余区域按下列嵌套圆盘分层：
+\[
+ B(c(u),u),\quad \tfrac12\le u\le4,\qquad
+ c(u)=\frac{4-u}{4-1/2}\zeta .
+\]
+中心速度 $2/7<1$，故每点只过一次，面积 Jacobian 有界。原点对应固定的一个内参数 $u_*$。
+
+\begin{lemma}\label{sew}
+去掉量纲因子 $r^{-\deg v-x}$ 后，两个插入在半径 $4r$ 的外圆给出 $\HH$ 中的向量
+$F_v(\zeta,\lambda)$，$\lambda=h r^y$，$v=J,K$，$\deg v$ 为其能量。
+在 $\lambda$ 的紧集上幂级数范数绝对一致收敛，且
+$F_v(e^{\ii\theta},\lambda)=e^{-\ii\theta S_v}U_\theta F_v(1,\lambda)$。
+\end{lemma}
+\begin{proof}
+相邻参数差 $d$ 时，可将小圆同心放大 $1+c d$ 倍，大圆同心缩小 $1-c d$ 倍，
+仍有包含关系，$c>0$ 可统一选取。依第 \ref{radial} 节的换圆规则，
+中间映射为压缩，两头各有至少 $c' d$ 的径向热时间。
+在每层插入 $u^{-x}V_\theta$，仍以引理 \ref{boundV} 得每间距至多 $C(1+d^{-2x})$。
+在固定的 $u_*$ 两边分别用第 \ref{hole} 节的单纯形估计，得到整函数界。
+有限阶与原矩元的相等性先对内侧有限点列、各间距为正时用换圆复合律，
+再用上述范数界传到后裔和求和极限。旋转关系由共同旋转各圆得到。
+\end{proof}
+
+以物理半径 $r$ 绕原点积分 \eqref{action} 左侧。$J$ 项和 $K$ 项均选出角动量 $s$。
+将因子 $(4r)^{-(s+x)}$ 提出后，外圆状态为
+\[
+ C+O_{\HH}(h r^y).
+\]
+确实，$J$ 项取零阶时由 \eqref{C} 的全纯留数得到 $C$，包括换到半径 $4r$ 的缩放。
+$K$ 项相对多一个 $h r^{N-\deg K}=h r^y$。再演化到固定大圆时，
+由引理 \ref{evolve}，任意奇偶误差至多放大 $O(r^{-x})$，仍趋零。
+主项正是 $C_h$ 的定义。由 \eqref{ward} 的闭性可把小圆推回 $\Gamma$，
+并对被围点以 $f$ 积分，得到 \eqref{action}。下一页补充弱闭性与围道积分的细节。
+
+\newpage
+\section{从局部到全平面}\label{far}
+\subsection{正则性与非平凡性}
+对分离的支撑，相应矩元连续。具体地，固定小圆半径，让圆心在小邻域内移动。
+内向量在标准圆坐标中固定。外泛函用引理 \ref{outside} 一致控制，故只需在稠密的平滑内插入上验证连续性。
+固定 $L$ 可由矩积分的局部可积性和支撑变化得到，$L\to\infty$ 的配对收敛
+由 \eqref{buffer} 对固定局部乘积一致，挖孔配分函数之比同理。
+另有一个分离的点自旋时，可将二者置于一个不遇其他支撑的圆盘中，
+在内小圆以外用第 \ref{contour} 节的分层或以流为心的同心分层。
+正间距下的矩元连续，去掉小间距的误差一致趋零。
+围道局部变形只需在被围点附近的小盘中作上述构造，
+先将被围点平滑化再取点极限即可传递闭性。
+对连续弱闭形式，先在避开插入点的紧环带卷积再用 Stokes，故围道积分不依赖变形。
+一般 $f$ 可分片，每片先在原圆内部用闭性缩至一条包住该片的小圆，再作点极限。
+这些论证也适用于绕非圆形分离支撑取边界。
+
+对 $C\ne0$，存在分离自旋测试的外向量与其有非零配对，由第 \ref{radial} 节的稠密性得到。
+使所有距离乘 $\delta$，每个自旋测试用 $\delta^{-2} f(\cdot/\delta)$。
+对 $n$ 个外部测试，乘回 $\delta^{s+x+nx}$ 后恰是场强 $h\delta^y$ 的原尺度配对。
+由引理 \ref{evolve} 和 \ref{outside}，极限是非零临界配对。
+所以每个 $h>0$ 上 $C_h$ 都有非零的分离矩元。
+
+\subsection{远处外向量的中心化}
+固定 $R=1$，外部有限乘积 $P$ 支撑在原点附近，流中心 $z$ 满足 $d=|z|\gg1$。
+以下可把实测试拆成非负部分。令 $q_L=g_L+g_L^*$，$c_L=\E_{q_L}P$。
+由 \eqref{normout} 及反演对称性，实 $P$ 满足
+\begin{equation}\label{cent}
+ \|W_L(P)-c_LW_L(1)\|^2
+ =\frac{Z(q_L)}{Z(h_L)^2}\Cov_{q_L}(P,P^*) .
+\end{equation}
+此处配分函数比的一致界与 $d$ 无关，$c_L$ 一致有界，$P$ 与 $P^*$ 的任意固定绝对矩
+都一致有界。对 $P$ 用 \eqref{local}，对 $P^*$ 用反演。
+下面用正磁场的二点指数衰减 \cite{CJN0} 估计右侧。此步只需已知的正质量隙。
+
+\newpage
+\section{反演后的协方差估计}\label{mix}
+取 $X_i=\sigma(f_i)$，$Y_i=\sigma(f_i^*)$，各 $f_i\ge0$。
+反演后的场 $q_L$ 在大框内除半径 $O(1/L)$ 的小盘外至少为 $h$。
+确切地，固定 $z$ 后取 $L>2d+4$，$|w-z|\in[2/L,1]$ 时
+$I(w)\in[-L,L]^2$ 且 $|I'(w)|^y\ge1$。故
+\[
+ q_L\ge h_L\ind_{\{|w-z|\ge 2/L\}}.
+\]
+由 GHS，非负测试的二点协方差随非负场增大而不增。
+先固定 $z$ 取 $L\to\infty$，右侧小孔不改变局部极限。
+可由 \eqref{local} 和 Cauchy--Schwarz 得到这一点，孔内磁化积分的二阶矩
+由零场协方差及局部均值控制，或直接在局部固定倾斜下用支撑缩小和 \eqref{buffer}。
+于是
+\begin{equation}\label{GH}
+ \limsup_{L\to\infty}\Cov_{q_L}(X_i,Y_j)
+ \le\Cov_h(X_i,Y_j)\le C d^{-2x} e^{-c d}.
+\end{equation}
+最后一步用 $f_j^*$ 的支撑在 $z$ 附近且
+$\|f_j^*\|_1=\int |w-z|^{-2x} f_j(w)\dd^2w$，
+因 $R=1$。
+
+\subsection{由线性测试升到乘积}
+将各坐标截到 $[-M,M]$，所得乘积 $F(X),G(Y)$ 的逐坐标 Lipschitz 常数至多
+$M^{n-1}$。由 FKG，
+\[
+ |\Cov_{q_L}(F,G)|\le M^{2n-2}\sum_{ij}\Cov_{q_L}(X_i,Y_j).
+\]
+事实上，用 $M^{n-1}\sum X_i\pm F$ 和 $M^{n-1}\sum Y_j\pm G$ 两两作正关联，
+将同号或异号的两式相加。由上一节的一致矩，移除截断的误差为 $O(M^{-1})$。
+取 $M=e^{c d/(4n)}$，依 \eqref{cent}、\eqref{GH} 可得
+$\limsup_L\|W_L(P)-c_LW_L(1)\|\le C'e^{-c'd}$。
+
+在无限体积，平移、旋转不变性使任意非零自旋插入的一点函数为零。
+对 $s>1$，$J,K$ 都符合，故大圆上 \eqref{action} 的形式与 $P$ 的配对为 $O(e^{-c'd})$。
+周长为 $O(d)$，积分趋于零。对各分离支撑取小围道，用闭性和 \eqref{action} 相加得 \eqref{global}。
+一般支撑可用有限个直径小于分离距离十分之一的片分解后逐项处理。
+$s=1$ 直接由平移不变性或先减去 $K_h$ 的常数均值得到。
+至此完成定理 \ref{main} 的欧氏推导。\hfill$\square$
+
+\newpage
+\section{局部多项式逼近与物理内积}\label{approx}
+下面进一步把 \eqref{global} 送到时间反射的 Hilbert 空间。
+困难在于径向范数小并不直接给出平面随机变量的 $L^2$ 范数小。
+这里分别控制两种误差。
+
+\begin{lemma}\label{finite}
+每个固定 $\Lambda$，径向空间的 $\pr=\ind_{[0,\Lambda]}(D)$ 有限秩。
+对固定圆盘 $B(z,R)$，若 $P$ 支撑在 $B(z,10R)$ 外，则
+\begin{equation}\label{norm2}
+ \|W_h(P)\|\le C_{R,h}\|P\|_{L^2(\sigma_h)}
+\end{equation}
+（必要时把 $10$ 增大为固定常数），与 $P$ 的次数、系数及支撑直径无关。
+\end{lemma}
+\begin{proof}
+第 \ref{radial} 节中令 $\theta=0$。对 $G^2$ 的每个固定次数，允许的内符号和 $a$ 只有有限种。
+每项跨圆因子是 $(1-q z_i\bar w_j)^{\epsilon_i\epsilon_j/4}$ 及其共轭的乘积。
+取对数后，第 $l$ 阶是两组带符号幂和的乘积及其共轭乘 $-1/(4l)$。
+所以固定次数的系数是有限个内外函数乘积之和，项数与点数无关。
+组内因子以及对固定 $a$ 的符号求和可分别归入两侧。
+最低次系数为单个乘积，因为偶情形只有 $a=0$，奇情形 $a=\pm1$ 两项由整体换号相等。
+该乘积严格正，故开平方后各系数仍为有限秩核。
+这些系数恰是各能量投影的矩元。先避开原点再用稠密性即可。
+
+在 \eqref{normout} 使用 Cauchy--Schwarz 和反演，剩下 $\E_{q_L}|P|^2$。
+$q_L$ 与 $h_L$ 只在半径 $R$ 的内盘不同。由任意共同背景的缓冲比较，
+外部构形的密度比有统一上界，先在格上比较再取极限，即得 \eqref{norm2}。
+\end{proof}
+
+\subsection{将内圈的低能误差精确消去}
+固定能量 $E=s+x$ 的 $C$。选整数 $M>2E+2$，以下 $\pr=\ind_{[0,M]}(D)$，
+$\pr^\perp=1-\pr$。取 $r_j=R2^{-j}$，用 $T_j$ 表示从 $r_j$ 到 $r_{j-1}$ 的真实环带传递，
+不剥去任何 $E$ 因子。在整个 $\HH$ 上
+\[
+ T_j=2^{-D}+O_{op}(h r_{j-1}^{\,y}).
+\]
+这是 \eqref{series} 在长度 $\log2$、移位 $0$ 时的引理 \ref{boundV} 估计。
+由引理 \ref{energy}，高块的无扰动范数至多 $2^{-(M+x)}$，
+低块最小奇异值至少 $2^{-M}$。二者有严格间隔，允许取足够小的固定 $R$。
+
+
+\newpage
+\section{从径向误差到时间反射范数}\label{graph}
+令 $G_0=0$，将 $T_j$ 按低、高空间写成 $\left(\begin{smallmatrix}a_j&b_j\\c_j&d_j\end{smallmatrix}\right)$。
+递推
+\[
+ G_j=(a_j-G_{j-1}c_j)^{-1}(G_{j-1}d_j-b_j).
+\]
+于是 $T_j$ 将图空间 $\{(G_j u,u)\}$ 送进上一图空间。
+写 $\eta=\sup_j\|T_j-2^{-D}\|$。只要 $\eta$ 充分小，
+由 $(2^{-M-x}+2\eta)/(2^{-M}-2\eta)<1$ 归纳得 $\|G_j\|\le1$，
+且 $\sup_j\|G_j\|=O_M(\eta)$。高分量每步至多乘
+$2^{-M-x}+2\eta<2^{-M}$，故在这些图空间上
+$\|T_1\cdots T_j v\|\le2\cdot2^{-Mj}\|v\|$。
+
+选固定有限组单位盘内部平滑自旋多项式 $P_i$，使其临界向量的低投影成基。
+将其缩至 $r_j$，每个测试用 $r_j^{x-2} f((w-z)/r_j)$。
+在圆内连同磁场的状态 $p_{ij}$ 一致趋于相应临界向量，因归一化盘内场强为 $h r_j^y$，
+可直接在反演内积中用紧支指数矩。真插入的内状态为
+$r_j^{-E}v_j$，$\sup_j\|v_j\|<\infty$，由引理 \ref{evolve}。
+减小 $R$ 后，映射 $\pr-G_j\pr^\perp$ 在 $p_{ij}$ 这组列上有一致有界的逆。
+故可取有界系数 $\alpha_{ij}$ 使
+$v_j-\sum_i\alpha_{ij}p_{ij}$ 在第 $j$ 个图空间内。
+由相应缩放多项式按 $r_j^{-E}\alpha_{ij}$ 线性组合得到局部随机变量 $A_j(z)$。
+记 $u_R(A)$ 为半径 $R$ 圆内含磁场的状态，则
+\begin{equation}\label{two}
+ \|u_R(A_j)-u_R(C_h)\|\le C_R 2^{-(M-E)j},\qquad
+ \|A_j\|_{L^p(\sigma_h)}\le C_{R,p}2^{Ej}\quad(1\le p<\infty).
+\end{equation}
+后者用平面缩放后场强有界和 \eqref{local}。平移时使用相同系数。
+
+\subsection{对角差分}
+取时间 $t=\Re z$，反射 $\Theta$ 关于 $t=0$ 且共轭系数，物理内积为
+$\langle F,G\rangle_{\rm ph}=\E_h[(\Theta F)G]$。所有支撑在正时间内，
+$F$ 与 $z$ 分离，$R$ 取得足够小。对 $\Delta_j=A_{j+1}-A_j$，
+以 $\Delta_j(z)$ 为内插入，以 $F\Theta(\Delta_j(z)F)$ 为外多项式。由
+\eqref{norm2}、\eqref{two} 和 Hölder，
+\[
+ \|\Delta_j(z)F\|_{\rm ph}^2\le C_{R,F}\,2^{-(M-E)j}2^{Ej}.
+\]
+平方根可求和。这证明了 $C_h(z)F$ 对应的物理向量存在。与稠密的另一侧多项式配对，
+极限等于原欧氏插入，故独立于各选择。估计在分离紧集上一致，也适用于平滑插入。
+
+\newpage
+\section{对称算子及其在磁化场子空间的压缩}\label{operator}
+令 $\mathcal H_{\rm ph}$ 为正时间自旋多项式按上述反射形式所得的完备化。
+半正定由格上反射正性和局部矩收敛。正向时间平移给强连续对称压缩半群 $e^{-tH}$，
+压缩性由平移不变的平面 $L^2$ 界和第 \ref{radial} 节的迭代法得到。
+空间 $u$ 平移给对易酉群 $e^{\ii uP_1}$。
+取 $\mathcal D$ 为各因子支撑两两分离的正时间单项式的线性张成，含常数。
+它稠密，因为用分片逼近后可舍去近对角部分。具体地，在任意有界集，
+先固定大框，仅在框中施加磁场。所有 $n$ 点矩测度由幂级数和 \eqref{spin} 绝对连续。
+用非负光滑分片单位分解，在各支撑直径至多 $\delta$ 时，舍去相互重叠的项。
+误差平方的积分只涉及某两个点相距至多 $2\delta$ 的部分，且由固定的 $2n$ 阶绝对可积核控制，
+故趋零。再由 \eqref{buffer} 比较该平方在全平面和框中倾斜下的期望，
+比较常数与分片无关。
+物理范数不超过平面 $L^2$ 范数。
+
+\begin{prop}\label{charge}
+在 $\mathcal D$ 上下式给出可闭的对称算子，其闭包与 $H,P_1$ 的所有联合谱投影对易：
+\[
+ Q_s\prod_i\sigma_h(f_i)=
+ \sum_i C_h(f_i)\prod_{j\ne i}\sigma_h(f_j),\qquad Q_s\Omega_h=0 .
+\]
+这里 $\Omega_h$ 是常数向量。未断言本质自伴性或不同 $Q_s$ 间强对易。
+\end{prop}
+\begin{proof}
+右端由第 \ref{graph} 节存在。时间反射是 $z\mapsto-\bar z$。
+反射并共轭后，手征自旋 $s$ 的实系数后裔乘 $(-1)^s=-1$，
+可直接在 $T$ 的提取与逐个 $L_{-k}$ 围道上作变量替换，
+同心挖孔及实常磁场不改变此规律。$C$ 由 \eqref{C} 有实的 Virasoro 表达式。
+对 $\Theta F$ 与 $G$ 的全部因子用 \eqref{global}，得
+$\langle F,Q_sG\rangle_{\rm ph}=\langle Q_sF,G\rangle_{\rm ph}$。
+这同时证明零模的像正交于稠密集，故定义良好且可闭。
+
+两种平移保持 $\mathcal D$ 并与替换规则对易，故它们及其有界伴随同时作用在两个分量时保持闭图。
+图的正交投影因而与这些对角算子对易，也与其生成的谱投影对易。
+\end{proof}
+
+\noindent\textbf{注。}
+这里和下页的结论加强了定理 \ref{main}。在稠密域上的一次替换足以研究线性磁化场的矩阵元，
+尚不足以将多次替换或散射波算子的极限移过 $Q_s$。
+
+\newpage
+\section{在质量测度上得到的函数}\label{multipliers}
+写 $\rho=\rho_{h/A_0}/A_0^2$。由 \cite{CJN} 的谱公式，中心化线性磁化场生成的闭子空间
+$\mathcal H_\sigma$ 在谱坐标中为
+\[
+ L^2(\nu),\qquad
+ \dd\nu=m\rho(\dd m)\frac{\dd\theta}{2\pi},\quad
+ (e,p)=(m\cosh\theta,m\sinh\theta),\qquad
+ \widehat f=\int e^{-et+\ii pu} f(t,u)\dd t\dd u .
+\]
+这里用 $\dd\nu$ 表示测度本身。空间的确张满，因为它约化两种平移，
+任取非零非负 $f$，对每个 $m$，$\widehat f$ 关于 $p$ 实解析且在 $0$ 非零，
+所以其谱投影生成全部 $L^2(\nu)$。记物理空间到该子空间的投影为 $\Pi$。
+
+\begin{theorem}[压缩的谱形式]\label{mult}
+对 $s\in\cS$ 存在 $\rho$ 几乎处处定义的实函数 $a_s(m)$，使
+\begin{equation}\label{mult2}
+  \Pi Q_s\sigma_h(f)=a_s(m)e^{-s\theta}\widehat f .
+\end{equation}
+$|a_s|\rho$ 的支撑无上界。按本文时间与 Fourier 约定，$a_1(m)=-m/2$。
+\end{theorem}
+\begin{proof}
+由命题 \ref{charge}，在任意联合谱集合上局部化后仍有对称性。
+取上一段的非负 $f$，将 $\Pi Q_s\sigma_h(f)$ 除以 $\widehat f$ 记作 $q$。
+用 $f,f$ 检验知 $q$ 为实，用 $f,g$ 检验知任意 $g$ 的像均为 $q\widehat g$。
+正时间点向量可由光滑逼近取得，自旋用谱公式，$C_h$ 用 \eqref{two} 的局部一致极限。
+因此 $\int |q|^2 e^{-2te}\dd\nu<\infty$ 对所有 $t>0$ 成立。由平移不变性，
+\[
+ F(t,u)=\ang{\sigma_h(0)C_h(t+\ii u)}_h
+       =\int e^{-et+\ii pu}q(m,\theta)\dd\nu,\qquad t>0 .
+\]
+均值项为零。旋转协变性给 $(t\partial_u-u\partial_t)F=-\ii s F$，
+而对指数核同一微分算子等于 $-\ii\partial_\theta$。
+分布意义分部积分得到 $\partial_\theta q=-s q$。
+确实，将 $(\partial_\theta q+s q)\nu$ 推到 $(e,p)$ 平面，其 Laplace--Fourier 变换为零。
+先把 $t$ 延拓至右半平面，再固定正实部用二维 Fourier 唯一性；
+上述指数可积性允许多项式权和一阶分布导数。质量有正下界，坐标变换无退化。
+故 $q=a_s(m)e^{-s\theta}$。对 $s=1$，$\partial$ 在该核上给 $(-e+p)/2$。
+
+\newpage
+\subsection{一次磁化场测试就能看见全部八个作用}
+取 $u=0$。用 $\mathsf K_s(z)=\int_0^\infty e^{-z\cosh v}\cosh(sv)\dd v$
+表示修正 Bessel 函数。于是
+\begin{equation}\label{mixbessel}
+ F(t,0)=\int \frac m\pi\, a_s(m)\mathsf K_s(mt)\rho(\dd m).
+\end{equation}
+第 \ref{far} 节的短距离缩放也适用于两点，第二个点可按第 \ref{contour} 节与第一个点置于同一圆盘，
+引理 \ref{sew} 对 $C$ 同样成立。
+将 $C$ 放在 $0$，自旋放在 $1$，由引理 \ref{ident} 对 $\Omega$ 的情形或反演得
+\[
+ \lim_{t\downarrow0}t^{s+2x} F(t,0)
+   =(-1)^s\,\frac{\langle L_{-1}^s\ket{\sigma},C\rangle}{s!}
+   \ne0 .
+\]
+$(-1)^s$ 来自相对位置的半周旋转。右侧的分子由第 \ref{algebra} 节的整数模坐标内积计算，
+奇长度基向量的模方为 $1/2$。证书字段 \texttt{overlap} 逐项存储该有理数，
+前两项为 $1/8,-23893380$，其余六项也经精确回代非零。
+
+如果 $a_s$ 只在有界质量区间非零，则其在该区间对 $\rho$ 平方可积，
+这是将上页的加权平方积分限制到 $|\theta|\le1$ 的结论。
+对 $s\ge1$，以 $w=z e^v/2$ 代入定义得
+$\mathsf K_s(z)\le C_s z^{-s}$。由于 $m\ge m_1>0$，式 \eqref{mixbessel}
+至多按 $O(t^{-s})$ 发散，与 $2x=1/4>0$ 矛盾。
+\end{proof}
+
+\noindent\textbf{独立算术复核。}
+令 $D_n(v)$ 为 $\bra{\sigma}L_1^n v(z)\ket{\sigma}$ 除以 $z^{n-N}$ 后的常数，$N=\deg v$。
+$\bra{\sigma}$ 为最高权态的对偶。沿外侧自旋的 Ward 式展开，再用 $L_1$ 交换关系得
+\[
+ \begin{aligned}
+ D_0(L_{-k}v)&=(-1)^k(N+(k-1)b)D_0(v),& D_0(\Omega)&=1,\\
+ D_n(v)&=(N+n-1)D_{n-1}(v)+D_{n-1}(L_1v),& n&\ge1 .
+ \end{aligned}
+\]
+$D_s(J)$ 即上述分子。脚本 \texttt{verify\_ising\_overlaps.py} 只从 $J$ 的普通词开始，
+不读 $K,C$ 坐标，不用费米子基。八个精确结果全部相同。
+
+\subsection{怎样检验最低质量上的作用}
+写 $H_h(t,0)$ 为同一归一化自旋的截断二点函数。若采用前稿 \cite{mass} 中最低质量原子结论，则
+\begin{equation}\label{ir}
+ a_s(m_1)=\lim_{t\to\infty}\frac{F(t,0)}{H_h(t,0)} .
+\end{equation}
+分母的公式是把 \eqref{mixbessel} 中 $a_s,\mathsf K_s$ 换成 $1,\mathsf K_0$。
+对固定 $m_1$，两种核均渐近于
+$\sqrt{\pi/(2m_1t)}\,e^{-m_1t}$，对定义积分作 $v=w/\sqrt{m_1t}$ 并用
+$\cosh v\ge1+v^2/2$ 即可。若其余支撑从 $m_1+\delta$ 起，
+两式的余项由 $t=1$ 的绝对积分乘 $e^{-(m_1+\delta)(t-1)}$ 控制。
+
+\noindent\flag{短距离非零不能代替 \eqref{ir} 非零。}
+定理 \ref{mult} 给出无界质量支撑上的信息，它允许 $a_s$ 在某个有界区间恒为零。
+尤其不能从 $\Pi Q_s$ 非零直接推断某个特定质量具有非零荷。
+
+\newpage
+\section{两个直接约束质量测度的等式}\label{moments}
+这里将自旋 $1$ 的推导单独用于质量问题，不依赖任何高自旋代数验算。
+沿用第 \ref{multipliers} 节的 $\rho$，记 $\mu=\E_h\sigma_h(0)$ 为常数均值密度。
+\begin{theorem}\label{sum}
+在本文的归一化下，
+\begin{equation}\label{exactmom}
+ \int\frac{\rho(\dd m)}{m}=\frac{\mu}{30h},\qquad
+ \int\frac{\rho(\dd m)}{m^3}=\frac4{675\pi h^2}.
+\end{equation}
+第二式对应中心荷求和规则，参见 \cite[式 (5.2)]{DM}。下面直接用两点矩元定系数。
+\end{theorem}
+\begin{proof}
+先说明物理空间除真空外 $H\ge m_1$。取有限组非负测试下磁化积分的有界 Lipschitz 函数，
+减去均值。这些向量张成真空正交补的稠密子空间。事实上有限维分布有全部指数矩，
+故多项式在其 $L^2$ 中稠密（可用 Laplace 唯一性），反向截断多项式即可。
+对相距 $t$ 的两份反射测试，用第 \ref{mix} 节的 Lipschitz 协方差界和
+$\mathsf K_0(mr)$ 谱公式得
+$0\le\langle v,e^{-tH}v\rangle\le C_v e^{-m_1 t}$，$t\ge1$。
+正测度的 Laplace 变换与稠密性给出断言。
+
+写 $\kappa=15\pi h/16$。对任意负时间多项式使用
+$\bp T_h=\kappa\partial\sigma_h$，得到正时间插入向量的弱等式。
+第 \ref{graph} 节的构造对 $T$ 逐字适用，取 $E=2$。
+两种向量的平移为 $e^{-tH+\ii uP_1}$，故在任意有界联合谱窗上
+\[
+ (H+P_1)T_h(t)=\kappa (H-P_1)(\sigma_h(t)-\mu\Omega_h).
+\]
+此处取空间坐标零，先作弱导数再投影即可。对负时间多项式的测试可扩展到任意物理向量，
+因为向量在正时间紧集上连续有界。$T_h$ 的均值为零。
+还需排除 $\ker(H+P_1)$ 上的自由项。若沿 $p=-e$ 存在额外分量，
+单靠时间能隙未必能排除它，下面利用旋转协变性。
+
+\subsection{联合谱投影的作用}
+因为 $\mathcal H_\sigma$ 约化两种平移，$\Pi$ 与每个联合谱投影对易。
+将等式投影到 $\mathcal H_\sigma^\perp$ 后右端为零，故余向量的联合谱
+只能在 $e+p=0$。要排除的是一项整体右移或左移的贡献。
+以下只用欧氏两点旋转律，不对整个物理空间预设相对论谱锥条件。
+
+
+
+\newpage
+在 $\mathcal H_\sigma$ 上 $e+p>0$，所以 $\Pi T_h(t)$ 的谱坐标是
+$\kappa e^{-2\theta}e^{-et}$。其两点矩具有自旋 $4$ 的旋转律。
+具体说，相隔 $(t,u)$ 的投影内积是以 $\kappa^2 e^{-4\theta}$ 乘第 \ref{multipliers} 节的指数核再积分，
+对 $t>0$ 使用同一快度分部积分可证旋转律。完整 $T_h$ 的两点矩也有此旋转律。
+为核查后一断言，将第 \ref{graph} 节的 $A_j$ 分别放在两处，取联合极限。
+两处相距有正下界时，同时增加指标的差由
+\eqref{norm2}、\eqref{two} 分两项估成 $O(2^{-(M-4)j})$，
+先对其中一处取极限也给同一结果，余尾对另一处固定指标 $j$ 的界同阶。
+这就允许将一处的旋转律逐次传递。时间反射及共轭对 $T$ 的符号为正，
+故该矩正是相应物理内积。
+
+两者之差 $e^{-4\ii\arg z}b_0(|z|)$ 满足 $\bp=0$，因正时间向量差被 $H+P_1$ 消灭。
+因此它为常数乘 $z^{-4}$。在正实轴上两项均由上页的能隙指数衰减，
+所以常数为零。在 $u=0$ 该差为正交补向量的范数平方，故 $T_h(t)$ 全在 $\mathcal H_\sigma$ 中。
+特别地，对 $r>0$，
+\begin{align}
+ \ang{T_h(r)\sigma_h(0)}_h
+ &=\frac{\kappa}{\pi}\int m\mathsf K_2(mr)\rho(\dd m),\label{k2}\\
+ \ang{T_h(r)T_h(0)}_h
+ &=\frac{\kappa^2}{\pi}\int m\mathsf K_4(mr)\rho(\dd m).\label{k4}
+\end{align}
+
+式 \eqref{k4} 左边乘 $r^4$ 的极限为 $1/4$。
+确实，缩放后两点间距为 $1$，场强为 $h r^y$，两处多项式逼近的上界在小场一致。
+第 \ref{graph} 节选基可以固定，图映射及系数对每个固定 $j$ 连续至零场，
+先取场强趋零再用一致尾界即还原第 \ref{res} 节的 $TT$ 首项。
+
+式 \eqref{k2} 左边乘 $r^2$ 的极限为 $b\mu$。用第 \ref{contour} 节的双插入构造，
+这次角权 $e^{2\ii\theta}$ 投影到自旋零，取 $T(z)\sigma(0)$ 的二阶极点 $b\sigma(0)$。
+提出 $(4r)^{-x}$ 后的误差是 $O(h r^y)$，外层放大至多 $O(r^{-x})$。
+对 $l=2,4$，$z^l\mathsf K_l(z)$ 有界且在 $0$ 趋于 $2^{l-1}(l-1)!$，
+仍用 $w=z e^v/2$ 即得。由 $\rho$ 有限及 $m_1>0$ 可支配收敛，得到
+\[
+ b\mu=\frac{2\kappa}{\pi}\int m^{-1}\rho(\dd m),\qquad
+ \frac14=\frac{48\kappa^2}{\pi}\int m^{-3}\rho(\dd m).
+\]
+这正是 \eqref{exactmom}。
+\end{proof}
+
+\newpage
+\section{原始归一化、谱底界与第二个质量的检验}\label{bound}
+恢复格点来源的场强 $\eta=h/A_0>0$，记 $\mu_\eta=\E\Phi^\eta(0)$ 为平均密度，
+$H_\eta$ 为其截断二点核，$\rho_\eta$ 与 \cite{mass} 的质量变量相同。
+由 $\mu=\mu_\eta/A_0$，$\rho=\rho_\eta/A_0^2$，
+\begin{equation}\label{physical}
+ \boxed{\displaystyle
+ \int\frac{\rho_\eta(\dd m)}m=\frac{\mu_\eta}{30\eta},
+ \qquad
+ \int\frac{\rho_\eta(\dd m)}{m^3}=\frac4{675\pi\eta^2}.}
+\end{equation}
+临界晶格振幅完全消去。负场由自旋翻转给出同式。
+写 $M_{2k}=\int_{\R^2}|z|^{2k}H_\eta(z)\dd^2z$。由谱表示和 Tonelli 有
+\[
+ M_{2k}=2^{2k+1}(k!)^2\int m^{-2k-1}\rho_\eta(\dd m).
+\]
+可先对 $r^{2k+1}e^{-mr\cosh v}$ 作 Gamma 积分，再计算 $\cosh^{-2k-2}v$ 的积分。
+特别是 $M_0=\mu_\eta/(15\eta)$，$M_2=32/(675\pi\eta^2)$。
+
+\subsection{严格上界}
+在质量变量上定义概率
+\[
+ \dd w=\frac{675\pi\eta^2}{4m^3}\rho_\eta(\dd m),\qquad
+ \E_w m^2=\frac{45\pi}{8}\eta\mu_\eta .
+\]
+定理 \ref{mult} 或自旋临界短距离奇性给出无界支撑，因而
+$m_1^2<(45\pi/8)\eta\mu_\eta$。并且对任意 $v>m_1$，
+\[
+ w([m_1,v))\ \ge\
+ 1-\frac{(45\pi/8)\eta\mu_\eta-m_1^2}{v^2-m_1^2}.
+\]
+此式只限制区间总重。它没有把最低原子与其后的谱分开。
+
+\subsection{有限阶充分条件}
+设 $X=m_1^2/m^2$。在 $(1/4,1)$ 外，$(1-X)(X-1/4)/X\le0$。
+因此只要
+\begin{equation}\label{fourth}
+ \frac54-\frac{m_1^2 M_4}{16 M_2}
+           -\frac{45\pi\eta\mu_\eta}{32m_1^2}>0 ,
+\end{equation}
+就有 $\rho_\eta((m_1,2m_1))>0$。这里左边恰是上述函数的 $w$ 期望。
+若再采用 \cite{mass} 的阈下局部有限性，便得到第二个原子。
+不除以 $X$ 的版本只需检验
+$5m_1^2M_4/(64M_2)-m_1^4 M_6/(576 M_2)-1/4>0$。
+两式均仅为充分条件。本文没有得到其中任何一式的正号，
+也没有据此定位第二质量。
+
+
+\newpage
+\section{为何八个自旋仍未决定八个质量}\label{limits}
+在边为 $13,35,57,78,86,62,84$ 的 $E_8$ 图上，邻接矩阵 $A$ 满足
+\[
+ t^8\det((t+t^{-1})I-A)=\Phi_{60}(t)
+ =t^{16}+t^{14}-t^{10}-t^8-t^6+t^2+1 .
+\]
+故 $2\cos(\pi s/30)$ 的指标恰为第 \ref{algebra} 节查出的八个 $s$。
+上一稿的质量比却由其中最大特征值的正特征向量给出。
+从角动量到单粒子壳需要另一条论证。下面对这种区别作定量检验。
+
+\subsection{两条融合约束下的精确歧义}
+额外假设存在 $A,B$ 两种粒子，质量比 $u=m_B/m_A\in(1,2)$，
+有 $AA\to B$ 和 $BB\to A$ 的融合。再假设自旋 $s$ 的荷在快度 $\theta$ 的单粒子上
+取 $q_a e^{s\theta}$，对融合可加，$q_A\ne0$。
+两个半角由 $\cos\alpha=u/2,\ \cos\beta=1/(2u)$ 确定。
+于是
+\[
+ q_B=2\cos(s\alpha)q_A,\quad q_A=2\cos(s\beta)q_B,\qquad
+ D_s(u)=4T_s(u/2)T_s(1/(2u))-1=0 ,
+\]
+其中 $T_s(\cos\theta)=\cos(s\theta)$。直接展开得
+\[
+ u^6D_7(u)=-7(u^2-1)^2(u^4-3u^2+1)(u^4-4u^2+1).
+\]
+在 $(1,2)$ 中恰剩 $\varphi=(1+\sqrt5)/2$ 与 $\sqrt{2+\sqrt3}$。
+前者的半角为 $\pi/5,2\pi/5$，后者为 $\pi/12,5\pi/12$。
+对第一对，若 $s$ 为奇数且 $5\nmid s$，则 $4\cos(s\alpha)\cos(s\beta)=1$。
+对第二对，积化和差给 $2\cos(s\pi/2)+2\cos(s\pi/3)=1$，
+只需 $s$ 与 $6$ 互素。故两个解同时通过全部八个检验，甚至对 $s+30k$ 仍然成立。
+再加 $AA\to A$ 的 $2\cos(s\pi/3)=1$ 也不能消除歧义。
+这只是上述方程的两个解，并未构造第二个 Ising 理论。
+
+\subsection{尚缺的谱论输入}
+式 \eqref{action} 证明了非零作用在短距离可见。要推出单粒子结论，首先还须控制
+$C_h$ 与单粒子投影的配对，以及多插入的算子定义域和散射极限。
+即使补齐这一步，上述计算仍要求更多动力学信息。
+尤其 $r_4,\ldots,r_8>2$，仅由低于 $2m_1$ 的离散性不可能得到这五处的单点权重。
+前稿 \cite{e8} 第 11 节的全阶矩阵正下界仍未得到。故本文没有完成八原子的无条件证明。
+
+\newpage
+\section{复核顺序与依赖}
+\begin{enumerate}[label=\arabic*.,itemsep=.35em]
+\item 运行 \texttt{python check\_ising\_currents.py}，需要 Python 3.10 或更新版本和 SymPy。
+脚本从 Clifford 反对易关系重建基，逐自旋输出源维数、靶维数、秩与核维数。
+计算过程先求核，最后才与图多项式比较。另检查两组融合半角所对应的多项式整除关系。
+\item 在 \texttt{ising\_currents\_certificate.json} 中，$J$ 的词 $(k_1,\ldots,k_d)$
+按从左至右的 $L_{-k_1}\cdots L_{-k_d}$ 读取，不含额外的 $4^d$。
+$K,C$ 的列 $(i_1,\ldots,i_l)$ 表示
+$2^{-(l\bmod 2)/2}\psi_{-i_1/2}\cdots\psi_{-i_l/2}\ket{\sigma}$。
+\item 分析上建议先检查引理 \ref{boundV} 的 $n$ 次根估计、引理 \ref{evolve} 的最内段和
+第 \ref{hole} 节的边界幂，再独立检查 \eqref{cent} 的反演场和 \eqref{two} 的两个范数。
+计算机只负责有限维代数，不验证这些极限。
+\item 守恒流与磁扰动的关系来自 Zamolodchikov 的思路 \cite{Zam}。
+本文从平面自旋矩出发给出候选的分析论证，未将形式微扰级数、散射解或精确质量预测作为输入。
+本文各新推导均待独立审阅。
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\fontsize{10pt}{13pt}\selectfont\setlength{\itemsep}{.32em}\setlength{\parskip}{0pt}
+\bibitem{mass} 同目录《二维临界 Ising 模型加磁场时的孤立最低质量》，
+\texttt{ising\_mass.tex}，引理 2 和第 1 节。研究草稿。
+\bibitem{e8} 同目录《二维磁性 Ising 模型的八个候选原子》，
+\texttt{ising\_e8.tex}，第 8--11 节。研究草稿。
+\bibitem{CJN} F. Camia, J. Jiang, C. M. Newman.
+\emph{A Gaussian process related to the mass spectrum of the near-critical Ising model}.
+\arxiv{1910.12742}，式 (29)--(33)。
+\bibitem{CJN0} F. Camia, J. Jiang, C. M. Newman.
+\emph{Exponential decay for the near-critical scaling limit of the planar Ising model}.
+\arxiv{1707.02668}，定理 1、5。
+\bibitem{Zam} A. B. Zamolodchikov.
+\href{https://strings.itp.ac.ru/Student-Seminar-Papers/zamolodchikov1989.pdf}{\emph{Integrable field theory from conformal field theory}}.
+Adv. Stud. Pure Math. \textbf{19} (1989), 641--674，特别是第 5、6 节。
+\bibitem{DM} G. Delfino, G. Mussardo. \emph{The spin-spin correlation function in the two-dimensional Ising model in a magnetic field at $T=T_c$}. \arxiv{hep-th/9507010}，第 5 节。
+\bibitem{CHI} D. Chelkak, C. Hongler, K. Izyurov.
+\emph{Conformal invariance of spin correlations in the planar Ising model}.
+\arxiv{1202.2838}，定理 1.2、注 1.4。
+\bibitem{DSS} J. Ding, J. Song, R. Sun. \emph{A new correlation inequality for Ising models with external fields}. \arxiv{2107.09243}。
+\bibitem{CGN} F. Camia, C. Garban, C. M. Newman.
+\emph{Planar Ising magnetization field II. Properties of the critical and near-critical scaling limits}.
+\arxiv{1307.3926}，命题 2.1、有限区域的外场变换。
+\end{thebibliography}
+\end{document}
+

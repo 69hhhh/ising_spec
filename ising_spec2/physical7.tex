@@ -1,0 +1,472 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第七质量的物理谱投影}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第七质量的物理谱投影}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 使用前稿的分析输入，待独立审阅 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第七个指定质量在物理谱中的非零投影}\par
+\vspace{4pt}{\large 六组辅助条件的消元、不同静止荷的分离与交叉壳的比较}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结论与输入}
+质量单位为 $A=1$。记
+\[
+ \gamma=\pi/30,\quad B=2\cos(6\gamma),\quad D=2B\cos(7\gamma),
+ \qquad H_7=BD,\quad \delta=(D^2-B^2)/H_7.
+\]
+以 $j$ 表示 $7,11,13,17,19,23,29$ 中任一阶，$\sigma_j$ 为
+$e^{\ii\gamma}\mapsto e^{\ii j\gamma}$ 的自同构。
+\begin{thm}\label{main}
+采用本目录各前稿的物理空间、闭荷和四点函数结果。
+物理 Hilbert 空间中存在非零向量 $v$，满足
+\[
+   \M v=H_7 v,\qquad Q_jv=q_{j,A}\sigma_j(H_7)
+                                 \left(\frac{H-\PP}{H_7}\right)^jv .
+\]
+\end{thm}
+主要使用 \texttt{bd\_region.tex}（区域稿）的表和定理 1，
+\texttt{bdhigh.tex}（高段稿）、\texttt{five\_graph.tex}（闭图稿）的相对变换，
+\texttt{colors.tex}（双种稿）的低谱结论和
+\texttt{physical6.tex}（第六质量稿）的三点函数。
+定理中的 $v$ 来自两盘的取壳。单盘磁化的投影需另行检验。
+
+固定区域稿的四盘 $(X_B,Y',X_B,Y)$，永久因子 $\mathcal P,R$。
+沿用 $b=2,c=2.618,d=2.752,e=2.998,l=3.50$。
+令 $q^- = q_t-\ii q_{\rm sp}$，$q^+=q_t+\ii q_{\rm sp}$。
+先在 $\sum_i q_i=0$ 的六维复空间内计算，最后限制到曲线。
+
+\newpage
+\section{能用的理想}
+记 $Z_{i,j}$ 为第 $i$ 腿归一化的荷替换 $C_{j,i}$，
+并未除以动量幂。各阶取 $\sum_i Z_{i,j}=0$。
+用 $W_R[P],J_R[P]$ 表示区域稿的四点变换与局部谱积分，
+$P$ 是任意附加多项式。其系数可含外部动量。
+在 $J_R$ 中按区域稿末节用外部符号作系数，
+如导数用谱值代入，两者之差全纯。
+
+只需在 $q_i^2,s$ 均非零且不为一的开集上进行以下消元，
+$s=(q_1+q_2)^2$。此开集含目标点。
+一组动量 $q$ 及其总替换 $Z$ 的单个通道理想如下。
+\begin{enumerate}
+\item 在双粒子方向 $N_1,N_2$，令其静止荷为 $\rho_{j,1},\rho_{j,2}$。
+取
+\[
+ N_1z_1+N_2z_2=q^-,\quad N_1/z_1+N_2/z_2=q^+,\quad
+ h_j=\rho_{j,1}z_1^j+\rho_{j,2}z_2^j.
+\]
+令理想由全部
+$\prod_{\rm roots}\sum_j t_j (Z_j-h_j)/(q^-)^j$
+生成，$t_j$ 为常数，积取两根，含重数。
+两根均有限且非零，由第一式消去 $z_2$ 即知。
+\item 在 $AAA$ 上，用闭图稿第 3 节的 $n_j(v)$，
+取 $b_0=q^-,c_0=q^+$。
+以 $n_7(v)=Z_7$ 的三根作积，因首项
+$-7(q^+)^2(q^2-1)$ 非零。用上式同类的生成元，取 $h_j=n_j(v)$。
+\end{enumerate}
+所有系数均为有理式，两种生成元分别只需取关于 $t$ 的有限个系数。
+用光锥微分补齐自旋并清分母可由局部替换实现，
+因为把 $z_i$ 换成 $z_i/q^-$、$v$ 换成 $v/(q^-)^3$ 后，
+归一化方程中的动量只剩 $q^2$。
+每个乘积在该实际通道为零。
+
+\newpage
+共同零点要求有同一根实现全部七个值。否则取 $t$ 避开有限多个真超平面，
+即得矛盾。$AAA$ 中 $v\ne0$ 时以
+\[
+             X^3-q^- X^2+q^+vX-v=0
+\]
+的三个非零根恢复三粒子。$v=0$ 时只得 $Z_j=(q^-)^j$，
+此时不能要求 $q^+=1/q^-$。
+
+\subsection{把每一行写为乘积}
+提升某腿的间隙，用该腿需消去的各个通道理想的乘积，
+包括各内部方向。双种稿保证这是有限乘积，空积为全环。
+对 $i=1,3$ 的 $B$ 腿，将间隙升至 $c,d,3.40$ 的理想
+分别为 $c_i,a_i,A_i$；对 $k=2,4$ 的 $D$ 腿，
+升至 $e,3.10$ 的理想分别为 $e_k,E_k$。
+$S$ 的间隙从 $d$ 升至 $l$ 记为 $\mathfrak s$。
+需用的列表为
+\[
+\begin{array}{c|l}
+ c_i& AA\\
+ a_i& AA,AB\\
+ e_k& AX,\quad B\le X<1.998\\
+ A_i& MX,\quad M=1,B,\quad M\le X<3.40-M,\quad\text{以及 }AAA\\
+ E_k& AX,\quad B\le X<2.10,\quad\text{以及 }AAA\\
+ \mathfrak s& MX,\quad M=1,B,\quad X>B,\quad M+X<l,\quad\rho_{11,X}\ne0
+\end{array}
+\]
+其中 $X$ 是实际物理原子方向。$D$ 腿已消去 $AA$。
+区域稿的加强行可用的理想之和为
+\begin{equation}\label{all}
+ (a_1+e_2)(a_3+e_4)+
+ \mathfrak s\sum_{(i,k)=(1,2),(3,4)}
+                         (A_i+E_k+c_i e_k).
+\end{equation}
+各行允许任意额外荷替换。故只须用动量系数表示式 \eqref{all} 中的常数一，
+并控制不能表示的集合。
+
+\newpage
+\section{两类共同零点}
+将式 \eqref{all} 分配展开为有限个乘积之和。
+从每个乘积项挑一个单通道理想，令所挑理想的和为 $\mathfrak b$。
+对所有挑法的 $\mathfrak b$ 取积，所得理想包含于式 \eqref{all}。
+这来自 $(I+J)(I+K)\subset I+JK$ 的逐次应用。
+因此可对每种挑法分别求一个只含动量的元素，再相乘。
+
+对前四个乘积项，必有同一侧 $(i,k)$ 的 $a_i,e_k$ 各有一个
+通道被挑出。否则可从两侧各取一个未挑过的理想相乘，矛盾。
+以下称此侧为左侧，另一侧为右侧。对剩下的项分两种情形。
+\begin{enumerate}
+\item[I.] 若曾挑出 $\mathfrak s$ 中的通道，
+只保留左侧上述两腿和该 $S$ 通道，共三个双粒子条件。
+\item[II.] 若没有挑出 $\mathfrak s$ 中的通道，
+对右侧保留 $A_i,E_k$ 的各一个通道，
+并按 $c_i e_k$ 中挑出的通道，把相应的一腿改为这一双粒子条件。
+故四条腿均有约束，至多一条为 $AAA$。
+\end{enumerate}
+丢去部分条件后得到的理想仍包含于 $\mathfrak b$。
+
+\begin{lem}\label{finite}
+在上述开集，若某点的保留条件不相容，
+则相应理想中有仅含动量且在该点非零的元素。
+\end{lem}
+\begin{proof}
+在 I 中仅用左侧的两组 $Z$ 变量，$S$ 荷取两者之和，另一取向则取负。
+在 II 中用三条双粒子腿的变量，第四条由荷总和为零确定。
+每个变量满足一个首一二次方程，只取单阶的 $t$ 即得。
+所以相应商环是动量系数环上的有限模。
+该点剩余域上的商为零，由 Nakayama 引理，局部化后为零。
+清除局部化分母即得结论。
+\end{proof}
+
+\newpage
+\section{四腿均受约束的情形}
+称 $A,B$ 的方向为已知方向，其余统称未知方向。
+已知方向的 $\rho_{j}$ 各阶均非零。
+先看 II 中四条均为双粒子的情形。共有八个变量 $z_i\ne0$，
+质量为 $N_i$，未知方向数至多三。必要条件为
+\begin{equation}\label{sum}
+ \sum N_i z_i=\sum N_i/z_i=\sum\rho_{7,i} z_i^7
+                =\sum\rho_{11,i} z_i^{11}=0 .
+\end{equation}
+动量由这八个变量确定。Jacobi 秩为四之处，解集维数至多四。
+秩不足四时，存在 $\lambda\in\mathbb P^3$ 使每个 $w_i=z_i^2$ 满足
+\begin{equation}\label{rank}
+       \lambda_0+\lambda_1 w_i+
+          \lambda_7(\rho_{7,i}/N_i) w_i^4+
+          \lambda_{11}(\rho_{11,i}/N_i) w_i^6=0 .
+\end{equation}
+这是将导数列乘 $z_i^2/N_i$ 并吸收各行常数。
+若 $(\lambda_0,\lambda_1)\ne0$，每个变量只有有限种可能，维数至多三。
+否则参数空间维数一，至多三个未知方向可以自由，维数至多四。
+
+若有一条 $AAA$ 且 $v\ne0$，则是九个变量，至多两个未知方向。
+在式 \eqref{sum} 加上第十三阶和式。满秩给维数至多四，
+秩不足时式 \eqref{rank} 增加
+$\lambda_{13}(\rho_{13,i}/N_i) w_i^7$。
+一般参数维数四，前两系数为零时维数二，再加两个自由方向仍不超过四。
+
+若 $v=0$，以该腿的 $q^-$ 为第七个变量，取 $N=\rho_j=1$，
+只用式 \eqref{sum} 的第一、第三、第四个和式。
+$q^+$ 由其余六分量确定。满秩给维数四。秩不足时参数在 $\mathbb P^2$，
+各列的方程除去 $w_i$ 后为常数加三次及五次项。
+常数为零时参数维数一，至多两个未知方向可自由。
+故整个 II 的动量投影闭包在六维中余维至少二。
+
+
+\newpage
+\section{三组双粒子条件}
+在 I 中把 $S$ 分量反向。左两腿和负的总动量给出六个变量，
+满足式 \eqref{sum}，至多两个未知方向，其中 $S$ 支的未知方向
+$\rho_{11}\ne0$。右两腿另有两个自由动量坐标。
+\begin{lem}\label{cancel}
+这六个变量的解集维数至多三。
+每个三维不可约分支上，六个变量可分为三对。
+每对质量相等、$z$ 互为相反数。
+\end{lem}
+\begin{proof}
+满秩处维数二。秩不足处用式 \eqref{rank}。
+在 $\lambda_0=\lambda_1=0$ 的直线上，
+若 $\lambda_{11}\ne0$，至多一个变量自由；在剩下的单点，
+至多两个变量自由。故此处维数至多二。
+其余处对 $\lambda$ 的纤维有限。若有三维分支，则有一个
+$(\lambda,z)$ 关联分支在 $\mathbb P^3$ 上稠密且覆盖一般 $z$。
+取一般 $\lambda$ 时各多项式的非零根均为单根，
+此时可用局部解析分支。记类型为
+\[
+                (a,b')=(\rho_7/N,\rho_{11}/N).
+\]
+按类型和所选的同一个 $w$ 根将六个变量分组。
+下证每组中相对于一个选定平方根的带符号质量之和为零。
+
+固定其中一组，令其根为 $w$。
+单根关联式 \eqref{rank} 在 $w\ne0$ 上不可约，
+因为它是以 $w$ 为底的射影平面丛。三维关联分支到此丛的像稠密，
+因对 $\lambda$ 的像已稠密。
+因此可以把所选根移到 $\lambda_1=1,\lambda_0=-y$
+且 $y$ 充分小时趋于零的那一根。
+具体地，在丛上避开判别式、降次集及稠密像以外的真闭子集，
+使用有限根覆盖的局部分支。也可在该开集上直接重选一般点，
+关联分支中同型各列的相等及相反关系在一般点不变。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{cancel} 的证明续。}
+对一般的 $\lambda_7,\lambda_{11}$，每种类型在 $y=0$ 时恰有一个单零根，
+其它有限根非零且单，最高非零次的系数不退化。
+使 $y$ 绕零一次，只有各类型的该小根的平方根变号。
+沿这个圈延拓原有的第一和式，前后相减。
+以 $m_{a,b'}$ 表示使用相应小根的组内带符号质量和，空组置零。
+小根 $w=w_{a,b'}$ 满足
+\[
+         y=w(1+\lambda_7 a w^3+\lambda_{11} b' w^5).
+\]
+选取 $\sqrt{w/y}$ 在零处等于一，就有
+\[
+                   \sum_{a,b'} m_{a,b'}\sqrt{w_{a,b'}/y}=0 .
+\]
+这是关于三个参数的解析恒等式，符号固定在一个小开集内。
+令 $n=3k+5r$。Lagrange 反演给
+\begin{align*}
+ [y^n]\sqrt{w/y}
+ &=\frac1{2n+1}[t^n](1+\lambda_7 a t^3+
+                                  \lambda_{11} b' t^5)^{-n-1/2},\\
+ [y^n\lambda_7^k\lambda_{11}^r]\sqrt{w/y}
+ &= \frac{(-1)^{k+r}(n+1/2)_{k+r}}{(2n+1)k!\,r!}a^k(b')^r .
+\end{align*}
+第一式也可直接将留数积分中 $y$ 换元为 $w$ 再分部积分得到。
+数值系数均非零。于是所有混合矩之和
+$\sum m_{a,b'}a^k(b')^r$ 均为零。
+在有限种不同类型上作多项式插值，得各 $m_{a,b'}=0$。
+特别地，原先指定组的带符号和为零。
+
+每个非空组至少有两项。若总共至多两组，则 $z$ 坐标的维数至多二，
+与三维分支矛盾。因此恰有三组，各含两项，即得结论。\hfill$\square$
+
+\newpage
+\section{目标点的邻域}
+I 中低于三维的分支加入右侧自由度后维数至多四。
+对引理 \ref{cancel} 的三维分支，每组双粒子内部都不能出现相反对，
+因三个组的总动量平方均非零。
+于是三对消去各在两个不同组之间，且每两组恰有一对。
+特别地，左侧的 $B,D$ 两腿之间存在质量相等的相反对。
+
+在目标动量
+\begin{equation}\label{end}
+ q_1=(a,1/2),\quad q_2=(f,-1/2),\quad
+ q_3=(-a,1/2),\quad q_4=(-f,-1/2),
+\end{equation}
+其中 $a=B\cos(3\gamma), f=D\cos(2\gamma)$。
+$B$ 腿分成 $AA$ 或 $AB$，$D$ 腿分成 $AX$，
+$B\le X<1.998$。两种分解都满足严格三角不等式。
+实欧氏动量的两组根均有 $|z_i|=1$，
+可直接旋转总动量为正实再解二次式。
+若两腿有相反对，余下分量给
+\[
+                 H_7\le B+1.998 < 3.617 ,
+\]
+与 $H_7>3.89$ 矛盾。两种分解的根在该点附近均有界并离零，
+根数有限。故目标点也不在上述相反对投影的闭包中。
+对另一侧作为左侧时结论相同。
+
+\begin{prop}\label{remove}
+$W_R[P]$ 从区域稿的初始邻域沿路径上方有亚纯延拓。
+在目标点附近的 $\im m>0$ 上全纯，$m=\sqrt{s}$ 取正支附近。
+在那里有
+\[
+              W_R[P]=\mathcal A[P]+J_R[P],
+\]
+其中 $\mathcal A[P]$ 在整个目标邻域全纯。
+\end{prop}
+
+\newpage
+\begin{proof}
+在一般动量处，第 3 节的理想论证提供仅含动量的非零多项式 $F$，
+可表示为表中因子的多项式组合，清除分母后作为恒等式。
+乘上任意 $P$，在初始开集分部积分，$F W_R[P]$ 即为表中变换的组合。
+沿路径上方由区域稿延拓，即得亚纯函数。
+不同表达交叉相乘后恒等，因在初始开集成立。
+经过 $q_i^2=1$ 等特殊值也可保留此亚纯意义。
+
+在目标邻域，除余维至少二的闭代数子集外，
+每点都有一个这种 $F$ 在该点不为零，由引理 \ref{finite}
+及第 4 至 6 节即得。故在上侧除该子集外有全纯变换。
+对于 $W_R[P]-J_R[P]$，同一组合给出穿过实轴的全纯函数，
+因为局部谱项也满足总荷及动量系数关系。
+各种组合在全邻域交叉相乘的相容性由上侧延拓。
+用 Hartogs 延拓定理分别在上侧和全邻域填入余维至少二的集合即得。
+\end{proof}
+
+\subsection{外腿代换}
+在单壳 $q_i^2=M_i^2$ 上有
+\begin{equation}\label{ext}
+ W_R[(Z_{i,j}-\sigma_j(M_i)(q_i^-/M_i)^j)P]=0
+                     \qquad(\im m>0).
+\end{equation}
+确实，在任一加强行，这由区域稿末节的撤因子论证成立。
+在单个壳的一般点可以取 $F\ne0$，再用全纯性补齐。
+在共同取壳处逐腿应用式 \eqref{ext}。
+这个次序避免要求各外壳的交集也不含于例外集。
+
+\newpage
+\section{交叉壳的三点值}
+记 $t=(q_1+q_3)^2,u=(q_1+q_4)^2$。
+为求 $\mathcal A[1]$ 在目标点的值，沿式 \eqref{end} 的构形，
+暂以 $a=(m-\delta)/2,f=(m+\delta)/2$，
+$2.4\le m\le H_7$，故 $t=1,u=\delta^2$。
+在初始区用 $T$ 分割的 $A$ 投影，得
+\begin{equation}\label{cross}
+ W_R[1]=L_l(s)L_b(u)\mathcal B_T .
+\end{equation}
+这里在 $T$ 壳上保留动量的独立小变化。
+$\mathcal B_T$ 是展开 $R$ 后的两组三点值相乘求和，
+含 $-4\pi L_b'(1)$ 与非零壳归一化因子。
+只有一个中间方向，使用了第一壳单重性。
+
+具体地，在 $q_1=q_3=(0,1/2)$、
+$q_2=q_4=(0,-1/2)$ 先作第六质量稿第 5 节的投影。
+此处四点绝对收敛，沿空间方向各前缀的外动量至多一，
+小于每个分割间隙。三点投影亦在绝对收敛区。
+固定 $T$ 动量不变，插值到 $m=2.4$，用区域稿第 0 行与绝对收敛域凸性。
+三点积分在整个实路径都有余量。
+事实上对两条连 $A$ 腿的边（权一），
+各取竖分量绝对值 $1/2$，水平分量取相反值，绝对值至多 $.8$。
+水平分量只需分担 $a$ 或 $f$ 中不超过 $.8$ 的部分。
+余下的水平量分别不超过
+\[
+             (B\cos(3\gamma)-.8)_+<1,\qquad
+             (D\cos(2\gamma)-.8)_+<c-1 .
+\]
+因此可用第六质量稿第 3 节的周长估计，插值时亦然。
+
+\newpage
+式 \eqref{cross} 可在 $t=1$ 上延拓到目标点上侧。
+为严谨起见，先选一个在目标邻域的 $t=1$ 超曲面上不恒零的 $F$。
+这是可能的，因不能选取的点仅在余维至少二的集合。
+在初始区把式 \eqref{cross} 乘以 $F$，以表中变换表达左边，
+在整段的上侧延拓此恒等式。
+所用的是 $t=1$ 的开片，$s,t$ 可作独立坐标，
+例如固定 $q_1$ 后分别改变 $q_2,q_3$。
+因此即使某一个分母在所画的一维曲线上恒零，
+仍可在目标邻域的超曲面上先约去 $F$ 再限到该曲线。
+
+在 $t=1$ 上 $J_R[1]$ 恒零，因为有因子 $L_b(t)$。
+故式 \eqref{cross} 的左边可换成 $\mathcal A[1]$ 并取实终点。
+此处把两个三点值上的额外替换换为壳值，理由同第六质量稿，
+撤去相应单腿因子后仍有相同间隙。
+于是 $R$ 给出区域稿的非零 $R_{H_7}$。三点值为
+\begin{itemize}
+\item 非零的 $ABB$，两个 $B$ 方向为 $3,27$；
+\item 非零的 $(Y',X_A,Y)$，方向为 $-2,15,32$，
+即第六质量稿式 (6.1) 同时旋转 $-2\gamma$。
+\end{itemize}
+角度均以 $\gamma$ 为单位。对 $ABB$，两条 $B$ 腿同取一个标量代表，
+旋转和交换两腿即可对齐。对两条 $D$ 腿保留原有次序。
+最后 $H_7>l$，$0<\delta<1$，所以 $L_l(H_7^2)L_b(\delta^2)\ne0$。
+综上在式 \eqref{end} 的目标点 $q^*$ 有
+\begin{equation}\label{nonzero}
+                      \mathcal A[1](q^*)\ne0 .
+\end{equation}
+
+
+\newpage
+\section{沿四壳曲线取极限}
+在目标点附近令
+\[
+ \delta_m=(D^2-B^2)/m,\qquad a=(m-\delta_m)/2,\quad
+ f=(m+\delta_m)/2,\qquad k=\sqrt{B^2-a^2}.
+\]
+用 $k$ 代替式 \eqref{end} 中的 $1/2$。
+四腿都在壳上。由式 \eqref{ext} 和总荷关系，
+\[
+      U_7(m)W_R[1]=0,\qquad
+      U_7(m)=\sum_i\sigma_7(M_i)(q_i^-/M_i)^7 .
+\]
+在 $m=H_7$ 用 \texttt{bd\_values.py} 中的球算术得
+\[
+ -7.443<t'(H_7)<-7.442,\qquad
+             6.730<\im U_7'(H_7)<6.731 .
+\]
+这里 $t=4k^2$，$t'=-8af/m$。
+故此曲线上侧 $W_R[1]$ 恒零。下取 $m=H_7+\ii y,\ y\downarrow0$。
+
+在区域稿的 $J_R[1]$ 中，两个相对向量及额外替换在目标点连续，
+$L_b(t)/(\ii y)\to L_b'(1)t'(H_7)$。
+其余谱乘子里
+\[
+              \frac{\ii y}{\M-H_7-\ii y}\longrightarrow
+                              -\mathbf 1_{\M=H_7}
+\]
+强收敛，范数不超过一。将两侧普通取壳向量在终点投到此壳，
+记为 $v_L,v_R$。在 $H_7$ 投影中，
+相对变换的外腿因子对内截断的作用正是高段稿第 6 节的环带修正。
+因为 $m=\mu=H_7$，所代入的相对坐标也相同。
+故高段稿的取壳关系给出 $v_L$ 的七个特征值，使用
+\[
+ \sigma_j(B)e^{-3\ii j\gamma}+\sigma_j(D)e^{2\ii j\gamma}
+                                         =\sigma_j(H_7).
+\]
+
+\newpage
+这里可以先按区域稿对 $R$ 逐项展开。
+在中间谱窗，左侧两处荷之和用高段稿的闭图恒等式合并，
+再投到 $H_7$；对乘积按有限次迭代的同一恒等式。
+此时总荷取上述特征值乘相应快度幂，
+标量化的补偿微分恰好消去快度幂，故 $R$ 给出 $R_{H_7}$。
+原四个盘及永久因子均为标量，区域稿的小动量平均无需额外的总自旋补偿。
+由命题 \ref{remove} 和四壳曲线上 $W_R[1]=0$ 得
+\begin{align*}
+ \mathcal A[1](q^*)={}&
+       2\pi L_b'(1)t'(H_7)L_b(\delta^2)L_l(H_7^2) R_{H_7}\\
+   &{}\cdot\la v_R,\beta(\PP)(H/H_7)v_L\ra .
+\end{align*}
+由式 \eqref{nonzero}，该配对非零，从而 $v_L\ne0$。
+取 $v=v_L$ 即证定理 \ref{main}。\hfill$\square$
+
+\section{结论的范围}
+极限只投出单点质量，允许同点另有连续谱。
+本篇使用双种稿对质量小于 $3.50$ 的表示，
+没有将这个完整谱结论延伸到 $H_7$ 的邻域。
+同一质量上也允许有多个独立方向。
+证明所用的有限数值核对见 \texttt{bd\_values.log} 和
+\texttt{bd\_geometry.log}。
+需独立审阅的部分包括六组积分的延拓、从附加因子到局部谱项的相容性、
+以及式 \eqref{cross} 的投影与三点归一化。
+
+若要证明原磁化命题，仍需证明磁化盘在该质量上的投影非零。
+本篇得到的是两个复合盘方向的配对，并未把任何一侧换成磁化单盘。
+\end{document}
+

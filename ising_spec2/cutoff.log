@@ -1,0 +1,5 @@
+Circle and ray majorants 688.0000000 [1218.566809 +/- 3.92e-7]
+Projection and heat kernel [211.0718492 +/- 3.44e-8] [17119.44528 +/- 4.58e-7]
+Uniform per-time bound [8.4480000e+9 +/- 3e-3]
+Physical cutoff 2^288, radius [1.298074215e+33 +/- 3.67e+23] error [1.95692924e-9 +/- 4.58e-18]
+The cutoff is enormous. This does not test the finite matrix inequality.

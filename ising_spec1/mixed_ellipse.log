@@ -1,0 +1,7 @@
+Ellipse semiaxes 657/800 99/160 max |a| bound [0.86638473738261347091060224033338566549943 +/- 9.56e-42] J sum margin [0.0372698782479508063530415344294612804347 +/- 3.46e-41]
+All mixed ellipse checks passed.
+Explicit normalized M bound passed.
+Degree 48 normalized tail < 4.30e-6
+Degree 64 normalized tail < 6.57e-13
+Degree 100 normalized tail < 3.04e-28
+Degree 160 normalized tail < 8.40e-54

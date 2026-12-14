@@ -1,0 +1,477 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={双粒子对圆柱热迹的次阶贡献}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}双粒子对圆柱热迹的次阶贡献}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用圆柱比较及散射表示各稿，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}双粒子对圆柱热迹的次阶贡献}\par
+\vspace{4pt}{\large 局部列的有限圆周变分下界与相对动量上的迹差}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\F}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\va}{\mathfrak v}
+\section{修正后的计数下界}
+恢复有量纲单位 $w=2\pi,\ h=9/w$。取 $L=wP$，$P=2^j$。
+写 $A,B$ 为前两质量，$B=2A\cos(\pi/5)$，$5.32729<A<5.33617$。
+$H_L$ 已扣真空，$\PP_L$ 为空间动量。令 $Z'_P$ 为圆柱正能量与动量的联合计数测度，
+$*$ 表示同时按能量、动量卷积。本文考察
+\[
+      D_P(f)=\frac1P\left(Z'_P-\frac12 Z'_P*Z'_P\right)[f],
+        \qquad J_f(a)=\int_\R f(\sqrt{a^2+p^2},p)\dd p .
+\]
+令 $\gamma=\pi/30$，$S$ 为 \texttt{aa\_divisor.tex} 的散射函数，
+\[
+      S_1(u)=S(u),\qquad S_2(u)=S(u+6\ii\gamma) S(u-6\ii\gamma),
+           \qquad \phi_j(u)=\frac{S_j'(u)}{\ii S_j(u)} .
+\]
+其中 $u$ 为有符号的快度差，$\phi_j$ 为实偶函数。
+设 $b<A+9.36$，对下页定理只用 $0<E<b$ 的测试。
+这段只有 $AA$ 和 $AB$ 两个连续通道。
+记 $Y_1=A,Y_2=B$，置
+\[
+             m_j(u)=\sqrt{A^2+Y_j^2+2AY_j\cosh u}.
+\]
+
+\newpage
+\begin{thm}\label{main}
+对每个实非负 $f$，关于能量光滑紧支于 $(0,b)$，
+动量变量可取有限个实频率的三角和，系数为上述能量函数。有
+\begin{align}
+ \liminf_{P\to\infty}D_P(f)
+ &\ge\sum_a J_f(a)-\frac14 J_f(2A)\notag\\
+ &\quad+\int_\R
+    \left[\frac{\phi_1(u)}{4\pi}J_f(m_1(u))
+           +\frac{\phi_2(u)}{2\pi}J_f(m_2(u))\right]\dd u .\label{mainineq}
+\end{align}
+和取遍 $a<b$ 的物理质量原子，按完整内部重数计。
+当 $b\le A+B$ 时可删去第二个积分项。
+\end{thm}
+\noindent 该不等式只取下界。可能的圆柱额外能级在变分步骤中留在非负余项里。
+$P$ 的归一取自空间动量网格 $P^{-1}\Z$。
+例如只有一个质量 $a$ 的完整单粒子支时，极限贡献为 $J_f(a)$。
+
+\subsection{输入}
+采用以下研究稿及其输入。
+\begin{enumerate}
+\item \texttt{spectrum.tex} 第 6 节的逐动量计数、
+\texttt{tilt.tex} 的 $9.36$ 上端点和 \texttt{two\_channels.tex} 的分解。
+用 \texttt{below3.tex} 或 \texttt{below4.tex} 得平面有限重原子。
+\item \texttt{trace3.tex}（插入稿）第 2--5 节的真空谱分布及局部比较。
+\item \texttt{pairframe.tex}（双列稿）及 \texttt{multiframe.tex}（重建稿）
+的相位表示与局部重建。对 $AB$ 用 \texttt{ab\_global.tex} 的散射矩阵。
+两种产生列的等距对齐同 \texttt{isolated.tex} 最后一节，
+以各自相同的单壳真空值做速度分组，比较两个时间方向。
+\end{enumerate}
+以下直接从矩阵元及迹估计推导系数，
+不假设有限圆周上的相互作用能级满足散射量子化方程。
+
+
+\newpage
+\section{二次主项}
+记 $e_c(p)=\sqrt{c^2+p^2}$。在 $j$ 通道中写
+\[
+  p=p_1+p_2,\quad k=(p_1-p_2)/2,\quad
+  h_j=e_A(p_1)+e_{Y_j}(p_2),\qquad
+  u_j=\operatorname{arsinh}(p_1/A)-\operatorname{arsinh}(p_2/Y_j).
+\]
+取 $\omega_1=1/2,\ \omega_2=1$。则
+\begin{equation}\label{double}
+ \tfrac12(Z'_P* Z'_P)[f]=
+       \sum_{j=1}^2\omega_j P^2\int_{\R^2} f(h_j,p)\dd p_1\dd p_2+o(1).
+\end{equation}
+确实，按主稿的圆柱能隙，充分大圆周中两端能量必均小于
+$9.36$，且有固定余量。用逐动量比较于两个能量上，
+各自只剩 $A,B$ 两条，且 $2B>b$。由于测试是有限个可分的空间平移，
+可把能量变量作紧盒上的光滑 Fourier 展开，
+也可直接对其中一次测试先用另一能量作参数。
+\par 说明一致性。对固定能量紧支区间内的每个光滑测试，
+主稿命题的误差在全部网格上都指数小，故乘任意指定的 $P$ 次幂
+（即 $P^N$，$N$ 固定）后仍点态有界。
+在固定紧支测试的 Fréchet 空间上用一致有界原理，
+每个 $N$ 得到有限阶半范数界。对上述带参数族因此可任意幂逼近。
+总计数至多多项式，故合并误差仍任意幂小。
+最后对两个动量作光滑紧支的网格求和即得 \eqref{double}。
+\par 关键是再从 $Z'_P[f]$ 的下界得到相同的二次主项，
+并保留全部一次项。下面比较时每个总动量纤维上的迹差要算到 $o(1)$。
+
+\newpage
+\section{源空间和表示}
+略增大 $b$ 但仍小于 $A+9.36$，取分层的光滑正能量平台。
+重建稿用的三个较大能量上限也可都选在这个区间并高于 $A+B$。
+取格长 $\ell=w/N_0$，$\pi/\ell$ 充分大使平面上所有所用能量盒没有动量折叠。
+格动量圆的测度为 $\dmu(p)=\ell\dd p/(2\pi)$。
+\par 源空间有 $AA$ 的对称二次张量积，以及 $AB$ 的普通张量积。
+在相对动量 $k$ 上前者是偶空间，后者为全空间，
+投影统记为 $E$，反演记为 $\RR$。每个 $p$ 所用的 $k$ 均可看成圆变量，
+只在小于上述动量半径的内带有实际贡献。
+若需换总动量圆的坐标片，先在总动量内侧截断再回到 $(p_1,p_2)$。
+物理空间在低能纤维上用有限个原子、两个相位表示的连续段。
+将 $s_j(k)=1/S_j(u_j)$ 延拓为圆上光滑酉乘子，$j=1$ 时保持
+$s_1(-k)s_1(k)=1$。例如光滑截断实快度差到零。
+相位表示的投影在第一段为 $E_s=(1+s_1\RR)/2$，
+第二段为一。第二段在 $u_2<0$ 时从入射表示改乘
+$S_2(|u_2|)=1/S_2(u_2)$，由反射和实轴幺正性得到此式，
+故与重建稿两侧的约定一致。
+\par 记 $P_\pm$ 为 $k$ 的 Fourier 次数正、负部分，零次各取一半。
+令
+\[
+                    U=P_++s_j P_-,\qquad B_j=U E .
+\]
+$AA$ 时 $U\RR=s_1\RR U$。
+这里 $B_j$ 的指标表示连续通道，与第二质量常数 $B$ 区别。
+以下光滑核均包括总动量光滑依赖，乘子的交换子
+$[P_\pm,g]$ 是光滑核，见双列稿第 3 节。
+
+
+\newpage
+\subsection{局部合成}
+在源位置基 $(x,y)$，两列分别为
+\[
+       2^{-1/2}C^A_x C^A_y\Omega,\qquad C^A_x C^B_y\Omega .
+\]
+取重建稿的单壳产生列和其动量平台。第一列限制在偶源上。
+两列的总合成记为 $\J$，在源端另加稍大能量平台。
+按该稿第 2 节，连续块为 $B_j$ 乘相应的源平台再加光滑核，
+原子行光滑。给输出加平台 $a(H)$，
+其支撑内源平台在同能量处为一。因此连续块为 $a(h_j) B_j$
+模光滑核。在以下公式里可将 $a$ 取成在 $\supp f$ 的能量邻域为一，
+其支撑略大于该邻域，在零附近为零。
+\par 按双列稿第 6 节及重建稿第 7 节，添有限组带正能量平台的局部盘列 $Z$，
+令
+\[
+       V=(a(H)\J,Z),\qquad G=1-a(H)^2+VV^* .
+\]
+各纤维上 $G$ 一致正定，$G-1,G^{-1}-1$ 都是光滑核。
+这里的 $Z$ 用有界盘的平移，允许固定旋转积分及光滑谱测试。
+记 $\chi$ 为支撑在 $a=1$ 内、在 $\supp f$ 的能量邻域为一的实平台。
+令
+\begin{equation}\label{M}
+   W=\chi(H)V,\quad N=V^*G^{-1}(1-G)G^{-1}V,\quad M=1+N .
+\end{equation}
+$N$ 是自伴光滑核。这里 $P_\pm$ 及伴随保持光滑函数，
+故两边乘 $V^*,V$ 保持核的联合光滑性。总动量可用紧支截断，
+因为所有输出都有固定能量上限，且物理动量不折叠。
+
+\newpage
+最有用的恒等式是
+\begin{equation}\label{exact}
+            W M W^*=\chi(H)^2 .
+\end{equation}
+事实上 $\chi VV^*=\chi G,\ VV^*\chi=G\chi$，
+故第一项是 $\chi G\chi$，第二项为 $\chi(1-G)\chi$。
+这允许用一个局部列系统计算次阶的迹，并保留光滑核的全部贡献。
+\subsection{乘子主项和光滑核}
+对 $g=1,f$，在包括附加有限指标的源上置
+\[
+  A_g=W^*g(H,\PP)W,\qquad
+  D_g=\bigoplus_{j=1,2}\chi(h_j)^2 g(h_j,p) E\ \oplus\ 0 ,
+       \qquad K_g=A_g-D_g .
+\]
+在加法直和中最后的零用于附加列。
+$K_g$ 是光滑核，这可以从相位表示和 $B_j^*B_j=E$ 模光滑核得出，
+也从真空分块直接得出。特别地 $D_1D_f=D_f$。
+\par 在有限圆周上使用完全相同的产生列、截断和附加列，
+得到 $W_L$。以网格离散化 $M$ 的光滑部分 $N$，
+加回恒等算子得 $M_L$。每个相对动量的积分按归一化网格和，
+有限原子指标仍按计数测度。
+若 $p$ 对应的整数为奇数，则 $k$ 的网格移动半格，
+这是由 $(p_1,p_2)$ 的完整网格换元得出的。
+用从圆柱格位置平移到动量的酉 Fourier 变换，
+记 $A_{g,L}=W_L^*g(H_L,\PP_L)W_L$。
+$W_L$ 在真空上无输出，因含正能量平台。
+ 
+\newpage
+\section{离散化的精度}
+\begin{lem}\label{grid}
+$A_{g,L}$ 在格总动量上分块对角，且在每块上是 $D_g+K_g$
+的网格版本，误差在算子范数下为 $O(P^{-\infty})$，对 $p$ 一致。
+这里 $g=f$ 时圆柱用真实动量，不必把物理空间投到小动量。
+\end{lem}
+\begin{proof}
+$g$ 的一项写成 $F(H_L)e^{\ii t\PP_L}$。
+在内积中把右侧列的全部位置平移固定实数 $t$。
+在插入稿第 3--5 节的真空谱分布上按分块展开，
+光滑能量测试包括所有平台、转移及 $F$。
+各组在平移后的位置仍有相同的直径估计和与平面的比较，
+因只涉及有限个固定实平移。格动量乘子都可先作位置 Fourier 展开，
+其尾任意幂下降，见插入稿第 4 节。
+\par 对两双列之间的矩阵元，单端各自净升能，
+真空配对只有左右间的直配和 $AA$ 的交换配对。
+平面单端密度在 $\dmu$ 下是平台模平方，
+能量支撑恰在 $e_A$ 或 $e_B$。两种配对时能量相加，
+固定平移给 $e^{\ii t(p_1+p_2)}$。
+故按源的归一化及偶投影，主项为 $D_g$。
+两点圆柱核由共同短区间的比较及其余处的快速下降，
+等于平面核的周期和，误差一致任意幂下降。
+故两个配对的周期和正好给网格主项。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+
+\newpage
+\noindent\textbf{引理 \ref{grid} 的证明续。}
+余下项，包括有一个或两个附加盘的配对，在提出共同格移后，
+对全部相对位置联合快速下降。确实双列对单盘时，
+每个升能插入都须与该盘同组，单盘有正能量支撑。
+双列之间已经扣除两个配对，故只须估计连通块。
+将最短圆周直径小于 $L/32$ 的位置组提到直线上，
+用共同区间内的真空比较。其余位置用任意幂直径衰减。
+平面各相对变量以 $L$ 周期化时，额外的大位移项之和也任意幂小。
+故在每个位置矩阵元上，一致等于相应平面余项的周期和，
+模 $O(P^{-\infty})$。固定实平移只在平面谱上化成总动量乘子，
+那里已有谱锥界。
+\par 对光滑核作此周期和就是在网格求值。为核对系数，
+令 $n=L/\ell$，单端格位置的 Fourier 基为 $e^{\ii x\ell p}$，
+其模平方在 $n^{-1}\sum_p$ 下归一。
+双列是两个位置的乘积基，换元后为总动量和相对动量各一次
+$n^{-1}\sum$。平移不变的核对总动量给恒等作用。
+每个相对积分仍有因子 $1/n$；附加盘每个总动量只给有限个指标。
+位置矩阵的行列数至多多项式，故上述余项在算子范数中也满足该界。
+证毕。\hfill$\square$
+
+\subsection{有限矩阵上的不等式}
+取自伴 $T_L=W_L M_L W_L^*$，不要求 $M_L$ 正定。
+由 $1\ge2T_L-T_L^2$ 及 $f\ge0$，
+\begin{equation}\label{trial}
+  Z'_P[f]\ge
+       \Tr\{2 M_L A_{f,L}- M_L A_{1,L}M_L A_{f,L}\}.
+\end{equation}
+右侧在有限源空间取迹。这里利用了输出无真空以及迹的循环性，
+并未假设 $T_L$ 与能量对易。
+
+\newpage
+\section{从变分迹中提出主项}
+按引理 \ref{grid}，式 \eqref{trial} 右侧等于
+\begin{equation}\label{sum}
+   \Tr D_{f,L}+\sum_p d(p)+o(1),\qquad
+   d(p)=\tr\{2 M A_f-M A_1 M A_f-D_f\}.
+\end{equation}
+$D_{f,L}$ 是主乘子的网格取值，$\tr$ 是每个平面源纤维上的通常迹。
+事实上 $2D_f-D_1 D_f=D_f$，其它项至少有一个光滑核，
+在 $p$ 上光滑，每个这样的乘积取迹就是若干个光滑圆积分，
+偶反演允许改变量。网格取和的误差任意幂小且一致。
+故纤维迹可以逐项从网格恢复，最后
+$\sum_p d(p)=P\int d(p)\dd p+o(1)$。
+\par 主乘子迹中 $AB$ 只取直配，
+$AA$ 取完整网格的一半加上对角网格的一半。因此由 \eqref{double}
+\begin{equation}\label{source}
+    \Tr D_{f,L}=\tfrac12(Z'_P*Z'_P)[f]+\tfrac P4 J_f(2A)+o(1).
+\end{equation}
+对角项的因子来自
+$\tfrac12\int f(2e_A(q),2q)\dd q=\tfrac14 J_f(2A)$。
+\subsection{只留下两边不同的迹}
+在每个平面纤维上，由 \eqref{exact}，
+$A_1 M A_f=W^*\chi^2 f W=A_f$。故
+\[
+ \begin{aligned}
+     d(p)&=\tr(A_f-D_f)+\tr(N A_f)\\
+          &=\tr(W^* f W-D_f)
+                        +\tr\!\left(f(\mathbf 1-W W^*)\right).
+ \end{aligned}
+\]
+第二个迹改在物理纤维上取。
+因为 $W N W^*=\chi^2-WW^*$ 为光滑核，
+且 $f\chi^2=f$，式中两项分别有意义。
+
+\newpage
+若把 $W$ 改变一个光滑核 $K$，这个和不变。
+确实两侧的差都有迹类因子，
+循环性使线性项和二次项各自抵消。
+用第 3 节的相位表示可以直接换成连续块 $\chi(h_j)B_j$，
+在附加列和原子上为零。连续块在目标圆上只须保留 $\chi$ 的支撑，
+其它处延零。原子块立刻给出
+$\sum_a f(e_a(p),p)$，按内部方向求和。
+\par 固定一个连续通道，简写 $F(k)=f(h_j,p),s=s_j$。
+该通道剩下的量为
+\begin{equation}\label{defect}
+    d_j(p)=
+      \tr\left(E U^* F U E-F E\right)
+                +\tr\left(F(E_s-U E U^*)\right).
+\end{equation}
+这里两项都已在全圆计算，在第二项中是把目标投影空间嵌入全圆。
+具体地，初始项为 $F(E_s-\chi U E U^*\chi)$，
+因 $(1-\chi)F=0$，在迹中可以去掉两个 $\chi$。
+严格地说，$E_s-U E U^*$ 是光滑核，
+故 $F\chi(E_s-U E U^*)\chi$ 可以循环，另有
+$F(E_s-\chi E_s\chi)=0$。
+第一项中 $\chi$ 也直接被 $F$ 吸收。
+\par 不可将两项分别拆成无限乘子的迹再循环，
+否则会遗漏下节的相位项。这里将证明
+\begin{align}
+ d_1(p)&=-\tfrac12 f(e_{2A}(p),p)
+        +\tfrac1{4\pi}\int F(k)\phi_1(u_1)\partial_k u_1\dd k,\label{first}\\
+ d_2(p)&=\tfrac1{2\pi}\int F(k)\phi_2(u_2)\partial_k u_2\dd k .\label{second}
+\end{align}
+每一行的 $F$ 按相应通道取值。
+
+
+\newpage
+\section{相对圆上的 Fourier 计算}
+设 $y=\ell k$，圆测度为 $\dd y/(2\pi)$。令 $C_n$ 为截取
+$|l|\le n$ 的正交投影，$\rho_l={\bf1}_{|l|\le n}$。
+式 \eqref{defect} 的第一项左乘 $C_n$，第二项在 $F$ 后插入 $C_n$，
+再取极限不改值，因相应的差是迹类。
+利用 $C_n E=E C_n$、$E F=F E$，在有限秩乘积中循环，
+得
+\begin{equation}\label{fourier}
+     d_j(p)=\lim_{n\to\infty}
+       \Big(\tr(F C_n(E_s-E))+
+                \tr(F[U,C_n] E U^*)\Big).
+\end{equation}
+第一项对 $AB$ 为零。
+对 $AA$ 按 $\RR F=F\RR$，它是
+$\tfrac12\tr((s-1)F C_n\RR)$。
+设 $g_l$ 是 $(s-1)F$ 在 $e^{\ii l y}$ 的 Fourier 系数，
+则极限为
+\[
+       \frac12\sum_{l\in\Z}g_{2l}
+           =\frac14\big((s(0)-1)F(0)+(s(\pi)-1)F(\pi)\big)
+           =-\tfrac12 F(0).
+\]
+此处只在本节用角坐标自变量，$F(\pi)=0$，
+$S(0)=-1$。因此第一项给出式 \eqref{first} 的阈值项。
+\subsection{第二项的直配}
+写 $\sigma_l$ 为 $s$ 的 Fourier 系数，$b_l$ 为 $\overline s F$ 的系数。
+先将 $E$ 替换成恒等。由于
+$[U,C_n]=[s,C_n]P_-$，且
+$P_-U^*=P_-P_++P_-^2\overline s$，
+可将 $P_-U^*$ 换成 $P_{<0}\overline s$，误差在迹中为 $o(1)$。
+两者之差是固定有限秩，$[s,C_n]$ 一致有界且强趋零。
+
+\newpage
+于是所求的极限是
+\begin{align*}
+ \lim_n\sum_{r<0}\sum_{m\in\Z}(\rho_r-\rho_m)\sigma_{m-r} b_{r-m}
+    &=-\sum_{l\in\Z}l\sigma_l b_{-l}\\
+    &=-\frac1{2\pi}\int_{-\pi}^\pi
+             F(y)\,\frac{\partial_y s(y)}{\ii s(y)}\dd y .
+\end{align*}
+对固定 $l=m-r$，若 $n>|l|$，只跨过左端 $-n$，
+内和 $\sum_{r<0}(\rho_r-\rho_{r+l})=-l$。
+一般以 $2|l|$ 控制，故可用上述快速收敛的级数。
+在 $F$ 的支撑中 $s=1/S_j(u_j)$，
+所以此项等于
+\[
+          \frac1{2\pi}\int F(k)\phi_j(u_j)\partial_k u_j\dd k.
+\]
+\subsection{第二项的交换配对}
+对 $AA$ 尚要处理 $\tr(F[U,C_n]\RR U^*)$。
+利用 $P_-\RR=\RR P_+$，再用 $P_+U^*=P_{>0}$ 模固定有限秩，
+只需算
+\[
+              \tr(F[s,C_n]\RR P_{>0}).
+\]
+其级数为
+$\sum_{l>0,m} F_{l-m}\sigma_{m+l}(\rho_{-l}-\rho_m)$。
+各固定项趋零，且 $(l-m,m+l)$ 唯一确定 $(l,m)$，
+故绝对值之和由两个 Fourier 系数的 $\ell^1$ 范数之积控制。
+极限为零。因此对 $AA$ 只取直配的一半，
+对 $AB$ 取全部直配。这就证明了式 \eqref{first}、\eqref{second}。
+ 
+\newpage
+\section{合并和散射下界}
+固定 $p$，
+\[
+          \partial_k u_j=e_A(p_1)^{-1}+e_{Y_j}(p_2)^{-1}>0 .
+\]
+在整条相对动量实轴这是到全部实快度差的光滑换元，
+且 $h_j=\sqrt{p^2+m_j(u_j)^2}$。因能量截断已在无折叠区域，
+上节的相对动量积分可直接按实轴积分。
+所以对 $p$ 积分后，上节两条式子的积分项就是
+式 \eqref{mainineq} 的两个积分。
+第一条的阈值项给 $-J_f(2A)/2$，
+加上 \eqref{source} 的 $J_f(2A)/4$，
+合计 $-J_f(2A)/4$。原子块给完整的 $J_f$ 之和。
+合并式 \eqref{trial}、\eqref{sum}、\eqref{source} 后除以 $P$，
+即得定理 \ref{main}。\hfill$\square$
+
+\subsection{第一通道的显式估计}
+按极点稿，写 $s_l=\sin(l\gamma)$，
+\[
+    S(u)=\prod_{l=2,10,12}\frac{\sinh u+\ii s_l}{\sinh u-\ii s_l}\, I(u).
+\]
+$I$ 在上侧物理带内全纯且 $|I|\le1$，实轴上模一且局部全纯。
+故每个实 $u$ 处有 $\partial_y\log|I(u+\ii y)|_{y=0}\le0$，
+即 $I'(u)/(\ii I(u))\ge0$。由此
+\begin{equation}\label{phi}
+         \phi_1(u)\ge-2\cosh u
+                    \sum_{l=2,10,12}\frac{s_l}{\sinh^2 u+s_l^2}.
+\end{equation}
+对非负测试，可以把第一通道直接换成这个下界。
+没有采用最小散射振幅等于实际振幅的假设。
+
+
+\newpage
+\subsection{第二通道的显式估计}
+利用 \texttt{phase.tex} 第 2 节的级数，同样有
+\begin{equation}\label{phi2}
+         \phi_2(u)\ge-2\cosh u
+                    \sum_{l=6,8,12,14}\frac{s_l}{\sinh^2 u+s_l^2}
+                      \qquad(m_2(u)<b).
+\end{equation}
+先看每个因子 $[k](u)=(\sinh u+\ii s_k)/(\sinh u-\ii s_k)$，
+有
+\[
+            [k](u+6\ii\gamma)[k](u-6\ii\gamma)
+                       =[k+6](u)[k-6](u).
+\]
+直接展开并用加法公式即可。于是 $[-4]$ 与 $[4]$ 抵消，
+$[16]=[14],\ [18]=[12]$，只余所列四项。
+\par 对 $I$ 的贡献，取上述级数的 $0\le\lambda<.348$，
+$r=\lambda/(8s_{10})<.051$。
+因 $m_2(u)< A+9.36$ 蕴含 $|u|<1$，级数可逐项求导。
+于是两个平移的贡献之和为
+\[
+    2\lambda\cosh u\cos(6\gamma)
+         +2\sum_{\substack{n\ge5\\ n\ \rm odd}}
+             n d_n\cosh(nu)\cos(6n\gamma),\qquad
+                 |d_n|\le\lambda r^{n-1}.
+\]
+第二项的绝对值至多
+$2\lambda e\sum_{n\ge5}n(.051e)^{n-1}<.02\lambda$，
+而第一项至少 $1.6\lambda$，证得 \eqref{phi2}。
+这里只用了该稿的初始界。
+\subsection{适用范围}
+由式 \eqref{mainineq} 与两个实轴下界，可以为每个已知原子保留一份
+$J_f$，再计算一个假设存在的额外原子所必需的代价。
+要得到具体的排除区间，还需要同一 $D_P(f)$ 的数值上界，
+尤其要控制将能量支撑限制在 $b$ 以下的损失。
+本文的推导不决定这部分误差，也不排除 $b$ 以下的其它质量。
+\end{document}
+

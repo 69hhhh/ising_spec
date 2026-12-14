@@ -1,0 +1,2 @@
+(86322235, 0, 47, array([], shape=(0, 6), dtype=float64))
+(47651307, 0, 46, array([], shape=(0, 6), dtype=float64))

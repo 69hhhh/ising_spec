@@ -1,0 +1,6 @@
+B_7(U) = Res J sigma: all 15 ordinary-word pairings agree
+Direct two-point coefficients [[Fraction(2519632099145728, 5), Fraction(5092826618880, 1)], [Fraction(5092826618880, 1), Fraction(54486432000, 1)]]
+Clifford and Mobius checks passed
+mean 15773/23040 variance upper 4170589823/151820697600 alignment 71153233294/75323823117
+second moment upper 2167317/64000 weight lower 8136215/9950048
+0.605 < a_7(m1)/m1^7 < 0.765

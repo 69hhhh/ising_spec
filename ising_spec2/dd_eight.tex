@@ -1,0 +1,483 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={两个第四粒子与第八磁化投影}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}两个第四粒子与第八磁化投影}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前述谱分解与闭图延拓，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}两个第四粒子与第八磁化投影}\par
+\vspace{4pt}{\large 四粒子像的排除和单输出盘的斜截面公式}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\jj}{\mathcal J}
+\section{目的}
+仍以第一质量为一，设
+\[
+ \gamma=\pi/30,\quad \zeta=e^{\ii\gamma},\ 
+ A=1,\ B=2\cos6\gamma,\ C=2\cos\gamma,\quad
+ D=2B\cos7\gamma,\quad J=2D\cos\gamma=r_8 .
+\]
+采用 \texttt{bg\_angles} 及 \texttt{aac\_angles} 的固定盘记号
+$\BB^O_{DD}(\theta)$。两个输入采用同一第四壳单位方向，
+欧氏角为 $\pm\theta/2$。在 $1+B$ 以下只保留这一壳，
+再分别施 $(\Delta_i-D^2)/(-2)$。
+该代表由 \texttt{dd\_region}（双第四腿稿）第 1 节的 $AA$ 消去和
+\texttt{bycount, bb\_phase} 的第四壳单重性给出。
+总质量记为 $m$，$m^2=2D^2(1+\cos\theta)$。
+\begin{thm}\label{main}
+在下列研究输入下，对任一固定标量输出盘 $O$，有沿 $0<\theta<\pi$
+亚纯的 $\BB^O_{DD}$。在 $\theta=2\gamma$ 至多为简单极点。
+若 $O$ 在质量 $J$ 处的物理投影为零，则此点正则。
+\end{thm}
+
+\newpage
+特别地，$O$ 取磁化场的径向小平滑，若此留数非零，
+就有 $\nu(\{a_*J\})>0$，$a_*$ 是原单位第一质量。
+这是单向判据。第八质量的物理投影已在 \texttt{physical8}
+有研究论证，本篇不将该投影的存在用作磁化盘的非零性输入。
+
+\subsection{前提与安排}
+用 \texttt{below5} 的五以下分解、双第四腿稿第 2--4 节及
+\texttt{bdhigh, ad\_plane, ad4\_region} 的两变量闭图、谱平均和斜截面技术，
+连同上述各稿的输入。采用
+\[
+ c=2.618,\quad d=2.98,\quad l=3.40,\quad h_*=5.235,
+             \qquad k=D\sin\gamma .
+\]
+与双第四腿稿的区别在于右端只有一个有限盘。
+由改进后的计数，质量 $l$ 以下的连续通道只有
+$AA,AB,AC,BB,AAA$。因此可在目标点不除零地达到此间隙。
+中间能量范围扩大到 $[l,h_*]$ 后，两条第四腿各自只须另外处理 $AB$。
+$h_*>5$，在此使用闭对称荷和分离盘的图运算，
+低谱的有限种分解仅用于五以下。
+
+\section{两套输出多项式}
+记 $\jj=\{7,11,13,17,19,23,29\}$，
+$\sigma_j$ 为分圆域自同构 $\zeta\mapsto\zeta^j$。
+以 $z_i$ 表示负光锥分量，$M_i^2/z_i$ 为正分量。沿用
+\[
+ Z=\sum z_i,\quad W=\sum M_i^2/z_i,\quad s=ZW,\qquad
+ U_j=W^j\sum e_{M_i,j}z_i^j,\quad e_{N,j}=\xi_{N,j}/N^j .
+\]
+前四壳有 $\xi_{N,j}=\sigma_j(N)$，其余按实际联合方向。
+在两条第四腿角为 $\pm\gamma$ 时，$s=J^2$，
+$U_j=J^j\sigma_j(J)$，由分圆等式即得。称它为目标荷点。
+
+\newpage
+\begin{lem}\label{pol}
+有只用 $s,U_j$ 的实多项式 $R,V$ 满足
+\begin{enumerate}
+ \item $R$ 在目标荷点非零，消去质量 $<l$ 的全部物理谱。
+ \item $V$ 在 $DD$ 上非恒零，消去质量 $<2D$ 的全部物理谱。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+逐通道独立选取多项式，最终相乘。
+真空与单壳用 $s$ 和各个质量平方的一次因子。
+取通道环面在 $s,U$ 中的 Zariski 闭包，若所需点或曲线不包含在其中，
+就有相应消去式。参数化定义在实数上，可取实系数。
+
+\subsection{低端的判别}
+在目标点取总静止系。对 $XY=AA,AB,AC,BB$ 在第七次作检验。
+以下两个多项式在分圆域中互素：
+\[
+       v^2-\frac{J^2+X^2-Y^2}{J}v+X^2,\qquad
+          e_{X,7}v^7+e_{Y,7}(J-v)^7-\sigma_7(J).
+\]
+因此两根乘积可用。对 $AAY,\ Y=A,B,C,D$ 一并判断，
+其中低端只须 $AAA$。令 $Y$ 分量为 $v$，
+两个 $A$ 的和为 $a=J-v$，积为 $av/b$，$b=Jv-Y^2$。
+若 $b=0$，倒数和要求 $a=0$，不可能。
+以 $p_0=2,p_1=a,p_j=a p_{j-1}-(av/b)p_{j-2}$ 计算
+\[
+          b^{\lfloor j/2\rfloor}
+          (p_j+e_{Y,j}v^j-\sigma_j(J)),\qquad j=7,11 .
+\]
+两次次数在 $Y=A$ 时为 $9,15$，其余为 $10,16$，
+各组首一最大公因式均为一。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{证明续。}
+按 \texttt{heavy} 第 3 节，三分量在总静止系若有无界项，
+两项相反趋于无穷，其实际一次和趋零，余项质量等于 $J$，不可能。
+若只有零极限，必有两项趋零，要求
+$\sigma_7(J)=e_{N,7}J^7$，$N=A,B,C,D$，均不成立。
+该论证也适用于总质量趋 $J$ 的列，故排除闭包。
+这样得到 $R$。
+
+\subsection{一般的双粒子和三粒子}
+为取 $V$，任何 $X+Y<2D$ 的双支在 $s\ne0$ 由
+\[
+      t^2-(s+X^2-Y^2)t+sX^2=0,\qquad
+           U_7=e_{X,7}t^7+e_{Y,7}(s-t)^7
+\]
+给出。$DD$ 的 $U_7$ 是 $s$ 的多项式，七次首项为 $e_{D,7}$。
+若与某一根恒同，因二次判别式有两个不同单根，两根必都恒同。
+比较无穷处就要 $e_{X,7}=e_{Y,7}=e_{D,7}$。
+但至少一腿小于 $D$，只能是 $A,B,C$，均不可能。
+
+三粒子只有 $AAY,ABB,ABC$。除已由目标点检验排除者外，
+$AAY$ 中 $Y>D$，取它为定腿 $h$，其余两类分别取 $A,C$ 为定腿。
+先处理边界。有分量趋无穷时，另有一项同阶相反，
+两项第七系数相等且非零，和趋零，剩余质量固定了 $s$。
+只有零极限时 $U_7=e_{N,7}s^7$，
+而 $DD$ 上 $U_7/s^7=e_{D,7}(1-7D^2/s+14D^4/s^2-7D^6/s^3)$ 非常数。
+故若包含整条 $DD$，一般点有实际非零复分量原像。
+
+\newpage
+带符号将等式移到同侧，把定腿化为 $-h$，余下四个分量满足
+\begin{equation}\label{four}
+       \sum v_i=h,\qquad\sum M_i^2/v_i=h,\qquad
+                       \sum e_{M_i,j}v_i^j=\xi_{h,j}.
+\end{equation}
+质量分别为 $D,D,A,A$ 或 $D,D,B,B$ 或 $D,D,A,B$，
+均不含 $h$。在支配 $DD$ 的曲线上取光滑射影模型，
+$DD$ 两分量的比值非常数。
+由 \texttt{bdhigh} 第 3 节的极点论证，必有两项同种恒相反。
+下面说明在这里所需的改动。
+
+极点处至少一项有界，三个首项的极限比值在 $7,11,13$ 三行中秩二。
+若秩一，取任意两列，注意完整三列行向量都正交于首项向量。
+有同种时这两项的比为 $\pm1$；相反不可能，相同则要求
+$e_{N,7}=64e_{L,7}$，$N$ 为重复质量，$L$ 为余下质量，
+也不可能。若三项互异，比较 $A,B$ 即要求
+$e_{B,11}^3=e_{B,7}e_{B,13}^2$，矛盾。
+因此首项尺度为 $P_0$ 时，比值误差 $O(P_0^{-7})$，三项和趋零，
+强制第四项质量为 $h$。
+若只有两项最高，由第七式它们同种，二十九次式及一次式使另两项有界，
+发散对之和为 $O(P_0^{-28})$。同种二项和的积在每个极点趋零，
+故结论成立。若两条第四腿相反，$s=0$；若另两条相反，
+则 $s=h^2$。均不能支配 $DD$。
+
+\subsection{四粒子在目标点的闭包}
+只余 $AAAY,\ Y=A,B$。先做边界分析，在总静止系取趋于目标点的列。
+因倒数和非零，不可能四项全发散。
+
+\newpage
+三项最高时，\texttt{seven\_split} 第 2 节的三项估计使其和趋零，
+仍要求余项质量为 $J$。两项最高时同种，以 $L=o(P_0)$ 记另两项模与一的最大值。
+两项和为 $O(L^{29}/P_0^{28})=o(L)$，至少一项有界使 $L$ 有界，
+故此对实际七次、十一次和均趋零。
+在有限极限中有分量为零时，至少两项趋零。
+这些情形至多留下两个分量，按需补零，质量取 $A,N$，$N=A$ 或 $B$。
+即使不写倒数和，也不可能满足全部等式，因为
+\[
+          v^j+e_{N,j}(J-v)^j-\sigma_j(J),\qquad j=7,11
+\]
+互素。此处若只留一条 $A$，补的另一条亦可取 $A$。
+
+实际四个非零分量中，设末项为 $v$。三个 $A$ 的初等对称量记为
+\[
+       a=J-v,\qquad dT=(Jv-Y^2)T,\qquad vT .
+\]
+倒数式恰给第二、三量的关系。取
+\begin{align*}
+ p_0&=3,\quad p_1=a,\quad p_2=a^2-2dT,\\
+ p_j&=a p_{j-1}-dT p_{j-2}+vT p_{j-3},\qquad
+ F_j=p_j+e_{Y,j}v^j-\sigma_j(J).
+\end{align*}
+多项式 $F_j$ 对 $T$ 次数至多 $\lfloor j/2\rfloor$，对 $v$ 次数至多 $j$。
+记 $R_j$ 为 $F_7,F_j$ 对 $T$ 的 Sylvester 行列式，
+采用次数 $3,\lfloor j/2\rfloor$。下表用精确计算。
+\[
+\begin{array}{c|cc|c}
+ Y&\deg_v R_{11}&\deg_v R_{13}&
+ \gcd(R_{11}/L_0,R_{13}/L_0)\\\hline
+ A&45&54&1\\ B&52&62&1
+\end{array}
+\qquad L_0=d^3(ad-v)^3 .
+\]
+
+\newpage
+说明核验方法。次数上界为 $3j+7\lfloor j/2\rfloor$，
+在从零起的连续整数上计算行列式并差分插值。
+在分圆域精确除去 $L_0$ 后，用素数 $1000081$、
+$\zeta\mapsto860013$ 作约化，两个次数均保持，模下互素。
+故原来互素，且这一核验不涉及浮点根的分离。
+若 $d=0$，代 $v=Y^2/J$ 后 $F_7,F_{11}$ 对 $T$ 互素。
+若 $ad=v$，三次式为 $(x-a)(x^2+dT)$，
+只留 $a$ 和 $v$ 两个分量的奇次和，已由上页排除。
+所以目标不在四粒子闭包内。这完成引理 \ref{pol}。\hfill$\square$
+
+\section{固定盘的高间隙表示}
+对 $DD$ 施 $V$，可另乘 $R$。两输入在 $c$ 以下的其余壳均已消去。
+输出置零，位置记 $x_1,x_2$。衰减率可取
+\[
+            (c-D)|x_1-x_2|+D(|x_1|+|x_2|)
+\]
+减任意小倍直径。两个壳动量不同时，等号要求 $x_1=x_2$
+且同时沿各自正射线，故有严格余量。
+由实角稿 \texttt{aac\_angles} 第 2 节的增乘和近边规则，
+商不依赖消去多项式及单端代表选择，因而得到沿实角的亚纯函数。
+此处 $DD$ 的输出消去和输入代表只需正手征。
+在 $2\gamma$ 处可能有多个低通道同时使 $V$ 符号为零，
+下面不会使用该符号的具体消失阶。
+
+\subsection{低间隙的初始积分}
+以下只施 $R$，写 $O_R=RO$。用两条输入中心为
+$y+r/2,y-r/2$，$r=(\tau,x),\ \rho=|r|,\ y=(T,X')$，
+指数 $mT+Kx$。目标为 $m=J,K=k$。
+每端壳因子施于近边截断外，$-2$ 均已除去。
+
+\newpage
+将此变换记为 $W_R$，允许任意附加的输入中心微分和正手征替换。
+低间隙是 $c,c,l$。以 $K=k$ 固定，从小正 $m$ 沿实段向 $J$ 移动，
+越过中间谱时取 $\im m>0$，$K$ 可作局部复变化。
+相对向量论证中相对动量的时间分量也可独立复化。
+
+\section{保留输出间隙的三点分解}
+取
+\[
+  Q=(0,\lambda_m),\qquad \lambda_m=\frac{1.001\cdot2k}{2c-m},
+ \qquad T_*=\tfrac12\max(\rho,Q\cdot r)+C_0 ,
+\]
+$C_0$ 留足正时间和盘半径。$m\le J$ 且为正时 $\lambda_m<1.112$。
+因后文要对 $m$ 作复化，切换角域时使用第 6 节的固定角域规则。
+
+\subsection{短时间}
+在 $T\le T_*$，三边率减去指数为
+\[
+     (c-l/2)\rho+\tfrac l2\bigl(|y+r/2|+|y-r/2|\bigr)-mT-kx .
+\]
+在齐次极限形状中常数 $C_0$ 置零。
+$T\le0$ 时因 $c-l/2>k$ 有严格余量。
+对 $T\ge0$，先令 $m=J$。有
+\[
+         |y+r/2|+|y-r/2|\ \ge\ \sqrt{4T^2+x^2}
+\]
+（反射其中一项的空间分量再相加）。
+$\rho>0$ 时令 $t=T/\rho,\ u=|x|/\rho$。
+除以 $\rho$ 后下界为
+\[
+            c-l/2+l\sqrt{t^2+u^2/4}-Jt-ku.
+\]
+关于 $t$ 递减。$u\le .8$ 时 $t\le1/2$，
+故下界大于 $.02$。$u\ge .8$ 时用 $t\le .556$，
+根号中 $u$ 代 $.8$，末项用 $-k$，得下界大于 $.15$。
+
+\newpage
+若 $\rho=0$ 则 $T\le0$，原式仍严格。
+归一化直径后用紧性得到统一余量，故短时间积分可以沿所指路径使用。
+在 $m<l$ 且充分接近 $l$ 的开集，全变换也收敛。
+事实上三边式用 $lT$ 估其后两项，
+得到 $(l-m)T+(c-l/2-k)\rho$，当 $T=\rho=0$ 再用原式即可。
+小 $m$ 的起始开集同理。
+
+\subsection{谱平均}
+取小总动量带的平均权 $\beta(p)$，积分为一，记
+\[
+ z_p=\sqrt{m^2+p^2},\qquad
+ L_p=\frac1m\begin{pmatrix}z_p&\ii p\\-\ii p&z_p\end{pmatrix}
+                           \binom0K .
+\]
+在初始开集按 \texttt{ad\_plane} 第 4--5 节复旋转平均，
+长时间项为
+\begin{equation}\label{long}
+ 2\pi\int\dd^2r\int
+ \frac{\beta(p)e^{z_pT_*+L_p\cdot r}}{h-z_p}
+      \la w_R,\E(\dd h,\dd p)V_{T_*-\lambda}(r)\ra .
+\end{equation}
+$w_R$ 是反射侧距截面 $\lambda$ 的 $O_R$ 向量，
+$V_t$ 是平均时间为 $t$ 的两盘向量，含组内近边和两壳操作。
+$H,\PP$ 是能量动量算子，$\E$ 为联合谱。
+附加定自旋 $n$ 操作时还需除以 $((z_p-p)/m)^n$，
+在当前小带无零点。
+先按输出限制 $\M\ge l$。当 $m\le4.72$，
+$m+2k<2c$ 且 $\lambda_m<1$，由全能量相对界
+\[
+          \|V_{\rho/2+C_0-\lambda}(r)\|
+                                 \le C_\epsilon e^{-(c-\epsilon)\rho}
+\]
+得到去掉谱分母后的统一相对指数余量。
+故式 \eqref{long} 从初始开集通至这一段上侧。
+
+\newpage
+\section{中间能量的相对积分}
+对 $4.72\le m\le J,\ l\le h\le h_*$，零总动量处置
+\[
+ K_h=k+(m-h)\lambda_m/2,\qquad
+ g_{ij}=(i-h/2)(j-h/2)-K_h^2 .
+\]
+与双第四腿稿第 2 节相同，用四个角点检验
+\begin{align}
+   (B-1)^2&<h^2/4+K_h^2<c^2,\qquad g_{cd}>0,\label{cd}\\
+      g_{cc}&>0\qquad(m=4.72\ \text{或}\ h=h_*).\label{cc}
+\end{align}
+固定 $h$ 时 $K_h$ 对 $m$ 单调，端点对 $h$ 仿射。
+故平方模上界和正定性只须验角点，下界用 $h/2$ 即得。
+四角的 $g_{cd}$ 均大于 $.00018$，式 \eqref{cc} 所用三个角的
+$g_{cc}$ 均大于 $1.5\cdot10^{-7}$。
+小总动量、$m,K$ 及相对时间动量的小复变化一并容许。
+
+\subsection{闭图延拓}
+在中间窗
+$\Pi=\mathbf1_{\M\ge l,\ H\le h_*,\ |\PP|\le p_0}$ 内令
+$U(r)=\Pi e^{tH}V_t(r)$，不依赖充分大的 $t$。
+要求延拓的向量是
+\begin{equation}\label{vec}
+           \int e^{[L_{\PP}+(z_{\PP}-H)Q/2]\cdot r}U(r)\dd^2r .
+\end{equation}
+先在 $m=4.72$ 附近用式 \eqref{cc}，按有界能量窗的两盘估计绝对收敛。
+若任一输入再消去 $AB$，其间隙从 $c$ 提至 $d$。
+这里先用质量微分在每条输入去掉 $d$ 以下其余原子，
+并在 $D$ 归一，且 $1+C>d$。
+按式 \eqref{cd} 这个提高后的积分在整段绝对收敛。
+
+\newpage
+对固定谱中心 $h$ 先把相对动量的两个复分量当作独立变量。
+按式 \eqref{cd}，两侧 $AB$ 的两个根都是非退化欧氏三角形，
+在小复邻域可分别全纯选择。任一对取向的七个总荷函数
+不在一条局部解析曲线上同时为常数。
+确实若有，则四个分量满足式 \eqref{four}，
+质量为 $A,B,A,B$，右端荷换成常数，$h\ge3.40$。
+相对动量可由第一组复分量恢复。第 2 节同一极点论证
+迫使同种相反对，余下两项的模之和在中心至多 $2B<3.40$。
+附近也不可能。这里即使中心能量超过五，涉及代数分解的仍只有两条单端。
+
+现按双第四腿稿第 3 节作倒序归纳。
+将两端各两个取向按次序排列，若一端已乘完两个差，
+用对称积和除以根差的反对称积，把它写成提高间隙的局部消去操作。
+中心微分打到内环近边产生的项支撑有界，给整函数修正。
+对尚未乘完的两端，下一取向的荷分别为 $a_j,b_j$，
+在初始相对积分上用
+\[
+   (\mathsf L_j-a_j-b_j) W_{uv}
+        =W_{u+1,v}^{(j)}+W_{u,v+1}^{(j)} ,
+\]
+$u,v$ 为各端已乘因子数，$\mathsf L_j$ 为静止归一的总荷。
+由 \texttt{bdhigh} 的闭图引理，无共同常值曲线即使右端延拓传给左端。
+从有一端已完的情形回到 $u=v=0$。
+在固定内环使用外加微分版本时，先保留全部环带修正，最后加回。
+谱中心附近的代入在小谱窗用范数收敛级数，
+有限覆盖整个中间带，重叠部分用初始值的唯一性。
+这得到式 \eqref{vec} 及固定有限次附加操作的联合全纯延拓。
+
+\newpage
+\section{斜截面和质量投影}
+说明完整线性公式 \eqref{vec} 怎样出现在 \eqref{long}。
+固定实路径点，在 $Q_0\cdot r>(1+\delta)\rho$ 的角域用 $Q\cdot r$
+作为时间下限中的长度，其余仍用 $\rho$。$\delta$ 一致充分小，
+在小邻域内 $|Q-Q_0|<\delta/4$。
+\begin{enumerate}
+ \item $H>h_*$ 的部分从 $\rho/2+C_0-\lambda$ 再传播时间差。
+ 在角域内用能量 $h_*$ 给出实指数上界
+ $K_{h_*}x+h_*\rho/2-c\rho$ 加任意小倍 $\rho$ 及常数。
+ 补集用 $(Q\cdot r-\rho)_+\le2\delta\rho$ 的误差，
+ 故式 \eqref{cc} 保证严格余量。此处先在实路径估计，
+ 角域内的额外传播时间实部为正，允许复化。
+ \item 中间窗用完整线性式，再扣去补集多出的项。
+ 其两指数均由同一上界控制，因为
+ $(h_*-h)(Q\cdot r-\rho)\le2h_*\delta\rho$。
+ 在 $h=z_p$ 二者差为零，差商只多一次距离因子，
+ 因而该修正在整个终点邻域全纯。
+ \item 调整实际短时间下限时，变化的角域内跨组截断已为一。
+ 在两截面间作有向积分。正时间余量至少为固定常数加 $\delta\rho/4$，
+ 故能按共同时间作小比例的复化。
+ 按 \texttt{ad4\_region} 第 8 节，上下半盘的两常数估计将
+ 短时间的实直径严格余量保留在更小的复盘内。
+ 这里未积分的中心空间变量可任意大；
+ 在复盘内的粗上界为直径的固定指数，实段的负指数也按同一直径。
+ 角域补集的比较及相邻小片拼接只用两时间下限间的有限时间恒等式，
+ 其差正好与长时间差额相消。
+\end{enumerate}
+
+\newpage
+故在终点附近，除全纯项外只剩
+\begin{equation}\label{spec}
+        2\pi\left\langle w_R,\,
+        \frac{\beta(\PP)e^{z_{\PP} C_0-(C_0-\lambda)H}}
+                       {H-z_{\PP}}\,\mathcal U(m,K)\right\rangle ,
+\end{equation}
+其中 $\mathcal U$ 是式 \eqref{vec} 延拓的全纯向量。
+在 $\im m>0$ 这一公式有确定含义。
+沿 $m=J+\ii\eta$，令 $K(m)=\sqrt{D^2-m^2/4}$ 取正支，
+$K(J)=k$。谱定理给出
+\[
+ \lim_{\eta\downarrow0}\ii\eta\,W_R(m,K(m))
+  =-2\pi\left\langle w_R,\,
+     \beta(\PP)e^{\lambda H}\frac HJ\mathbf1_{\M=J}
+                                 \mathcal U(J,k)\right\rangle .
+\]
+事实上有界谱窗内 $\ii\eta/(h-z_p)$ 一致有界，
+在 $h^2-p^2\ne J^2$ 处趋零，其余处趋 $-h/J$。
+只需把向量先按范数连续性换为终点值。若原盘 $O$ 无此质量分量，
+则 $w_R$ 也无此分量，因为所有固定荷操作在此紧窗内保持质量。
+
+\section{与高间隙商的比较}
+在 $W_R$ 上额外给输出施 $V$，记 $W_{RV}$。
+在初始小动量开集移至两条输入，各输入的替换减去其壳微分后，
+即使撤去该端的壳因子，仍有间隙 $c$。
+第 4--6 节对这种余项同样适用。分部积分的等式先在初始开集成立，
+故延拓后仍有因子 $q_i^2-D^2$。取两壳得到
+\[
+                         W_{RV}=V_* W_R .
+\]
+这里 $q_{1,2}=(m/2,\pm K(m))$，星号为壳上代值。
+未先在低间隙表达式上假定双壳绝对收敛。
+
+\newpage
+另一方面，$W_{RV}$ 本身在目标有绝对收敛的高间隙表示。
+这个表示与延拓的值一致。确实从初始小正 $m$ 保持 $K=k$，
+高间隙指数在两端都有严格余量，沿实线由凸性保持，
+故允许上半平面的微小绕行。于是在双壳上有
+\[
+              W_{RV}=R_* V_*\BB^O_{DD}(\theta(m)),\qquad
+              m=2D\cos(\theta(m)/2).
+\]
+因 $V_*$ 不恒为零，可以在上侧开集消去，再按唯一性继续。
+$R_*(J)\ne0$，故上一节的极限及亚纯性给出
+\begin{align*}
+ \res_{m=J}\BB^O_{DD}(\theta(m))
+    &=-\frac{2\pi}{R_*(J)}
+       \left\langle w_R,\,
+        \beta(\PP)e^{\lambda H}\frac HJ\mathbf1_{\M=J}
+                                 \mathcal U(J,k)\right\rangle .
+\end{align*}
+高于一阶的负项会使该极限发散，因而全无。
+$\dd m/\dd\theta=-D\sin\gamma$ 在目标非零，
+这就证明定理 \ref{main}。\hfill$\square$
+
+\subsection{核验范围}
+\texttt{dd\_eight.py} 以 \texttt{ward\_pairs, ad\_linear, af\_known}
+为基础，复算代数检验与能量角点的严格不等式。
+上一公式还依赖前述谱论与解析研究输入，未作独立外部审阅。
+它把一个具体固定盘的可能极点联系到相同固定盘的谱投影。
+若要由第二、第六粒子的实角表应用此结论，
+仍需把两条通道在目标处的留数联系起来。
+\end{document}
+
+

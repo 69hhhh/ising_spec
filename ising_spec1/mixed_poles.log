@@ -1,0 +1,19 @@
+.610 sign 1 smallest signed coefficient 0.04898215182660602
+.690 sign -1 smallest signed coefficient 0.07332332088331801
+.750 sign -1 smallest signed coefficient 0.02289110761485149
+.830 sign 1 smallest signed coefficient 0.04833222891245149
+.950 sign 1 smallest signed coefficient 0.015699547552331647
+1.005 sign -1 smallest signed coefficient 0.009101440330532723
+1.540 sign -1 smallest signed coefficient 0.09818017276319056
+1.627 sign 1 smallest signed coefficient 0.2491302038483632
+1.935 sign 1 smallest signed coefficient 0.26624174123199557
+1.994 sign -1 smallest signed coefficient 0.12036913888055956
+2.360 sign -1 smallest signed coefficient 24.525014541674587
+2.420 sign 1 smallest signed coefficient 48.90455685608851
+Upper root rectangle checks
+X**3*Y**3 - 6*X**2*Y**2*(X + Y - 1)**2 + 5*X*Y*(X + Y - 1)**4 - (X + Y - 1)**6 885.9235965610235 1143.4474087214103
+-X**2*Y + X**2 + X*Y**2 + 2*X*Y - 2*X - Y**3 + 3*Y**2 - 3*Y + 1 9.221042302892746 11.66199722645422
+-X + (Y - 1)**2 4.899886850625 6.388749273296
+-X/2 + Y - 1 1.428783 1.7420155
+Shared-direction identities verified.
+Level 24 dimension 87 signs [-1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 1, 1, 1, 1, 1, 1]

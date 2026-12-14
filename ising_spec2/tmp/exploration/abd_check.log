@@ -1,0 +1,7 @@
+Norm, reference amplitude and first harmonic identities verified.
+2 [1.08188345591 +/- 3.88e-12]
+12 [205.139204693 +/- 1.33e-10]
+20 [120.799509895 +/- 2.41e-10]
+log budget [0.3306638950 +/- 2.55e-11] weighted sum [0.08714622794 +/- 1.30e-12] error [5.507636107e-7 +/- 8.21e-18]
+odd projection less than .001 of full norm
+Minus charge and noncentral zero estimate verified.

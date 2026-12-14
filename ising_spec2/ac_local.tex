@@ -1,0 +1,447 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第三质量方向上的局部散射}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第三质量方向上的局部散射}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 前稿框架内的分析论证，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第三质量方向上的局部散射}\par
+\vspace{4pt}{\large 在任意标量盘上比较融合与两个物理边界}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\AmpAC}{\mathcal A}
+\section{为何要变动输出}
+令 $A=1,\ \gamma=\pi/30,\ b=\ii\gamma,\ C=2\cos\gamma,\ d=1+C$，
+$c_j=2\cos(j\gamma)$。取 \texttt{f3\_all.tex}（全角稿）的
+$v_C=g_C/\|g_C\|$，$S$ 为 \texttt{aa\_fusion.tex} 的第一粒子散射函数。
+记
+\[
+           S_{AC}(w)=S(w-b)S(w+b).
+\]
+两粒子波包用序 $(A,v_C)$，实快度分别为 $\alpha,\eta$。
+$I_{\rm in},I_{\rm out}$ 为 \texttt{ac\_strip.tex}（割面续稿）
+第 7 节的两等距。
+\begin{thm}\label{local}
+在所引各稿的输入下，存在 $\epsilon>0$，在
+$0<\alpha-\eta<\epsilon$ 的波包上有
+\[
+                 I_{\rm in}=I_{\rm out} S_{AC}(\alpha-\eta).
+\]
+\end{thm}
+全角稿对于磁化矩阵元已给这个乘子。然而 $C$ 的内部空间可能有重数，
+一个真空向量上的等式尚不能推出等距的等式。
+本文允许任意大小的局部输出盘，并同时考虑旁观腿从正角和负角越过融合腿。
+输出不要求有确定反射宇称。两个方向的系数相同将从同一个二盘投影得出。
+\par 本文只比较小快度差，其大小由角域、物理间隙以及单壳投影的余量决定。
+关键是这一个区间能供全部测试盘使用。
+
+\newpage
+\section{盘和乘子的选取}
+采用 \texttt{c\_direction.tex}（方向稿）和
+\texttt{ad4\_region.tex}（区域稿）的分离盘约定。
+置 $P(s)=s\prod_{0<m<2}(s-m^2)$，质量取全空间点谱。
+$X_1$ 用普通中心化磁化盘，经径向平滑、中心微分和归一化，
+使其在二以下只留第一壳且壳系数一。
+$X_C$ 为在二以下只留 $v_C$ 的标量盘，系数按单位向量选取。
+\par 在这里 $X_C$ 还可以仅用普通磁化的分离乘积构造。
+事实上按方向稿第 2 节，$\pm\gamma$ 的 $AA$ 相对积分在 $C$ 壳收敛，
+得到非零的 $g_C$ 方向。被积向量由普通两盘和中心导数给出。
+取静止纤维可先以旋转 Fourier 分量作标架，
+任一自旋以适当的正、负光锥微分配平。
+同样地，若某内部向量正交于所有这样的标量盘，
+每个 Fourier 分量在该方向都为零，因为在 $C$ 壳配平因子处处非零。
+由旋转复原，它也正交于相对积分。
+故 $v_C$ 属于上述系数的闭张成，有限维使它就是有限线性组合。
+最后用质量多项式消去其余低原子。
+按反射及实共轭可以取实偶代表。这个构造只在 $C<2$ 用到了完整的孤立性。
+\par 输出 $O$ 是任意有限分离的普通平滑磁化乘积所成的大盘，
+允许围绕盘心旋转后取 Fourier 分量，再配平为自旋零。
+允许其反射共轭以及有限线性组合。
+荷在大盘上为各内部荷替换之和，导数指整个大盘的中心微分。
+由 \texttt{below3.tex} 末节的盘上闭图和 \texttt{visible5.tex} 第 3 节，
+对任意固定有限个内盘的此种操作均可用低质量联合谱的乘子。
+每次旋转在固定盘宽及固定内部分离余量下积分。
+在四点衰减估计中，盘宽只改变所扣的常数时间。
+
+\newpage
+令 $R$ 如割面续稿第 6 节，在输出用 $s$ 及
+$U_7=(P^+)^7 Q_7/q_{7,A}$ 的实多项式消去真空、
+$0<m<d$ 的原子，以及 $AY,\ Y<C$ 的全部分支。
+这里 $P^+$ 指输出总正光锥分量。在 $AC$ 壳上令
+\begin{equation}\label{factor}
+ s(w)=1+C^2+2C\cosh w,\qquad
+ R_*(w)=R\big(s(w),(C+e^w)^7(c_7+e^{-7w})\big).
+\end{equation}
+第七次式的二次扩张判别证明给出 $R_*\not\equiv0$。
+它与割面续稿的变量反号，因为这里 $w$ 是入腿 $A$ 减去 $C$ 的快度。
+取 $R$ 含 $P(s)$，这不影响非恒零性。
+写 $J=R O$，在欧氏侧按全角稿的符号作微分及替换，
+约定在相应期望乘上全部分离截断后才作这些微分。
+单端谱隙为 $d$，对允许的其余荷替换亦然。
+\section{先融合两条第一腿}
+对 $(X_1,X_1,X_1,O)$ 定义全角稿的商 $\G^O$。
+具体地，普通表示在前三腿各施 $\Delta_i-1$、三个二二分割各施
+$P(\Delta_{ij})$，第四端施 $P(\Delta_4)$，
+再除以 $P(u)\prod_{i<j}P(s_{ij})$。无外腿系数，保留双壳微分的常数。
+这里 $u=q_4^2$。增强的表示在第四端改用去尽三以下的乘子，
+分母的 $P(u)$ 相应改为该乘子的壳值。
+为使 $J$ 在这个定义中也成为允许的第四端，
+可以先按词逐项取普通表示，再把增强乘子施于 $J$。
+\par 对 $O$ 的中心配平微分可作盘内定义。上述外加的共同微分在截断外作。
+在近边上换置二者时，差由涉及该盘的一条近边支撑，
+相邻的第一壳微分可以逐腿消掉此差。也可全程固定一种约定。
+
+\newpage
+\subsection{联合商与两个起点}
+全角稿第 3--5 节给出同样的全角亚纯商及平行处的换序拼接。
+以下说明计算中涉及的三处改动。
+\begin{enumerate}
+ \item 在相反腿附近的普通收敛开集，只用前三腿的取壳和总荷等式。
+ 第四盘的任意有限次替换仍可逐次移给前三盘，
+ 这些盘在单腿差的壳投影为零后仍有间隙二。
+ \item 两种表示的衰减分别沿用间隙二和第四端间隙三。
+ 区域稿有界逼近只需有限个插入，在同一盘内逐个消耗任意小的指数余量。
+ 阈值分割的另一组是第三盘和第四盘，不必对它们单独取壳。
+ \item 在平行附近，先对该组相对坐标作紧支测试，
+ 两个第一端的波包极限仍乘同一 $S$。短时间、长时间、去掉截断
+ 及零点的 $L^2$ 界都只变常数。输出不是反射偶时，不使用同时变号对称。
+\end{enumerate}
+在普通区域用总荷代值，再作唯一延拓，得到
+\[
+                   \G^J=K_R\,\G^O .
+\]
+$K_R$ 是三条第一腿的总动量、总荷代入 $R$ 的符号。
+本证明的两个起点都是第一、三腿夹角 $2\gamma$，
+第二腿与其中一条相反。在两起点的普通邻域，上式均独立成立。
+\par 取 $w_1=b,w_3=-b,w_2=w$。
+令 $L^O$ 为 $\G^O$ 沿 $s_{13}=C^2$ 的留数，横坐标固定
+$w=w_2-(w_1+w_3)/2$。先在普通起点附近取一般点，
+即 $w$ 接近 $\pm(\ii\pi-b)$。
+由于此处普通分母的一般消失阶为一，至多有一阶极点。
+沿长弧和换序后沿短弧，这个阶数界由 Laurent 系数唯一性保持。
+在整个融合面上 $K_R=R_*(w)$，故 $L^J=R_*(w)L^O$。
+
+\newpage
+\section{三点积分的整个角度路径}
+置 $q=k(w),\ q'=C k(0)$，$k(w)=(\cosh w,-\ii\sinh w)$。
+用 $\AmpAC_J(w)$ 表示以 $(q,q',-q-q')$ 作变换的
+$(X_1,X_C,J)$ 三点值，输入施 $\Delta_1-1,\Delta_C-C^2$。
+输出不再施壳因子。截断仍在所有外加微分之内。
+\begin{lem}\label{tri}
+在 $w=\ii\theta,\ 0<|\theta|\le\pi$ 的联合邻域，三点积分绝对收敛。
+对于 $w$ 接近上节两个起点，分别有
+\[
+                R_*(w)L^O(w)=k_0\,\AmpAC_J(w),
+\]
+其中 $k_0\ne0$ 在两端相同。
+\end{lem}
+\begin{proof}
+把输出置零，输入位置为 $a,c$，令
+\[
+       \beta=d/2,\qquad \lambda=2-\beta,\qquad l=(C-1)/2 .
+\]
+三点的衰减率至少为
+\begin{equation}\label{triwt}
+          \lambda|a-c|+\beta(|a|+|c|).
+\end{equation}
+确实按区域稿第 4 节的三点版本，排序间隙为 $2,2,d$。
+在一条轴上的加权间隔和恰是式 \eqref{triwt} 的一维版本，
+由每个点所接系数之和等于其间隙即知。
+在两列投影中取 Lipschitz 偏移 $|a|,|c|,0$，轴沿 $a-c$，
+由 $\tfrac12(|u+v|+|u-v|)=\max(|u|,|v|)$ 即得式 \eqref{triwt}。
+$\lambda>l$ 因为 $C<2$。
+把指数改写为
+\[
+       (q+l'e)\cdot a+(C-l')e\cdot c+l'e\cdot(c-a),\qquad e=(1,0).
+\]
+当 $l'=l$，两单端系数模长分别严格小于及等于 $\beta$，
+这是由于 $\theta\ne0$。稍增 $l'$ 到 $\lambda$ 以内便有全部严格余量。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{tri} 的证明续。}
+在起点附近用 $\G^J$ 的普通表示。可以先除掉第四盘的 $P(u)$，
+因为不加该因子时，$J$ 本身的单端已有所需间隙。
+固定分割 $13$ 的组总动量为 $C e$。从两组的相对动量均为零开始，
+此时所有共线前缀的动量模至多 $C<2$。
+保持总动量，直线移到所需相对动量。
+四点积分在终点由相反腿的普通区域给出，两侧三点值由 $AA$ 三角形余量
+和上页估计给出。沿线取凸组合即有严格余量。
+\par 按方向稿第 6 节的投影，分割因子取壳给
+$-P'(C^2)/2$ 乘两组三点值的内部收缩及其余分割因子。
+投影后的相对截断能补成三条边的截断。
+先在零相对指数附近固定两个原盘的位置，改变的部分在投影盘位置紧支，
+以该盘的壳微分作分部积分得零，再用绝对收敛的三点值延拓。
+故除以普通分母并取留数后
+\[
+                 k_0=-\tfrac12\RR(A,A,C(v_C)) .
+\]
+这里 $\RR$ 是方向稿的三端单位壳系数三点值，
+$AA$ 端的整个向量都在 $v_C$ 方向，非零性来自 $g_C\ne0$。
+两起点用完全相同的第一、三腿和同一个分割投影，故符号相同。
+这一比较不依赖另一个三点值在某一侧是否反射不变。\hfill$\square$
+
+\subsection{平行输入的短时间}
+在总动量静止系写 $T=e\cdot(a+c)/2,\ r=a-c$，
+短时间取 $T\le |r|/2+L_0$，$L_0$ 足够容纳全部盘。
+在 $w=0$ 上，式 \eqref{triwt} 与指数要相等，必须 $a=c$，
+因为 $l<\lambda$，还须二者同在正时间射线。
+非零的这样的形状不满足极限短时间条件 $2T\le |r|$。
+所以短时间在共同静止系的复邻域内有严格余量。
+按构形直径归一后，此余量与盘宽无关。
+
+\newpage
+\section{从三点积分到两侧波包}
+将 $A,C$ 的总动量作局部复旋转到静止系，记
+\[
+     m=\sqrt{s(w)},\qquad l_0=(q-q')/2
+\]
+（半差也取旋转后的值）。在 $w=0$，
+$m/2+|l_0|=C<2$。因此在固定小复邻域
+\[
+                      \re m/2+|\re l_0|<2 .
+\]
+在长时间区，两个输入的截面向量取在 $|r|/2$ 加固定余量处，
+其范数连同固定阶导数有 $C_\epsilon e^{-(2-\epsilon)|r|}$ 界。
+由 \texttt{f3\_geometry.tex} 第 6 节的同间隙估计，
+只须两输入在施单端多项式后间隙二。
+输出向量的质量至少为 $d$。
+按全角稿的微小实总动量平均或实动量波包反演，
+长时间给 Cauchy 分母 $H-\sqrt{m^2+p^2}$，
+$p$ 为总空间动量，$H$ 为中间能量。
+分子按谱配对为局部有限测度，除分母外其余操作有相对指数余量。
+\par 由此在小 $w$ 的上下侧有全纯延拓，在小非零实段有分布边界。
+当 $w$ 纯虚非零，长时间仍收敛，和上节的三点值相同。
+这里共同旋转为实欧氏旋转，随后可在收敛处局部复化。
+因此 $\AmpAC_J$ 在正、负角度开始的两个值分别延至上、下侧。
+对于实 $w=\alpha-\eta>0$，上侧对应总能量上侧。
+\begin{lem}\label{wave}
+在小的 $\alpha>\eta$ 快度矩形上，两侧边界按实总动量反演，
+分别为同一非零归一化因子乘
+\[
+       \langle J_{L},e^{L H} I_{\rm in}(\alpha,\eta)\rangle,\qquad
+       \langle J_{L},e^{L H} I_{\rm out}(\alpha,\eta)\rangle .
+\]
+$J_L$ 表示输出盘反射共轭后在距中心 $L$ 的截面上的向量。
+$e^{L H}$ 仅在紧总能量带内使用。等式以快度测试解释。
+\end{lem}
+
+\newpage
+\begin{proof}
+按 \texttt{ad4\_threshold.tex}（阈值稿）第 3--6 节，
+此处用一个固定输出盘，两输入质量不同。
+以 $p_C=C\sinh\eta,\ p_A=\sinh\alpha$，
+先取 $C$ 腿能量 $E_C=C\cosh\eta$，第一腿能量 $\mu$ 为实数，
+略低于一且 $E_C+\mu<d$。取足够小的矩形，
+$\mu$ 可选在前页短时间及相对积分的开余量内。
+当 $C$ 腿移到大正时间时，先固定另一腿，
+对 $\Delta_C-C^2$ 分部积分只留 $C$ 壳。
+因 $X_C$ 在二以下只有该系数，壳上乘子是
+$(-2E_C)/E_C=-2$，留下指定的 $v_C$ 波包。
+当第一腿时间也大时，两个输入靠近的截断在先前投影中已等于一。
+第一腿与输出的截断也为一。
+\par 对第一腿把 $\Delta_1-1$ 移到指数上，
+负时间端及有界时间段给出的全纯部分乘 $\mu^2-E_A^2$ 后在壳上为零。
+负时间端只要求有任意小指数增长界，
+可在固定靠近输出上方的截面配对 $C$ 波包，
+再对负端用分离盘逼近。对正时间大于 $T_1$ 的项得到
+\[
+  -2(\mu^2-E_A^2)
+  \left\langle J_L,e^{LH}
+   \frac{e^{-T_1(H-E_C-\mu)}}{H-E_C-\mu}
+        X_1(p_A)|v_C,\eta\right\rangle .
+\]
+先在 $E_C+\mu<d$ 计算分部积分，输出的间隙保证正端无余项。
+$X_1(p_A)$ 按欧氏平滑的转移乘子解释。
+上述算式的高能端保留时间余量，不单独应用无界的 $e^{LH}$。
+\par 在壳附近仅需 $H-E_C-E_A$ 接近零的紧段。
+第一腿的平滑及中心微分均以实际转移计算，和壳值之差
+含 $H-E_C-E_A$，按阈值稿第 5 节的差商和一致产生算子界给零极限。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{wave} 的证明续。}
+对 $\mu=E_A+\ii\epsilon$，以 $x=H-E_C-E_A$ 写
+\[
+       \frac{\mu^2-E_A^2}{x-\ii\epsilon}
+        =(-2E_A-\ii\epsilon)\epsilon
+                     \int_0^\infty e^{-\epsilon t-\ii tx}\dd t .
+\]
+第一端的实际壳系数已为一。除快度归一化因子后再给 $-2$，
+时间相位取出 $I_{\rm in}$。另一侧使用反向时间取出 $I_{\rm out}$。
+两个系数的乘积均为四。
+\par 为说明这给出上节静止积分的边界，
+在实波包中以 $p=p_C+p_A,w=\alpha-\eta$ 为坐标，
+换元的绝对行列式为 $E_C+E_A$。
+对 $w>0$，在固定 $p$ 下，$E_C+E_A=\sqrt{s(w)+p^2}$ 对 $w$ 导数为正。
+离壳时亦可以 $(p,\sqrt{(E_C+\mu)^2-p^2})$ 及相对分量作局部变量。
+在 $\mu$ 略低于一时可以先不用旋转，直接在短时间与长时间两部分用
+$p$ 反演。由绝对收敛处的局部复旋转协变性，
+旋转到静止系后的表达式相同。等式可先在总能量严格低于阈值、
+两能量独立变化的开集作，那里可以将总空间动量从零作小复变化。
+再按两边共同的谱分母继续。
+\par 具体地，配上实总动量测试后先用空间反演把 $p$ 置为谱变量，
+能量分母在两种写法中均可取 $H-E_C-\mu$，
+相对指数与分子在紧参数段解析。取边界时在实 $w$ 小段
+逐核使用 $C^2$ 测试的分布界，分子取边界值，
+分母的变量按上述正导数换元。严格相对余量控制所有测试微分。
+这一比较同阈值稿第 3.1、6 节，不要求在固定 $p$ 对谱密度逐点赋值。
+因输出为标量，旋转没有附加相位，得到引理。\hfill$\square$
+
+\newpage
+\section{同一短弧的两个换序}
+沿 $s_{13}=C^2$ 让旁观腿 $w$ 在两固定方向 $b,-b$ 的短弧中移动。
+记 $L_{\rm mid}^O(w)$ 为这条弧中所用欧氏分支的留数。
+它在 $w=0$ 的复邻域亚纯。输出没有反射对称时不主张它是偶函数。
+\par 正角度的外弧要越过 $w=b$。在全角稿的换序公式中
+$\sigma=w-b$，上岸为下岸乘 $S(\sigma)$。
+对与 $s_{13}=C^2$ 横向的系数应用拼接，外弧留数继续到短弧等于
+$S(w-b)L_{\rm mid}^O(w)$。负角度的外弧要越过 $w=-b$，
+$\sigma=w+b$，从下岸到上岸所得是 $S(w+b)^{-1}L_{\rm mid}^O(w)$。
+这里两次都以旁观腿减去相遇腿的快度为变量。
+在两个接点附近 $S$ 均为单位元，整个移位在小实快度处也正则。
+\par 依引理 \ref{tri} 从各自的起点沿角度继续，
+在小正实数 $t$ 处得到
+\begin{align}
+ k_0\AmpAC_J(t+\ii0)&=R_*(t) S(t-b)L_{\rm mid}^O(t),\notag\\
+ k_0\AmpAC_J(t-\ii0)&=R_*(t) S(t+b)^{-1} L_{\rm mid}^O(t).
+\end{align}
+严格地，先在上、下半圆中按亚纯等式比较两端，随后在无极点实小段取边界。
+$R$ 固定，增强乘子、各普通分母和角度余量均可对所有 $O$ 共用。
+在取横向 Laurent 系数时可直接使用共同分母沿该曲线的一般消失阶。
+即使某个 $O$ 使系数全零亦可。
+缩小共同区间后只须避开 $t=0$。
+亦可由引理 \ref{wave} 的局部 $L^2$ 边界排除实开段的一阶或更高极点。
+\par 因 $k_0\ne0$，得出
+\[
+                  \AmpAC_J(t+\ii0)=S_{AC}(t)\AmpAC_J(t-\ii0).
+\]
+这个等式比较的是同一盘、同一实动量的两岸。
+
+\newpage
+\section{恢复任意测试盘}
+按引理 \ref{wave}，在不等速小矩形中，以 $u$ 为光滑快度测试，有
+\[
+        \langle J_L,e^{L H}(I_{\rm in}-I_{\rm out}S_{AC})u\rangle=0.
+\]
+在第二槽的两个等距像上，$R$ 移过去给同一个 $R_*(\alpha-\eta)$。
+确实，输出盘的荷是负的两输入总荷，
+乘以输出正光锥分量的奇次幂后两负号抵消。
+按边界稿第 6 节的荷等式，等距像上每个荷再按两个实快度相加。
+平移微分按总能量动量代值。
+截面与原盘间有固定正时间余量，图等式可在紧谱带先作。
+因 $R$ 的系数为实数，测试盘反射共轭再放到第一槽给同一乘子。
+\par $R_*$ 仅有离散零点。在其非零处换测试，
+并吸收同一个 $e^{L(E_C+E_A)}$ 因子，得到
+\[
+                    \langle O_L,(I_{\rm in}-I_{\rm out}S_{AC})u\rangle=0 .
+\]
+对任意光滑总能量动量乘子仍成立。由等距及 $|S_{AC}(t)|=1$，
+忽略离散快度差并用稠密性，等式对整个小矩形均成立。
+\par 最后核对标量盘的充分性。
+设在一个紧能量动量窗中，总质量离零，某向量与这些标量盘
+及其谱乘子全正交。把任一有限分离的普通乘积平移到足够深的正时间，
+使其绕共同中心的整圈旋转均有余量。
+对每个旋转 Fourier 分量以相反自旋的光锥微分配平，
+便是允许的标量盘。该微分对应的光锥动量幂在紧窗有界可逆，
+故原 Fourier 分量的投影也与所给向量正交。
+由旋转的范数连续性和 Fejér 求和复原未旋转的乘积，
+再撤销共同时间平移。由分离正时间乘积的稠密性，
+向量为零。这里仅在紧窗撤销阻尼，未对盘大小作一致有界性要求。
+\par 这证明小矩形中的向量等式。用实共同 boost，
+可覆盖所求的整个小快度差区。下页核对实 boost 对散射极限的作用。
+
+\newpage
+\subsection{共同快度的延伸}
+\par 第一产生算子是紧能量转移平滑的标量磁化场，
+第二输入为已经隔离的单粒子态。
+对真实时间的极限，允许把共同等时截面变成任一固定类空直线。
+具体而言，截面法向为未来单位类时 $n$ 时，
+第一腿的产生测试用相应正频解在该线的法向能量因子，
+等于在以 $n$ 为时间轴的坐标中照原式定义。
+为给出直接验证，把 $n$ 变换回原轴，
+记物理第一腿动量为 $p_\alpha=(\cosh\alpha,\sinh\alpha)$，
+转移动量为 $k$。在新轴等时积分约束下，
+$k=p_\alpha+\omega n$，转移限制于第一壳附近。
+$\omega$ 在 $\omega=0$ 的法向导数非零，且
+\[
+                 k^2-1=\omega(2n\cdot p_\alpha+\omega).
+\]
+故取 Abel 极限时，在同一动量坐标 $k$ 下只改变离壳偏移的正速度，
+壳上产生测试及波包的快度归一化不变。
+\par 更明确地，用原轴的离壳变量 $x=k^0-\sqrt{1+(k^1)^2}$。
+两相位分别为 $x$ 与 $\omega=c(k)x$，$c$ 光滑严格正。
+先作实时间的指数平均，两个乘子分别为
+$\epsilon/(\epsilon\pm\ii x)$ 与
+$\epsilon/(\epsilon\pm\ii c(k)x)$。下述比较证明它们给出同一强极限。
+为验证两种振幅在 $x=0$ 相同，第一轴测试按 $\dd k^1/(2\pi)$ 写，
+第二轴按 $\dd p_\alpha^{\,{\rm sp},n}/(2\pi)$ 写。
+在 $(k^0,k^1)$ 中两者均是相应的快度波包值，
+因为时间平均与空间积分合并为 $\dd^2k$，Lorentz 行列式一。
+
+\newpage
+\subsection{改变 Abel 参数}
+对紧支光滑转移系数 $b(k)$，第一轴的波包算子有一致界
+$C\|g\|_2$，常数只需 $b$ 的固定阶半范数和输入紧能窗。
+这是 \texttt{aa\_scat.tex} 引理 1。其 Abel 极限仅依赖 $b$ 在壳上的值，
+因为含 $x$ 的项按 $\epsilon x/(\epsilon\pm\ii x)$ 分解为
+$O(\epsilon)$ 倍的有界项和 Abel 项。
+对常数 $c_0>0$，替换 $\epsilon$ 为 $\epsilon/c_0$ 给同一极限。
+对光滑的 $c(k)>0$，在紧支撑上以有限光滑分割使
+$|1-c(k)/c_0|<1/4$。在每片写
+\[
+ \frac{\epsilon}{\epsilon\pm\ii c(k)x}
+       =\sum_{j=0}^\infty
+       \big(1-c(k)/c_0\big)^j\, A_\epsilon(1-A_\epsilon)^j,\qquad
+       A_\epsilon=\frac{\epsilon}{\epsilon\pm\ii c_0x}.
+\]
+在第一轴的产生测试中理解此式。$A_\epsilon^{\,l}$ 为同一时间半轴上
+$l$ 个指数平均的卷积，对 $l\ge1$ 仍为概率平均，
+$\epsilon\downarrow0$ 时质量逃向对应无穷，故给同一强极限。
+展开 $A_\epsilon(1-A_\epsilon)^j$ 的绝对系数和为 $2^j$，
+每片的光滑系数半范数代价为 $C(1+j)^N4^{-j}$，
+因此可以交换求和与极限。$j>0$ 项的极限都为零。
+系数中其他光滑的离壳改动按上段处理。
+\par 第二轴本身的强极限存在，由原轴的构造作实 boost 即得。
+真空二点和单粒子态按标量输运。两个时间方向都可作上述比较。
+故 $I_{\rm in},I_{\rm out}$ 都与共同实 boost 交织，
+进而小矩形内的等式扩展到任意共同快度。定理 \ref{local} 得证。
+\par 本文的关键输入是用任意标量输出作全角稿的计算、
+在两输入质量不同时的阈值分布极限及紧谱窗上的稠密性。
+没有使用第三质量单重，也没有对高能通道作计数。
+\end{document}
+

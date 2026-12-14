@@ -1,0 +1,427 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={三粒子函数的欧氏区域}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}三粒子函数的欧氏区域}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用四点稿与单通道稿的输入，待独立复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}三粒子函数的欧氏区域}\par
+\vspace{4pt}{\large 三条第一壳、一个较大的单端谱隙与平行角的两侧边界}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\eg}{\boldsymbol e}
+\newcommand{\ddg}{\gamma}
+\section{角度和所求的函数}
+沿用 \texttt{four.tex}（四点稿）、\texttt{fourth.tex}（第四壳稿）、
+\texttt{channel.tex}（单通道稿）及 \texttt{annulus.tex}（圆环稿）的研究输入。
+取第一质量为一。保留三个磁化场的第一壳，第四个场自由。
+记 $\ddg=\pi/30$，$n(t)=(\cos t,\sin t)$，
+$k(w)=(\cosh w,-\ii\sinh w)$，$k(\ii t)=n(t)$。
+取 $q_j=k(w_j)$，$1\le j\le3$，$q_4=-q_1-q_2-q_3$。以下函数只依赖于快度差。
+\begin{thm}\label{cover}
+第 2 节所定义的归一化四点变换在下列实欧氏动量的复邻域有亚纯取值。
+三方向可以共同旋转或置换。以 $q_j=n(\theta_j)$ 表示前三条腿，取
+\begin{align}
+   &(\theta_1,\theta_2,\theta_3)=(0,t,\pi),\quad 0<t<\pi,\label{start}\\
+   &(\theta_1,\theta_2,\theta_3)=(-v,v,2\pi/3\pm v),\quad 0<v\le\pi/6 .\label{mid}
+\end{align}
+第二族还允许同时反射三个角度。
+在平行族
+\begin{equation}\label{parallel}
+      (\theta_1,\theta_2,\theta_3)=(0,0,\beta),\qquad
+                           2\pi/3\le\beta\le\pi
+\end{equation}
+附近，以 $(w_1,w_2,w_3)=(-\sigma/2,\sigma/2,\eta)$ 作坐标。
+式 \eqref{parallel} 对应 $\sigma=0,\ \eta=\ii\beta$。
+清除第 2 节的显式因子后，$\im\sigma>0$ 和 $\im\sigma<0$
+各有联合全纯值，在充分小的非零实 $\sigma$ 处有分布边界，关于 $\eta$ 全纯。
+\end{thm}
+这里尚不识别两侧边界的物理散射关系。特别地，未假设多粒子形状因子的交换公式。
+
+\newpage
+\section{第四条腿的选择}
+用径向小核 $\psi$ 平滑原来中心化的磁化场，记为 $X$。
+按四点稿取两次平滑，$\psi$ 非负、积分一，支撑半径小于 $1/20$。
+记 $\phi(q^2)=\int e^{q\cdot x}\psi(x)\dd^2x$。
+以 $\Delta_I=(\sum_{i\in I}\nabla_i)^2$，设
+\[
+ P(u)=u\prod_{0<m<2}(u-m^2),\qquad
+ \mathcal P=\prod_{I=1,2,3,4,12,13,14} P(\Delta_I).
+\]
+乘积取全空间的不同质量原子，由单通道稿为有限集。定义
+\[
+ d=2.61,\quad \delta=(d-2)/2=.305,\quad
+ L(u)=u^4\prod_{0<m\le d}(u-m^2),\quad
+ p_7(u)=1-7u+14u^2-7u^3 .
+\]
+设 $C=X^{[7]}/q_{7,1}$，$D=-\partial_t+\ii\partial_x$。
+取具有自旋七的局部组合
+\begin{equation}\label{J}
+           J=L(\Delta)C-D^7[L(\Delta)p_7(1/\Delta)] X.
+\end{equation}
+方括号是多项式。由单通道稿第 8.1 节对手征插入的连续谱取值，
+在任一正时间轴上，$J$ 的真空向量没有质量低于 $d$ 的分量。
+确实，连续部分的两个第一粒子光锥分量占比之和为一，积为 $1/\M^2$，
+故归一化荷是 $(H-\PP)^7p_7(1/\M^2)$。分解先在紧能量动量带使用。
+改换轴只给两个项相同的相位。反射后的共轭盘也有同样的谱隙。
+
+\subsection{分离定义}
+设 $G$ 为四个 $X$ 的期望，$G_i$ 为第 $i$ 盘换成 $C$ 的期望。
+按四点稿第 2 节的近边图，在图中孤立点处取原替换。
+无近边时已有 $\sum G_i=0$。有近边时，给所有非孤立点中的前三号点
+均分孤立点替换之和的负值，若第四点非孤立就给它零。
+至少有一个非孤立点属于前三号。最后乘图权求和。
+所以 $\sum G_i=0$ 且当第四点远离其余盘时该处取原值，靠近时可以令其为零。
+
+\newpage
+定义
+\[
+ G_J=L(\Delta_4)G_4-D_4^7[L(\Delta_4)p_7(1/\Delta_4)]G,\qquad
+ W=\mathcal P G,\qquad W_J=\mathcal P G_J .
+\]
+在 $12$ 与 $34$ 两对相距足够远时，$G_4$ 恰等于通常的第四替换乘
+只依赖 $x_3-x_4$ 的光滑分离权。该权在距离 $\le1$ 时为零，
+距离 $\ge2$ 时为一。此性质将用于第 6 节。
+写 $\widehat W,\widehat W_J$ 为固定 $x_4=0$ 后按 $e^{\sum q_i\cdot x_i}$ 的积分。
+记 $q^- =q_t-\ii q_x$，$u=q_4^2$，定义
+\begin{align}
+ B_J&=L(u)\left[-\sum_{j=1}^3(q_j^-)^7-(q_4^-)^7p_7(1/u)\right],\label{BJ}\\
+ B_0&=(-2f\phi(1)P'(1))^3\,\phi(u)P(u)
+                  \prod_{1\le i<j\le3}P((q_i+q_j)^2),\label{B0}\\
+                   \mathcal F&=\widehat W_J/(B_J B_0).\label{amp}
+\end{align}
+这里 $f$ 为未平滑的磁化场在第一壳上的正系数，快度态按 $2\pi\delta$ 归一。
+$B_J$ 并非恒零，例如三动量相等时方括号除以 $(q_1^-)^7$ 为
+$-3+3^7p_7(1/9)\ne0$。$B_0$ 也不恒零。
+两项均可在特殊曲线上恒零。商一律先对两个独立变量定义。
+
+\subsection{与普通变换的关系}
+在普通积分有严格衰减余量的区域，四点稿第 5 节的单腿分部积分给
+\begin{equation}\label{ord}
+         \widehat W_J=B_J\widehat W,\qquad \mathcal F=\widehat W/B_0.
+\end{equation}
+事实上，前三条腿分别有
+$\widehat{\mathcal P G_i}=(q_i^-)^7\widehat W$。先冻结其余点，
+从第 $i$ 处的替换减掉 $D_i^7 X$，略去 $\Delta_i-1$ 后差的远端谱隙为二。
+对该点积分时恢复 $\Delta_i-1$ 得零。分离权正好保留所需远端值。
+再由和为零及第四腿的共同微分得式 \eqref{ord}。
+下节也给出普通积分的余量和有荷替换时的加强版。
+
+\newpage
+\section{四点指数的加强}
+以 $D_*$ 表示构形直径。对四个实数 $t_i$，令
+\[
+ b_4(t)=\operatorname{dist}\big(t_4,[\min_{i\le3}t_i,\max_{i\le3}t_i]\big),
+ \quad B(t)=\max_i t_i-\min_i t_i+\delta b_4(t).
+\]
+取任意单位向量 $e$，$t_i=e\cdot x_i$，取 $|v_i-v_j|\le|x_i-x_j|$，定义
+\[
+                  \Lambda_\delta=\sup_{e,v}\big(B(t+v)+B(t-v)\big).
+\]
+有 $2D_*\le\Lambda_0\le\Lambda_\delta\le4(1+\delta)D_*$。
+\begin{lem}\label{dec}
+对任意 $\epsilon>0$ 及任意固定阶中心导数，常数可依赖于阶数，
+\[
+    |W|+\sum_i|\mathcal P G_i|\le C_\epsilon e^{-\Lambda_0+\epsilon D_*},
+       \qquad |W_J|\le C_\epsilon e^{-\Lambda_\delta+\epsilon D_*}.
+\]
+\end{lem}
+\begin{proof}
+第一式是四点稿引理 2，取 $b=2$，使用到二的原子有限性。
+说明第二式对该证明的修改。
+沿 $D_*\to\infty$ 的任意构形子列，取除以直径后的极限形状，
+重合点成组。在极限形状选严格 Lipschitz 的组值和一般位置的轴，
+使组间两列 $t\pm v$ 无重合，且
+$t\cosh u+v\sinh u$ 在每个实 $u$ 至多有两组重合。
+可任意逼近上确界，因 $b_4$ 连续，相同位置合组不改变它的值。
+
+在固定矩形 $|\re z|\le N,\ |\im z|\le\pi/2-\eta_0$
+中将各组的参考时间按四点稿改成
+$D_*(t^* \cosh z+v\sinh z)$，其中 $t^*$ 为实际参考时间除以直径。
+严格 Lipschitz 保证换排序时实空间距大于虚时间差，可倾斜时间轴。
+组内图权保持不变。在有界逼近物上各段拼接、共同微分以及矩形上的
+$e^{\epsilon_1 D_*+o(D_*)}$ 界与原证明相同，$\epsilon_1$ 可任意小。
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\noindent\textbf{引理 \ref{dec} 的证明续。}
+若第四点所在组另有点，极限形状两列的 $b_4$ 均为零，原证明已足够。
+否则把第四盘整体按式 \eqref{J} 作逼近。这里第四点远离其余点，故无分离权的导数。
+用圆环稿引理 1 的单端逼近和固定阶中心导数的版本，
+在原轴距盘心一单位的截面上，逼近物的 $H<d$ 部分范数至多 $e^{-KD_*}$，
+$K$ 可在矩形固定后任意增大。两种时间方向可同时做到。
+矩形原点的配对误差亦可取同样的界。
+保留分割整组的多项式作共同微分。每个相邻时间间隔对应的
+$P(\Delta_I)$ 都在有界逼近上准确消去质量二以下的全部谱。
+
+在两条竖边按原轴转移。当第四盘在一端时，
+该端间隔在 $H\ge d$ 上可用 $e^{-dT}$，在 $2\le H<d$ 上则另有
+$e^{-KD_*}$。这里 $T$ 为实时间间隔，已扣去截面余量和组半径。
+因所有实间隔均为 $O(e^N D_*)$，取 $K$ 足够大即可用 $d$ 代替二。
+其余间隔照旧，故总指数的正衰减率至少为
+\[
+ D_*\,\re\big(B(t+v)e^z+B(t-v)e^{-z}\big)-O(D_*e^{-N})-o(D_*).
+\]
+这里 $t$ 取极限形状。附加项的系数为 $(d-2)/2$，
+因为在两条竖边时间差的主项本身各有 $1/2$。
+乘以对应的全纯指数，水平边增加的对数不超过 $C e^N D_*\sin\eta_0$。
+按最大模原理回到零点，先增大 $N$，再缩小 $\eta_0,\epsilon_1$，
+最后增加 $K$，即得结论。\hfill$\square$
+
+\subsection{起始区域}
+$\Lambda_0$ 大于等于每个三角形周长。取 $v$ 为到第三点的距离，
+轴沿前两点之差，在两跨度分别取第一点到第三点和第三点到第二点即可。
+若 $q_3=-q_1$，$q_1,q_2$ 为不共线实单位向量，则
+$\sum q_i\cdot x_i\le |x_1-x_3|+|x_2|\le\Lambda_0$。
+等号要求两距离均为 $\Lambda_0/2$，这时周长界迫使
+$x_2,0$ 均在 $[x_1,x_3]$ 上，与不共线矛盾。
+取非零形状的紧归一化集即得式 \eqref{start} 的严格余量。
+
+\newpage
+\section{短时间的几何约束}
+下文记 $(x_1,x_2,x_3,x_4)=(a,b,c,0)$，
+$e=(1,0)$。用第四壳稿的时间切分
+\[
+ S=(a+b-c)/2=(T,X_0),\quad r=a-b,\quad r'=c,\qquad
+       T_*=(|r|+|r'|)/2+4 .
+\]
+只须考察在短时间 $T\le T_*$ 内直径趋于无穷并归一化到
+$\Lambda_\delta=2$ 后所得的极限形状。所有点间距离至多一，
+任意三点周长至多二。还有
+\begin{equation}\label{ST}
+                     e\cdot(a+b-c)\le 4/3 .
+\end{equation}
+事实上设 $F_0=|a-b|+|c|,\ F_1=|a-c|+|b|,\ F_2=|b-c|+|a|$。
+由四点稿引理 3，
+\[
+         |a+b-c|+\min(F_0,\max(F_1,F_2))\le2 .
+\]
+三角不等式给 $F_0\le F_1+F_2$。又 $2T\le F_0$ 在极限成立，
+故 $2T+F_0/2\le2$，即式 \eqref{ST}。
+
+\subsection{单端增加的两条约束}
+取 $v_i=|x_i-c|$。在 $t+v$ 的跨度里取 $a$ 或 $b$ 到 $c$，
+在 $t-v$ 里取 $c$ 到零。第四点在后一列若为唯一最小值，
+还可增加它到下一个点的距离乘 $\delta$。定义
+\[
+     h=\min\big(2(e\cdot a+|c|-1),\,2(e\cdot b+|c|-1),\,
+                        e\cdot c+|c|\big).
+\]
+有 $b_4(t-v)\ge h$。确实，$a$ 与零的投影差为
+$e\cdot a-|a-c|+|c|$，由三点周长界至少为 $2(e\cdot a+|c|-1)$，
+对 $b$ 同样成立。如果 $h$ 为负也可用此下界。
+因而
+\begin{equation}\label{extra}
+           e\cdot X+|X-c|+|c|+\delta h\le2,\qquad X=a,b .
+\end{equation}
+按 $h$ 的三种取法分别估计。每种情形可丢弃指定项最小的附加条件，
+留下的都是凸约束。
+
+\newpage
+\section{短时间的有理检验}
+\begin{lem}\label{short}
+在式 \eqref{mid} 的闭段（包括 $v=0$）及式 \eqref{parallel} 上，
+上述极限形状满足
+\[
+                   q_1\cdot a+q_2\cdot b+q_3\cdot c < 1.98 .
+\]
+从而短时间部分在这些参数的复邻域以及足够小的共同复旋转下绝对收敛。
+\end{lem}
+\begin{proof}
+文件 \texttt{f3\_geometry.py} 和 \texttt{data/f3\_geometry.json}
+按下述规则逐个核对有理不等式。
+对 $X=(a,b,c)$ 记 $lX=\sum_i l_i X_i$，每条约束写成
+\[
+             e\cdot(e_j X)+\sum_k r_{jk}|l_{jk} X|\le d_j.
+\]
+用四个三角形的周长、式 \eqref{ST} 及式 \eqref{extra} 共七行。
+给每行一个非负有理数 $w_j$，每个范数一个有理向量 $u_{jk}$，
+使 $|u_{jk}|\le r_{jk}w_j$。由 $|X_i|\le1$，待估的目标至多为
+\[
+ \sum_j d_j w_j+
+ \sum_{i=1}^3\left|q_i-\sum_j\left(w_j e_{ji}e+\sum_k l_{jki}u_{jk}\right)\right|.
+\]
+数据以 $10^{-7}$ 为单位，程序按范数需要增大 $w_j$，
+用整数平方根向上包围。三角函数取 $\pi$ 的小数下界 $3.14159265358979$
+及三十阶展开，对三个向量的合计误差另加 $10^{-11}$。
+系数的搜索只在 \texttt{--find} 选项下调用优化器。
+
+在式 \eqref{mid} 取 $v/\gamma=0,1,\ldots,5$，两种符号、三种情形的节点上界均小于
+$1.974$。在式 \eqref{parallel} 取 $\beta/\gamma=20,25,30$，
+上界均小于 $1.834$。线性插值的误差至多为二阶导数上界乘步长平方除以八。
+两段分别加 $3\gamma^2/8$ 和 $25\gamma^2/8$ 仍小于 $1.98$。
+紧性及引理 \ref{dec} 即给绝对收敛。
+\end{proof}
+对于反射的角度，同一估计适用，因为形状可在时间轴上反射。
+注意该证明没有把 $|a+b-c|+F_0\le2$ 作为普遍成立的约束。
+
+\newpage
+\section{两盘向量与长时间}
+使用第四壳稿第 4 节的符号，$R=|r|,R'=|r'|$，
+$\lambda=R/2+2$，$\lambda'=R'/2+2$。
+在 $T>T_*$ 时两组严格分离。左组取 $Y=P(\Delta)X$ 的两个插入，
+在时间 $\lambda$ 为中心的物理向量记 $V_\lambda(r)$。
+右组取 $Y$ 和 $P(\Delta)J$，在近处按第 2 节用带权的两盘定义，
+先作相应微分再反射成左向量，记 $V'_{\lambda'}(r')$。
+近处的定义不依赖另一组。微分总是在固定 $\lambda,\lambda'$ 时作。
+\begin{lem}\label{v}
+对固定阶相对导数、任意固定 $n\ge0$，以及任意 $\epsilon>0$，
+\begin{align}
+ \|H^n V_\lambda(r)\|&\le C e^{-(2-\epsilon)R},\notag\\
+ \|H^n V'_{\lambda'}(r')\|&\le
+                 C e^{-(2+\delta-\epsilon)R'-\delta r'_t}.\label{unequal}
+\end{align}
+\end{lem}
+\begin{proof}
+第一式用相邻目录 \texttt{ising\_spec1/continuation.tex}（延拓稿）引理 1。
+第二式对 $R'\le3$ 由固定余量、普通乘积及分离荷插入的矩界成立。
+对其余部分，反射后相对时间为 $\tau=-r'_t$，
+两隙为 $b_1=2,b_2=d$。按圆环稿引理 1，在 $H\le h<b_1+b_2$ 上
+去掉中心传播后的向量界为
+\[
+       C e^{\delta\tau-(2+\delta-h/2-\epsilon)R'} .
+\]
+将 $[0,b_1+b_2-\epsilon]$ 分成有限段，宽度小于 $\epsilon$。
+在每段用上端点取 $h$，用下端点恢复 $R'/2$ 的中心传播，
+只损失 $\epsilon R'/2$。余下高能段按延拓稿引理 1 末段，
+在 $|\tau|/2+1$ 的中心位置用实时间排序。若 $\tau>0$，远端隙为二，
+若 $\tau<0$，远端隙为 $d$，统一的界为
+$C e^{-(2+\delta)|\tau|+\delta\tau+\epsilon R'}$。
+再传播 $(R'-|\tau|)/2$ 即得所需指数，另留一单位时间吸收能量幂。
+缩小起始误差即得式 \eqref{unequal}。
+\end{proof}
+
+\newpage
+\subsection{实角度上的绝对收敛}
+写总动量 $q_1+q_2=me$，$l=(q_1-q_2)/2$，$l'=q_3+me/2$。
+在两族上令 $v$ 为前两角半差的绝对值，$0\le v\le\pi/6$，
+第三角为 $\theta$，$\cos\theta\le0$，于是
+\[
+ m=2\cos v,\qquad m/2+|l|=\cos v+\sin v<1.37,
+ \qquad m/2+|l'-\delta e|\le 1+\sqrt{1+(1-\delta)^2}<2.22 .
+\]
+这分别严格小于 $2$ 和 $2+\delta$。
+因此对式 \eqref{mid} 中每个 $v>0$，长时间部分也有严格余量。
+具体地，设 $\M^2=H^2-\PP^2$，
+$\mathcal D=P((\nabla_r+\nabla_{r'})^2)P((\nabla_r-\nabla_{r'})^2)$。
+两个交叉分割恰对应 $\mathcal D$。故长时间核为
+\[
+ W_J=\left[\mathcal D
+       \la V'_{\lambda'}(r'),e^{-(T-T_*)H+\ii X_0\PP}
+                          P(\M^2)V_\lambda(r)\ra\right]_{\rm fix}.
+\]
+微分不作用于随相对距离选取的截面，也不作用于时间切分条件。
+$P$ 消去 $\M<2$，故乘上指数核后，由引理 \ref{v} 得到
+\[
+                 C e^{-(2-m)(T-T_*)-c_0(R+R')},\qquad c_0>0 .
+\]
+这还未在 $X_0$ 上积分。与引理 \ref{dec} 的界取几何平均，
+给后一个界充分小的正权。因 $D_*\ge |X_0|$，原 Laplace 指数与 $X_0$ 无关，
+遂得对 $T-T_*,R,R',|X_0|$ 均有严格衰减的估计。
+它在角度的小复邻域内仍成立。合并短时间部分，得到式 \eqref{mid} 的绝对积分。
+同理，在式 \eqref{parallel} 附近，$v$ 实且非零、$\theta$ 实时仍有绝对收敛。
+\par 这两种区域的普通实旋转协变性给出局部复旋转协变性。
+$W_J$ 与式 \eqref{BJ} 同自旋，故商在共同转动下不变。
+本文的反射族也用原来的手征构造，估计只涉及绝对值。
+
+\newpage
+\section{平行角附近的两岸}
+设 $w_1=-\sigma/2,\ w_2=\sigma/2,\ w_3=\eta$，
+则 $m=2\cosh(\sigma/2)$，$l,l'$ 按前页定义。取平行族的充分小复邻域，
+$\chi$ 为支撑在充分小实动量段内、积分一的光滑函数。
+记
+\[
+ z_p=\sqrt{m^2+p^2},\qquad
+ S_p=m^{-1}\begin{pmatrix}z_p&\ii p\\-\ii p&z_p\end{pmatrix}.
+\]
+在上节的收敛区域，先对全部动量作 $S_p$ 旋转。
+若 $\rho_p=((z_p-p)/m)^7$，转后的 $\widehat W_J$ 等于原值乘 $\rho_p$，
+因此用权 $\chi(p)/\rho_p$ 作平均。严格地说，当 $v$ 很小时上一页的
+绝对收敛邻域可能缩小。下文先选一个小而固定的 $v>0$，
+再缩小动量支撑使旋转合法，最后用唯一性连接其余的 $v$。
+反向角度也可同样处理。
+
+\par 短时间部分用此平均，仍联合全纯。按第四壳稿的 Fourier 反演，
+长时间部分为
+\begin{equation}\label{long}
+ 2\pi\int\dd^2r\dd^2r'\int
+   \frac{\chi(p)P(\mu^2)}{\rho_p(h-z_p)}
+   e^{z_p T_*+(S_pl)\cdot r+(S_pl')\cdot r'}\,\dd K_{r,r'}(h,p),
+\end{equation}
+其中 $\mu^2=h^2-p^2$，且
+\[
+ \dd K_{r,r'}(h,p)=
+ \left[\mathcal D\la V'_{\lambda'}(r'),\E(\dd h,\dd p)V_\lambda(r)\ra\right]_{\rm fix}.
+\]
+引理 \ref{v} 和谱 Cauchy 不等式给出
+$\int(1+h)^n|\dd K|$ 的界，即该引理的两个界相乘再乘常数。
+因而除分母以外均可在共同复邻域按有限测度积分，
+对任意固定阶参数微分也成立。原先收敛处式 \eqref{long} 来自积分
+$\int_{T_*}^\infty e^{z_p T-h(T-T_*)}\dd T$。
+旋转与平均没有改变被积的原始短、长时间切分面。
+
+\newpage
+把分母写为
+\[
+                   \frac{1}{h-z_p}
+                  =\frac{h+z_p}{(\mu+m)(\mu-m)} .
+\]
+有效谱满足 $\mu\ge2$。当 $\sigma$ 在零点附近且虚部非零时，
+若实部也非零则 $m$ 非实，若实部为零则 $m<2$。
+故上下两侧的联合全纯性成立。特别地，在固定 $\eta$ 的实角度段，
+作纯虚 $\sigma$ 的限制时，前一页的等式沿每条穿孔半段由解析唯一性成立。
+因 $\eta$ 也可变化，得到联合芽的一致性。
+
+在不含零的实 $\sigma$ 小开段，$m$ 可作局部坐标。
+对 $\mu$ 局部化的分子先在 $m=\mu$ 处取值，余项用差商。
+设 $m_0$ 为所选开段对应的一点。可在 $m_0$ 及所用 $\eta$ 的复邻域写为
+\[
+           A(m,\eta)+\int_{|\mu-m_0|\le c}
+                                   \frac{\dd N_\eta(\mu)}{\mu-m}.
+\]
+这里 $A$ 全纯，$N_\eta$ 在总变差范数下全纯，均由上页的余量及
+对参数的固定阶导数界得到。窗口外部分在较小邻域内全纯。
+有限测度的 Cauchy 变换有分布边界，故取实 $\sigma$ 的两侧边界后，
+对 $\eta$ 的全纯性仍成立。$\sigma<0$ 时须注意 $m$ 的上下侧与
+$\sigma$ 的上下侧相反。这里只对分子取分布边界，未在零集上作分布除法。
+\par 结合引理 \ref{short} 和第 3 节的起始区域，这证明了定理 \ref{cover}。
+\subsection{后续问题}
+在式 \eqref{mid} 中，第三角与前两角之一的差始终为 $2\pi/3$。
+若先将对应的两腿融合，总光锥荷正好符合一个第一粒子，故式 \eqref{BJ}
+在该曲线可能给出额外的零。此处的亚纯取商并未决定实际极点阶数。
+需要把式 \eqref{ord} 与不等外快度稿 \texttt{f3\_strip.tex} 的因果分解匹配，
+再沿式 \eqref{parallel} 的两岸比较留数。本文没有证明自融合方程，
+也没有证明第五至第八处的磁化权重为正。
+\end{document}
+

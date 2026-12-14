@@ -1,0 +1,514 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第六质量的三粒子原像与磁化极点}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第六质量的三粒子原像与磁化极点}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 含分圆域及区间复算，依赖前稿输入，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第六质量的三粒子原像与磁化极点}\par
+\vspace{4pt}{\large 在同一个荷代数像中处理第四腿、第三腿和两条第一腿}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ch}{\cosh}
+\newcommand{\sh}{\sinh}
+\newcommand{\ps}{\mathsf p}
+\section{新的限制}
+用 \texttt{bg\_reverse}（换序稿）、\texttt{bg\_ad}（第四腿稿）、
+\texttt{bg\_six}（六腿稿）及所引研究输入。第一质量取一，设
+\[
+ \gamma=\pi/30,\quad\zeta=e^{\ii\gamma},\quad
+ B=2\cos6\gamma,\quad C=2\cos\gamma,\quad
+ D=2B\cos7\gamma,\quad G=BC,\quad d=B+G .
+\]
+记 $s=B^2+G^2+2BG\ch w,\ w=x+\ii\theta$，
+$0<\theta<\pi,\ x\ne0$。研究第二与第六质量的磁化函数 $\LL(s)$。
+\begin{thm}\label{main}
+在上述研究输入及本文计算条件下，若 $s$ 为极点，则
+\[
+             .01<|x|<.89,\qquad 2\gamma<\theta<12\gamma.
+\]
+此外不能同时满足下表任一列的两个上界。
+\[
+\begin{array}{c|rrrrrrrr}
+ |x|\le&.89&.85&.82&.76&.72&.67&.63&.59\\
+ \theta/\gamma\le&2&2.3&2.5&3&3.25&3.5&3.75&4\\\hline
+ |x|\le&.54&.49&.43&.375&.32&.255&.18&.04\\
+ \theta/\gamma\le&4.25&4.5&4.8&5&5.2&5.4&5.6&5.8
+\end{array}
+\]
+\end{thm}
+例如在 $\theta=3\gamma$ 只余 $|x|>.76$。
+这里没有排除 $x=0$ 的第八质量候选留数。
+
+\newpage
+\section{提高第六端的间隙}
+只需考虑第四腿稿尚未排除且属于定理表的点，故下文有
+\[
+       .01<|x|<.89,\qquad1.2\gamma<\theta\le5.8\gamma .
+\]
+在 $\theta=2\gamma$ 还可取 $|x|>.72$。
+使用换序稿的 $k=(\lambda,p),\ t=\lambda^2-p^2$，
+$q^\mp=-k^\mp,\ k^\mp=\lambda\mp p$。取正手征，
+\[
+ F_N(z)=(z,N^2/z,(e_{N,l}z^l)_{l\in\jj}),\quad e_{N,l}=\xi_{N,l}/N^l,
+ \qquad b=F_B(B),\quad q_0=F_G(Ge^w),
+\]
+$\jj=\{7,11,13,17,19,23,29\}$。已知静止荷为分圆共轭。
+$V_T$ 是通道 $T$ 的各项 $F_N$ 之和的代数像闭包。
+如换序稿，为取 $\LL^\#$ 使用此外态顺序，另一取向只需改 $x$ 号。
+\par 设
+\[
+       g=1+D,\qquad g_2=3.9562,\qquad j=4.418 .
+\]
+点插入取指定的第六方向，除该方向外消去低于 $g_2$ 的原子。
+按换序稿、第四腿稿，可以消去 $AA,AB,AC,AAA$，及全部
+$AY$，其中 $2.4184<Y<g_2-1$。后一结论仍成立，因为
+\texttt{ward\_pairs} 的 $16$ 行允许的四种实质量中，严格大于
+$2.4184$ 的最小值为 $2B\cos4\gamma>2.9562$。
+两根恢复在这些严格三角形处有效。其余只需处理
+\[
+                       BB,\quad AD,\quad BC,\quad AAB .
+\]
+这里用到 $g_2<2C,2+C,4,B+D$，以及低于五的物理通道分解。
+注意 $V_{AD},V_{BC}\subset V_{AAB}$。事实上
+$D=\zeta^5+B\zeta^{-3}$，$C=\zeta+\zeta^{-1}$，
+负次动量和正次荷均随恒等式相加。
+
+\newpage
+令 $I_B,I_T$ 是 $V_{BB},V_{AAB}$ 的消失理想。
+输出端 $O=W_0 X$ 如第四腿稿，消去 $d$ 以下所有不匹配通道，
+$W_0(b+q_0)\ne0$，余下只能是
+\begin{equation}\label{out}
+   XY,\ X\in\{A,B,C,D\},\quad 2.4184<Y<d-X,\qquad
+   AAY,\quad 2.4184<Y<d-2 .
+\end{equation}
+按该稿的单调性，所有保留阈值均大于 $j$。
+条件为候选非实极点时，\texttt{bg\_arc} 的 $E_{2.989}(j)\le0$
+对两取向均成立。记 $J$ 为 $b+q$ 属于保留表之并的消失理想。
+\par 用换序稿的有序推迟变换 $\RR[U]$。可用间隙为
+\[
+\begin{array}{c|c|c}
+ \text{乘子}&\text{变换}&\text{两端间隙}\\\hline
+ U\in J&(t-G^2)\RR[U]&(2B,d)\\
+ U\in I_BJ&\RR[U]&(g,d)\\
+ U\in I_B I_T&\RR[U]&(g_2,j)\\
+ U\in I_B&\RR[U]&(g,j)
+\end{array}
+\]
+后面三行不需壳因子，由 $V_{BB}$ 含第六方向。
+为使这些变换可相互比较，固定有序单项式的分解，动量多项式保持线性。
+第一、二行沿换序稿及第四腿稿的径向路径有全复邻域。
+第三行用三点公式，第 8 节说明路径。
+第四行只在下文的终点使用。
+
+\section{第六方向的原像}
+研究经过 $q_0$ 的曲线
+\begin{equation}\label{curve}
+              q\in V_{AAB},\qquad b+q\ \text{属于式 \eqref{out} 的闭包之一}.
+\end{equation}
+只需考虑动量不恒定者。以下对代数曲线允许作有限提升，
+在其光滑射影模型上讨论各分量的极限。
+
+\newpage
+\begin{lem}\label{split}
+在 $q_0$，将负分量除以 $e^w$，$AAB$ 的全部原像为
+\[
+        B\zeta^n,\ \zeta^a,\ \zeta^c,\qquad
+      (n,a,c)=\pm(1,5,-7),\quad\pm(5,-5,-3).
+\]
+曲线在目标点可按其中一组提升。
+\end{lem}
+\begin{proof}
+按 \texttt{heavy} 第 3 节，若只有边界解，目标的七次系数
+$e_{G,7}$ 就得等于 $1$ 或 $e_{B,7}$，均不成立。
+故在目标附近有实际解；对实际解趋往边界时该节同一论证也排除逃逸。
+取 $B$ 的归一分量 $v$，两条 $A$ 的和、积分别为
+\[
+        L=G-v,\qquad H=\frac{v(G-v)}{Gv-B^2}.
+\]
+若分母为零，则两条 $A$ 的倒数之和为零，须有 $v=G$，矛盾。
+记 $\ps_l(L,H)$ 为二根的 $l$ 次和。
+对 $l\in\jj$ 计算
+\[
+    (Gv-B^2)^{\lfloor l/2\rfloor}
+             (\ps_l(L,H)+e_{B,l}v^l-\xi_{G,l}).
+\]
+在分圆域中，首一最大公因式的次数依次为
+$10,4,4,4,4,4,4$。逐一除去表中四个 $v$ 的因子，商为一。
+反代和、积及所有荷即可。曲线上把 $G,G$ 换成两动量，
+同一方程给有限分支，因为至少一多项式在目标非零。
+\end{proof}
+记 $M_h=|G-\zeta^h|,\ \delta_h=\arg(G-\zeta^h)$，
+$h=\pm3,\pm5,\pm7$。由上述原像，去掉一条 $A$ 后，另一对的
+动量为 $M_he^{\pm(x+\ii(\theta+\delta_h))}$，
+其中 $M_h>2.28,\ |\delta_h|<2.53\gamma$。
+去掉 $B$ 后余对质量为 $B$ 或 $C$。
+
+
+\newpage
+\section{把曲线化到六腿稿}
+输出 $XY$ 中 $X=A,D$ 的情形在第 7 节直接排除。
+若 $X=B,C$，分别将该腿按 $\zeta^{\pm6},\zeta^{\pm1}$
+乘同一快度指数拆为两条 $A$。因此只需先讨论扩大的一张表
+\[
+                         AAY,\qquad 2.4184<Y<G .
+\]
+此处 $X=B,C$ 的二次式因为总平方非实，给非零有限分量。
+
+\subsection{若输出沿曲线只有闭包解}
+按 \texttt{heavy} 第 3 节，把四条输入 $B,A,A,B$ 的负分量和置一，
+则它们的七个正次和也是常数。若全是常分量，
+可由外腿 $B$ 恢复尺度，违反动量变化。故在某点有极。
+\par 四项同时发散时，由六腿稿第 2 节，实际一次和趋零，矛盾。
+三项最高时以 $R$ 为尺度，余项模与一的最大值为 $L=o(R)$。
+首组三项实际一次和为 $o(L)$，故 $L$ 有界，余项趋于一。
+三项只能为混合组，用 $23,29$ 两行控制比值，误差 $\delta=O(R^{-23})$。
+余项与一之差为 $O(R\delta)$。在第 $17,19$ 行，
+常数已经由余项极限给出。首组实际贡献为 $O(R\delta)$，
+再次用两行局部逆得 $\delta=O(R^{-16}\delta)$，故三项恒约消。
+这不可能，因为三项若均来自 $q$，则 $q^-=0$；
+若含外腿，则外腿与其余两项的负分量之和为零，
+在目标处违反引理 \ref{split} 中各项实部均正。
+最大角度为 $12.8\gamma<\pi/2$。
+\par 两项最高时必须同种相反到 $O(L^{29}R^{-28})$，
+若余两项仍无界，一次与七次行使它们在其次尺度也同种相反。
+再用第 $17$ 行同六腿稿第 5 节的吸收，四项实际和趋零，矛盾。
+因此余两项有界。两对同种两项和的积在每个极点趋零，
+故一对恒相反，仍与目标实部矛盾。这排除了边界。
+
+\newpage
+\subsection{实际提升}
+给 $Y$ 腿负分量取值 $Y$，将两条输出 $A$ 乘负号移到输入。
+六腿稿定理 1 实际适用至 $Y<G$。
+核对该证明，四项最高时余对可能达到的阈值仍只有 $1+B$，
+因为 $G<2B$。三个同种余项的退化给出 $Y^2=0,4$，仍排除。
+两种混合余组的 $32$ 次式将上端从 $8.06$ 改为
+$10.36>G^2$。区间二分至第 $2,0$ 层即通过同一系数判号。
+因此仍有固定二、三或四项约消。模去共同尺度后
+由外腿恢复原动量，故非常数曲线不会变成一点。
+
+\section{四项、三项的排除}
+以下称 $q$ 的三项为内腿，另有一外腿 $B$，四条均为输入。
+约消组若全为输入，目标点负分量实部之和严格正，故不可能。
+若只有一条输出，则组内二或三条输入须合为质量一。
+两内腿的质量为 $B,C$ 或 $M_h$，三内腿则为 $G$。
+外腿与一或两内腿合成的平方形式为
+\begin{equation}\label{sum}
+       B^2+M^2+2BM\ch(x+\ii\beta),\qquad |\beta|<\pi .
+\end{equation}
+它为实时只可能 $\beta=0$，质量超过 $B+M$。
+所以三、四项约消都须含两条输出。
+
+\subsection{三项含两条输出}
+其余三条输入须合为质量 $Y$。若均为内腿则 $Y=G$。
+否则式 \eqref{sum} 中 $M\ge B$，实质量超过 $2B$。两者均矛盾。
+
+\subsection{四项含两条输出}
+若另两项为两内腿 $AA$，余下 $BB$ 合成 $Y$，式 \eqref{sum}
+再次给出矛盾。若为两内腿 $AB$，其质量为 $M_h>2$。
+在它们的静止系，第七荷模至多 $1+1/B<2$，因为两者快度均为纯虚。
+
+\newpage
+同一总动量的输出 $AA$ 必有实快度且第七荷至少二，矛盾。
+这里可直接在目标比较，因为总平方大于四使二根延拓有界。
+\par 若还有一外腿、一内腿，余下两条内腿须合成 $Y$。
+当被约消的内腿为 $B$，余下质量为 $B,C$，不可能。
+当其为 $A$，则 $B_{\rm ext}+A_{\rm int}$ 配平 $AA$。
+在目标处设该对的总平方为 $u$。由
+\texttt{bg\_angles} 第 2 节的 $AB$ 与 $AA$ 第七、十一次二根乘积的
+公因式，$u$ 只能为零或严格小于 $(1+B)^2$ 的实值，
+而式 \eqref{sum} 不允许。也可在实值情况下直接比较第七荷：
+两输入负分量为 $a,c>0$，质量分别 $1,B$，
+两输出负分量为正数且和为 $a+c$，积为 $(a+c)/(1/a+B^2/c)<ac$。
+故较大者超过 $a$，两输出七次和大于 $a^7$，而输入七次和严格小于 $a^7$。
+此处非实 $u$ 的排除需要上述公因式。
+
+\section{只余一条可动的第一腿}
+同种二项约消只能是一条内腿 $A$ 与一条输出 $A$。
+两输出相反会使总平方为 $Y^2$。此后在 $Y$ 静止系内
+只余 $A,A,B,B$ 四项，它们必须全为常数。
+确实若有极点，至少一项有界，三项最高使实际一次和趋零，
+迫使余项质量为 $Y$。两项最高时同种相反，余两项中至少一项有界，
+由一次行两项均有界，故同种两对和之积在每个极点趋零。
+若又有一对恒约消，则为剩下的输入与输出 $A$ 约消，
+留下 $BB$ 合成 $Y<G$，已排除。
+
+\newpage
+用外腿 $B$ 恢复尺度，故有常向量 $c$ 使
+\begin{equation}\label{hyp}
+ q=F_A(U)+c,\quad c^\mp=M_h e^{\pm(x+\ii\beta)},\qquad
+ \beta=\theta+\delta_h,\quad U_0=e^{x+\ii(\theta+h\gamma)} .
+\end{equation}
+$U$ 非常数。记
+\[
+       P_\mp=B+c^\mp .
+\]
+它们都有正实部。若曲线本来还在 $XY$ 输出上（$X=B,C$），
+取 $U\to\infty$。由总动量 $(U+P_-,U^{-1}+P_+)$ 的二根方程，
+一个输出分量趋于无穷，另一分量趋于 $m^2/P_+$，
+其中 $m$ 为后者的质量。前者质量记为 $N$。第七行给
+\[
+   U^7+\text{常数}
+    =e_{N,7}\big(U+P_--m^2/P_++O(1/U)\big)^7+O(1).
+\]
+比较最高两次得 $P_-P_+=m^2$，由式 \eqref{sum}
+有 $m>B+M_h>G$，矛盾。因此以下可回到 $Y<d-2$。
+
+\section{另一对的静止荷实性}
+式 \eqref{hyp} 要求外腿和 $c$ 配平成 $A+Y$。
+定义 $c$ 去掉快度 $x+\ii\beta$ 后的第 $l$ 行常数
+\[
+       f_{h,l}=(\xi_{G,l}-\zeta^{hl})e^{-\ii l\delta_h}.
+\]
+$h=\pm5$ 时 $M_h=D,\ \delta_h=\mp2\gamma,\ f_{h,l}=\xi_{D,l}$
+为实。其余四个 $h$ 不预设这些常数为实。
+由 $|x|>0$ 和 $|\beta|<8.33\gamma$，
+$c$ 与外腿的总平方非零，两输出分量均有限非零。
+静止荷确为实数的是实际的未知 $Y$ 方向。
+
+
+\newpage
+\subsection{区间式}
+用第四腿稿第 5 节的方法，令 $z$ 为外腿在 $c$ 静止系的快度指数，
+$V$ 为另一条 $A$ 在 $Y$ 静止系的指数。允许同时取复共轭，
+于是 $z=\exp(\pm(|x|+\ii\phi)),\ \phi=|\beta|$。
+置 $r=\sh|x|,\ H=\ch x,\ v=\sin\phi,\ u=\cos\phi$。
+使用与 $z$ 对应的 $f_{h,l}$ 或复共轭，简记为 $f_l$。有
+\[
+  \tfrac12(V+V^{-1})=Q+\ii I v,\qquad
+  Q=\frac{BM_hHu+(B^2+M_h^2-1-Y^2)/2}{Y},\quad I=\frac{BM_h r}Y .
+\]
+把两根写为 $\exp(\pm(U_1+\ii\psi))$，用
+\[
+ a_0=(Q^2+I^2v^2-1)/2,\;
+ \sh U_1=\sqrt{a_0+\sqrt{a_0^2+I^2v^2}},\;
+ \cos\psi=Q/\ch U_1,\; \sin\psi/v=I/\sh U_1 .
+\]
+在 $v=0$ 时 $B+M_h>1+Y$，所以 $Q>1$，上式最后一项取延拓值。
+令 $q'=(Y+V)/(M_h+Bz)$，必须有
+\begin{equation}\label{real}
+        \im\{\xi_{B,l}(zq')^l+f_l (q')^l-V^l\}=0
+                      \qquad(l\in\jj).
+\end{equation}
+用 $a+\ii v b'$ 存储复数。以 $f_l=\alpha_l+\ii\kappa_l$ 表示，
+实际核验的是
+\[
+  v\big[\xi_{B,l}(zq')^l+\alpha_l(q')^l-V^l\big]_{b'}
+                    +\kappa_l\re((q')^l).
+\]
+当 $h=\pm5$，只在 $v>0$ 排除，故可直接用方括号项。
+
+\newpage
+\subsection{闭盒及输出双支}
+程序 \texttt{bg\_aab.py} 对 $r\in[.01,1.02],\
+ v\in[0,.79],\ Y\in[2.4184,2.837]$ 验式 \eqref{real}。
+$h=3,7$ 两者的 $f_l$ 及各自共轭覆盖所需的所有情况。
+$M_h$ 区间用半宽 $10^{-13}$，$f_l$ 的实虚部用半宽 $10^{-12}$，
+实际浮点端点对 Arb 核对。沿用双粒子稿 \texttt{bg\_cone}
+及第四腿稿的向外舍入、开方分支及未定盒再分。
+下表每项为访问数与最大深度，列按 $(z,V)$ 的符号。
+{\small
+\[
+\begin{array}{c|rrrr}
+ h&++&+-&-+&--\\\hline
+ 3&1442387/34&1142465/31&711203/33&290911/27\\
+ -3&706411/26&377123/34&837417/30&901445/34\\
+ 7&204243/30&527373/23&174645/30&794057/31\\
+ -7&142925/27&1450021/32&128483/25&120875/24\\
+ \pm5&476755/33&616983/30&217751/24&343755/32
+\end{array}
+\]
+}
+行标表示所用常数，$-h$ 给共轭常数。均无未定盒。
+因此仅余 $h=5,\ \theta=2\gamma,\ \beta=0$。
+
+另外直接检验式 \eqref{out} 中 $XY$ 的 $X=A,D$。
+采用双粒子稿第 5 节，改取 $v=\sin\theta\in[.12,.62]$，
+$r$ 范围同上，$\sqrt{d-X-Y}$ 分别取 $[0,1.191],[0,.115]$。
+即将上页公式 $M_h$ 换成 $G$，$f_l$ 换成 $\xi_{G,l}$，
+$Q,I$ 中的单位质量换为 $X$，
+$q'=(Y+XV)/(G+Bz)$，末项换为 $-\xi_{X,l}V^l$。
+除以 $v$，不用 $E$ 判据。程序保留双粒子稿的
+$(4-B^2)H\le G(2+B\cos\theta)$，在此区间自动成立。
+{\small
+\[
+\begin{array}{c|rrrr}
+ A&1377853/26&1301733/31&556615/27&306143/30\\
+ D&479191/23&62595/25&250819/22&91579/22
+\end{array}
+\]
+}
+这两行亦无未定盒。由此完成第 4 节推迟的检查。
+
+\newpage
+\section{三点判据与共同路径}
+使用换序稿第 4--6 节的三点延拓。
+在 $k^\mp=-a e^{\pm w}$，$0\le a\le G$，取 $\re m>0$，
+\[
+ m^2=B^2+a^2+2aB\ch w,\quad E=\re\frac{m^2+B^2-a^2}{2m},
+ \quad F=\re m-E,\quad k_*=\im\frac{Ba\sh w}{m}.
+\]
+对第 2 节第三行，在 $m\notin[j,\infty)$ 且
+\begin{equation}\label{ck}
+  \re m>g_*-2,\quad E<2,\quad F<g_*,\quad (2-E)(g_*-F)>k_*^2
+\end{equation}
+时有全复邻域，其中 $g\le g_*\le g_2$。
+上界可以随路径段改变，因为待延拓的是同一三点积分。
+短时间部分的定义相同，长时间部分用同一平均和谱分母，
+间隙仅用于给出范数上界。紧路径可统一取足够小的平均带。
+在 $k=0$ 处及其附近比较推迟变换时，按较小的 $g$ 进行。
+
+\subsection{径向与角度}
+先令 $\theta$ 取充分小正数，$a$ 从零到 $G$。
+在零角上 $m\ge B$，$E<1.903,\ F<3.371$，故全段可用 $g$，
+小正角由紧性得到，且此时 $a>0$ 给 $m$ 非实。
+然后令 $a=G$，增角至指定值。用 $g_*=g_2$；
+定理的十六个矩形上，按换序稿的二分逐盒验证
+$\re m>3.418$、式 \eqref{ck} 及末式的差大于 $.0002$。
+访问数与最大深度依次为
+\[
+\begin{array}{c|rrrrrrrr}
+ \text{上半}&337&225&287&317&247&165&165&251\\
+ &15&15&16&16&15&14&14&15\\
+ \text{下半}&191&151&149&127&89&71&57&39\\
+ &14&13&14&13&12&12&12&12
+\end{array}
+\]
+这条路径也适用于第 2 节前两行。
+
+\newpage
+\section{局部除法与唯一的例外}
+在式 \eqref{curve} 中，若 $\theta\ne2\gamma$，每个过 $q_0$ 的
+不可约分量只能投影到固定动量。若 $\theta=2\gamma$，
+则还有式 \eqref{hyp} 的可能，投影满足
+\[
+             P(k)=(-k^--De^x)(-k^+-De^{-x})-1=0 .
+\]
+按 \texttt{bg\_more} 第 3 节的切片及第四腿稿第 3 节的零点定理，
+有 $W(q_0)\ne0$ 和正整数 $n$ 使
+\[
+             P^n W=A_T+A_J,\qquad A_T\in I_T,\quad A_J\in J .
+\]
+若无例外，$P$ 分别用两个独立的动量坐标差代替，
+$W$ 取两式所用者之积。
+对任意 $U\in I_B$ 得
+\begin{equation}\label{div}
+        P^n\RR[W U]=\RR[A_T U]+\RR[A_J U].
+\end{equation}
+右侧由第 2 节第三、二行沿共同路径全纯。
+在无例外的情形，两个式子的商相容，Hartogs 定理就给
+$\RR[W U]$ 在目标全纯。
+
+\subsection{例外曲线上的移动}
+在 $\theta=2\gamma$ 只需考虑 $.72<|x|<.89$。
+取 $x>0$，负号通过下述 $a,p$ 的共轭及负共轭给出。
+在 $P=0$ 置
+\[
+    0\le u\le1,\qquad y=x+.27u,\qquad \alpha=(7-6u)\gamma,
+\]
+\[
+    a=D\ch x+\ch(y+\ii\alpha),\quad
+    p=D\sh x+\sh(y+\ii\alpha),\quad k=(-a,p).
+\]
+对每个 $u$ 沿 $\rho k,\ 0\le\rho\le1$ 取值。
+$t=a^2-p^2=D^2+1+2D\ch(.27u+\ii\alpha)$，故
+$m^2=B^2+2B\rho a+\rho^2t$ 在 $\rho>0$ 时虚部严格为正。
+在 $\rho=0$ 则 $m=B$。
+
+\newpage
+\subsection{两种路径检验}
+对 $A_T U$ 用式 \eqref{ck}，换成
+\[
+ E=\tfrac12\re(m+(B^2-\rho^2t)/m),\quad
+ F=\tfrac12\re(m-(B^2-\rho^2t)/m),\quad
+ k_*=\im(B\rho p/m).
+\]
+在盒上若 $\re m>2$ 用 $g_2$，否则用 $g$。
+为核对初始路径，也检验
+$a=G\ch(x+2\ii\gamma u),\ p=G\sh(x+2\ii\gamma u)$ 的全部 $\rho$。
+这使小正角起步的路径与例外移动起点的径向路径可以相互连续变形，
+在正角上 $m$ 不碰割线。两项检验均用第四腿稿第 8 节的
+$(x,u,\rho)$ 二分法，最后一差要求大于 $.0001$。
+两盒的访问数、深度分别为 $(11909,25),(218081,26)$。
+
+对 $A_J U$ 用 $(g,d)$ 的因果核，
+另在 $u=1$ 对 $W U$ 本身用 $(g,j)$。
+记输出间隙为 $j'$，$L=(g+B-j')/2$，$T=B-L$，
+\[
+ v_0=-L\tanh y,\quad v_1=-D\sh(.27u)/\ch y,\quad v=v_0+\rho v_1 .
+\]
+按第四腿稿第 6 节，分母虚部为零时实部下界为
+\[
+    g(j'-B)-\rho^2\re t-2L\rho\re a-2\rho v\re p+(j'/T)v^2 .
+\]
+在 $x$ 步长 $.001$、$u$ 步长 $.005$ 的闭盒上，
+程序验证 $\rho^2$ 系数为负、$\rho=1$ 时下界大于 $.03$。
+常数项正，故整个径向路径可用。负 $x$ 时 $v,\re p$ 同时变号。
+
+\newpage
+于是式 \eqref{div} 右端在整条移动路径有相容全纯芽，
+末端在邻域内可由同一实隙出发直接识别为左端。
+故右端在那里可除以 $P^n$。
+沿曲线 $-k^--De^x$ 不为零，以它与 $P$ 作坐标，
+在 $P$ 的前 $n$ 项 Taylor 系数上用恒等定理逐片传回，
+就在目标也可除。所以此时 $\RR[WU]$ 仍在目标全纯。
+
+\section{回到第六壳}
+按换序稿第 7 节，$V_{BB}$ 是两动量上的有理截面 $Q(k)$，
+$Q(k_0)=q_0$，其中对称幂和用两根的和 $q^-$ 与积 $B^2q^-/q^+$ 计算。
+对 $R\in J$，令 $H_R=R(Q(k))$，先同乘 $q^+$ 的幂清分母。
+有 $R-H_R\in I_B$。于是
+\[
+ H_R(t-G^2)\RR[W]=(t-G^2)\RR[WR]-(t-G^2)\RR[W(R-H_R)] .
+\]
+右端第一项在第 2 节的第一行，第二项已证在目标全纯且壳上为零。
+$H_R$ 共零集在目标附近至多是孤立点，
+由换序稿第 7 节同一证明，因为这里仍有 $|\theta\pm\gamma|<\pi$，
+相应的外腿与一条第二腿的平方若为实则大于 $4B^2$。
+故 Hartogs 定理再给左侧去掉 $H_R$ 后的全纯性。
+在第六壳选择非恒零的 $H_R$，由换序稿式 (3.1) 得
+\[
+     (t-G^2)\RR[W]\big|_{t=G^2}
+       =-4\pi a_*^2\sqrt{BG}\, W_* W_{0,*}\LL^\#(s).
+\]
+两个乘子在指定点均非零，$s$ 的快度导数非零，排除该极点。
+结合第四腿稿的已有上界及第一列，就得到定理 \ref{main}。
+\hfill$\square$
+\par 复算用 \texttt{python -B bg\_aab.py}。
+本文没有排除定理表以外的全部非实极点，也没有判定磁化留数。
+\end{document}
+
+

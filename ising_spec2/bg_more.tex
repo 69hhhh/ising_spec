@@ -1,0 +1,391 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={把第二腿的离壳间隙提高到双第二阈值}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}把第二腿的离壳间隙提高到双第二阈值}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用前述低谱和解析输入，待独立复核 \hfill 2026 年 12 月 14 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}把第二腿的离壳间隙提高到双第二阈值}\par
+\vspace{4pt}{\large 在荷坐标环中分两次除法及三粒子分支的路径}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ch}{\cosh}
+\newcommand{\sh}{\sinh}
+\section{结论}
+沿用 \texttt{bg\_cone}（双粒子稿）、\texttt{bg\_arc}（圆弧稿）、
+\texttt{bg\_five}（曲线稿）及其所用输入。
+取第一质量为一，$\gamma=\pi/30$，
+$B=2\cos6\gamma,\ C=2\cos\gamma,\ G=BC,\ d=B+G$。
+在 \texttt{bg\_global} 的割面上记
+\[
+ w=x+\ii\theta,\quad 0<\theta<\pi,\quad
+ s=B^2+G^2+2BG\ch w,\quad H=\ch x .
+\]
+设 $I=2.989,\ R=2B,\ j_0=4.418$。对 $i\le j$ 记
+\[
+ L=(i+G-j)/2,\qquad D_0=G-L,
+\]
+\[
+ E_i(j)=i(j-G)-B^2-2BL\cos\theta/H+(j L^2/D_0)(1-H^{-2}).
+\]
+\begin{thm}\label{main}
+在前述研究输入和计算条件下，若 $s$ 是第二、第六质量的磁化函数
+$\LL$ 的非实极点，则
+\[
+             .01<|x|<.89,\qquad 0<\theta<12\gamma .
+\]
+在 $0<\theta\le10\gamma$，对每个取向，
+取匹配的未知 $AAY$ 通道中最小的 $Y$，则
+\[
+                  E_R(j_0)\le0,\qquad E_R(2+Y)\le0 .
+\]
+\end{thm}
+
+\newpage
+双粒子稿和圆弧稿已给出 $AAY$ 表非空，以及 $R$ 换为 $I$ 后的两式。
+新困难在于第一端 $AAA$ 连续谱的荷不能由两个动量坐标给出有限多值。
+因此以下先在包含七个荷坐标的仿射空间内单独处理指定荷点，
+再回到两复动量的函数。
+
+\section{荷坐标与可用的间隙}
+只需考虑一个取向，另一个取共轭并改变 $x$ 的符号。
+令 $k=(\lambda,p)$，$t=k^2$，$k^\pm=\lambda\pm p$。
+在 $\CC[q^-,q^+,(q_l)_{l\in\jj}]$ 中，
+$q^\mp=-k^\mp$，$q_l=-Z_l$，
+其中 $Z_l$ 为第一端的正手征替换。
+写 $F_N,V_T$ 如曲线稿第 1 节，并置
+\[
+         q_0=F_B(Be^w),\qquad g=F_G(G).
+\]
+映射 $\pi_k$ 只取两个动量坐标并恢复 $k$，记 $k_0=\pi_k q_0$。
+第一端物理通道的荷与动量同改号，奇数次齐性使其代数像不变。
+第二端的坐标为 $g+q$。下文用四个消失理想
+\[
+\begin{array}{cl}
+ I_1&q\in V_{AA}\cup V_{AB},\\
+ I_2&q\in V_{AA}\cup V_{AB}\cup V_{AC}\cup V_{AAA},\\
+ J_1&g+q\in\bigcup V_{XZ}\quad\text{匹配的未知双粒子表},\\
+ J_2&g+q\in\bigcup V_{AAY}\quad\text{匹配的未知三粒子表}.
+\end{array}
+\]
+两表都只看阈值小于 $d$ 者，匹配指含指定点。
+空表取单位理想。由双粒子稿和 \texttt{bg\_known}，可以选第二端
+乘子 $W_0$ 消去低于 $d$ 的其余全部通道及原子，且 $W_0(q_0)\ne0$。
+
+\newpage
+取 $P(t)$ 为真空和 $R$ 以下所有不同原子质量平方的一次因子之积。
+设
+\[
+                    N[U]=P(t)\RR[W_0 U] .
+\]
+按双粒子稿第 4、6 节固定每个有序单项式的分解。
+这里把每个交换多项式按同一顺序展开，再线性取变换。
+所有实际谱隙只用两种排序中移至真空端后的谱值，
+可用性来自各该能带上同手征的联合荷及其加法规则。
+特别地 $N$ 对动量多项式线性，不主张对荷变量也有标量乘法性。
+接触项按同一约定保留。新增的 $P$ 因子在第二壳不为零，
+所以双粒子稿的取壳式仍成立，分母相应使用新的 $P'(B^2)$。
+
+\subsection{反设及三类正则式}
+设 $0<\theta\le10\gamma$。在
+$j=j_0$ 或 $j=\min_{\text{三粒子表}}(2+Y)$ 的任一选择下反设
+$E_R(j)>0$。记 $j_1$ 为双粒子表的最小阈值，空表取 $d$，
+$j'=\min(j,j_1)$。
+当 $j_1<j$ 时，双粒子稿第 5 节给 $E_I(j_1)>0$。
+对 $h>G$ 固定且 $I\le i\le R\le h$，在这里的范围内
+$E_i(h)/i$ 递增。确实 $L/i$、$L$ 和 $1/D_0$ 递增，
+且
+\[
+ \frac{E_i(h)}i=h-G-\frac{B\cos\theta}{H}
+ +\frac{B(h-G)\cos\theta/H-B^2}{i}
+ +\frac{hL^2}{iD_0}(1-H^{-2}).
+\]
+$h\le d$ 保证分式的分子非正。故 $E_R(j')>0$。
+
+\newpage
+取第二列的间隙，得到下列对所有附加多项式都成立的结论。
+\[
+\begin{array}{c|c|c}
+ U\text{ 所在理想}&\text{两端间隙}&N[U]\text{ 在 }k_0\text{ 附近}\\\hline
+ J_1J_2 &(2,d)&\text{全纯}\\
+ I_2 &(R,j')&\text{全纯}\\
+ I_1J_2 &(I,j_1)&\text{全纯}
+\end{array}
+\]
+第三行若表空，只需第一行。否则用双粒子稿的区间引理。
+第二行因 $R<1+12.905/5.33617$，严格低于 $R$ 的非原子
+通道只有 $AA,AB,AC,AAA$。第一行用 $E_2(d)>0$。
+全部间隙适用双粒子稿的因果核，第 2 行虽有 $R>G$，
+仍有 $L\le D_0,\ j'>G,\ j'>R$，优化不变。
+每一行在 $k_0$ 对应的径向线段上有开邻域，
+因圆弧稿的下界
+\begin{equation}\label{disk}
+ \mathcal E_{ih}(a,c)=i(h-G)-a^2-c^2-2La/H+(hL^2/D_0)(1-H^{-2})
+\end{equation}
+在 $(a,c)=r(B\cos\theta,B\sin\theta)$ 对 $r$ 凹。
+这里 $-k^\mp=e^{\pm x}(a\pm\ii c)$，$c>0$；
+$r=0$ 处用实开隙。表中所有恒等式都可从同一个实开隙识别。
+
+\section{第一次除法}
+设 $\mathcal D$ 为曲线稿表中所有平移双曲线方程的积，
+即各因子为
+\[
+            (-k^--M e^{x+\ii\beta})(-k^+-M e^{-x-\ii\beta})-1 .
+\]
+所有因子都过 $k_0$。每个因子单独定义光滑不可约曲线。
+
+\newpage
+\begin{lem}\label{local}
+存在多项式 $W$，$W(q_0)\ne0$，以及正整数 $n$，使
+\[
+                    \mathcal D^n W\in I_2+J_2.
+\]
+\end{lem}
+\begin{proof}
+任一过 $q_0$ 的不可约分量上 $\mathcal D$ 恒为零。
+若否，可在该分量中取过 $q_0$ 且一般点不落在零集的不可约曲线，
+违反曲线稿定理 1。这里的取曲线只需用局部维数定理，
+对维数 $r$ 的分量以过指定点的一般超平面切 $r-1$ 次，
+同时令每次切割在所要避开的真闭子集上降维，
+零维分支不影响选择。
+\par 对不过指定点的有限多个分量，
+各取在其上恒零而在指定点非零的多项式并相乘。
+将此积乘 $\mathcal D$，用零点定理取幂，
+把积的相应幂记成 $W$，即得。
+\end{proof}
+对 $U\in J_1$ 任取附加因子，仍以 $U$ 表示乘积。
+写 $\mathcal D^n W=A_2+B_2$，$A_2\in I_2,\ B_2\in J_2$。
+于是
+\begin{equation}\label{eq}
+          \mathcal D^n N[W U]=N[A_2 U]+N[B_2 U] .
+\end{equation}
+两项分别可用 $(R,j)$ 和 $(2,d)$，第二端无须计入双粒子表。
+由上节得到 $N[WU]$ 的亚纯延拓。以下证明这一商在 $k_0$ 也全纯。
+由于等式的两项在共同径向路径上有全复邻域，
+可将左侧的商和原来实隙中的函数作为同一亚纯芽使用。
+径向线上即使遇到某个分母零点，也只需使用亚纯恒等式。
+
+\newpage
+\section{沿五种双曲线移动}
+在曲线上令 $-k^\mp=M e^{\pm(x+\ii\beta)}+e^{\pm u}$。
+初始 $u=x+\ii\alpha_0$，写
+\[
+           h=(\alpha_0-\theta)/\gamma,\qquad k_1=(\theta-\beta)/\gamma .
+\]
+表为
+\[
+\begin{array}{c|rr}
+ M&h&k_1\\\hline
+ B-1&0&0\\
+ P_1&\pm4&\pm5\\
+ 1&\pm6&\pm6\\
+ B&\pm12&\pm6\\
+ C&\pm16&\pm5
+\end{array}
+\qquad
+ P_1=(B-\cos4\gamma)/\cos5\gamma .
+\]
+同一行同号。在 $u=x+\ii\alpha$，$a+\ii c=M e^{\ii\beta}+e^{\ii\alpha}$。
+对 $(2,d),(R,j)$ 两组均有 $0<L<1.019$，
+且式 \eqref{disk} 的导数为
+\[
+              2M\sin(\alpha-\beta)+2(L/H)\sin\alpha .
+\]
+
+\subsection{上行}
+若 $h\ge0$，则 $0<\alpha_0<\pi$，增加 $\alpha$，
+直到 $\pi,\beta+\pi$ 二者之小或先达到 $c=0$。
+沿途两正弦均非负，故两组下界不减。
+\par 若达到 $\pi$，则 $\beta\ge0$，
+$a=M\cos\beta-1,\ t=1+M^2-2M\cos\beta$。
+利用 $\beta\le(10-k_1)\gamma$ 逐行有
+\[
+                   t+.802\max(a,0)<2.399.
+\]
+事实上 $t=M^2-1-2a$，只需代入允许的最小 $a$。
+若达到 $\beta+\pi$，则 $|a+\ii c|=|M-1|<1$，
+同一不等式仍然成立。
+
+\newpage
+记 $L_0=(2+G-j_0)/2<.401$，$2(j_0-G)>2.399$。
+上述两种终点在到达之前即有 $\mathcal E_{2j_0}>0$。
+在该处用径向路径比较式 \eqref{eq}，
+因 $U\in J_1$，左侧的 $N[WU]$ 本身可取间隙 $(2,j_0)$，
+因此已找到商全纯的开集。
+\par 若在两端点之前 $c=0$，则 $\beta<0$、$\sin\alpha>0$。
+停点的 $a$ 记为 $a_*$，若 $a_*\le0$，则 $-1\le a_*\le0$，
+仍可用 $(2,j_0)$。若 $a_*>0$，用下文的因果管路径。
+
+\subsection{下行}
+若 $h<0$，则 $0<\beta\le16\gamma$，
+令 $\alpha$ 减至 $\beta-\pi$，或先达到 $c=0$。
+在非正角段两正弦都非正。若 $\alpha_0>0$，只能为
+$h=-4,-6$，且
+\[
+         M\sin((|h|+|k_1|)\gamma)>1.019\sin((10-|h|)\gamma).
+\]
+因此导数在 $0$ 和 $\alpha_0$ 都严格为负。
+导数是同一频率的正弦，故在二者间严格为负。两组下界均不减。
+\par 若达到 $\beta-\pi$，仍用 $|M-1|<1$。
+若提前 $c=0$，则 $\sin\alpha_*<0$。
+对 $\beta>\pi/2$，区间 $[\beta-\pi,0]$ 上正弦递增，
+且这时 $M\ge1$，所以不能提前为零
+。
+对 $\beta\le\pi/2$，若 $\alpha_0\ge-\pi/2$，
+下降时先遇到非负余弦的根，故 $a_*\ge0$。
+等号时可用 $(2,j_0)$。
+
+\newpage
+若 $\alpha_0<-\pi/2$，则 $M=C$ 且 $\beta<6\gamma$，
+故 $a_*\ge C\cos(6\gamma)-1>0$。
+所有可能的提早停点都已包括。
+
+\subsection{从 $a_*>0$ 转入因果管}
+只需考虑 $c=0$ 发生在上述各段端点之前。
+$\sin\alpha_*$ 非零。在接近停点处保持 $\alpha$ 不变，
+令 $u=y+\ii\alpha$ 并从 $y=x$ 开始小幅移动。置
+\[
+ A_\pm=M e^{\pm x}\sin\beta+e^{\pm y}\sin\alpha .
+\]
+初始 $A_\pm=e^{\pm x}c>0$。
+当 $x>0$ 时令 $y$ 按 $\sin\alpha$ 的符号移动，
+使 $A_-$ 降至略小于零，$A_+$ 递增；
+当 $x<0$ 时按相反符号移动，使 $A_+$ 降至略小于零。
+所需改变量是 $O(c)$。
+令 $q'=(A_+-A_-)/(A_++A_-)$，在进入类时以前，
+它从 $\tanh x$ 起与 $x$ 同号，模增至一。
+\par 按圆弧稿第 5 节，分母 $K$ 虚部为零处的辅助变量满足
+\[
+ v=(\re\lambda-L)q'+\re p
+     =-Lq'-a_*H(q'-\tanh x)+o(1).
+\]
+误差在所用 $q'$ 上一致，故
+\[
+ K\ge i(j'-G)-\re t+2L\re\lambda-2v\re p+(j'/D_0)v^2
+ \ge \mathcal E_{ij'}(a_*,0)-o(1)
+\]
+对两组 $(i,j')$ 同时成立。末步因 $\re p\to a_*\sh x$，
+$v$ 的极限与它异号且模随 $|q'|$ 递增。
+两下界在圆弧上不减，故各有严格余量。在进入类时管后，
+原变换本身全纯，并与两项的因果延拓相容。
+
+\newpage
+\subsection{沿曲线的阶数}
+对式 \eqref{eq} 中的每个不同因子，已沿该双曲线找到开集，
+在其上商全纯，且路径上右侧两项都有全复邻域。
+从径向比较到管内比较均用同一个推迟分解，必要时在反向管使用
+实开隙辨认的超前分解。因双曲线光滑，横向展开的一般消失阶
+沿重叠片不变，见圆弧稿第 6 节。
+即使有别的因子在某点相交，也不能在该曲线上产生新的极性。
+所以在 $k_0$ 附近式 \eqref{eq} 的商在每条曲线的一般点都全纯。
+再由两变量的可去性得到
+\begin{equation}\label{good}
+                  N[WJ_1]\quad\text{在 }k_0\text{ 附近全纯}.
+\end{equation}
+这里及下文的理想记号表示对每个元素单独取变换。
+
+\section{第二次除法}
+由式 \eqref{good} 和第 2 节，
+\[
+              \mathfrak a=I_2+I_1J_2+WJ_1
+\]
+的每个元素都给全纯的变换。它经过 $q_0$ 的所有零集分量
+只投影到 $k_0$。确实 $W(q_0)\ne0$，故这些分量必须在
+\[
+        V(I_1+J_1)\ \cup\ V(I_2+J_2+J_1)
+\]
+内。第一类由双粒子稿第 7 节没有可动的曲线。
+第二类若有可动曲线，曲线稿定理 1 末项给矛盾，
+因为双粒子中两个质量均小于 $d-1$。
+用引理 \ref{local} 的取曲线论证即可得所述投影结论。
+
+\newpage
+取两个独立线性坐标差 $l_\pm=k^\pm-k_0^\pm$。
+再如引理 \ref{local}，以一个多项式消去所有不过 $q_0$ 的分量，
+两次用零点定理、统一幂次，得某 $W'$ 和正整数 $m$ 满足
+\[
+           W'(q_0)\ne0,\qquad l_\pm^m W'\in\mathfrak a.
+\]
+故两式 $l_\pm^m N[W']$ 在 $k_0$ 附近全纯。
+在共同径向路径上这些式子均有亚纯代表，
+由初始实开隙的交叉乘积恒等式，两个商相容。
+两线性式只在一点同时为零，Hartogs 定理给 $N[W']$ 全纯。
+
+\subsection{取壳值}
+各步只用有限个多项式。由双粒子稿第 4 节的路径，
+第 2 节中用到的全部间隙也能从目标沿
+$\theta$ 增至近 $\pi$ 再收 $x$，返回初始取壳实隙。
+在此路径的每个点，径向下界仍成立，故两种辨认方式相同。
+式 \eqref{eq} 的分母在 $t=B^2$ 上非恒零，
+因为 $M>0$，该壳不可能是平移后的同一双曲线。
+$l_\pm$ 也非恒零，故各步的亚纯恒等式可限制到该壳。
+于是
+\[
+ -\left.\frac{N[W']}{2 f_B P'(B^2)}\right|_{t=B^2}
+    =2\pi a_*^2\sqrt{BG}\,(W_0W')_*\,\LL(s) .
+\]
+这里 $a_*$ 为原单位的第一质量，$f_B>0$。
+乘子在目标处不为零，且 $\partial_w s\ne0$，故 $\LL$ 正则，
+与非实极点的假设矛盾。这证明两个必要不等式。
+
+\newpage
+\section{数值界}
+表中是相应 $E_i(j_0)$ 的严格下界，由 \texttt{python -B bg\_more.py}
+的 Arb 运算复核。脚本也检查圆弧端点、导数以及阈值的数值比较。
+\[
+\begin{array}{c|cc|c}
+ i &|x|&\theta/\gamma&\text{严格下界}\\\hline
+ R&.89&0&.0020\\
+ R&.74&6&.0161\\
+ R&.60&8&.0047\\
+ R&.38&10&.0027\\
+ I&.50&10&.0089\\
+ I&.33&11&.0058
+\end{array}
+\]
+在 $0\le\theta\le12\gamma$，各列的 $E_i(j_0)$
+对 $|x|$ 和角均不减。
+前两种判据分别应用于 $\theta\le10\gamma$ 和
+$10\gamma<\theta<12\gamma$，得到 $|x|<.89$。
+下界和角的限制由双粒子稿及圆弧稿，定理 \ref{main} 得证。
+\hfill$\square$
+\par 表中第四行只说明在角恰等于 $10\gamma$ 时的新界。
+超过此角时，下行路径中 $P_1$ 行的导数控制未在这里证明。
+本论证仍不能覆盖 $|x|$ 和 $\theta$ 同时较小的区域。
+\end{document}
+
+

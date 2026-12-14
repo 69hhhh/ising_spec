@@ -1,0 +1,7 @@
+level 14 spin 7 G0i, Gii, squared overlap 15773/23040 25107941039/50606899200 71153233294/75323823117
+level 14 spin 11 G0i, Gii, squared overlap -566076419/1107025920 601340446278217379/2174937160325529600 103502931423759930203/109443961222635562978
+Hardy upper bound < .0417
+Hardy upper bound < .0712
+resultant (x - 1)**6*(x**2 - 3*x + 1)**2*(x**4 - 8*x**3 + 14*x**2 - 7*x + 1)**2
+D interval and nonvanishing factors verified.
+All golden checks passed.

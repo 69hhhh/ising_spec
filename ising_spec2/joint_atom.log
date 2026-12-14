@@ -1,0 +1,9 @@
+resid finished 0.7029999999795109
+norm 2.613000645052357e+114 center -4.317784490670502e-05 std 2.843949495831098e-06
+m2 upper, rms7, rms11 166.517 1.519e-05 2.844e-06
+residual and w norm 0.12343926035680608 245.85545921466695
+L, half widths, v projection, polynomial, verified weight 13.94 .00010 .000040 [0.47078112 +/- 3.57e-9] [33.869353 +/- 4.05e-7] [0.01002068 +/- 4.58e-9] [0.0001004139 +/- 3.60e-11]
+L, half widths, v projection, polynomial, verified weight 13.40 .00010 .000040 [0.32701132 +/- 1.69e-9] [33.869353 +/- 4.05e-7] [0.005672809 +/- 1.50e-10] [3.218076e-5 +/- 3.65e-12]
+L, half widths, v projection, polynomial, verified weight 13.05 .00024 .00010 [0.19632049 +/- 4.83e-9] [45.569430 +/- 7.82e-9] [0.001181420 +/- 3.82e-10] [1.395752e-6 +/- 3.15e-13]
+L, half widths, v projection, polynomial, verified weight 13.00 .00030 .00012 [0.16044816 +/- 3.97e-9] [49.775401 +/- 1.32e-7] [0.0002754124 +/- 2.88e-11] [7.585201e-8 +/- 4.11e-15]
+Joint ellipsoid and exclusion of the algebraic AA curve checked.

@@ -1,0 +1,384 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{00695E}\definecolor{rust}{HTML}{984425}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={第四质量的两个融合方向}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.85em,afterskip=.42em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.75em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性近临界 Ising 模型}\fancyhead[R]{\small\color{ink}第四质量的两个融合方向}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathsf M}\newcommand{\PP}{\mathsf P}\newcommand{\PH}{\mathsf H}
+\newcommand{\E}{\mathsf E}\newcommand{\VV}{\mathcal V}\newcommand{\WW}{\mathcal W}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}\newcommand{\oo}{\mathcal O}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.17em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L}\newcommand{\QQ}{\mathsf Q}
+\newcommand{\nA}{\nu_A}\newcommand{\nB}{\nu_B}
+
+
+
+\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathbb T}
+\newcommand{\Hp}{\mathcal H_p}\newcommand{\Sc}{\mathcal S}
+\newcommand{\ac}{\mathrm{ac}}
+
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Amp}{\mathcal A}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\RR}{\mathcal R}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 采用混合散射留数及前稿输入，待复核 \hfill 2026 年 12 月 13 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}第四质量的两个融合方向}\par
+\vspace{4pt}{\large 两个内积的归一化与开带内有界因子的精度}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结论}
+取第一质量为一，$\gamma=\pi/30,\ B=2\cos(6\gamma),\ D=2B\cos(7\gamma)$。
+写 $s_k=\sin(k\gamma)$，$S_k=S(\ii k\gamma)$ 在正则点取值，
+$R_k=-\ii\res_{\ii k\gamma} S$ 在 $k=2,12,20$ 取值。
+$S$ 表示第一粒子的散射振幅。
+在 $D$ 静止系，用一个 $A$ 和一个 $B$ 取双壳，
+两个动量角分别为 $5,-3$ 或 $-5,3$，以 $\gamma$ 作单位。
+按第 2 节定义两个归一化耦合向量 $v_+,v_-$。
+令 $v_{\rm e}=(v_++v_-)/2,\ v_{\rm o}=(v_+-v_-)/2$。
+\begin{thm}\label{main}
+设前稿输入成立。两向量由空间反射互换，并有
+\begin{align}
+   N^2=\|v_\pm\|^2&=\sqrt{R_{20}R_{12}S_6},\label{norm}\\
+             \la v_-,v_+\ra&=R_2 S_{14},\label{inner}\\
+                        \|v_{\rm o}\|&<.001\,N .\label{odd}
+\end{align}
+\end{thm}
+还证明一个单参数估计。令 $S_*=[2][10][12]$ 为极点稿的三块乘积，
+$I=S/S_*$。存在 $\lambda\ge0$，使
+\begin{equation}\label{approx}
+ \left|\log I(\ii t)+\lambda\sin t\right|<5.6\cdot10^{-7}
+                               \qquad(0<t<\pi).
+\end{equation}
+这项误差适用于整条虚轴段。未断言 $I=1$，也不要求 $D$ 壳单重。
+
+\newpage
+\section{两盘向量与单壳矩阵元}
+采用 \texttt{abb.tex}（混合留数稿）、\texttt{fourth.tex}（第四壳稿）、
+\texttt{aa\_poles.tex}（阈下稿）、\texttt{aa\_divisor.tex}（极点稿）
+及其分析输入。$X$ 是原单位的中心化磁化场，$f_A,f_B>0$，
+单粒子态按 $2\pi\delta$ 归一化。
+在第四质量的完整有限维内部空间 $\K_D$，以实 boost 输运标架。
+取向量
+\[
+           M(\theta)=\la D,0|X(0)|B,\theta\ra .
+\]
+以下构造包括这个实轴配对的识别。在虚轴上置
+\[
+ t_2=D^2+B^2-2DB\cosh\theta,\qquad
+ G_\pm=\lim_{\theta\to\mp3\ii\gamma}(t_2-1)M(\theta),
+       \qquad v_\pm=\frac{G_\pm}{2B s_8 f_A}.
+\]
+此处的符号按 $B$ 的复快度选择，欧氏空间坐标的相反 Fourier 约定
+只整体互换两取向。
+\par 取真空到两次 $X$ 的向量分布，投到 $D$ 的点谱。
+虽然 $D>2$，该投影仍与平移、boost 对易，
+且对给定 $D$ 双曲线仅有有限重。故阈下稿第 2 节将其化到静止系的步骤原样适用。
+具体而言，对动量取紧窗，向量值分布投影后在外快度局部平方可积；
+将内坐标作相应的逆 boost，剩余快度平移不变的分布就是常数。
+这一步无需在质量轴上孤立 $D$。
+推迟分解的跳跃由两内腿与真空相邻的谱决定。
+以 $b=1.996$，令 $P$ 为消去 $0<m<b$ 全部正质量的一次因子乘积，
+可另乘自变量以便和第四壳稿一致。
+将两腿分别乘 $P(t_1),P(t_2)$ 后，
+辅助分母可以取
+\[
+       (p-v)^2+\rho^2-(E-D/2)^2,\qquad v^2+\rho^2\ge(b-D/2)^2,
+\]
+其中 $k'=(E,p),\ t_1=k'^2,\ t_2=(DP_0-k')^2$。
+此处 $P_\theta=(\cosh\theta,\sinh\theta)$。
+
+\newpage
+\subsection{从真实快度到两个取向}
+在 $k'=BP_\theta$，实 $\theta$ 近零时，$t_2\le(D-B)^2<1$。
+第一排序的 $B$ 壳孤立，第二排序无谱。
+以 $R_D^b$ 记乘回后的推迟分解，按阈下稿第 3 节得
+\[
+     R_D^b\big|_{t_1=B^2}
+        =-2 f_B P'(B^2)P(t_2)M(\theta).
+\]
+这说明 $M$ 在实开段是解析函数。识别真实两壳矩阵元时，
+先在与真空相邻的一端取 $B$ 紧带投影；在另一端用
+$D$ 质量点的正交投影。磁化场在两个能量紧窗间的空间平滑由能量型界定义，
+所以波包配对与该向量分布一致。
+\par 令 $\theta$ 从零到 $\mp3\ii\gamma$。
+此时 $t_2$ 到达一，辅助分母实部至少为
+\[
+   (b-D/2)^2-\left((B^2+1)/2-D^2/4\right)>0 ,
+\]
+因为
+\[
+       D/2+\sqrt{(B^2+1)/2-D^2/4}<1.81 .
+\]
+路径上若 $P$ 含自变量则 $t_2$ 亦远离零。
+因此 $G_\pm$ 存在，且由空间反射互换。
+
+\subsection{与欧氏双壳的同一性}
+用第四壳稿第 8 节末的 $v_D$，取同一 $b$ 和两个取向，
+暂时保留非负径向平滑因子 $\phi$。
+用 $\dd p/(2\pi\sqrt{D^2+p^2})$ 作质量 $D$ 的测度。
+在小动量带中，该向量的两个波函数为
+\begin{equation}\label{match}
+            -2 f_B\,\phi(1)\phi(B^2)G_\pm .
+\end{equation}
+说明这一匹配。先取静止投影，按相邻目录割面稿第 4 节，
+在 $E=D/2$ 对两个有序配对作 Wick 比较。
+因两端经 $P$ 后有间隙 $b$，开隙半宽至少 $b-D/2$。
+可保留两处平滑后再作中心微分。
+
+\newpage
+对普通磁化测试，等时面的延伸由割面稿的局部可积配对固定。
+先固定未施 $P$ 的分解，再作微分，余下接触多项式乘
+$P(t_1)P(t_2)$。该操作可先在外带中检验，然后用上页的实 boost
+化为静止分布。在微分后的两端，
+相对指数模长为 $\sqrt{(B^2+1)/2-D^2/4}$，因此由上页的不等式
+可在共同余量内从零相对指数走到终点。
+该相对积分就是第四壳稿的 $V$ 在 $D$ 的投影。
+两个单腿多项式导数除去后，得到式 \eqref{match}。
+对非零小动量，先施该稿的复正交矩阵 $S_p(D)$，
+按圆环稿的实 boost 输运及上述余量，波函数不变。
+这个匹配只用到了外投影在紧带存在，长时间隔离在两条真空内腿进行。
+\par 特别地第四壳稿的七荷结论传到 $G_\pm$，
+在静止系其值为 $\sigma_j(D)$，第一粒子的静止荷已归一。
+这里 $\sigma_j$ 是第六十次单位根的 $j$ 次幂共轭。
+
+\section{范数}
+记 $\dot t=-2D+2(B^2-1)^2/D^3$ 是第四壳稿第 2 节给出的导数。
+在该稿式 (8.1) 的范数公式中，左边用式 \eqref{match}，右边用
+$c_1=f_A^2\phi(1)^2/(2\pi)$。消去两端的平滑后得到
+\[
+     \frac{4 f_B^2\|G_\pm\|^2}{2\pi D}
+        =-\frac{\RR_{AAA}\RR_{ABB}}{4\pi f_A^2\dot t}.
+\]
+用同一符号 $\RR$ 表示已去平滑的三重留数。
+由阈下稿、\texttt{aaa.tex} 的正号及混合留数稿，
+\[
+       \RR_{AAA}=8f_A^3 s_{20}\sqrt{R_{20}},\qquad
+       \RR_{ABB}=8f_A f_B^2 B s_{18}\sqrt{R_{12}S_6}.
+\]
+在分圆域中 $B s_8^2\dot t=-2D s_{20}s_{18}$。
+代入即得式 \eqref{norm}。
+
+
+\newpage
+\section{正向散射与交叉内积}
+采用混合留数稿第 2、3 节的 $B$ 外态，$\delta=0$。
+因果核记为 $\RR_0$，含共同的 $t=k^2$。取
+\[
+    s_\pm=(BP_0\pm k)^2,\qquad
+    V=s_+s_- L(s_+) L(s_-) A_{+,7} A_{-,7},\qquad
+    \widehat V=V/(s_+-D^2) .
+\]
+$L$ 按质量平方将 $2.75$ 以下及端点的所有正原子各消去一次，
+$A_{\pm,7}$ 消去对应的 $AA$ 通道。
+两种排序的跳跃均有间隙 $1+B$。
+再乘 $H_{\epsilon,j}$ 可将相应一侧的间隙提高到 $2.75$，
+$j=7,11$。这些结论含减项，理由见极点稿第 2 节。
+\par 该节的两个结式证明
+$\TT_V=(t-1)^2\RR_0[V]$ 在 $k=P_w$ 的离壳邻域全纯，
+$0<\im w<\pi$。具体而言，两个结式分别将核变成两种提高间隙的核之和，
+在 $k=\tau P_w,\ 0\le\tau\le1$ 上用两种偏置中心。
+除去 $(t-1)^2$ 后的结式只有孤立共同零点，光锥幂在壳上不为零。
+共同零点用 Hartogs 定理补上。这里换成 $L(s_\pm)$ 仅改变基础乘子；
+选角稿 \texttt{ab\_no\_pole.tex} 第 7 节的散射边界识别仍然适用。
+按混合留数稿的记号，在开带上
+\begin{equation}\label{phys}
+   \TT_V(P_w)=-4\ii f_A^2 B\sinh w\, V_{\rm on}(w)(S_{AB}(w)-1).
+\end{equation}
+下标 $\rm on$ 将形式荷 $Z_j$ 替成 $e^{-jw}$。
+\par 在 $w_0=8\ii\gamma$ 有 $s_+=D^2,\ 1.452<s_-<1.454$。
+负侧的平方根在 $1,B$ 之间，故 $L(s_-)\ne0$。
+正侧归一化荷为 $\sigma_7(D)/D^7<0$，
+而 $AA$ 在 $D>2$ 只有两个正实分量，荷为正。
+
+\newpage
+负侧归一化荷的虚部在 $(-.407,-.406)$，因它等于
+\[
+           \im\frac{2\cos(42\gamma)-e^{-7w_0}}{(B-e^{-w_0})^7}.
+\]
+而 $AA$ 在正实质量平方处的归一化荷总为实。
+故 $\widehat V_*=\widehat V_{\rm on}(w_0)\ne0$。
+
+\subsection{第二个限制}
+在 $k=DP_\theta-BP_0$ 上先取实 $\theta$ 近零。
+$\RR_0[\widehat V]$ 的正排序在该点附近只剩下整个 $D$ 壳。
+这是因为 $AA$ 已被一次式消去，其余连续谱从 $1+B$ 才开始。
+负排序有同样的连续谱门槛，原子已消去，减项在 $t<1$ 无跳跃。
+\par 设 $\mathsf V_D(\theta)$ 为 $\widehat V$ 按中间壳荷取值所得的算子。
+在七荷的共同正交标架下，代入
+$Z_j=e^{-j\theta}Q_{j,D}-2\cos(6j\gamma)$。
+沿实小段，混合留数稿第 9 节的 Cauchy 分母给
+\begin{equation}\label{rest}
+ \TT_V=-2t\,
+   \la (t-1)M(-\theta),\,\mathsf V_D(\theta)(t-1)M(-\theta)\ra .
+\end{equation}
+确实，先给各外态取波包，把正排序的中间谱限在 $D$ 附近。
+多项式乘子在这段紧谱上作用后，连续部分为零。
+点谱部分按第 2 节及实 boost 取系数。
+中间测度和能量分母相乘后，去掉共同的 $\dd p/(2\pi)$，留下
+\[
+   \frac{1}{\sqrt{D^2+p^2}(\sqrt{D^2+p^2}-B-k^0)} .
+\]
+乘 $s_+-D^2$ 在壳上给 $-2$。其它项在这段开隙处全纯，
+乘回后消失。至此可取外态对角值。
+这也解释了式 \eqref{rest} 只有一个 $t$。
+
+\newpage
+令 $\theta$ 从零走到 $3\ii\gamma$。在终点以前，
+对 $\RR_0[V]$ 取零中心及间隙 $1+B$，
+辅助分母实部至少 $1-t>0$；终点由前述两个结式的共同延拓覆盖。
+这两种表示相合，因为在每个纯虚 $\theta$ 的点，
+从零到该 $k$ 的径向线段上，零中心表示均有效（终点除外），
+两偏置表示在终点径向线段的邻域也均有效。
+在共同部分按乘回后的恒等式比较即可。
+\par 取内积对第二个变量线性。式 \eqref{rest} 右边的延拓中，
+第一槽应使用 $\overline{t-1}$ 和 $M(-\bar\theta)$。
+在终点两槽的极限因此分别是 $G_-$ 和 $G_+$。
+又 $DP_{3\ii\gamma}=BP_0+P_{w_0}$，
+在 $G_+$ 上有 $Z_j=e^{-jw_0}$，因这是同一动量等式的分圆共轭。
+故
+\[
+        \TT_V(P_{w_0})=-2\widehat V_*\,\la G_-,G_+\ra .
+\]
+另一方面，$s_+'(w_0)=2B\sinh w_0$，且
+$S_{AB}(w)=S(w+6\ii\gamma)S(w-6\ii\gamma)$。
+式 \eqref{phys} 给
+\[
+        \TT_V(P_{w_0})=-8 f_A^2 B^2s_8^2\widehat V_* R_2 S_{14}.
+\]
+比较两式并用 $v_\pm$ 的定义即得式 \eqref{inner}。
+
+\section{虚轴上的统一误差}
+极点稿证明 $I$ 在开带全纯有界，模至多一，虚轴上严格为正。
+由 \texttt{aa\_fusion.tex} 的全平面亚纯性、幺正性及交叉，
+$I$ 在两条边界的每个有限点正则且模为一。
+在 $\re w>0$ 的带内将其零点记为 $x+\ii y$，
+按重数计算。实性与交叉说明还存在镜像 $-x+\ii y$，
+同一 $x$ 的角度多重集关于 $\pi/2$ 对称。
+
+\newpage
+\subsection{正项表示}
+对 $0<t<\pi$，存在 $a\ge0$ 使
+\begin{equation}\label{sum}
+ -\log I(\ii t)=a\sin t+
+    \sum_{x,y}\log\frac{\cosh x-\cos(t+y)}{\cosh x-\cos(t-y)} .
+\end{equation}
+说明如下。用 $z=e^w$ 到上半平面，
+每个零点 $z_0$ 对应的 Green 函数为
+$\log|(z-\overline{z_0})/(z-z_0)|$。
+用 Schwarz 引理逐个除去有限个零点，Green 函数和不超过 $-\log|I|$。
+由正调和函数的收敛定理，去掉各局部零点的奇性后余项为非负调和函数。
+在实轴除原点外每一小闭段，它从上方被趋于零的 $-\log|I|$ 控制。
+在圆盘上作正调和函数的 Poisson 表示，边界测度仅可支于
+$0,\infty$ 的像。回到上半平面即
+$a_1\im z+a_2(\im z)/|z|^2$，两系数非负。
+代 $z=e^{\ii t}$，再把两个镜像的 Green 函数相加，得式 \eqref{sum}。
+
+\subsection{固定横坐标的零点组}
+写 $c=\pi/3$。固定 $x>0$，以 $n(y)$ 表示该角度的零点阶。
+自融合式 $S(w+\ii c)=S(w)S(\ii c-w)$ 给
+\[
+                n(c+y)=n(y)+n(c-y),\qquad 0<y<c ,
+\]
+这里 $S_*$ 在非虚轴的带内无零极点。
+因此同一横坐标上的零点是下列多重集的并：
+\begin{enumerate}
+\item $\{c,2c\}$；
+\item $\{y,y+c,\pi-y,\pi-y-c\}$，其中 $0<y<c$。
+\end{enumerate}
+第二类对每个下段零点各取一次，包括 $y=c/2$，
+此时中点角出现两次。每组的 $\sum\sin(3y)$ 都为零；
+第一类的 $\sum\sin y=2\sin c$，
+第二类的和随 $y$ 变化。
+
+
+
+\newpage
+\subsection{留数给出的限制}
+记 $r_x=e^{-x},\ T=12\gamma,\ L=\log(206/148)$。
+对式 \eqref{sum} 右边的一个对数，取
+$u=\sin y\sin t/(\cosh x-\cos y\cos t)$。
+它等于 $\log((1+u)/(1-u))\ge2u$。
+按 $y,\pi-y$ 对称平均，倒数的凸性使分母可换为 $\cosh x$。
+又由极点稿和阈下稿，参考留数 $R_{12}^*<206$，
+实际 $R_{12}>148$。故
+\[
+    \sum_{x,y}\frac{4r_x}{1+r_x^2}\sin y\sin T
+      \ \le\ -\log I(\ii T)<L<.331 .
+\]
+第二类零点组记 $\theta=y+c/2$，$\pi/6<\theta<\pi/2$。
+其 $\sum\sin y=4\sin c\sin\theta\ge 2\sin c$。
+因此每个 $r_x<r_0=.051$，因 $8r_0\sin c\sin T/(1+r_0^2)>L$。
+并有
+\[
+     \sum_{x,y}r_x\sin y<H_0=\frac{(1+r_0^2)L}{4\sin T}<.088,
+       \qquad H_0/(2\sin c)<r_0 .
+\]
+\par 展开每个对数得到
+\[
+      4\sum_{n\ge1}r_x^n\sin(nt)\sin(ny)/n .
+\]
+利用 $|\sin(ny)|\le n\sin y$ 可绝对求和。偶次因镜像消失，
+第三次逐组消失。第一谐波连同调和项给式 \eqref{approx} 的
+$\lambda=a+4\sum r_x\sin y$。对第五次，第一类有
+$|\sum\sin(5y)|=\sum\sin y$；
+第二类有
+\[
+    \frac{|\sum\sin(5y)|}{\sum\sin y}
+        =\frac{|\sin(5\theta)|}{\sin\theta},\qquad
+     r_x<r_0/(2\sin\theta).
+\]
+这里最后一式利用了该组对加权和的贡献。
+
+\newpage
+若 $\theta\le\pi/5$，则 $|\sin(5\theta)|\le1/2$，
+故上页比值至多一。
+若 $\theta\ge\pi/5$，则 $16\sin^5\theta>1$。
+两种情况下该比值乘 $r_x^4$ 均不超过 $r_0^4$。
+因而连同七次起的奇次项，取稍松的界可得
+\[
+     |\log I(\ii t)+\lambda\sin t|
+          \le 4H_0\left(\frac{r_0^4}{5\sin c}
+                        +\frac{r_0^6}{1-r_0^2}\right)
+          < E=5.6\cdot 10^{-7}.
+\]
+
+\section{反射奇分量}
+按上标星号表示取 $S_*$。由三个块的有理式及三角恒等式，
+\[
+    (R_2^* S_{14}^*)^2=R_{20}^*R_{12}^*S_6^*,\qquad
+       2s_2+2s_{14}=s_{10}+s_{12}+s_6 .
+\]
+可在 $\mathbb Q[e^{\ii\gamma}]$ 中直接化简；
+极点块 $[k]$ 在 $\ii k\gamma$ 的留数乘 $-\ii$ 为 $2\tan(k\gamma)$。
+各边所用的留数系数及正则取值均为正。
+因此利用 $s_{20}=s_{10}$，在下式中第一谐波恰好抵消：
+\[
+     \log\frac{\la v_-,v_+\ra}{N^2}
+       =\log I(2\ii\gamma)+\log I(14\ii\gamma)
+          -\tfrac12\sum_{k=20,12,6}\log I(k\ii\gamma)
+       >-\tfrac72 E .
+\]
+按反射的两个正交投影，
+$\|v_{\rm o}\|^2/N^2=(1-\la v_-,v_+\ra/N^2)/2<7E/4<10^{-6}$。
+定理 \ref{main} 得证。\hfill$\square$
+\par 复算见 \texttt{python -B abd\_check.py}。
+需要独立复核的分析步骤为第 2 节的点谱 Wick 匹配和第 4 节的两次限制。
+即使奇分量很小，也不能将两个取向直接视为同一向量。
+\end{document}
+
