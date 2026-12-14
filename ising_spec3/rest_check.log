@@ -1,0 +1,11 @@
+v 2 s 130913 indices [2, 3, 4] multiplicity 3 fiber bound 3
+v 4 s 301905 indices [4] multiplicity 1 fiber bound 1
+v 5 s 35514 indices [1] multiplicity 1 fiber bound 1
+v 8 s 39231 indices [3] multiplicity 1 fiber bound 1
+v 12 s 91684 indices [1, 3] multiplicity 2 fiber bound 2
+v 14 s 210222 indices [2, 3] multiplicity 2 fiber bound 2
+v 16 s 789863 indices [2] multiplicity 1 fiber bound 1
+v 20 s 1 indices [1, 2] multiplicity 3 fiber bound 2
+v 24 s 908400 indices [1] multiplicity 1 fiber bound 1
+v 25 s 964571 indices [1] multiplicity 1 fiber bound 1
+PASS. GCD degree 16, 15 exact pairs and multiplicity at least two at (20,1). Static model data not tested.

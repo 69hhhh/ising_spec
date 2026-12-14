@@ -1,0 +1,21 @@
+Coverage, chiral signs and geometric bounds PASS
+F:AAA row deletion (39228, 774344) [8996, 151617, 852505, 622358]
+groups 5 ['AC', 'AD', 'AF', 'AG', 'BB', 'BC', 'BD', 'CC', 'CD', 'AAA', 'AAB', 'AAC', 'AAD', 'ABB', 'AAAA']
+constant test (1, 2) 52 3310 729 728 727
+rank 3 5 1 3 0
+constant test (1, 2) 52 3310 729 728 727
+rank 3 5 1 4 0
+constant test (1, 2) 52 3310 729 728 727
+rank 3 5 2 1 0
+constant test (2, 4) 80 1845 441 436 435
+rank 4 5 0
+groups 7 ['AF', 'AG', 'BD', 'CC', 'CD', 'AAC', 'AAD', 'ABB', 'AAAA']
+constant test (1, 2) 52 3310 729 728 727
+rank 3 7 1 3 0
+constant test (1, 2) 52 3310 729 728 727
+rank 3 7 1 4 0
+constant test (1, 2) 52 3310 729 728 727
+rank 3 7 2 1 0
+constant test (2, 4) 80 1845 441 436 435
+rank 4 7 0
+PASS. No analytic assumptions or physical static data are tested.

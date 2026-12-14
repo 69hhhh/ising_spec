@@ -1,0 +1,10 @@
+CH sample (401456, 454468, {7: 529616, 11: 455375, 13: 439599, 17: 971782, 19: 711304, 23: 915148, 29: 637948})
+AYY at the CH sample: degree 14,22; gcd 1
+Leading triples and both rank tests PASS
+Leading quadruple 3 1 dimension 3 [(1, 9, 49), (11, 51, 59)]
+Leading quadruple 7 1 dimension 0 []
+Leading quadruple 7 3 dimension 3 [(1, 3, 58), (3, 57, 0), (57, 59, 2)]
+Bounded known rows 2 10 degree and rank maxima 8 9
+Bounded known rows 3 14 degree and rank maxima 16 153
+Bounded known rows 4 7 degree and rank maxima 23 1367
+Bounded known rows 5 2 degree and rank maxima 27 1019

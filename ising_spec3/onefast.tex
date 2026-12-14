@@ -1,0 +1,102 @@
+\section{只让第一粒子具有高动量}\label{onefast}
+下面另走一条路线，研究式 \eqref{EHpm} 里可能出现的 $Y$ 本身。
+目的在于把命题 \ref{pureH} 的解析系数换成有限个局部微分。
+先给出只涉及一条第一粒子的紫外估计。
+
+\begin{prop}\label{onefastbound}
+沿用第 \ref{uv} 节的输入。设 $Y$ 有固定的真空间隙产生列，
+其内部单位向量任意固定，不要求磁化可见。
+令 $U_0(w)$ 表示 $A$ 快于 $Y$ 时的两体压缩
+$(I^+)^*I^-$。对 $h\in L^1(\R), h\ge0$ 及单位内部向量 $e$，
+\begin{equation}\label{onefastweak}
+ \liminf_{t\to+\infty}\int h(s)\re\langle e,U_0(t+s)e\rangle\,\dd s
+              \ \ge\ (2p_1-1)\|h\|_1>.859\|h\|_1
+\end{equation}
+（最后一个严格号取 $h\ne0$）。对 $A$ 向负方向高速运动也成立。
+\end{prop}
+
+\subsection{非真空上的短距离输运}
+取 $r=Q^{-1}$，使用第 \ref{uv} 节的光锥坐标与测试。
+选 $F_R=\partial_u F$，这里 $F$ 光滑紧支。
+用 $R(v_0)$ 表示沿 $v$ 平移的 $X_r(F_R)$。
+对任意固定物理能量上端 $b$ 有
+\begin{equation}\label{transport}
+             \|(\partial_{v_0} R(v_0))\Pi_b\|\le C_b r^{7/8}.
+\end{equation}
+说明估计所用的两个输入。第一是 \src{energy} 第 8 节
+在时空分离插入上的微分式，在实时间写成
+\[
+           4\partial_u\partial_v\mathsf E
+                     = c_h\,\partial_x^2 X ,
+\]
+$c_h$ 为固定常数，$X$ 为磁化。只取一个插入的矩阵元，
+所以不对时间排序求导。按第 \ref{real3} 节末的阻尼和闭图处理，
+等式可在紧能量向量间作分布使用。
+于是式 \eqref{transport} 的左侧由 $r$ 乘一个固定缩放测试的
+磁化插入控制。因平移 $v_0$ 的一次微分给物理微分，
+而测试中的 $\partial_u$ 积分分部后给 $r$ 倍物理微分，
+两次空间微分再移回测试支付 $r^{-2}$，与 $r^2$ 抵消。
+
+第二是 $\|e^{-\delta\mathsf H}X e^{-\delta\mathsf H}\|
+\le C\delta^{-1/8}$，$0<\delta\le1$。
+用 \src{point} 第 2 节的两截面界，取半径为 $\delta$ 的固定小倍，
+磁化点的径向范数至多为 $C\delta^{-1/8}$，
+来自临界缩放及缩放场强 $h\delta^{15/8}$ 的有界扰动。
+中心化常数不影响此界。
+对物理输出能量块 $[j/r,(j+1)/r]$，
+取 $\delta=r/(1+j)$，原点插入从 $\Pi_b$ 的算子界为
+$C_b r^{-1/8}(1+j)^{1/8}$。
+在缩放时空作测试后对每个 $N$ 可再乘 $C_N(1+j)^{-N}$。
+例如把 $N$ 次时间微分移到测试，
+在 $j/r>2b$ 时以左乘 $\mathsf H_{\rm out}$ 减右乘
+$\mathsf H_{\rm in}$ 的逆作几何展开，付出 $(2r/j)^N$。
+其余块直接估计。求和即得所需磁化界。
+平移不改变估计，故式 \eqref{transport} 成立。
+
+\subsection{以低速波包为外态}
+取 $D=Q^{1/2}$。令 $\psi$ 为 $Y$ 的单位紧快度光滑波包，
+内部向量为 $e$，快度剖面为 $b'$，支撑上 $|v_Y|<1-\epsilon$。
+两试探向量为
+\[
+                         \Psi_\pm=R(\pm D)\psi .
+\]
+由式 \eqref{transport}，两者之差为 $O(Q^{-3/8})$。
+以下证明它们的范数趋一，并在第 \ref{uv} 节的归一化下有
+\begin{equation}\label{Yoverlap}
+       \langle \Psi_\pm,I^\pm(a_Q\otimes b'e)\rangle
+                             \longrightarrow \sqrt{p_1}\langle f,a\rangle ,
+\end{equation}
+其中 $a_Q$ 由 $\alpha=\log(2Qq)$ 得到，$a$ 是单位紧支光滑剖面，
+$f$ 是 $F_R$ 给出的单位手征剖面。
+
+把 $\psi$ 精确写成 $C^Y_{\pm D/2}(b'e)\Omega$。
+在这个时刻，$Y$ 的位置中心满足
+$\pm u\ge\epsilon D/2,\ \pm v\le (1-\epsilon/2)D$，
+与 $R(\pm D)$ 有严格的类空间隔。两组作距离小比例的截断，
+尾项对 $Q$ 任意幂小，因为 $Y$ 腿的平台和速度段固定。
+所以范数平方按第 \ref{uv} 节的频率阶跃聚类方法给出
+$\|R(\pm D)\Omega\|^2\|\psi\|^2+o(1)$，趋于一。
+
+对式 \eqref{Yoverlap}，先用该节 $T=Q^{3/2}$ 的有限时替代。
+在 $|t|\ge T$，$Y$ 速度与第一壳速度有固定分离。
+仍有该节任意阶尾估计，$Y$ 的固定滤波甚至不需按 $Q$ 放大。
+故散射向量可改成
+$C^A_{\pm T}(a_Q) C^Y_{\pm T}(b'e)\Omega$，
+再把右端的时间精确改为 $\pm D/2$。
+把 $A$ 的空间波及卷积偏移截至
+$|u|<\epsilon D/8,\ \pm v>3T/2$，
+尾项仍按该节细长支撑的估计。
+因此 $R,C^A$ 两个插入均与两处 $Y$ 插入类空，
+共同平移小常数乘 $D$ 仍然如此。
+交换后作相同的频率阶跃估计，将整个 $R,C^A$ 组与 $Y$ 组独立化。
+只用四个向量范数按 $Q$ 多项式增长，不要求同组的两个快腿相距有界。
+真空配对给式 \eqref{Yoverlap}。
+向负方向的快腿用反射，内部向量同步变换，估计对每个向量成立。
+
+令 $f$ 逼近 $a$，向共同的试探向量投影，
+实部的下极限至少是 $p_1-(1-p_1)$。
+用第 \ref{uv} 节的卷积逼近即得式 \eqref{onefastweak}。$\square$
+
+\paragraph{与第 \ref{uv} 节的区别。}
+对另一端磁化权重没有下界要求。代价是必须在非真空态上证明
+式 \eqref{transport}。仅知道临界真空四点函数收敛不能代替该式。

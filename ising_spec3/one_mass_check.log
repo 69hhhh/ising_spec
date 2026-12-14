@@ -1,0 +1,5 @@
+Z [2.7833861167528131 +/- 3.32e-17] qmax [1.7185492476097 +/- 6.63e-15]
+boxes Counter({'splits': 57, 7: 37, 11: 21})
+Either |xi7| > 2-sigma7(J) = [2.747238274932 +/- 3.05e-13] or |xi11| > 29.
+bycount row d, uncut J between 0.009 and 0.012 on [14.82,14.86].
+PASS. This does not certify an exclusion on the actual static space.

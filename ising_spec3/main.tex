@@ -1,0 +1,354 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,xcolor,fancyhdr,enumitem,array}
+\definecolor{ink}{HTML}{173550}\definecolor{jade}{HTML}{006F67}\definecolor{rust}{HTML}{994321}
+\usepackage[unicode,colorlinks,linkcolor=jade,urlcolor=jade,citecolor=jade,pdftitle={磁性 Ising 模型的旁观融合与散射余因子}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=1em,afterskip=.55em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.8em,afterskip=.35em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性 Ising 标度极限\quad / \quad 散射研究稿}
+\fancyhead[R]{\small\color{jade}\nouppercase{\leftmark}}\fancyfoot[C]{\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\newtheoremstyle{zh}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}{引理}\newtheorem{prop}{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\ii}{\mathrm i}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\B}{\mathcal B}
+\newcommand{\Res}{\operatorname*{Res}}\newcommand{\wt}{\widetilde}
+\newcommand{\eps}{\varepsilon}\newcommand{\kb}{\mathcal K}
+\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\flag}[1]{\textbf{\color{rust}#1}}
+\setlist{nosep,leftmargin=1.65em}\allowdisplaybreaks[2]\raggedbottom
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.19em}
+\numberwithin{equation}{section}
+\begin{document}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 依赖前卷的分析输入，待独立审阅 \hfill 2026 年 12 月 15 日}\par
+\vspace{5pt}{\LARGE\bfseries\color{ink}旁观粒子、散射移位与 CDD 余因子}\par
+\vspace{4pt}{\large 低质量融合、热力学判据与高动量两粒子波包}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{结论及其依赖}
+以第一质量为单位，$\gamma=\pi/30,\ b=\ii\gamma,\ \zeta=e^b$。粒子
+$1,\ldots,8$ 依次记为 $A,B,C,D,F,G,H,J$，字母也指质量。令
+\[
+ [h](w)=\frac{\sinh w+\ii\sin(h\gamma)}{\sinh w-\ii\sin(h\gamma)},\quad
+ S_*(w)=[2](w)[10](w)[12](w),\qquad S=S_{11}=S_* I.
+\]
+除特别指出外，文中源文件简称均指相邻目录 \src{ising_spec2} 的同名
+\src{.tex}。接受所引研究稿及其计算条件，特别是有限谱窗的分解、守恒荷的闭图、
+有序欧氏积分与实时间散射的识别。本文不对这些前提作独立认证。
+
+\begin{itemize}[itemsep=.2em]
+\item 第 \ref{fusion} 节统一从固定盘留数到带旁观腿的乘积式。用 $AB\to B$
+及 $AA\to A$ 得到作用于真实 $S$ 的第六十分圆多项式等式。该步只用低通道。
+\item 第 \ref{physical}--\ref{global} 节把前卷的六个无序散射通道扩至十五个，给出依赖前卷方法的证明。特别处理 $DD$ 的三输入总质量超过五、$AG$ 的反向转移进入连续谱两点。结论选定壳方向，振幅仍含 $I$。
+\item 第 \ref{last} 节把末两条树边的固定盘留数写成壳向量。对 $AH$，给出正手征分割中唯一还需排除的双粒子荷重合。
+\item 第 \ref{count}--\ref{kink} 节证明函数论与变分结论。若 $I\ne1$，仅用
+$AA$ 的相移，Yang--Yang 变分量的紫外下极限已至少对应 $c=1$，或在有限温度发散。
+若能把该变分量从下方接到模型压强，即得 $I=1$。用不到其余七种粒子的热力学。
+\item 第 \ref{bethe} 节构造指数多个不同的 Bethe--Yang 实根，对每种非平凡余因子均能选取雅可比正定的根族。剩下的热力学问题是式 \eqref{micro} 的圆柱态数比较。
+\item 第 \ref{matrix} 节给出全部 $64$ 项的公式、$36$ 项上三角表和逐顶点精确检验。
+这是带条件的全矩阵识别。即使施加全部这些融合等式，仍有显式非平凡 CDD 例子。
+\item 第 \ref{ext}--\ref{cg} 节将有限谱窗推至 $5.23$，处理五粒子分割，得到第十六个无序通道 $CG$。
+\item 第 \ref{uv}--\ref{uvtests} 节用高动量波包排除指数因子及无限零点列，剩下有限有理乘积。非空时必有一整段实轴上 $\re S<-.90$，另有平方积分及渐近判据。第 \ref{cone} 节给出八个通道的无极点检验。
+\item 第 \ref{ext2}--\ref{higher} 节加入 $AB$ 双列，将谱窗推到 $5.645$，用 $D$ 旁观得到 $DF,DG$，共十八个无序对。
+\item 第 \ref{poles7}--\ref{mixed} 节先将八项缩为一族 $AAY$，再用两种手征排除它。因此余因子的零点只允许第 \ref{cone} 节的八种基本列及规定的平移。第 \ref{parity} 节用 $AAC$ 交点得到 $CC\to H$，证明 $v_H,v_J$ 反射偶。第 \ref{ordered}、\ref{bh} 节把 $AH,BH$ 归于同一方向的两套荷重合判据。
+\item 第 \ref{matrixkernel}、\ref{fourentropy} 节同时使用前四种粒子。非空列使实根族的熵减能量下界提高到 $2\pi/3$。式 \eqref{fractionalbridge} 中只须保留对数计数的 $36\%$。第 \ref{dichotomy}、\ref{stablebb} 节给出更强的分类。非空列中，除第一行单列外，仅用 $BB$ 就有固定快度窗内的正定实根发散。
+\item 第 \ref{real3}--\ref{trimoment} 节给出新的三粒子论证。若这些分析步骤成立，$11/3$ 阶谱矩的上下界相斥，得到 $I=1$。这一路线不依赖真实圆柱态数比较。
+\end{itemize}
+\newpage
+\subsection{本次补充后的结论范围}\small
+\flag{研究状态。} 三十六项均有依赖前卷的研究论证。三粒子交叉、实轴解析性及高次取边待复核。
+第 \ref{oneside} 节从小实段传播到整个速度次序。第 \ref{paircount} 节将谱窗扩大到 $5.95$。
+
+\paragraph{按所用分析输入分组。}
+以下用两位编号表示无序对，同一种粒子的自散射占一项。两个顺序取相同的壳方向。
+\[
+\begin{array}{ll}
+\toprule
+ \text{所用论证}&\text{通道}\\ \midrule
+ \text{前卷}&11,12,13,15,22,26\\
+ \text{第 \ref{physical}--\ref{global} 节}&14,16,23,24,25,33,34,35,44\\
+ \text{第 \ref{cg}、\ref{higher} 节}&36,45,46\\
+ \text{第 \ref{ff} 节}&55\\
+ \text{第 \ref{fg}--\ref{neutralhigh} 节}&56,66\\ \midrule
+ \text{第 \ref{far}--\ref{sixfar} 节，含解析选壳}&17,27,37,47,57,67\\
+ \text{第 \ref{far}--\ref{sixfar}、\ref{slowunique}、\ref{triplegap}--\ref{jall} 节，含近似选壳}&18,28,38,48,58,68\\
+ \text{第 \ref{hlocal}、\ref{lenses}--\ref{crossparameter} 节，含双管延拓}&77,78\\
+ \text{第 \ref{fastcorner}--\ref{posjump}、\ref{modebound}--\ref{lastedge} 节，含能窗荷界和高次取边}&88\\
+ \bottomrule
+\end{array}
+\]
+九行共三十六项，不用第 31 节的谱矩结论，先以 $S_{11}$ 表示。
+若采用定理 \ref{nocdd} 则这些项均为第 \pageref{allblocks} 页表内的最小值。
+最后一行由定理 \ref{eigtheight} 给出。定理 \ref{jsixall} 用同速三槽解析性、正则荷及局部词逼近移去定理 \ref{posJ} 的 $\mathcal P_J$，这些分析步骤待审阅。
+定理 \ref{Tonly} 只须式 \eqref{ejpm} 中的 $AAZ$ 无解，可用式 \eqref{twonorm} 第一行保证。
+定理 \ref{nonnested} 用外波包直接取融合留数，只须对 $2+Z\le J$ 排除非实三槽解，允许正实两步匹配。
+定理 \ref{strictJ} 进一步只须在 $Z=J-2$ 排除非实解。定理 \ref{allcharge} 控制有界能窗上的荷，式 \eqref{real88} 改用高次系数读回真实散射，无须额外静止排除。
+
+\paragraph{此前的充分条件。}
+第 \ref{split} 节将已知方向的任意多槽分离降为 $66$ 个至多四槽的检验。
+第 \ref{crossq} 节给出局部荷替换交换的研究证明。
+第 \ref{criterion} 节把余下物理识别归于严格 $J+2D$ 以下的两手征谱覆盖，
+及严格 $2D$ 以下的额外原子静止值检验。第 \ref{seamall}、\ref{induct} 节用 $9.60$ 的圆柱平方迹上界，在式 \eqref{nonblank} 下把谱覆盖推至 $9.595$。命题 \ref{onestatic} 给出更直接的充分判据，只须在低谱静止空间验证式 \eqref{staticdet}。这个有限维核仍未确定。
+第 \ref{fg}--\ref{neutralhigh} 节用倒数和的下一阶及允许零荷双粒子混合的谱覆盖，
+给出 $56,66$ 的研究证明。第 \ref{dh} 节将 $47$ 归于式 \eqref{EHpm}，
+第 \ref{jointj}--\ref{bjs} 节将 $18,28,38$ 归于式 \eqref{ejpm}，
+并研究 $6.80$ 以下的联合谱覆盖。第 \ref{outer}--\ref{endpoint} 节
+用融合壳作外态，保留正虚部再作快度复移。第 \ref{middle} 节改以 $C$ 旁观 $DD\to J$，
+使七项均只需检查严格阈下。第 \ref{rest} 节将同值方向的 $AAZ$ 化为式 \eqref{reststatic}。
+第 \ref{far}--\ref{sixfar} 节另从反向角度区间取留数，在较低间隙下取得十二项的大快度差等式，
+对第七壳的六项再用有限个点场作解析选壳。第 \ref{jpairs}--\ref{jjfar} 节把全矩阵所需最高谱窗降至 $7.19$。
+第 \ref{thinstrip}--\ref{hlocal} 节研究第七壳的单腿交叉和局部选取。定理 \ref{exactH} 将解析系数换成有限次微分。第 \ref{junique}--\ref{janalytic} 节给出真实三槽配平的有理逆及有限消去。定理 \ref{hhhj} 改用两组不同的成对间隙。
+
+\paragraph{复核第 \ref{trimoment} 节结论的短路径。}
+先核对第 \ref{uv}、\ref{uvtests} 节的有限有理性和 $M>414.5$，
+再核对命题 \ref{trireal} 的空间分离和光状零点。
+命题 \ref{polym} 只使用外快度相近的一入一出条带。
+定理 \ref{vac3} 对真空到三粒子的识别先在外双腿质量 $2<m<2.01$、
+第三快度实部大于四的一个开集完成。最后独立比较
+\[
+      \int\mu^{11/3}\dd\sigma'<9.1,
+              \qquad I\ne1\ \Longrightarrow\
+                  \int\mu^{11/3}\dd\sigma'>10.1 .
+\]
+第 \ref{twopoles} 小节用两个湮灭极点复核，$M>300$ 即足够。这里没有调用第 \ref{fourentropy} 节的圆柱态数比较。该热力学问题依旧开放。
+
+\paragraph{复算。}
+\src{reproduce.ps1} 复核有限代数和数值估计并编译本文。它不检验各卷的分析输入。
+\newpage
+\normalsize
+\input{fusion}
+\clearpage
+\input{physical}
+\clearpage
+\input{heavy_legs}
+\clearpage
+\input{entropy}
+\clearpage
+\input{counting}
+\clearpage
+\input{matrix}
+\clearpage
+\input{extension}
+\clearpage
+\input{large_cut}
+\clearpage
+\input{uv}
+\clearpage
+\input{uv_tests}
+\clearpage
+\input{cone}
+\clearpage
+\input{seam_extra}
+\clearpage
+\input{higher_cut}
+\clearpage
+\input{pole_reduction}
+\clearpage
+\input{mixed}
+\clearpage
+\input{parity}
+\clearpage
+\input{ordered}
+\clearpage
+\input{bh}
+\clearpage
+\input{matrix_kernel}
+\clearpage
+\input{four_species}
+\clearpage
+\input{dichotomy}
+\clearpage
+\input{stable_bb}
+\clearpage
+\input{real_three}
+\clearpage
+\input{tri_strip}
+\clearpage
+\input{tri_cross}
+\clearpage
+\input{tri_moment}
+\clearpage
+\input{one_side}
+\clearpage
+\input{pair_count}
+\clearpage
+\input{ff}
+\clearpage
+\input{ch}
+\clearpage
+\input{aj}
+\clearpage
+\input{remaining}
+\clearpage
+\input{split}
+\clearpage
+\input{cross_charges}
+\clearpage
+\input{criterion}
+\clearpage
+\input{seam_all}
+\clearpage
+\input{induct}
+\clearpage
+\input{static}
+\clearpage
+\input{fg}
+\clearpage
+\input{frame_pencil}
+\clearpage
+\input{neutral_low}
+\clearpage
+\input{neutral_high}
+\clearpage
+\input{dh}
+\clearpage
+\input{joint_j}
+\clearpage
+\input{light_j}
+\clearpage
+\input{bj}
+\clearpage
+\input{outer}
+\clearpage
+\input{regulator}
+\clearpage
+\input{endpoint}
+\clearpage
+\input{middle}
+\clearpage
+\input{rest}
+\clearpage
+\input{far_shell}
+\clearpage
+\input{corridor}
+\clearpage
+\input{mixed_strip}
+\clearpage
+\input{far_products}
+\clearpage
+\input{embed_pair}
+\clearpage
+\input{embed_rank}
+\clearpage
+\input{six_far}
+\clearpage
+\input{j_pairs}
+\clearpage
+\input{h_far}
+\clearpage
+\input{dj}
+\clearpage
+\input{jj}
+\clearpage
+\input{two_charge}
+\clearpage
+\input{q_split}
+\clearpage
+\input{q_regular}
+\clearpage
+\input{q_wave}
+\clearpage
+\input{q_lift}
+\clearpage
+\input{q_four}
+\clearpage
+\input{phase_real}
+\clearpage
+\input{slow_unique}
+\clearpage
+\input{positive_j}
+\clearpage
+\input{triple_gap}
+\clearpage
+\input{pinch}
+\clearpage
+\input{triple_row}
+\clearpage
+\input{analytic_frame}
+\clearpage
+\input{ay_regular}
+\clearpage
+\input{j_all}
+\clearpage
+\input{thin_strip}
+\clearpage
+\input{h_cross}
+\clearpage
+\input{onefast}
+\clearpage
+\input{ay_self}
+\clearpage
+\input{ay_rational}
+\clearpage
+\input{h_local}
+\clearpage
+\input{j_unique}
+\clearpage
+\input{aaz_rows}
+\clearpage
+\input{j_analytic}
+\clearpage
+\input{lenses}
+\clearpage
+\input{two_tips}
+\clearpage
+\input{opposite_axis}
+\clearpage
+\input{cross_parameter}
+\clearpage
+\input{fast_corner}
+\clearpage
+\input{center_fourier}
+\clearpage
+\input{stretch_two}
+\clearpage
+\input{just_three}
+\clearpage
+\input{positive_only}
+\clearpage
+\input{radial_rate}
+\clearpage
+\input{mixed_rank}
+\clearpage
+\input{negative_z}
+\clearpage
+\input{negative_a}
+\clearpage
+\input{external_cuts}
+\clearpage
+\input{external_pole}
+\clearpage
+\input{external_edge}
+\clearpage
+\input{two_approx}
+\clearpage
+\input{real_j}
+\clearpage
+\input{pair_packet}
+\clearpage
+\input{pair_local}
+\clearpage
+\input{positive_jump}
+\clearpage
+\input{last_threshold}
+\clearpage
+\input{one_mass}
+\clearpage
+\input{mode_bound}
+\clearpage
+\input{ring_bound}
+\clearpage
+\input{bounded_charge}
+\clearpage
+\input{tie_filter}
+\clearpage
+\input{degree_tubes}
+\clearpage
+\input{normal_read}
+\clearpage
+\input{normal_top}
+\clearpage
+\input{last_edge}
+\end{document}
+

@@ -1,0 +1,124 @@
+\section{全矩阵的条件识别与精确表}\label{matrix}
+\subsection{分圆环给出的唯一延拓}
+令 $\mathcal A=\Z[X,X^{-1}]/(\Phi_{60})$。代入 $\zeta$ 给 $\mathcal A$
+到 $\Z[\zeta]$ 的同构。$U_i$ 定义为质量 $m_i$ 在该环中的原像。可由
+$U_1=1$ 及下表递推 $U_c=X^u U_a+X^{-v}U_{b'}$。
+\[
+\begin{array}{c|rrrrrrr}
+ c&2&3&4&5&6&7&8\\
+ \midrule
+ (a,b')&(1,1)&(1,1)&(1,2)&(1,3)&(2,2)&(1,5)&(4,4)\\
+ (u,v)&(6,6)&(1,1)&(5,3)&(2,1)&(1,1)&(3,1)&(1,1)
+\end{array}
+\]
+这些式子在 $\zeta$ 处给出 $B,C,D,F,G,H,J$，
+其中 $B=2\cos6\gamma,\ C=2\cos\gamma,\ D=2B\cos7\gamma$，
+$F=2B\cos4\gamma,\ G=BC,\ H=BD,\ J=CD$。
+各 $U_i$ 在 $X\mapsto X^{-1}$ 下不变。
+用 $U_i^-$ 记该反演，保留它可以看清两腿之差的取向。
+
+\begin{thm}[矩阵延拓]\label{matrixthm}
+设 $S$ 满足第 \ref{fusion} 节的式 \eqref{phi} 及实解析、交叉和幺正。
+则上述树及全部相容的整数角融合的唯一对称标量解为
+\begin{equation}\label{full}
+        \boxed{\mathcal S_{ij}=S^{U_i U_j^-}
+          =\mathcal S^*_{ij}\,I^{U_i U_j^-},\qquad
+                         \mathcal S^*_{ij}=S_*^{U_i U_j^-}.}
+\end{equation}
+这里唯一性指已给定 $S$。若各树边对所需旁观粒子有定理 \ref{t:transfer}
+的假设和实轴识别，则式 \eqref{full} 即为这些方向的物理散射矩阵。
+若另有式 \eqref{bridge} 或采用定理 \ref{nocdd}，则 $\mathcal S=\mathcal S^*$。
+\end{thm}
+\begin{proof}
+由 \eqref{phi}，平移作用通过 $\mathcal A$ 分解。按树先算第一行，
+再逐行用旁观融合，必得式 \eqref{full}。
+任一 $m_a\zeta^u+m_{b'}\zeta^{-v}=m_c$ 都给同一个环等式，
+故对任意 $d$ 有
+\[
+    \mathcal S_{dc}(w)=\mathcal S_{da}(w-ub)\mathcal S_{db'}(w+vb).
+\]
+交叉和幺正将反演移至指数上，实解析给实轴模一；
+具体地，复共轭并取倒数将实 $w$ 上的每个移位 $k$ 换成 $-k$。
+亚纯延拓后实轴零点与极点因此均可去。
+最后一项由定理 \ref{t:gap} 或后文独立的三粒子论证。
+\end{proof}
+
+\subsection{物理识别中剩余的有限清单}
+按 $c$ 递增，先取 $d<c$ 再取 $d=c$。
+后一种情形要用的两项 $ca,cb'$ 已在同一列算出。
+合并命题 \ref{p:phys}、\ref{p:cg}、\ref{p:higher} 后仍须处理下列 $18$ 个无序对。
+\[
+ \begin{array}{c|l}
+ c&d\\ \midrule
+ F&F\\
+ G&F,G\\
+ H&A,B,C,D,F,G,H\\
+ J&A,B,C,D,F,G,H,J
+ \end{array}
+\]
+其中 $FF$ 见后文第 \ref{ff} 节。$AH,BH,CH$ 在第 \ref{ordered}、\ref{bh}、\ref{chs} 节有同一附加条件下的识别。$AJ$ 见第 \ref{ajs} 节的另一项条件。上表其余十三个阈值均超过六，
+不能把第 \ref{physical} 节的有限谱表直接照搬。此外，即使在八个方向上得到闭合的波算子等式，也不由此推出全 Hilbert 空间的渐近完备性。
+
+\subsection{为什么全部移位仍有自由度}
+第一族为 $I(w)=\exp(\ii a\sinh w)$，$0<a<.04$。
+其对式 \eqref{full} 的贡献为 $\exp(\ii a m_i m_j\sinh w)$。
+第二种例子即使要求实轴无穷远归一到一也成立。取 $x>7$，并取
+\[
+ B_0=[1][11]\quad\text{或}\quad [7][13],\qquad
+ I_x(w)=\frac1{B_0(w-x)B_0(w+x)} .
+\]
+在 $e^w$ 平面，$B_0$ 有理，在零和无穷处为一。以极点为正，
+它的角除子就是式 \eqref{patterns} 中相应四元组及其反周期延拓。
+该除子被 $\Phi_{60}$ 消去，故 $B_0^{\Phi_{60}}=1$，
+常数由无穷处确定。同理可核对 $S_*$。
+对两种 $B_0$，按下节算法逐项检验 $B_0^{U_i U_j^-}$ 的开带除子均非负。
+因此每个矩阵元乘上的两移位倒数都无开带极点，
+在虚轴为正（两分母互为复共轭），在实轴模一，且在两端趋于一。
+由最大模原理是带上内函数。$I_x(0)=1$，
+$\lambda=4e^{-x}\sum_h\sin(h\gamma)<.04$。
+故连全部直接简单极点的符号也不改变。
+这些是方程的反例族，未声称它们可由本模型实现。
+
+\subsection{整数算法}
+对 $e^w$ 的有理因子，以 $D(k)$ 表示 $w=kb$ 处极点阶减零点阶，
+下标模 $60$。$S_*$ 的正半周支撑为 $\{2,10,12,18,20,28\}$，各重数一，
+$D(k+30)=-D(k)$。把 $U_i$ 展成树给出的单项式多重集 $L_i$，则
+\[
+ D_{ij}(k)=\sum_{u\in L_i,\ v\in L_j}D(k-u+v).
+\]
+可同时改反两移位的符号。$D_{ij}(0)=0$，
+$D_{ij}(k)=D_{ij}(30-k)\ge0$（$0<k<30$），
+$[15]$ 的极点是二阶，故其指数为 $D_{ij}(15)/2$。
+由全部除子及无穷处值恢复函数，消去了常数符号的不确定性。
+通用散射自举的物理背景可参看
+\href{https://arxiv.org/abs/hep-th/9810026}{Dorey, \emph{Exact S-matrices}}。
+
+\src{bootstrap.py} 逐行检查对称性、对角原点值为 $-1$、非对角为 $1$、
+邻接关系和 $128$ 个满足质量及荷相加的三角形
+（$a\le b',\ u,v\ge1,\ u+v<30$）。
+它们对应的极阶 $1,3,5,7,9,11$ 分别有 $66,37,16,7,2,1$ 个。
+每个三角形用八种旁观腿逐点核对，另对上述两种四元组独立复算。
+高阶极点的等式只表示动量和荷的分圆关系，未赋予其简单粒子留数的含义。
+
+\clearpage
+\subsection{最小矩阵的全部上三角项}\label{allblocks}
+表中 $h^n$ 表示 $[h]^n$，省略一次幂，各因子相乘。末列 $k\to c$ 表示
+$w=kb$ 处为简单极点、$-\ii\Res\mathcal S^*_{ij}>0$，对应质量 $m_c$。
+符号由 $2\tan(k\gamma)$ 乘其余因子在该点的值给出。
+表中质量编号顺序为 $A,B,C,D,F,G,H,J$。
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{cll}
+\toprule
+$ij$ & $\mathcal S^*_{ij}$ 的块 & 正留数的简单极点\\
+\midrule
+\csname @@input\endcsname data/rows.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+机器可读的全矩阵为 \src{data/S.json}，所有三角形为 \src{data/vertices.csv}。
+
+
+
+
+

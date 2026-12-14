@@ -1,0 +1,161 @@
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2022-11-01> patch level 1
+L3 programming layer <2023-02-22>
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/ctexart.cls
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/config/ctexbackend.cfg)
+(c:/texlive/2023/texmf-dist/tex/latex/l3kernel/expl3.sty
+(c:/texlive/2023/texmf-dist/tex/latex/l3backend/l3backend-xetex.def))
+Document Class: ctexart 2022/07/14 v2.5.10 Chinese adapter for class article (C
+TEX)
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/ctexhook.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/ctexpatch.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/base/fix-cm.sty
+(c:/texlive/2023/texmf-dist/tex/latex/base/ts1enc.def))
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/config/ctexopts.cfg)
+(c:/texlive/2023/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2022/07/02 v1.4n Standard LaTeX document class
+(c:/texlive/2023/texmf-dist/tex/latex/base/size11.clo))
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/engine/ctex-engine-xetex.def
+(c:/texlive/2023/texmf-dist/tex/xelatex/xecjk/xeCJK.sty
+(c:/texlive/2023/texmf-dist/tex/latex/l3packages/xtemplate/xtemplate.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/fontspec/fontspec.sty
+(c:/texlive/2023/texmf-dist/tex/latex/l3packages/xparse/xparse.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/fontspec/fontspec-xetex.sty
+(c:/texlive/2023/texmf-dist/tex/latex/base/fontenc.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+(c:/texlive/2023/texmf-dist/tex/xelatex/xecjk/xeCJK.cfg)))
+(c:/texlive/2023/texmf-dist/tex/latex/zhnumber/zhnumber.sty
+(c:/texlive/2023/texmf-dist/tex/latex/zhnumber/zhnumber-utf8.cfg))
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/scheme/ctex-scheme-chinese-article.d
+ef (c:/texlive/2023/texmf-dist/tex/latex/ctex/config/ctex-name-utf8.cfg))
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/fontset/ctex-fontset-fandol.def
+
+Package fontspec Warning: Font "FandolSong-Regular" does not contain requested
+(fontspec)                Script "CJK".
+
+)) (c:/texlive/2023/texmf-dist/tex/latex/ctex/config/ctex.cfg)
+(c:/texlive/2023/texmf-dist/tex/latex/geometry/geometry.sty
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/keyval.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/iftex/ifvtex.sty
+(c:/texlive/2023/texmf-dist/tex/generic/iftex/iftex.sty)))
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amstext.sty
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/amscls/amsthm.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/mathtools/mathtools.sty
+(c:/texlive/2023/texmf-dist/tex/latex/tools/calc.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/tools/longtable.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/xcolor/xcolor.sty
+(c:/texlive/2023/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(c:/texlive/2023/texmf-dist/tex/latex/graphics-def/xetex.def)
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(c:/texlive/2023/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/tools/array.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/hyperref.sty
+(c:/texlive/2023/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(c:/texlive/2023/texmf-dist/tex/generic/infwarerr/infwarerr.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/nameref.sty
+(c:/texlive/2023/texmf-dist/tex/latex/refcount/refcount.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(c:/texlive/2023/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(c:/texlive/2023/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/etexcmds/etexcmds.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/puenc.def)
+(c:/texlive/2023/texmf-dist/tex/latex/url/url.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/bitset/bitset.sty
+(c:/texlive/2023/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/hxetex.def
+(c:/texlive/2023/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(c:/texlive/2023/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(tmp/inspect122/scattering.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/graphicx.sty
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/graphics.sty
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/trig.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(tmp/inspect122/scattering.out) (tmp/inspect122/scattering.out)
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd)
+
+Package fontspec Warning: Font "FandolFang-Regular" does not contain requested
+(fontspec)                Script "CJK".
+
+[1] [2] (./fusion.tex [3]) [4] (./physical.tex [5] [6] [7] [8] [9]
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/ueuf.fd) [10] [11]) [12]
+(./heavy_legs.tex [13]) [14] (./entropy.tex [15] [16] [17]) [18]
+(./counting.tex [19] (./stable.tex [20])) [21] (./matrix.tex [22] [23]
+(./data/rows.tex)) [24] (./extension.tex [25] [26] [27] [28] [29]) [30]
+(./large_cut.tex [31] [32]) [33] (./uv.tex [34] [35] [36]) [37] (./uv_tests.tex
+ [38]) [39] (./cone.tex [40]) [41] (./seam_extra.tex [42] [43]) [44]
+(./higher_cut.tex [45] [46] [47]) [48] (./pole_reduction.tex [49] [50] [51])
+[52] (./mixed.tex [53] [54] [55] [56]) [57] (./parity.tex [58]) [59]
+(./ordered.tex [60] [61]) [62] (./bh.tex [63]) [64] (./matrix_kernel.tex
+[65]) [66] (./four_species.tex [67] [68]) [69] (./dichotomy.tex [70]) [71]
+(./stable_bb.tex [72]) [73] (./real_three.tex [74] [75]) [76] (./tri_strip.tex
+[77]) [78] [79] (./tri_cross.tex [80] [81]) [82] (./tri_moment.tex [83]
+[84]) [85] (./one_side.tex [86]) [87] (./pair_count.tex [88]) [89] (./ff.tex
+[90] [91] [92]) [93] (./ch.tex [94] [95]) [96] (./aj.tex [97]) [98]
+(./remaining.tex (./data/remaining.tex) [99]) [100] (./split.tex [101] [102])
+[103] (./cross_charges.tex [104] [105]) [106] (./criterion.tex [107]) [108]
+(./seam_all.tex [109] [110] [111]) [112] (./induct.tex [113] [114] [115])
+[116] (./static.tex [117]) [118] (./fg.tex [119] [120]) [121]
+(./frame_pencil.tex [122]) [123] (./neutral_low.tex [124] [125] [126]) [127]
+(./neutral_high.tex [128] [129] [130] [131]) [132] (./dh.tex [133]) [134]
+(./joint_j.tex [135]) [136] (./light_j.tex [137] [138] [139]) [140] (./bj.tex
+[141]) [142] (./outer.tex [143]) [144] (./regulator.tex [145] [146]) [147]
+(./endpoint.tex [148]) [149] (./middle.tex [150]) [151] (./rest.tex [152])
+[153] (./far_shell.tex [154]) [155] (./corridor.tex [156]) [157]
+(./mixed_strip.tex [158] [159]) [160] (./far_products.tex) [161]
+(./embed_pair.tex [162]) [163] (./embed_rank.tex [164]) [165] (./six_far.tex
+[166]) [167] (./j_pairs.tex [168]) [169] (./h_far.tex [170]) [171] (./dj.tex
+[172] [173]) [174] (./jj.tex [175]) [176] (./two_charge.tex [177]) [178]
+(./q_split.tex [179]) [180] [181] (./q_regular.tex [182]) [183] (./q_wave.tex
+[184]) [185] (./q_lift.tex [186] [187]) [188] (./q_four.tex [189] [190])
+[191] (./phase_real.tex [192] [193]) [194] (./slow_unique.tex [195] [196])
+[197] (./positive_j.tex [198]) [199] (./triple_gap.tex) [200] [201]
+(./pinch.tex [202]) [203] (./triple_row.tex [204] [205]) [206]
+(./analytic_frame.tex [207]) [208] (./ay_regular.tex [209] [210]) [211]
+(./j_all.tex [212]) [213] (./thin_strip.tex) [214] [215] (./h_cross.tex
+[216]) [217] (./onefast.tex [218]) [219] (./ay_self.tex [220]) [221]
+(./ay_rational.tex [222]) [223] (./h_local.tex) [224] (./j_unique.tex [225])
+[226] (./aaz_rows.tex [227]) [228] (./j_analytic.tex) [229] (./lenses.tex
+[230]) [231] (./two_tips.tex [232] [233] [234]) [235] (./opposite_axis.tex
+[236]) [237] (./cross_parameter.tex [238] [239]) [240] (./fast_corner.tex
+[241]) [242] (./center_fourier.tex [243]) [244] (./stretch_two.tex [245])
+[246] (./just_three.tex [247]) [248] (./positive_only.tex [249]) [250]
+(./radial_rate.tex [251]) [252] (./mixed_rank.tex [253]) [254]
+(./negative_z.tex [255]) [256] (./negative_a.tex [257] [258]) [259]
+(./external_cuts.tex [260] [261]) [262] (./external_pole.tex [263]) [264]
+[265] (./external_edge.tex [266] [267]) [268] (./two_approx.tex [269]) [270]
+(./real_j.tex) [271] (./pair_packet.tex [272]) [273] (./pair_local.tex [274])
+[275] (./positive_jump.tex [276]) [277] (./last_threshold.tex) [278]
+(./one_mass.tex) [279] (./mode_bound.tex) [280] (./ring_bound.tex [281])
+[282] (./bounded_charge.tex [283]) [284] (./tie_filter.tex) [285]
+(./degree_tubes.tex [286]) [287] (./normal_read.tex [288]) [289]
+(./normal_top.tex [290]) [291] (./last_edge.tex) [292]
+(tmp/inspect122/scattering.aux) )
+Output written on tmp/inspect122/scattering.pdf (292 pages).
+Transcript written on tmp/inspect122/scattering.log.

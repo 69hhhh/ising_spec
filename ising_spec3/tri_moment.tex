@@ -1,0 +1,199 @@
+\section{三粒子谱矩排除剩余 CDD 因子}\label{trimoment}
+\begin{thm}\label{nocdd}
+采用第 \ref{uv}、\ref{uvtests} 节、命题 \ref{trireal} 和定理 \ref{vac3}
+的研究输入及前卷的磁化二点上界与应力质量矩。则 $I=1$，即
+\[
+                     S_{11}(z)=[2](z)[10](z)[12](z).
+\]
+\end{thm}
+这里保留输入依赖。定量矛盾只用一个湮灭留数，不需估计融合极点的留数，
+也不需将 Bethe--Yang 实根计入实际圆柱谱。以下独立给出全部常数。
+
+\subsection{磁化谱给出的上界}
+保留 \src{ising_spec1/m2_plane} 的单位 $h=9/(2\pi)$，
+在这个单位下记第一质量为 $a_*>5.32729$，写 $\mu=m/a_*$。
+用 \src{spectrum} 的 $D_*=675\cdot81/8$，
+$\omega(\dd m)=D_*m^{-3}\nu(\dd m)$，$p=\omega(\{a_*\})>.929895$。
+记 $\sigma$ 为 $\omega/p$ 在 $\mu$ 下的推前，$\sigma'=\sigma-\delta_1$。
+由空词二阶矩
+\[
+  \int\mu^2\dd\sigma'\le\frac{(828209/140625)(45/8)}{p a_*^2}-1<.26 .
+\]
+$45/8$ 是质量矩阵的空词元。用 $G_h$ 表示临界振幅归一后的平面截断二点函数，
+\[
+  G_h(r/a_*)=\frac{2 p a_*^4}{D_*}
+              \int\mu^4 K_0(\mu r)\dd\sigma(\mu)
+               \ \le\ (r/a_*)^{-1/4}.
+\]
+这里 $K_0(t)=\int_0^\infty e^{-t\cosh v}\dd v$。
+系数来自前卷将空间积分除以 $2\pi$ 的约定：
+对单壳 $f_m^2=2\pi m\nu_m$，再积分 $\dd v/(2\pi)$。
+同样的分解逐个质量成立。上界为正场 GHS 与零场比较。
+因此
+\[
+              \int\mu^4K_0(\mu r)\dd\sigma'\le 6.94\, r^{-1/4}.
+\]
+在大 $r$ 改用 $.26/r^2$，因为 $u^2K_0(u)\le
+\sqrt{\pi/2}\,u^{3/2} e^{-u}<1$，这里用了 $\cosh v\ge1+v^2/2$。
+
+乘 $r^{-2/3}$ 积分，在 $1/5$ 分割。由正性和
+\[
+ \int_0^\infty r^{-2/3}K_0(r)\dd r=2^{-5/3}\Gamma(1/6)^2>8.3
+\]
+得到
+\begin{equation}\label{uptri}
+  \int\mu^{11/3}\dd\sigma'
+    \le \frac{12\cdot6.94\cdot5^{-1/12}+.26\cdot(3/5)5^{5/3}}{8.3}<9.1 .
+\end{equation}
+积分恒等式可将 $K_0$ 写成
+$\frac12\int_0^\infty e^{-t-r^2/(4t)}\dd t/t$ 后两次积分。
+下界只需在 $(0,1)$ 用 $e^{-t}\ge1-t$，得到 $\Gamma(1/6)>36/7$。
+
+\subsection{三腿等距的系数}
+用快度 $(t,w,0)$，$s(t)=(e^t+e^w+1)(e^{-t}+e^{-w}+1)$。
+按等距的正投影，三腿对左侧的贡献为
+\begin{equation}\label{tribudget}
+ \frac1{3(2\pi)^2}\int_0^\infty\int_\R
+              s(t)^{-1/6}|V(w,0,t)/f|^2\dd t\dd w .
+\end{equation}
+确实，三个快度换成两差与总快度的 Jacobian 为一，
+总动量为零时空间积分产生 $1/(a_*\sqrt{s})$，$\omega$ 又有 $m^{-3}$。
+与第一壳系数相除即有 $s^{-2}$，再乘 $s^{11/6}$。
+全实平面系数为 $1/(3!(2\pi)^2)$。交换后两腿再作共同平移，
+即 $(t,w)\mapsto(t-w,-w)$，所以只取 $w>0$ 时乘二。
+投影可先在有界质量上取，后单调放宽。此处用的是整个三腿入态像的正交投影，
+没有将多体谱当作有限重数谱。
+
+\subsection{湮灭极点的单点估计}
+固定 $w>0$，令 $T=e^{z/2}$，把 $0<\im z<2\pi$ 映到上半平面。
+定义
+\[
+ G(z)=\frac{\mathcal F(z;w,0)}{f s(z)},\quad X_0=e^w,\quad
+ D_w(T)=\frac{(T+\ii\sqrt{1+X_0})(1-\ii T\sqrt{1+1/X_0})}T .
+\]
+两个 $s$ 零点在第 \ref{tripoly} 节已去掉，$s(\ii\pi)=1$。
+$D_w$ 在上半平面全纯无零，实轴上 $|D_w(T)|^2=s(2\log|T|)$，
+且 $|D_w(\ii)|^2\ge4X_0$。记 $B$ 为所有
+$T=\exp((a+\ii h\gamma)/2)$ 的一次 Blaschke 因子之积，
+$a=0,w$，$h\in D$，每因子取 $(T-T_j)/(T-\overline T_j)$。
+于是
+\[
+                H(T)=B(T)D_w(T)^{11/6}G(2\log T)/\sqrt T
+\]
+在上半平面全纯。对几乎所有 $w$，其边界平方积分正好为
+式 \eqref{tribudget} 的内积分。正负半轴各给一半，
+因为 $\dd |T|/|T|=\dd t/2$ 且两边的模已识别。
+
+这里不用从边界平方可积直接推出 Hardy 性。第 \ref{tripoly} 节的有限 Laurent
+表示及二体因子界给 $H$ 在零和无穷处以 $|T|+1/|T|$ 的固定幂控制，
+含边界。在半圆环上先乘
+\[
+       \exp\{-\epsilon[(-\ii T)^{1/2}+(-\ii T)^{-1/2}]\}
+\]
+使内外圆弧贡献趋零。对 $\ii$ 用 Cauchy 公式与 Cauchy--Schwarz，
+令 $\epsilon\downarrow0$，得 $\int_\R|H|^2\ge4\pi|H(\ii)|^2$。
+从 $z$ 的留数换成 $T$ 的留数付出 $1/2$，在 $\ii$ 消去该极点再付 $1/2$。
+记 $b(w)$ 为其余因子在 $\ii$ 的模之积。于是
+\begin{equation}\label{trilower}
+ \int_\R s(t)^{-1/6}|V(w,0,t)/f|^2\dd t
+ \ \ge\ \frac\pi4(4X_0)^{11/6} b(w)^2 |1-S(w)|^2 .
+\end{equation}
+直接代入得
+\[
+ b(w)^2=b_0^2\prod_{h\in D}
+ \frac{\cosh(w/2)-\sin(h\gamma/2)}{\cosh(w/2)+\sin(h\gamma/2)},\qquad
+ b_0=\prod_{h=2,12,20}\frac{1-\sin(h\gamma/2)}{1+\sin(h\gamma/2)}>.015 .
+\]
+当 $\cosh(w/2)\ge28$，乘积大于 $.74$。
+
+\subsection{有限余因子的尾部已足够}
+反设 $I\ne1$。沿用第 \ref{uvtests} 节的 $M>414.5$ 与零点 $\alpha$。
+因为每列 $q_x>2.036$，有 $|\alpha|\le\cosh x\le M/(2q_x)<M/4$。
+取有限区间
+\[
+                      9M\le X_0\le 4096\cdot9M .
+\]
+其上 $\cosh(w/2)>28$，$u=\sinh w>4M$。
+令 $\Psi=-\arg I(w)$，取各因子的正角之和。
+有
+\[
+ \Psi=2\sum_\alpha\arctan\frac{\im\alpha}{u-\re\alpha},\qquad
+ \left(1-\frac1{3\cdot15^2}\right)\frac M u
+         \le\Psi\le\frac{16}{15}\frac M u.
+\]
+确实每个反正切的自变量至多 $1/15$，下界还用
+$\alpha,-\overline\alpha$ 的对称性对两个分母取平均。
+最小部分的辐角在 $[0,4.05/u]$，小于 $.01M/u$。所以总辐角绝对值小于
+$4/15$，由 $2\sin(t/2)\ge t(1-t^2/24)$ 得
+\[
+                  |1-S(w)|\ge .96 M/u\ge 2\cdot .96 M/X_0 .
+\]
+将式 \eqref{trilower} 用于式 \eqref{tribudget}，只留上述区间，得到
+\[
+ \int\mu^{11/3}\dd\sigma'
+ \ \ge\ \frac{.015^2\cdot .74}{48\pi}
+          4^{11/6}\,4\cdot .96^2 M^2
+             \frac{6(1-4096^{-1/6})}{(9M)^{1/6}}
+       >10.1 .
+\]
+这与式 \eqref{uptri} 矛盾，证明定理 \ref{nocdd}。
+\src{tri_check.py} 用有理区间复核上述严格常数，最后一项比较六次幂。
+该检验不涵盖实时间估计、因果核和单壳取值。
+
+\paragraph{审阅次序。}
+最需复核的是第 \ref{real3} 节带 $N$ 的交换子界及式 \eqref{iso3}，
+第 \ref{tripoly} 节从分布边界到同一个有限 Laurent 多项式，
+第 \ref{tricross} 节带连续外态的核和局部荷插入。若暂缓这些新的分析论证，
+本节仍给出独立的充分条件：具有第 \ref{tripoly} 节所列极点、零点、增长、
+一个湮灭留数模和两岸物理模的三腿延拓足以排除全部有限余因子。
+
+
+\subsection{两点复核与更弱的零点条件}\label{twopoles}
+还可以在同一三粒子等距中同时使用两个湮灭留数。
+这样在第 \ref{uv} 节的有限性之后，只须前卷 \src{abd} 的
+$q_x\ge 2\sin(\pi/3)=\sqrt3$ 和 \src{phase} 的 $\lambda<.04$。
+特别地无需第 \ref{uvtests} 节的逐环数值改进。
+有限内因子的常数一也可直接由 \src{abd} 的两种零点组证明，
+因为不在中线的零点镜像配对，中线重数为偶。
+
+在上半平面取 $T_1=\ii,T_2=\ii\sqrt{X_0}$，令 $y_j=\im T_j$。
+用上文半圆环截断同时对两个点作 Cauchy 估计。
+$L^2(\R,\dd T)$ 中归一化的两个 Cauchy 核的 Gram 矩阵为
+\[
+       \begin{pmatrix}1&\rho\\\rho&1\end{pmatrix},\qquad
+       \rho=\frac{2\sqrt{y_1y_2}}{y_1+y_2} .
+\]
+确实可取核 $\sqrt{y_j/\pi}/(T+\ii y_j)$，
+两内积的模为 $\sqrt{4\pi y_j}|H(T_j)|$，通过留数定理得到交叉项。
+用最大特征值即得
+\[
+           \int_\R |H(T)|^2\dd T
+                \ \ge\ \frac{4\pi}{1+\rho}
+                      \left(y_1|H(T_1)|^2+y_2|H(T_2)|^2\right).
+\]
+在第二点，$s(w+\ii\pi)=1$，$|D_w(T_2)|=|D_w(T_1)|$。
+除去相应零因子后的 Blaschke 乘积模也相同，
+因上半平面反射 $T\mapsto\sqrt{X_0}/\bar T$ 互换两组且保持伪双曲距离。
+从 $z$ 取留数再约去对应零因子的净模为 $1/4$，两点一致。
+剩余的 $1/\sqrt{T}$ 正好由 $y_j$ 补偿。
+所以式 \eqref{trilower} 右边可再乘 $2/(1+\rho)$，
+两留数的相位任意，不把两个投影另计两份。
+
+现在 $I\ne1$ 时仍有 $M\lambda\ge4(\sum q_x)^2\ge12$，故 $M>300$。
+只在 $9M\le X_0\le 2^{24}\cdot9M$ 积分。
+这里 $\cosh(w/2)>25,\ \rho<.28$，各 $\alpha$ 满足 $|\alpha|<.30M$。
+因此反正切的自变量小于 $1/12$，且
+\[
+ \left(1-\frac1{432}\right)\frac M u\le\Psi\le
+    \frac{40}{37}\frac M u<\frac{10}{37},\qquad \frac{T_*}M<.014 .
+\]
+仍有 $|1-S|\ge.96M/u$。Blaschke 的远侧乘积平方大于 $.70$。
+代回得另一组严格下界
+\[
+  \int\mu^{11/3}\dd\sigma'>
+     \frac{2}{1.28}\frac{.015^2\cdot.70}{48\pi}\,
+          4^{11/6}\,4\cdot.96^2 M^2
+          \frac{6(1-2^{-4})}{(9M)^{1/6}}>10.3 .
+\]
+它与同一个上界 $9.1$ 矛盾。两种计算共用三粒子交叉的分析输入。
+

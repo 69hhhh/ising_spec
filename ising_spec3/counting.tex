@@ -1,0 +1,142 @@
+\section{把变分下界实现为有限体积相移方程的实根}\label{bethe}
+本节把式 \eqref{bridge} 中左边的态数问题进一步分开。
+这里的体积 $L$ 只进入代数计数，先不对实际圆柱能级作假设。
+取连续实奇函数 $\delta_1$ 使
+$S(t)=-\exp(\ii\delta_1(t))$，$\delta_1'=2\pi K$。
+记 $B_L=L/\beta$，$r=\beta m_1$，考虑单种粒子的方程
+\begin{equation}\label{BA}
+ \frac r{2\pi}\sinh\theta_i+
+ \frac1{B_L}\sum_{j=1}^n\frac{\delta_1(\theta_i-\theta_j)}{2\pi}
+       =\frac{q_i}{B_L},\qquad
+ q_1<\cdots<q_n,\quad q_i\in\Z+\frac{n-1}2 .
+\end{equation}
+对角项为零。每组严格有序量子数至多计一次，根取实且同序。
+无量纲能量记为 $\mathcal E=\sum_i E_r(\theta_i)$。
+
+\begin{thm}[实根计数下界]\label{counting}
+固定 $r>0$。给定式 \eqref{YY} 的任一紧支光滑可行试探 $f$ 及误差 $\epsilon>0$，
+存在共同的紧快度窗和 $c>0$，使充分大的 $L$ 均有一族式 \eqref{BA} 的解，
+粒子数相同且 $n=O(B_L)$。不同解的量子数不同，每个解的左端雅可比矩阵
+全部特征值的绝对值至少为 $c$，且
+\begin{align}
+ \liminf_{L\to\infty}B_L^{-1}\log \#\{\text{这族解}\}
+       &\ge \int s(f,g)-\epsilon,\notag\\
+ \limsup_{L\to\infty}B_L^{-1}\max\mathcal E
+       &\le \int E_r f+\epsilon .\label{counted}
+\end{align}
+若 $\delta-K$ 的 Fourier 乘子非负且有界，则这族解的雅可比矩阵可取正定。
+特别是恰有四个零点的临界情形可取正定。
+\end{thm}
+
+\begin{proof}
+设 $f\ne0$，否则取空态。用 $f_\alpha=\alpha f$，其中 $0<\alpha<1$
+充分接近一，吸收一半误差。对应空穴
+$g_\alpha=(1-\alpha)e_r+\alpha g$ 在全轴严格正。
+记 $b_\alpha=e_r+K*f_\alpha=f_\alpha+g_\alpha$。
+固定包含支撑于内部的紧区间 $J_0$，考虑
+\[
+ (\mathcal D_\alpha u)(t)=b_\alpha(t)u(t)
+        -\int_{J_0}K(t-v)u(v) f_\alpha(v)\dd v .
+\]
+可选所述 $\alpha$ 使其在 $C(J_0)$ 上可逆。
+事实上 $b_\alpha$ 在任一 $[0,\alpha_0]$、$\alpha_0<1$ 的小复邻域上一致非零。
+除去它后是恒等减解析紧算子，$\alpha=0$ 处为恒等。
+也可不用解析 Fredholm 定理，直接把积分核一致逼近为有限秩，
+余项在这个邻域内用 Neumann 级数求逆，再取有限维行列式。
+因此例外点在 $[0,1)$ 内离散。
+
+以下固定这样的 $\alpha$，令 $B=B_L$，定义严格递增的计数函数
+\[
+ Z(t)=\frac r{2\pi}\sinh t+
+          \int\frac{\delta_1(t-v)}{2\pi} f_\alpha(v)\dd v,\qquad Z'=b_\alpha .
+\]
+把 $J_0$ 分为 $\lceil\sqrt B\rceil$ 个等长小区间 $J$。
+先定 $n_J=\lfloor B\int_J f_\alpha\rfloor$，$n=\sum n_J$，
+再按该 $n$ 的奇偶性选量子数。在每个半开 $BZ(J)$ 中任取 $n_J$ 个格点；
+可用格点数 $m_J=B\int_J b_\alpha+O(1)$，由严格空穴余量故足够。
+以 $t_i=Z^{-1}(q_i/B)$ 为初值。对所有这些选择，经验测度
+$\mu_B=B^{-1}\sum_i\delta_{t_i}$ 一致弱收敛到 $f_\alpha\dd t$。
+确实每个连续测试的误差由小区间上的振幅及 $O(B^{-1/2})$ 舍入误差控制。
+对紧的连续测试族也一致。因此式 \eqref{BA} 在初值的最大残差为 $o(1)$。
+
+\par\noindent\textbf{一致修正与根的次序。}
+初值处雅可比矩阵为
+\[
+  D_B=\operatorname{diag}\big(e_r(t_i)+(K*\mu_B)(t_i)\big)
+                       -\frac1B\big(K(t_i-t_j)\big)_{ij}.
+\]
+其逆的最大行和范数一致有界。
+否则可取一列 $\|u\|_\infty=1,\ \|D_Bu\|_\infty=o(1)$。
+函数 $F_B(t)=B^{-1}\sum_jK(t-t_j)u_j$ 一致有界等度连续，
+沿子列一致趋于 $F$。故 $u_i=F(t_i)/b_\alpha(t_i)+o(1)$ 一致成立，
+$F$ 非零。传回 $F_B$ 的定义便得 $\mathcal D_\alpha(F/b_\alpha)=0$，矛盾。
+在稍大紧区间上，雅可比矩阵以最大行和范数计的 Lipschitz 常数一致有界，
+因 $n/B$ 有界且 $K,K'$ 在差集有界。用固定的 $D_B^{-1}$ 迭代一次
+线性修正映射，即 $x\mapsto x-D_B^{-1}\operatorname{residual}(x)$。
+在半径为两倍初修正最大范数的球上是收缩自映射，
+故有精确实根 $\theta_i=t_i+o(1)$。根处逆矩阵界仍一致，
+雅可比为实对称，故有声明的谱隙。
+初值可限制在支撑的一个固定内邻域，故新根仍在 $J_0$。
+用新经验测度定义的计数函数导数在 $J_0$ 上一致趋于 $b_\alpha>0$，
+故根的次序由 $q_i$ 决定，无须修正量小于最小格距。
+
+若 $\delta-K$ 的 Fourier 乘子非负，则对 $0\le\lambda\le1$
+将 $\mathcal D_\alpha$ 的积分项乘 $\lambda$ 后仍无核。
+确实以 $f_\alpha\overline u$ 配对，卷积项至多为 $\lambda\int|f_\alpha u|^2$，
+故二次型至少为 $\int g_\alpha f_\alpha |u|^2$，再代回支撑外即可。
+上段紧性反证对 $\lambda$ 一致成立，因可先取 $\lambda$ 的收敛子列。
+有限矩阵在 $\lambda=0$ 是正对角，故一直正定。四零点时
+$\delta-K=A_0*(\delta-P)$，由第 \ref{kink} 节即满足此条件。
+
+由 Stirling 估计，每个格的对数误差 $O(\log(2+B))$。
+小区间数为 $O(\sqrt B)$，故
+\[
+  B^{-1}\sum_J\log \binom{m_J}{n_J}
+       \longrightarrow\int s(f_\alpha,g_\alpha),\qquad
+  B^{-1}\mathcal E\longrightarrow\int E_r f_\alpha
+\]
+且后者一致。第一式亦可对每格用齐次性，把两个数除以 $B|J|$，
+再用 $s$ 在有界闭象限块上的一致连续性。令初始缩放误差充分小得结论。
+\end{proof}
+
+\input{stable}
+\subsection{剩下的是哪一种比较}
+令 $N_L(U)$ 为真实圆柱上 $\beta$ 乘真空扣除能量不超过 $U$ 的态数，含重数。
+给定上面的试探族，若对任意固定小 $r$ 和所需各族，沿一列 $L\to\infty$ 有
+\begin{equation}\label{micro}
+        N_L(\max\mathcal E+o(B_L))
+                    \ \ge\ \#\{\text{该族解}\}\,\exp(-o(B_L)),
+\end{equation}
+则 $\log Z_L$ 的下界通过每态的最小 Boltzmann 权及
+\eqref{counted} 给出 \eqref{bridge}。允许 $r$ 只取一列趋零的数。
+无需每个根都对应独立能级，也允许总能量有次线性误差。
+特别地，命题 \ref{stable} 表明只需对每个小 $r$ 的一族正定实根作比较。
+甚至允许式 \eqref{micro} 右侧另损失 $\exp(-\kappa B_L)$，
+只要 $\kappa<\pi/12$ 固定，取 $0<\eta<\pi/12-\kappa$ 仍与 Ising 紫外系数矛盾。
+\flag{尚无 \eqref{micro} 的证明。}
+正定性保证的是相移方程实根的局部稳定性。真实圆柱上的态数还需另行估计。
+
+\subsection{只用两种欧氏配对的替代条件}
+还可完全避开逐能级的比较。给一族有 $N$ 个解，取相同数目的真实圆柱向量
+$\psi_i$，可为非正交、未归一化的半圆柱插入。记 $H_L$ 已扣真空能，
+$G_{ij}(t)=\langle\psi_i,e^{-tH_L}\psi_j\rangle$。
+对每个 $L$ 有精确不等式
+\[
+ Z_L(\beta)\ \ge\
+ \frac{\left|\operatorname{Tr}G(\beta/2)\right|^2}
+      {\operatorname{Tr}(G(0)^2)} .
+\]
+这是对 $e^{-\beta H_L/2}$ 及 $\sum_i|\psi_i\rangle\langle\psi_i|$
+用 Hilbert--Schmidt 不等式。因而在命题 \ref{stable} 的族上，只需证明
+\[
+ \frac{(\operatorname{Tr}G(0))^2}{\operatorname{Tr}(G(0)^2)}
+             \ge N e^{-a B_L},\qquad
+ \frac{\operatorname{Tr}G(\beta/2)}{\operatorname{Tr}G(0)}
+             \ge \exp[-(\max\mathcal E+b B_L)/2]
+\]
+且 $a+b<\pi/12-\eta$ 一致成立。第一项控制平方重叠总量，第二项只取对角平均。
+比值中的共同归一化可消去。若有真实试探列的平均能量上界，
+第二项还可由谱测度上的 Jensen 不等式给出。
+这提供了能直接在圆柱内积上检验的充分条件。本文没有构造满足这两个界的插入族。
+
+

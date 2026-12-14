@@ -1,0 +1,28 @@
+budget 0 ['AAA', 'AAAA', 'AAAB', 'AAB', 'AAC', 'AAD', 'AAW', 'AB', 'ABB', 'ABC', 'AC', 'AD', 'AF', 'AG', 'AW', 'BB', 'BC', 'BD', 'BF', 'BW', 'CC', 'CD', 'CW', 'D', 'W']
+budget 1 ['AAA', 'AAB', 'AB', 'AC', 'AD', 'AW', 'BB', 'BC', 'D', 'W']
+budget 2 ['AAA', 'AB', 'AC', 'D', 'W']
+budget 3 ['AB', 'D', 'W']
+budget 4 ['AB', 'D', 'W']
+Threshold and JJ geometry PASS
+Hankel determinant 4 262598
+Hankel determinant 8 480077
+D triple rank after deletion 1 2
+AAB extra zero-component rank 636117
+AAB extra zero-component rank 416419
+D triple rank after deletion 2 8
+D from AB x^2 + 52453*x + 698180
+AAAB cancellation 5 57 x + 583887 976416
+AAAB cancellation 55 3 x + 416193 705526
+constant test (1, 2) 52 3310 729 728 727
+rank 3 4 1 3 0
+constant test (1, 2) 52 3310 729 728 727
+rank 3 4 2 1 0
+constant test (2, 4) 80 1845 441 436 435
+rank 4 4 0
+AAAB
+constant test (1, 1) 52 5526 1431 1419 1418
+ABC
+constant test (1, 1) 38 2671 780 780 779
+AAD
+constant test (1, 2) 40 1723 441 441 440
+PASS. No low-spectrum hypothesis was numerically assumed or verified.

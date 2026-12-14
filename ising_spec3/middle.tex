@@ -1,0 +1,128 @@
+\section{固定中间快度再取两个极端}\label{middle}
+本节改用 $C$ 旁观 $DD\to J$。定义 $\mathcal E_{J,<}$ 为
+式 \eqref{ejpm} 只在以下严格范围无解：
+\begin{equation}\label{ejstrict}
+                K+Z<J\quad(K=A,B,C),\qquad 2+Z<J\quad(AAZ).
+\end{equation}
+仍检查共同方向及全部非零复分量。此条件比第 \ref{endpoint} 节的
+$\mathcal E_{J,2}$ 少查 $J\le 2+Z<2D$。
+\begin{thm}\label{cjnew}
+采用第 \ref{bjs}、\ref{outer}--\ref{endpoint} 节的分析输入及 $\mathcal E_{J,<}$。
+对 $X=A,B,C$ 在两个速度次序上有
+\[
+                \mathcal S_{XJ}(w)
+                    =\mathcal S_{XD}(w-b)\mathcal S_{XD}(w+b).
+\]
+尤其 $38$ 直接用 $34,44$，不再先选第八壳的局部单端。
+\end{thm}
+
+\subsection{上端增加后的候选表}
+令 $U_X=X+2D$。只有第三行升高，上端为 $6.798778135\ldots<6.80$。
+第 \ref{lightj} 节的表及余槽预算不变，见 \src{middle_check.py}。
+重新说明 $\mathcal V_{XJ}\subset\mathcal V_T$，$m(T)<U_X$ 时可能放回的表。
+原证明给 $m(P)\ge X$，因此 $m(Q)<2D$ 仍严格。
+有额外方向时所有首项、删行及满秩论证不变。
+\begin{enumerate}
+\item $Q=J$ 或 $Q=Z$ 单槽时，后者仍由第 \ref{lightj} 节的一次和估计
+给 $Z=J$（指质量）。扣去这个单槽后，预算为
+$X+(2D-J)<X+.027$。在原来的单槽 $X$ 之外只可能增加
+$X=C$ 的两条 $A$。这时只使用最后一槽质量为 $J$，不要求已取得其两手征值。
+\item $Q=KZ,AAZ$ 时，原论证给该组满足式 \eqref{ejpm}，
+故现在 $m(Q)\ge J$。其余仍只可能为 $X$，或 $X=C$ 时的 $AA$。
+这里也包含 $AAZ$ 的复根。组内无需有真实同速分解。
+\end{enumerate}
+新增的每一项均有 $m(T)\ge X+J$。因而严格阈下的 $R$ 已经取得。
+在 $[X+J,U_X)$ 内，原来保留的双支及新加的三槽都可在 $XDD$ 上分离。
+三槽用第 \ref{endpoint} 节的等维论证，因 $AA$ 不是一对 $D$，
+而 $XKZ$ 的 $K$ 也不是 $D$。额外零荷曲线可按第 \ref{bjs} 节直接消去。
+只须证明三输入像不被以下较高维的像包含：
+\begin{equation}\label{newhigh}
+          XAAZ,\qquad AAKZ\ (X=C),\qquad AAAAZ\ (X=C).
+\end{equation}
+
+\subsection{从高次荷恢复中间腿的质量}
+\begin{lem}\label{midmass}
+对式 \eqref{newhigh} 的每一行，无论 $Z$ 的静止值如何，
+$\mathcal V_{XDD}$ 都不包含于 $\mathcal V_T$。
+\end{lem}
+\begin{proof}
+令两条 $D$ 的负分量分别为 $Dt,D/t$，中间 $X$ 静止，$t\to+\infty$。
+设存在包含。按第 \ref{split} 节的闭包取值，在每个 $t$ 选实际复分量，
+用共同伸缩把一次和调准，再将正反向未配平的全部误差取到 $O(t^{-40})$。
+令
+\[
+   u_i=z_i/(Dt),\qquad v_i=m_i^2/(z_iDt),\qquad u_iv_i=m_i^2/(D^2 t^2).
+\]
+两端分别有
+\begin{align*}
+  \sum u_i=\sum v_i+O(t^{-40})&=1+X/(Dt)+t^{-2}+O(t^{-40}),\\
+  \sum e_{i,j}u_i^j,\quad\sum e'_{i,j}v_i^j&=e_{D,j}+O(t^{-j})\qquad(j\in\mathcal J).
+\end{align*}
+后一行表示两项各有该估计。沿子列取射影极限。
+$u$ 与 $v$ 各自极限非零的两组互不相交，允许无穷。
+每组必须在单手征的闭包意义下给 $D$。
+
+不含 $Z$ 的那一组，若只用 $A$ 则至少三条，因为 $2<1+B=g_D$。
+若使用一条 $B$ 或 $C$，则还至少要有一条 $A$。
+这由引理 \ref{smallcost} 即得。
+如果 $Z$ 不在两组内，则要么至少六条 $A$，
+要么至少一条 $B$ 或 $C$ 及四条 $A$，均超出表。
+如果使用了全部槽，含 $Z$ 组只能是 $Z$ 或 $AZ$。
+这一组在其本手征上有有界非零极限。
+双槽若同时无穷，第七次先迫使两系数相等，差商再使一次和趋零。
+高次导数满秩，双槽由第 \ref{dh} 节的 $A,D$ 比值检验。
+另一组的每条腿在这端仅为 $O(t^{-2})$，即使在自己的一端趋于无穷亦然。
+所以由高次行的局部逆，这一组离极限只有 $O(t^{-7})$，
+本端一次和即为 $1+O(t^{-2})$，与 $X/(Dt)$ 矛盾。
+
+若有未归组的腿，枚举上述最少槽数即知恰余一条 $A$，
+含 $Z$ 组为单槽。另一组或为 $AK$，$K=B,C$，或为 $AAA$。
+后一种出自 $AAAAZ$；$XAAZ$ 中若 $X=A$，三条 $A$ 已经用完。
+因此有余腿时 $X=B$ 或 $C$。$AK$ 组的两列秩由同一比值检验。
+对于 $AAA$ 组须在不使用倒数和的情况下检查秩，补证如下。
+
+\paragraph{三条 $A$ 的单手征导数。}
+三项最高或仅两项无穷分别按第 \ref{split} 节的首项差商及
+余下单个 $A$ 不给 $D$ 排除。归一化和为一，记二、三次初等对称量为 $x,y$。
+在第 \ref{cg} 节的素位对七个幂和差作权 $(2,3)$ 的封闭单项式消元。
+
+这里第 \ref{dh} 节的 $AAA$ 行程序本来就只用了七个高次差。
+截断 $52$ 给商维数上界二。两个精确提升的角标为
+$(3,5,51),(9,55,57)$，在本素位有
+\[
+ \begin{array}{ccc}
+ \toprule x&y&\text{恢复一次和后的 }7,11,13\text{ 三行行列式}\\\midrule
+ 737441&856636&334455\\
+ 564542&9840&973104\\\bottomrule
+ \end{array}
+\]
+首项排除亦适用于素位赋值，两个不同点达到维数上界，
+故同第 \ref{lightj} 节可得特征零的满秩。
+
+\paragraph{最后一槽。}
+记余下的两个小分量为 $u,v$。现两端各有局部逆，于是
+\[
+ u=X/(Dt)+O(t^{-2}+|u|^7),\qquad
+ v=X/(Dt)+O(t^{-2}+|v|^7).
+\]
+两者均先为 $O(t^{-1})$。再乘起来给
+$1=D^2t^2uv=X^2+O(t^{-1})$，违反 $X>1$。
+这证明了引理。
+\end{proof}
+
+因此在三输入的一般点有额外总乘子 $Q$，
+而反向开段只放 $R$。当 $X=C$ 时，
+第 \ref{endpoint} 节的反向估计对 $D,D$ 原样适用，
+因为 $g_C-C>.0109$，且 $DD$ 行的两列界均小于 $.09$。
+两对分割使用已有的 $XD,DD$，所有相遇时另一组成腿的角隔为 $2\gamma$。
+应用命题 \ref{outerprop}、定理 \ref{regprop} 及反射，
+得到定理 \ref{cjnew}。$\square$
+
+\paragraph{目前需要的额外静止数据。}
+在上述分析输入下，七个有额外条件的通道共用两项检验：
+第七壳只查 $2.48<Y<H-1$ 且有至少两个方向的质量；
+第八壳的双槽只查 $2.48<Z<J-K$ 且有至少两个方向的质量，
+三槽只查 $2.436<Z<J-2$，使用式 \eqref{jgcd}。
+双槽的下界由反射正交及引理 \ref{twoextra}。
+三槽尚不能由此排除单重方向。无须对任一双槽或三槽再检查阈值等号。
+这不说明实际静止数据已知，也未覆盖余下八项的物理散射。

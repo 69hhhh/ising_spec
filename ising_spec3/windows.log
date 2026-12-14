@@ -1,0 +1,20 @@
+ABD spectator margin [0.0833877412 +/- 2.44e-11]
+ABD spectator margin [0.0281163583 +/- 6.95e-13]
+A+D vs H, order 7 difference [-6.44878184 +/- 1.04e-9]
+A+D vs H, order 7 difference [256.485617 +/- 4.68e-7]
+geometric margins PASS
+pair 1 4 cut 3.41
+pair 2 3 cut 3.61
+pair 2 4 cut 4.03
+    AAAA reduced resultant degrees 36 45
+pair 3 3 cut 3.98
+pair 1 6 cut 4.22
+    AAAA reduced resultant degrees 36 45
+pair 2 5 cut 4.58
+    AAAA reduced resultant degrees 36 45
+pair 3 4 cut 4.40
+    AAAA reduced resultant degrees 36 45
+pair 3 5 cut 4.95
+pair 1 7 cut 4.98
+ABC vs AAD
+known triple / quadruple samples PASS

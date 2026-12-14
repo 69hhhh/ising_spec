@@ -1,0 +1,94 @@
+\section{有限 CDD 因子的三个判据}\label{uvtests}
+在第 \ref{uv} 节输入下，令
+\[
+ q_x=\sum_y\sin y,\quad
+ \lambda=4\sum_x e^{-x}q_x,\quad
+ M=2\sum_{\alpha\in\mathcal Z}\im\alpha,\qquad
+ T_*=2(\sin2\gamma+\sin10\gamma+\sin12\gamma)<4.05 .
+\]
+由 \src{phase} 有 $\lambda<.04$。
+\begin{prop}\label{tests}
+若 $I\ne1$，以下三条同时成立。
+\begin{enumerate}
+\item 在 $2.8\le\lambda\sinh w\le3.2$ 上，$\re S(w)<-.90$。
+\item 令 $Y=\cosh u$，则
+$\lim_{u\to+\infty}Y(S(u+\ii\pi/2)-1)=T_*-M<-410$。
+\item 有 $\displaystyle
+ \frac1{2\pi}\int_{\R}|1-S(w)|^2\cosh w\dd w>336$。
+\end{enumerate}
+对 $I=1$，第二项极限和第三项积分均等于 $T_*$。
+\end{prop}
+这三条可分别用于排除非平凡余因子。第二条涉及大能量前向振幅系数。
+关于该系数与真空能的物理联系，可参看
+\href{https://arxiv.org/abs/2407.10692}{LeClair, \emph{Vacuum energy density from the form factor bootstrap}}。
+这里没有假定该处的真空能处方，所给结论只用一变量计算。
+
+\subsection{每列的正弦和}
+将引理 \ref{minor} 中的整数流逐次减去简单环直至为空。
+设列重数为 $N_x$。每个简单环的平均正弦大于 $.506$。
+确实在 $0\le d\le2$ 上平均值为凹函数，只须对十六个环检查两端。
+若 $N_x=4$ 用 \eqref{patterns}，否则 $N_x\ge6$，故
+\[
+       q_x>2.036,\qquad
+       M=\sum_x(e^x+e^{-x})q_x,\qquad
+       M\lambda\ge4\Big(\sum_x q_x\Big)^2 .
+\]
+于是非空时 $M>414.5$，且 $e^{-x}\le r_0=\lambda/8.144$。
+
+\subsection{实轴上的一个必经区间}
+按 \src{phase} 第 2 节的展开，或直接对 \eqref{finblas} 展开，
+在 $r_0 e^{|w|}<1$ 上有
+\[
+ I(w)=\exp\bigg(\ii\lambda\sinh w+
+       \ii\sum_{\substack{n\ge7\\(n,30)=1}} d_n\sinh(nw)\bigg),\qquad
+ d_n=\frac4n\sum_{x,y}e^{-nx}\sin(ny).
+\]
+这里只出现与 $30$ 互素的正奇数，因角除子满足 $\Phi_{60}$ 递推，
+每列的完整反周期延拓在非原始频率上的 Fourier 系数为零。
+偶数也由反射直接消去。$N_x<2q_x$ 给
+$|d_n|\le (2/n)\lambda r_0^{n-1}$。
+置 $t=\lambda\sinh w$，$v(t)=(2t+.04^2/(2t))/8.144$，
+在 $[2.8,3.2]$ 上 $r_0e^w\le v(t)<1$。
+取 $S_*$ 的相位为 $2\sum_h\arctan(\sin(h\gamma)/\sinh w)$，故实际相位落在
+\[
+ [t-E(t),\ t+E(t)+4.05\cdot .04/2.8],\quad
+ E(t)=8.144\bigg(\sum_{\substack{7\le n<60\\(n,30)=1}}\frac{v(t)^n}{n}
+                       +\frac{v(t)^{60}}{60(1-v(t))}\bigg).
+\]
+\src{uv_checks.py} 以步长 $.001$ 分成 $400$ 格，
+每格 $E$ 取右端，线性项各取相应端点，得到总相位在 $(2.697,3.568)$。
+到 $\pi$ 的距离小于 $.445$，因 $1-.445^2/2>.90$，得第一条。
+
+\paragraph{一个固定波包的离散检验。}
+令 $a,b'$ 为任意一对固定光滑单位剖面，
+$\log q,\log k$ 支撑在 $[-.01,.01]$。
+在 \eqref{weakuv} 中只取
+\begin{equation}\label{grid}
+          2\log(2Q_n)=5+n/16,\qquad n=0,1,\ldots .
+\end{equation}
+若 $I\ne1$，必有某个 $n$ 使该式左边取下极限前的真实内积实部小于 $-.90$。
+事实上上述必经区间的右端至少 $\operatorname{arsinh}(80)>5.02$，
+长度至少 $.4/3.201>1/16+.04$，两边各缩去 $.02$ 后仍命中一格。
+反之若 $I=1$，在整个测试范围相位在 $(0,4.05/\sinh(4.98))$，
+实部大于 $.99$。
+因此只需为这一个剖面证明每一格实部不低于 $-.90$。
+由 \eqref{weakuv} 已知对充分大的格号成立，
+但给出可计算的起始格号及其前面各项的模型估计仍是待解问题。
+
+\subsection{无穷处系数和全轴平方积分}
+以 $z=\sinh w$ 展开有理函数，得
+$S_*(w)=1+\ii T_*/z+O(z^{-2})$，
+$I(w)=1-\ii M/z+O(z^{-2})$。
+令 $z=\ii Y$ 得第二条。对上半平面有限 Blaschke 积 $F$，
+若 $F(z)=1-\ii m/z+O(z^{-2})$，则
+\[
+ \int_\R|1-F(x)|^2\frac{\dd x}{2\pi}
+   =\frac1\pi\int_\R\re(1-F(x))\dd x
+   =\lim_{Y\to\infty}Y\re(1-F(\ii Y))=m .
+\]
+中间等式由 Poisson 核乘 $Y$ 后单调收敛。
+取 $F=I$ 及 $F=1/S_*$，实轴上 $|1-S|=|1/S_*-I|$。
+故积分至少为 $(\sqrt M-\sqrt{T_*})^2>336$，空积时正好为 $T_*$。
+这证明命题 \ref{tests}。这里的全轴权为 $\cosh w$，不能在去掉该权后沿用数值。
+
+

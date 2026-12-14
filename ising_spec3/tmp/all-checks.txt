@@ -1,0 +1,315 @@
+Two rational CDD families: signs of strip divisors and 2 x 1024 fusions PASS
+Phi_60 Bezout, graph, 64 divisor functions, diagonal signs: PASS
+All charge-compatible ordered-by-input fusions: 128 pole orders: {1: 66, 3: 37, 5: 16, 7: 6, 9: 2, 11: 1}
+Fusion checks with 8 spectators: 1024
+Zero weight <=4: 8 oriented orbit patterns, 2 reflected sets: [(1, 11, 19, 29), (7, 13, 17, 23)]
+Schur complement and hyperbolic Fourier identities: PASS
+11 2 10 12
+12 6 8 12 14
+13 1 3 9 11^2 13
+14 5 7 9 11 13 15
+15 2 4 8 10^2 12^2 14
+16 5 7^2 9 11 13^2 15
+17 3 5 7 9^2 11^2 13^2 15
+18 4 6^2 8^2 10^2 12^2 14^3
+22 2 6 8 10 12^2 14
+23 5 7^2 9 11 13^2 15
+24 3 5 7 9^2 11^2 13^2 15
+25 4 6^2 8^2 10^2 12^2 14^3
+26 1 3 5 7^2 9^2 11^3 13^3 15
+27 3 5^2 7^2 9^3 11^3 13^3 15^2
+28 2 4^2 6^2 8^3 10^4 12^4 14^4
+33 2^2 4 8 10^3 12^3 14
+34 4 6^2 8^2 10^2 12^2 14^3
+35 1 3^2 5 7 9^3 11^4 13^3 15
+36 4 6^3 8^3 10^2 12^3 14^4
+37 2 4^2 6^2 8^3 10^4 12^4 14^4
+38 3 5^3 7^4 9^4 11^4 13^5 15^3
+44 2 4 6^2 8^2 10^3 12^3 14^3
+45 3 5^2 7^3 9^3 11^3 13^4 15^2
+46 2 4^2 6^2 8^3 10^4 12^4 14^4
+47 2 4^2 6^3 8^4 10^4 12^5 14^5
+48 1 3^2 5^3 7^4 9^5 11^6 13^6 15^3
+55 2^2 4^2 6^2 8^3 10^5 12^5 14^4
+56 3 5^3 7^4 9^4 11^4 13^5 15^3
+57 1 3^2 5^3 7^4 9^5 11^6 13^6 15^3
+58 2 4^3 6^5 8^6 10^6 12^7 14^8
+66 2^2 4^2 6^3 8^4 10^5 12^6 14^5
+67 2 4^3 6^4 8^5 10^6 12^6 14^7
+68 1 3^3 5^4 7^5 9^7 11^8 13^8 15^4
+77 2^2 4^3 6^5 8^6 10^7 12^8 14^8
+78 1 3^3 5^5 7^7 9^8 11^9 13^10 15^5
+88 2^3 4^5 6^7 8^9 10^11 12^12 14^12
+length 4 directed cycles 8
+length 6 directed cycles 8
+strict polynomial comparisons 58
+All numerator coefficients > 1e-8: PASS
+Any nontrivial column dominates a reflected four-zero kernel: PASS
+Mass basis, 64 nonnegative products and 8-channel test: 11 12 13 14 15 16 24 25 PASS
+R30=0, R31=-1, nonnegative R1..R29 and R[k]=R[30-k]: PASS
+seed 1 count 4 angles 1 11 19 29
+seed 2 count 4 angles 7 13 17 23
+seed 3 count 6 angles 2 10 12 18 20 28
+seed 4 count 6 angles 6 10 14 16 20 24
+seed 5 count 8 angles 3 9 11 13 17 19 21 27
+seed 6 count 8 angles 6 8 12 14 16 18 22 24
+seed 7 count 10 angles 4 8 10 12 14 16 18 20 22 26
+seed 8 count 12 angles 5 7 9 11 13 15 15 17 19 21 23 25
+Integer and fractional columns, shift actions: PASS
+16 cycles, mean sine > 0.506248402249 ; mass and norm gaps: PASS
+400 subintervals: phase between 2.697016436919625 and 3.567096063756641
+cos < -0.90 and rapidity grid coverage: PASS
+Residue field, nonzero entries and differential ranks: PASS
+Leading triples, exact lifts modulo p, and quadruple identities: PASS
+CG and BBC thresholds: [5.20738424926 +/- 2.13e-13] [5.22511176824 +/- 3.67e-12]
+Threshold lists, cut margins and BB specializations: PASS
+Target [(3, 2), (6, 1)] (M,N,c7) mod p (659014, 712026, 764659)
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+BBB 12 7
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AAAAA 25 169
+All bounded systems and lower escape tests: PASS
+Target [(2, 1), (2, 2), (3, 3)] (M,N,c7) mod p (169025, 70184, 232902)
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+BBB 12 7
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AAAAA 25 169
+All bounded systems and lower escape tests: PASS
+Residue field, nonzero entries and differential ranks: PASS
+Leading triples, exact lifts modulo p, and quadruple identities: PASS
+Triple lifts, ranks, distinct coefficients: PASS
+Four: 2 1 dimension 4 lifts [(0, 12, 48), (4, 6, 44), (16, 54, 56)]
+Four: 4 1 dimension 2 lifts [(3, 5, 51), (9, 55, 57)]
+Four: 6 1 dimension 0 lifts []
+Four: 4 6 dimension 7 lifts [(13, 19, 54), (13, 33, 58), (19, 41, 0), (27, 47, 2), (41, 47, 6)]
+Threshold [5.36116237383968 +/- 3.38e-15]
+Threshold [5.39391096310861 +/- 2.03e-15]
+Target F (686901, 19889, 582016)
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+BB 0 1
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+BBB 12 7
+BBC 15 132
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AABB 22 640
+AAAAA 25 169
+PASS F
+Threshold [5.62320763089573 +/- 1.12e-15]
+Threshold [5.64093514987186 +/- 4.96e-15]
+Target G (618965, 952034, 621305)
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+AD 8 9
+BB 0 1
+BC 8 9
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+ACD 16 153
+BBB 12 7
+BBC 15 132
+BCC 15 131
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AAAD 22 451
+AABB 22 640
+AABC 23 1367
+AAAAA 25 169
+AAAAB 27 1019
+PASS G
+Extended column checks PASS, lower estimate [19.05369182666 +/- 1.65e-12]
+Symbolic four-leg degree identities PASS
+Additional common roots at z=0 PASS
+Channel 1 2
+Pair errors: {2: 0.018882554746870797, 1: 0.14639008544480445}
+Channel 1 3
+Pair errors: {2: 0.027842931238365603, 1: 0.21855278011765497}
+Channel 1 4
+Pair errors: {2: 0.03709667764677002, 1: 0.2981094230355452}
+AAA 1 [0.01198144 +/- 1.96e-9]
+Channel 1 5
+Pair errors: {2: 0.04871423553542892, -7: 1.996523380279541, 1: 0.2561978526516971}
+AAA 1 [0.01869213 +/- 2.11e-9]
+AAB 1 [0.01011920 +/- 9.09e-10]
+Channel 1 6
+Pair errors: {2: 0.05408814169097159, 1: 0.2427345188200383, -7: 2.252735026180744}
+AAA 1 [0.02251151 +/- 2.19e-9]
+AAB 1 [0.01315525 +/- 3.88e-10]
+AAC 1 [0.01074129 +/- 2.25e-9]
+AAAA 1 [0.1114198 +/- 2.44e-8]
+Channel 2 4
+Pair errors: {1: 0.13033710435664445, -7: 1.0341245215386152, 2: 0.02332842456523829}
+AAA 1 [0.004782174 +/- 1.80e-10]
+AAB 1 [0.001678744 +/- 2.61e-10]
+AAC 0 [0.8036837 +/- 4.41e-8]
+AAAA 1 [0.02250148 +/- 3.91e-9]
+Channel 2 5
+Pair errors: {1: 0.12001276378953554, 2: 0.030443613860324046, -7: 1.363134873099625}
+AAA 1 [0.007269782 +/- 1.90e-10]
+AAB 1 [0.003776534 +/- 1.65e-10]
+AAC 1 [0.002548670 +/- 8.91e-11]
+AAD 0 [0.8482137 +/- 1.98e-8]
+ABB 1 [0.004076763 +/- 3.62e-10]
+AAAA 1 [0.03517555 +/- 9.32e-10]
+Positive chirality pole checks PASS. See mixed_check.py for BF / AAY.
+Mass, angle, error and contraction estimates PASS
+pass 2 polar 0 1 Counter({0: 2377, 13: 1222, 7: 1064, 11: 92}) 20
+pass 2 taylor 0 1 Counter({0: 553, 7: 498, -1: 56}) 17
+pass 2 taylor 0 1 Counter({0: 334, 7: 210, 11: 76, 13: 49}) 12
+pass 2 taylor 0 1 Counter({0: 46, 7: 40, 11: 6, 13: 1}) 14
+pass 5 polar 0 1 Counter({0: 1143, 7: 625, 11: 306, 13: 213}) 17
+pass 5 taylor 0 1 Counter({0: 596, 7: 506, -1: 91}) 16
+pass 5 taylor 0 1 Counter({0: 832, 7: 501, 11: 200, 13: 75, -1: 57}) 19
+pass 2 center 0 -1 Counter({11: 2, 0: 1}) 0
+pass 2 center 1 -1 Counter({0: 35, 7: 20, 11: 16}) 5
+pass 2 center 0 1 Counter({11: 3, 0: 2}) 1
+pass 2 center 1 1 Counter({0: 35, 7: 20, 11: 16}) 5
+Intervals: -1 denotes the analytically excluded large real root case.
+Mixed BF / AAY check PASS
+Threshold [5.50919081207675 +/- 1.34e-15] AAA AAB AAC AAD AAY ABB ABC ABD ABY ACC ACD ACY BBB BBC AAAA AAAB AAAC AAAD AAAY AABB AAAAA
+Threshold [5.57432919021751 +/- 3.88e-15] AAA AAB AAC AAD AAY ABB ABC ABD ABY ACC ACD ACY BBB BBC AAAA AAAB AAAC AAAD AAAY AABB AAAAA
+AAC residues, antipodal margins and thresholds PASS
+Quartet 7 1 dimension 0 lifts []
+Quartet 7 2 dimension 0 lifts []
+Quartet 5 1 dimension 1 lifts [(0, 2, 58)]
+Quartet 4 5 dimension 10 lifts [(9, 23, 55), (9, 29, 57), (13, 15, 53), (13, 37, 59), (23, 47, 1), (31, 51, 3), (37, 51, 5), (45, 47, 7)]
+All new leading forms PASS
+BH finite-field sample 988865 351300 280143
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+AD 8 9
+BB 0 1
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+ACD 16 153
+BBB 12 7
+BBC 15 132
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AAAD 22 451
+AABB 22 640
+AAAAA 25 169
+BH bounded systems PASS
+Mass basis, 64 nonnegative products and 8-channel test: 11 12 13 14 15 16 24 25 PASS
+R30=0, R31=-1, nonnegative R1..R29 and R[k]=R[30-k]: PASS
+seed 1 count 4 angles 1 11 19 29
+seed 2 count 4 angles 7 13 17 23
+seed 3 count 6 angles 2 10 12 18 20 28
+seed 4 count 6 angles 6 10 14 16 20 24
+seed 5 count 8 angles 3 9 11 13 17 19 21 27
+seed 6 count 8 angles 6 8 12 14 16 18 22 24
+seed 7 count 10 angles 4 8 10 12 14 16 18 20 22 26
+seed 8 count 12 angles 5 7 9 11 13 15 15 17 19 21 23 25
+Integer and fractional columns, shift actions: PASS
+Seed 1 winding increment on i2, i=1..4: 4 8 8 10
+Seed 2 winding increment on i2, i=1..4: 8 12 14 16
+Seed 3 winding increment on i2, i=1..4: 8 14 16 20
+Seed 4 winding increment on i2, i=1..4: 10 16 20 24
+Seed 5 winding increment on i2, i=1..4: 12 20 24 30
+Seed 6 winding increment on i2, i=1..4: 14 22 28 32
+Seed 7 winding increment on i2, i=1..4: 16 26 32 40
+Seed 8 winding increment on i2, i=1..4: 20 32 40 48
+Minimal divisors, winding, sine weights, tail margins, entropy fraction PASS
+Common causal gap 1.25, kernel at zero imaginary part > .09
+Moment of order 11/3 after removing the first atom < 9.1
+Blaschke factors at i: b0 > .015 and remaining squared modulus > .74
+Forced three-particle moment on the finite window > 10.1
+All rational comparisons passed. Analytic inputs are not checked here.
+24 finite CDD examples, winding, crossing and 24576 fusion comparisons PASS 1.0495596229589014e-13
+Matrix status by unordered channel: {'spec2_with_CDD': 6, 'spec3_draft_with_CDD': 12, 'conditional_EHpm_with_CDD': 2, 'formal_bootstrap': 16}
+64 entries, 128 mass triangles, 66 direct simple poles PASS
+Unitarity/crossing max error 2.2161397592622634e-14
+2048 numerical bootstrap comparisons, worst error 1.3130704916239821e-14
+ABD spectator margin [0.0833877412 +/- 2.44e-11]
+ABD spectator margin [0.0281163583 +/- 6.95e-13]
+A+D vs H, order 7 difference [-6.44878184 +/- 1.04e-9]
+A+D vs H, order 7 difference [256.485617 +/- 4.68e-7]
+geometric margins PASS
+pair 1 4 cut 3.41
+pair 2 3 cut 3.61
+pair 2 4 cut 4.03
+    AAAA reduced resultant degrees 36 45
+pair 3 3 cut 3.98
+pair 1 6 cut 4.22
+    AAAA reduced resultant degrees 36 45
+pair 2 5 cut 4.58
+    AAAA reduced resultant degrees 36 45
+pair 3 4 cut 4.40
+    AAAA reduced resultant degrees 36 45
+pair 3 5 cut 4.95
+pair 1 7 cut 4.98
+ABC vs AAD
+known triple / quadruple samples PASS
+
+tmp\pdfs\scattering.log:859:Output written on tmp/pdfs/scattering.pdf (85 pages).
+

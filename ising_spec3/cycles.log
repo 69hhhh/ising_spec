@@ -1,0 +1,5 @@
+length 4 directed cycles 8
+length 6 directed cycles 8
+strict polynomial comparisons 58
+All numerator coefficients > 1e-8: PASS
+Any nontrivial column dominates a reflected four-zero kernel: PASS

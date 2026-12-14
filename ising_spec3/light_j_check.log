@@ -1,0 +1,30 @@
+J Hankel determinant 480077
+leg A order 7 cosine at upper mass [0.96682685692 +/- 4.96e-12] upper [5.8097343447 +/- 4.42e-11]
+leg B order 11 cosine at upper mass [0.97552788174 +/- 3.47e-12] upper [6.4277683335 +/- 5.98e-12]
+leg C order 7 cosine at upper mass [0.97747413245 +/- 3.19e-12] upper [6.7833861168 +/- 4.72e-11]
+all high two-leg witnesses after one deletion pass
+neutral A and B windows pass
+A Z ['A', 'AA', 'AAA', 'AB', 'AC', 'BB', 'W']
+A AZ ['A', 'AA']
+A BZ ['A']
+A CZ ['A']
+A AAZ ['A']
+B Z ['AA', 'AAA', 'AAB', 'AAC', 'AB', 'AC', 'AD', 'AF', 'AW', 'B', 'BB', 'BC', 'CC', 'W']
+B AZ ['AA', 'AB', 'AC', 'B', 'W']
+B BZ ['AA', 'B']
+B CZ ['AA', 'B']
+B AAZ ['B']
+C Z ['AA', 'AAA', 'AAAA', 'AAB', 'AAC', 'AB', 'ABB', 'AC', 'AD', 'AF', 'AG', 'AW', 'BB', 'BC', 'BD', 'BW', 'C', 'CC', 'W']
+C AZ ['AA', 'AAA', 'AB', 'AC', 'BB', 'C', 'W']
+C BZ ['AA', 'AB', 'C', 'W']
+C CZ ['AA', 'C']
+C AAZ ['AA', 'C']
+B AAA 3 [369733, 415686, 546267]
+B AAB 6 [83989, 113238, 303598, 432067, 621960, 671055]
+B AAC 8 [93054, 184475, 228424, 838807, 846889, 903307, 941787, 980056]
+C AAA 3 [416668, 901825]
+C AAB 8 [68946, 85786, 111685, 205349, 268843, 344659, 391181, 847748]
+C AAC 6 [225793, 259852, 300622, 570358, 729830, 939082]
+C ABB 8 [28465, 239403, 390379, 424973, 493328, 605859, 617647, 738947]
+C AAAA {(74184, 666644): 867572, (728049, 727600): 579851, (920771, 725312): 725176}
+PASS. The absence of joint J coincidences on the physical spectrum is not tested.

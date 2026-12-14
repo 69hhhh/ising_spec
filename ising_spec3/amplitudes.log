@@ -1,0 +1,5 @@
+24 finite CDD examples, winding, crossing and 24576 fusion comparisons PASS 1.0495596229589014e-13
+Matrix status by unordered channel: {'spec2_with_CDD': 6, 'spec3_draft_with_CDD': 15, 'spec3_embedded_draft_with_CDD': 6, 'spec3_approximation_draft_with_CDD': 6, 'spec3_disc_draft_with_CDD': 2, 'spec3_high_order_draft_with_CDD': 1}
+64 entries, 128 mass triangles, 66 direct simple poles PASS
+Unitarity/crossing max error 2.2161397592622634e-14
+2048 numerical bootstrap comparisons, worst error 1.3130704916239821e-14

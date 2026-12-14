@@ -1,0 +1,98 @@
+\section{由一列零点得到整个相移核的下界}\label{matrixkernel}
+现在回到确定 $S_{11}$ 的问题。采用第 \ref{uv}、\ref{cone}、\ref{poles7}、
+\ref{mixed} 节的结论，以式 \eqref{full} 定义相移核矩阵
+\[
+  K_{il}=\frac1{2\pi\ii}\mathcal S_{il}'/\mathcal S_{il}.
+\]
+以下在八行上作代数运算，涉及模型的计数只取前四行、列的主块，
+其中十个无序对都在命题 \ref{p:phys} 内。用 $\mathbf 1$ 表示单位矩阵，
+$\delta$ 表示卷积单位。第 \ref{cone} 节的邻接矩阵为 $\mathsf A$。
+令
+\[
+ W=\sum_{h=1}^{29} R_h p_{h\gamma},\qquad
+ V=\mathsf A W,\qquad G=\delta\mathbf 1+V .
+\]
+其 $11$ 项 $V_{11},G_{11}$ 分别为第 \ref{count} 节的 $V,A_0$。
+
+\begin{thm}\label{schurminor}
+若 $I\ne1$，存在光滑偶概率密度 $P$，使所有项同时满足
+\begin{equation}\label{matrixminor}
+       K\ \ge\ -V+P*G .
+\end{equation}
+不等式逐项逐点成立，卷积用同一个标量 $P$。
+此外有相移绕数的二择
+\[
+  \int_\R K(t)\dd t=
+   \mathbf1-2(2\mathbf1-\mathsf A)^{-1}\quad (I=1),
+ \qquad
+  \int_\R K(t)\dd t\ \ge\ \mathbf1\quad (I\ne1)
+\]
+（后者逐项）。非空时只有一个未平移的第一行基本列，才有整个矩阵取等。
+\end{thm}
+
+\begin{proof}
+记 $z=\gamma k$，$C_h=\cosh(hz)$，$\widehat q=1/(2C_1)$。
+用 $R_0=R_{30}=0$ 和第 \ref{kink} 节 $\widehat p_y$ 的公式相邻消去，
+\begin{equation}\label{matrixgreen}
+ \widehat W=(2C_1\mathbf1-\mathsf A)^{-1},\qquad
+ \widehat G=2C_1\widehat W=(\mathbf1-\widehat q\mathsf A)^{-1}.
+\end{equation}
+$S_*$ 的六个角恰为 $(R_h)_{13}=1$ 的位置。
+乘 $U_3$ 的矩阵为 $\mathsf A$，故第 \ref{cone} 节递推说明
+最小矩阵的极阶是 $\mathsf A R_h$，其核就是 $-V$。
+
+设选出的非空基本列为第 $j$ 行，横坐标 $x>0$。
+不带平移时写 $d=0,\nu=1$，成对平移时 $0<d<1,\nu=2$。
+取 $T_x f(t)=f(t-x)+f(t+x)$。记 $W^{(j)}$ 为将 $W$ 按
+第 \ref{cone} 节的乘法矩阵乘以 $U_j$ 的结果，即
+\[
+ W^{(j)}_{il}=\sum_a N_{il}^a W_{aj},\qquad
+ W_{il}=\sum_a N_{il}^a W_{a1}.
+\]
+从式 \eqref{kernel} 或直接对有理因子求导，所选列贡献的 Fourier 变换为
+\[
+            2\nu\cos(kx)\, C_d\,\widehat W^{(j)}.
+\]
+平移时这是因为两角 $h\pm d$ 的变换和为原变换的 $2C_d$ 倍。
+其它列都是逐点非负贡献。
+
+\paragraph{删去第一点的 Schur 补。}
+写 $J'=\{2,\ldots,8\}$，$A'=\mathsf A_{J'J'}$。
+令 $\rho_j=\widehat W_{1j}/\widehat W_{11}$，则
+\[
+ \rho_1=1,\qquad
+ \rho_j=[(2C_1\mathbf1-A')^{-1}]_{3j}\quad(j\in J').
+\]
+这里沿用顶点原编号，第一点只与第三点相邻。
+对 $a,j\in J'$，再用分块求逆得
+\begin{equation}\label{schursplit}
+ \widehat W_{aj}-\widehat W_{a1}\rho_j
+     =[(2C_1\mathbf1-A')^{-1}]_{aj}.
+\end{equation}
+若任一下标是一，左侧为零。右侧是
+$\sum_{n\ge0} (A'^n)_{aj}\widehat q^{\,n+1}$。
+每项乘 $C_d$ 后仍是非负核的变换，因为 $C_d/(2C_1)$ 是非负核的变换，
+见第 \ref{kink} 节的带上 Poisson 公式。级数在有限测度范数收敛，
+因 $A'$ 的谱半径小于二。$\rho_j$ 本身亦为非负测度的变换。
+由第 \ref{cone} 节表，$\rho_j(0)=|L_j^{\rm z}|/4\ge1$。
+
+故取
+\[
+     \widehat P(k)=\cos(kx)\,\frac{C_d}{C_1}\,
+                       \frac{\rho_j(k)}{\rho_j(0)} .
+\]
+这是偶概率密度的变换，密度光滑，具有指数尾，一阶导数可积。
+这是因为 $d<1$，第一角比为光滑密度的变换，
+$\rho_j$ 的级数还允许充分小的指数权。
+用 $N_{il}^a\ge0$ 将式 \eqref{schursplit} 相加，
+再作两次平移的平均，所选列的贡献逐项至少为
+$\nu\rho_j(0)P*G$。这证明式 \eqref{matrixminor}。
+此处使用的是逆变换后的正性，不能仅比较实频率上的数值。
+
+在 $k=0$ 直接得到绕数公式。非空取等要求只有一列，且 $\nu\rho_j(0)=1$，
+故 $j=1,2$。对 $j=2$，式 \eqref{schursplit} 在 $a=2$ 处严格有余，
+这使第 $12$ 项严格。$j=1$ 单列无平移时全部取等。
+\end{proof}
+\par 例如 $11$ 项空列时的绕数为 $-3$，非空时至少为一。
+这里的绕数是连续相位从负无穷到正无穷的总变化除以 $2\pi$；
+它不由两个端点的函数值决定。

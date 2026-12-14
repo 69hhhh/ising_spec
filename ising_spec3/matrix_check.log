@@ -1,0 +1,20 @@
+Mass basis, 64 nonnegative products and 8-channel test: 11 12 13 14 15 16 24 25 PASS
+R30=0, R31=-1, nonnegative R1..R29 and R[k]=R[30-k]: PASS
+seed 1 count 4 angles 1 11 19 29
+seed 2 count 4 angles 7 13 17 23
+seed 3 count 6 angles 2 10 12 18 20 28
+seed 4 count 6 angles 6 10 14 16 20 24
+seed 5 count 8 angles 3 9 11 13 17 19 21 27
+seed 6 count 8 angles 6 8 12 14 16 18 22 24
+seed 7 count 10 angles 4 8 10 12 14 16 18 20 22 26
+seed 8 count 12 angles 5 7 9 11 13 15 15 17 19 21 23 25
+Integer and fractional columns, shift actions: PASS
+Seed 1 winding increment on i2, i=1..4: 4 8 8 10
+Seed 2 winding increment on i2, i=1..4: 8 12 14 16
+Seed 3 winding increment on i2, i=1..4: 8 14 16 20
+Seed 4 winding increment on i2, i=1..4: 10 16 20 24
+Seed 5 winding increment on i2, i=1..4: 12 20 24 30
+Seed 6 winding increment on i2, i=1..4: 14 22 28 32
+Seed 7 winding increment on i2, i=1..4: 16 26 32 40
+Seed 8 winding increment on i2, i=1..4: 20 32 40 48
+Minimal divisors, winding, sine weights, tail margins, entropy fraction PASS

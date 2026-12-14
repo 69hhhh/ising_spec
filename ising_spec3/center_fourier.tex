@@ -1,0 +1,105 @@
+\section{在两个组成快度中间取值}\label{centerfourier}
+固定 $D,D,J$，记 $t$ 为两条 $D$ 的差，$\beta$ 为 $J$
+相对第二条 $D$ 的快度。如第 \ref{fastcorner} 节末，
+两套清分母可同时施加。以下步骤给出关于 $\beta$ 的一段
+定量复邻域，尤其可取 $\beta=\beta'+t/2$，$\beta'$ 实。
+不需第八壳的局部产生列。
+
+\begin{lem}\label{centerlem}
+存在一个非恒零的共同亚纯乘子，使式 \eqref{Mdisc} 乘它以后在
+\[
+       |\re t|<c,\qquad 0<\im t<2\gamma+c,\qquad
+                         0<\im\beta<\im t
+\]
+联合全纯。这里允许减小 $c$。
+此芽同两条腿分别固定为静止腿时的解相接，
+在 $\beta$ 为实及 $\beta-t$ 为实的两侧都成立。
+\end{lem}
+\begin{proof}
+将式 \eqref{Mdisc} 除以 $K_{DD}(t)$，再乘两套实 Laurent 清分母。
+第一种延拓记为 $B_1(t,\beta)$，对实 $\beta$ 为分布。
+第二种固定第一腿，令 $v=\beta-t$，把 $-t$ 从下半带延入，
+用反酉反射及 $DD$ 交换得到 $B_2(t,v)$。
+在实小正段上，第二个探测快度较慢，超前边给出出态，
+相应的 $K_{DD}(-t)$ 自带同一换序因子。
+因此两种写法在共同实段满足
+\[
+                  B_1(t,\beta)=B_2(t,\beta-t).
+\]
+共同平移的整数自旋因子在定义 $B_2$ 时已复原。
+可先对反酉实插入作此步。对 $B_2$ 所需的下半带，
+具体地将第 \ref{twotips} 节应用于负实段上的出态除以
+$K_{DD}(-t)$，该商在该段为实，故可用共轭延拓。
+按该节的 $\max(T,1/T)$ 估计，每个复 $t$ 紧域内两式
+对第二变量的实单位段测试半范数至多按实部绝对值指数增长。
+
+对实 $\xi$，在共同段及其延拓上有
+\begin{equation}\label{gausst}
+ \int e^{-\beta^2-\ii\xi\beta} B_1(t,\beta)\dd\beta
+   =\int e^{-(v+t)^2-\ii\xi(v+t)} B_2(t,v)\dd v .
+\end{equation}
+两边各自为 $t$ 的全纯函数，等式先对实 $t$ 换变量，
+再用一变量唯一性。此处对整个实轴积分可由高斯尾和单位段界得到；
+跨实 $t$ 段的延拓半径由相同的矩形、反射和固定分母给出。
+左边上界为 $C(1+|\xi|)^N$，右边上界为
+$C(1+|\xi|)^N\exp(\xi\im t)$。
+取两界较小者，Fourier 反演在所写开域绝对收敛，
+再乘回高斯的倒数。取边界回到两个分布，
+由第 \ref{fastcorner} 节末的局部联合解析性也相接到相应的芽。
+这就证明引理。
+\end{proof}
+
+\paragraph{一个只要求单端的判据。}
+记 $\mathcal L_J$ 为下列条件：存在自旋零的固定局部点场，
+其两种真空列在质量 $<4.809$ 只有指定的 $v_J$，系数一，
+有本文点场的温和性、局部性及固定个有序词的能量界。
+实基和反射约定同定理 \ref{exactH}。
+
+\begin{thm}\label{singlesufficient}
+采用第 \ref{lenses}--\ref{centerfourier} 节的研究输入。
+若 $\mathcal L_J$ 成立，则 $JJ$ 在整个正轴及反射序上满足
+\[
+                I^-_{JJ}=I^+_{JJ}\,S_{JD}(w-b)S_{JD}(w+b).
+\]
+无须再有在 $DJ$ 上非恒零且消去 $D+J$ 以下所有表的总荷多项式。
+\end{thm}
+\begin{proof}
+在 $t=2h b$ 的路上取 $\beta=\beta'+h b$，
+即组成腿及旁观腿依次为 $h b,-h b,\ii\pi+\beta'$。
+用引理 \ref{centerlem}，实 $\beta'$ 在零附近可与
+引理 \ref{lesspair} 的角度积分比较。
+起始的同一性来自相遇小实段，先把两个延拓都限制在相遇点的
+穿孔邻域内。具体地先从 $t$ 的小正实段及实 $\beta'$ 出发，
+借引理 \ref{centerlem} 的两个边值和局部唯一性进入内域。
+在相遇处的正角亚纯表示中可沿小半圆转到正虚 $t$；
+两腿中心固定，$\beta$ 的虚部始终取 $\im t/2$。
+这里亦可按 $DD$ 的连续边与出入相位先在相遇圆环内拼接，
+再在远离圆心的短弧使用解析唯一性。
+沿途均保留第 \ref{oppaxis} 节的低成对分割。
+由式 \eqref{axisres}，在 $t_*=2b$ 保持 $\beta'$ 固定取角留数，
+恢复共同平移因子后得到
+\[
+              g_J^{\rm res}\langle J,\beta'|O_R|J,0\rangle .
+\]
+这个式子两端对实 $\beta'$ 都有亚纯芽，
+右边的解析性由单端条件和引理 \ref{farlemma}，
+左边用引理 \ref{centerlem}；故一直成立至大正快度差。
+更低的 Laurent 系数也一直为零。
+
+在大正端令 $w=\ii\pi+\beta'$。定理 \ref{corner} 的两小变量为
+$z_1=e^{-\beta'+t/2},z_2=e^{-\beta'-t/2}$。
+在实小相对快度段选 $1<e^t<2$，由该定理的原点芽
+和引理 \ref{centerlem} 的唯一性，二者在 $t_*$ 附近仍相等。
+约分时只在一般点取 Laurent 系数。
+两个含 $J$ 的 $K$ 因子分别为 $K_{JD}(w-t/2)$ 与 $K_{JD}(w+t/2)$；
+其余因子在 $w\mapsto w+2\pi\ii$ 后不变。
+于是一次留数的移位乘子为所写的两个 $S$。
+引理 \ref{farlemma} 及定理 \ref{oneprop} 分别给大正实部的两边及全轴。
+本节不使用第 \ref{jjfar} 节的成对分割假设。
+\end{proof}
+
+条件 $\mathcal L_J$ 是一个关于固定点场真空列的存在性问题。
+式 \eqref{ejpm} 无解足以保证它。
+第 \ref{janalytic} 节的定理只给较小窗中的解析系数，
+与这里的固定点场条件有别。
+

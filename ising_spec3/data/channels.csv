@@ -1,0 +1,37 @@
+i,j,pair,threshold_over_m1,identification_before_CDD_removal,reference,minimal_blocks,range_without_extra_static_exclusions
+1,1,AA,2.0000000000,spec2_with_CDD,spec2,[2] [10] [12],full axis
+1,2,AB,2.6180339887,spec2_with_CDD,spec2,[6] [8] [12] [14],full axis
+1,3,AC,2.9890437907,spec2_with_CDD,spec2,[1] [3] [9] [11]^2 [13],full axis
+1,4,AD,3.4048671724,spec3_draft_with_CDD,3-5,[5] [7] [9] [11] [13] [15],full axis
+1,5,AF,3.9562952015,spec2_with_CDD,spec2,[2] [4] [8] [10]^2 [12]^2 [14],full axis
+1,6,AG,4.2183404585,spec3_draft_with_CDD,3-5,[5] [7]^2 [9] [11] [13]^2 [15],full axis
+1,7,AH,4.8911568233,spec3_embedded_draft_with_CDD,57-63,[3] [5] [7] [9]^2 [11]^2 [13]^2 [15],full axis
+1,8,AJ,5.7833861168,spec3_approximation_draft_with_CDD,"57-60,63,75,77-82",[4] [6]^2 [8]^2 [10]^2 [12]^2 [14]^3,full axis
+2,2,BB,3.2360679775,spec2_with_CDD,spec2,[2] [6] [8] [10] [12]^2 [14],full axis
+2,3,BC,3.6070777795,spec3_draft_with_CDD,3-5,[5] [7]^2 [9] [11] [13]^2 [15],full axis
+2,4,BD,4.0229011611,spec3_draft_with_CDD,3-5,[3] [5] [7] [9]^2 [11]^2 [13]^2 [15],full axis
+2,5,BF,4.5743291902,spec3_draft_with_CDD,3-5,[4] [6]^2 [8]^2 [10]^2 [12]^2 [14]^3,full axis
+2,6,BG,4.8363744473,spec2_with_CDD,spec2,[1] [3] [5] [7]^2 [9]^2 [11]^3 [13]^3 [15],full axis
+2,7,BH,5.5091908121,spec3_embedded_draft_with_CDD,57-63,[3] [5]^2 [7]^2 [9]^3 [11]^3 [13]^3 [15]^2,full axis
+2,8,BJ,6.4014201055,spec3_approximation_draft_with_CDD,"57-60,63,75,77-82",[2] [4]^2 [6]^2 [8]^3 [10]^4 [12]^4 [14]^4,full axis
+3,3,CC,3.9780875815,spec3_draft_with_CDD,3-5,[2]^2 [4] [8] [10]^3 [12]^3 [14],full axis
+3,4,CD,4.3939109631,spec3_draft_with_CDD,3-5,[4] [6]^2 [8]^2 [10]^2 [12]^2 [14]^3,full axis
+3,5,CF,4.9453389922,spec3_draft_with_CDD,3-5,[1] [3]^2 [5] [7] [9]^3 [11]^4 [13]^3 [15],full axis
+3,6,CG,5.2073842493,spec3_draft_with_CDD,13,[4] [6]^3 [8]^3 [10]^2 [12]^3 [14]^4,full axis
+3,7,CH,5.8802006141,spec3_embedded_draft_with_CDD,57-63,[2] [4]^2 [6]^2 [8]^3 [10]^4 [12]^4 [14]^4,full axis
+3,8,CJ,6.7724299075,spec3_approximation_draft_with_CDD,"57-60,63,75,77-82",[3] [5]^3 [7]^4 [9]^4 [11]^4 [13]^5 [15]^3,full axis
+4,4,DD,4.8097343447,spec3_draft_with_CDD,3-5,[2] [4] [6]^2 [8]^2 [10]^3 [12]^3 [14]^3,full axis
+4,5,DF,5.3611623738,spec3_draft_with_CDD,18,[3] [5]^2 [7]^3 [9]^3 [11]^3 [13]^4 [15]^2,full axis
+4,6,DG,5.6232076309,spec3_draft_with_CDD,18,[2] [4]^2 [6]^2 [8]^3 [10]^4 [12]^4 [14]^4,full axis
+4,7,DH,6.2960239957,spec3_embedded_draft_with_CDD,57-63,[2] [4]^2 [6]^3 [8]^4 [10]^4 [12]^5 [14]^5,full axis
+4,8,DJ,7.1882532891,spec3_approximation_draft_with_CDD,"57-60,63,75,77-82",[1] [3]^2 [5]^3 [7]^4 [9]^5 [11]^6 [13]^6 [15]^3,full axis
+5,5,FF,5.9125904029,spec3_draft_with_CDD,34,[2]^2 [4]^2 [6]^2 [8]^3 [10]^5 [12]^5 [14]^4,full axis
+5,6,FG,6.1746356600,spec3_draft_with_CDD,44-47,[3] [5]^3 [7]^4 [9]^4 [11]^4 [13]^5 [15]^3,full axis
+5,7,FH,6.8474520248,spec3_embedded_draft_with_CDD,57-63,[1] [3]^2 [5]^3 [7]^4 [9]^5 [11]^6 [13]^6 [15]^3,full axis
+5,8,FJ,7.7396813182,spec3_approximation_draft_with_CDD,"57-60,63,75,77-82",[2] [4]^3 [6]^5 [8]^6 [10]^6 [12]^7 [14]^8,full axis
+6,6,GG,6.4366809170,spec3_draft_with_CDD,44-47,[2]^2 [4]^2 [6]^3 [8]^4 [10]^5 [12]^6 [14]^5,full axis
+6,7,GH,7.1094972819,spec3_embedded_draft_with_CDD,57-63,[2] [4]^3 [6]^4 [8]^5 [10]^6 [12]^6 [14]^7,full axis
+6,8,GJ,8.0017265753,spec3_approximation_draft_with_CDD,"57-60,63,75,77-82",[1] [3]^3 [5]^4 [7]^5 [9]^7 [11]^8 [13]^8 [15]^4,full axis
+7,7,HH,7.7823136467,spec3_disc_draft_with_CDD,"85-88,92-95",[2]^2 [4]^3 [6]^5 [8]^6 [10]^7 [12]^8 [14]^8,full axis
+7,8,HJ,8.6745429401,spec3_disc_draft_with_CDD,"85-88,92-95",[1] [3]^3 [5]^5 [7]^7 [9]^8 [11]^9 [13]^10 [15]^5,full axis
+8,8,JJ,9.5667722335,spec3_high_order_draft_with_CDD,"92-112,114-122",[2]^3 [4]^5 [6]^7 [8]^9 [10]^11 [12]^12 [14]^12,full axis

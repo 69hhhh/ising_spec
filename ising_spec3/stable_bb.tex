@@ -1,0 +1,118 @@
+\section{非临界列的发散可以用正定实根实现}\label{stablebb}
+第 \ref{dichotomy} 节的折线只保证空穴非负。下面另构造一种密度，
+既能任意放大，又保证实根稳定性。只用单种 $B$ 方程；
+四种粒子的框架中其它三种均可置零。
+
+\begin{thm}\label{growing}
+在命题 \ref{fullthermal} 的第二种情形，存在固定紧快度窗、
+常数 $s_0,u_0>0$ 和光滑非负紧支函数 $f\ne0$，有以下性质。
+对每个固定 $T>0,r>0$，式 \eqref{ba4} 有只含 $B$ 的实根族，
+取 $L\to\infty$ 时雅可比一致正定，且
+\[
+  \liminf B_L^{-1}\log\#\{\text{实根解}\}\ge T s_0,\qquad
+  \limsup B_L^{-1}\max\mathcal E\le r T u_0.
+\]
+可对不同的 $T$ 用同一个快度窗。因而 $r<s_0/u_0$ 时，
+即使限于正定实根，归一化熵减能量也无上界。
+\end{thm}
+
+\subsection{以第二个顶点为基点}
+记 $K_b=K_{22}$、$G_b=G_{22}$，由第 \ref{dichotomy} 节的表，
+$\int K_b>1$。存在非负可积核 $D_b,P_b$，使
+\begin{equation}\label{Bfactor}
+ G_b^{-1}=\delta-D_b,\quad \int D_b<1,\qquad
+ K_b-\delta=G_b*(P_b-\delta).
+\end{equation}
+第一项取式 \eqref{vectorD} 的单点集。对第二项，把式 \eqref{schursplit}
+的第一点换成第二点。令
+$\rho_{a|2}=\widehat W_{2a}/\widehat W_{22}$，
+它是非负有限测度的变换，$a=2$ 时为一，其余在删去第二点的图上
+从其邻点 $6$ 出发作同一 Neumann 展开。
+由乘法表的交换、结合及对称性，
+$W^{(j)}_{i2}=\sum_a N_{2j}^a W_{ia}$。
+因此每一列对 $\widehat P_b$ 的贡献为
+\[
+       \nu\cos(kx)\frac{C_d}{C_1}\sum_a N_{2j}^a\rho_{a|2} .
+\]
+取所有列之和即得式 \eqref{Bfactor}。同一 Schur 补还给
+\begin{equation}\label{Bholes}
+ K_{i2}-\delta\mathbf1_{i=2}
+       =R_{i|2}*(K_b-\delta)+L_i,\qquad
+ \widehat R_{i|2}=\rho_{i|2},\quad L_i\ge0 .
+\end{equation}
+确实负项 $-G_{i2}$ 精确配平，余下是式 \eqref{schursplit} 换基点后的右侧，
+以 $N_{2j}^a$ 叠加并乘 $2\nu C_d\cos(kx)$ 后反变换。
+这保证只要 $B$ 的齐次空穴非负，其余三种也可行。
+
+\subsection{一个具有非负本征向量的截断}
+选 $0\le\chi\le1$ 光滑紧支，在一个足够长的区间为一，
+视为乘法算子。令 $M=\chi K_b\chi$，中间的 $K_b$ 表示卷积。
+这是 $L^2(\R)$ 上的紧自伴算子，因截断核平方可积。
+其最大特征值 $\Lambda$ 可取为严格大于一。事实上将该区间的示性函数
+归一化，若长度为 $l$，Rayleigh 商是
+$\int K_b(u)(1-|u|/l)_+\dd u\to\int K_b>1$。
+置 $a_*=1/\Lambda$。因 $K_b$ 可能变号，
+需要证明可取非负本征方向。
+
+取 $\phi=e^{-|t|/2}+\varphi$，其中 $\varphi$ 可为任意非负光滑紧支函数。
+对 $0\le a<a_*$ 定义
+\[
+ z_a=(1-aM)^{-1}\chi G_b\phi,\qquad b_a=G_b\phi+a K_b\chi z_a.
+\]
+有 $\chi b_a=z_a$。由式 \eqref{Bfactor} 得
+\[
+ b_a=\phi+D_b*((1-a\chi^2)b_a)+P_b*(a\chi^2 b_a).
+\]
+断言 $b_a\ge0$。这一参数集合相对闭，且包含零。
+它也相对开。事实上非负时上式给 $b_a\ge\phi$。
+$z_a$ 在 $L^2$ 连续，$\chi$ 紧支，$K_b(t)=O(e^{-|t|})$，
+所以 $\sup_t e^{|t|/2}|b_a(t)-b_{a'}(t)|$ 随 $a'\to a$ 趋零。
+这证明断言。
+
+记 $E_\Lambda$ 为最大特征投影，可取上述 $\phi$ 使
+$E_\Lambda\chi G_b\phi\ne0$。否则取差、用非负测试的线性张成及稠密性，
+得 $G_b\chi E_\Lambda=0$。$G_b$ 可逆，与非零本征值矛盾。
+令 $a\uparrow a_*$，则 $(1-a\Lambda)z_a$ 在 $L^2$ 中趋于
+$z=E_\Lambda\chi G_b\phi\ne0$。于是
+\[
+ b=\lim(1-a\Lambda)b_a=a_* K_b\chi z\ge0,\qquad
+ \chi b=z,\qquad f=a_*\chi^2 b,\qquad K_b*f=b .
+\]
+卷积给逐点收敛和光滑性。特别地 $f$ 紧支非零，
+$g_0=b-f\ge(1-a_*)b$，且式 \eqref{Bholes} 给其它种类的齐次空穴。
+
+\subsection{正定性与任意规模的熵}
+取密度 $Tf$。实际空穴为 $e_2+Tg_0$，
+计数函数导数为 $e_2+Tb$。对支撑内的任意测试 $u$，
+由 $M\le\Lambda$ 有
+\[
+ \langle fu,K_b*(fu)\rangle
+    =a_*^2\langle\chi b u,M(\chi b u)\rangle
+    \le a_*\int \chi^2 b^2 |u|^2
+    =\int fb|u|^2.
+\]
+故第 \ref{bethe} 节线性化算子以 $Tf\overline u$ 配对，
+将积分项乘任一 $0\le\lambda\le1$ 后，实部仍至少为
+$T\int e_2 f|u|^2$。零向量在 $f=0$ 的部分由方程本身决定。
+这恰是该节正定实根证明用的无核性质。
+固定 $T,r$ 后空穴已有严格余量，无须缩小密度。
+按该节在固定支撑外略放大的窗内取格点，最大范数逆界、精确修正及
+Stirling 极限对全族成立。因而可取
+\[
+          s_0=\int s(f,g_0)>0,\qquad u_0=\int B\cosh(t) f(t)\dd t>0 .
+\]
+这证明定理 \ref{growing}。
+
+\paragraph{与圆柱的差距。}
+即使只在一个固定 $r$ 上，对无界的一列 $T$ 各自沿 $L\to\infty$，
+若存在与 $T$ 无关的 $c,C>0$ 使
+\[
+       \limsup_{L\to\infty}B_L^{-1}\log N_L(CTB_L)\ge cT ,
+\]
+就能排除命题 \ref{fullthermal} 的第二种情形。
+因为对固定 $0<a<c/C$，热迹给右侧至多
+$aCT+\limsup_{L\to\infty}B_L^{-1}\log Z_L(a\beta)$，
+后项可取有限且与 $T$ 无关，只需 $a$ 充分小并使用第 \ref{count} 节的压强输入。
+所以非临界情形只须在固定快度窗内保留任意固定正比例的对数态数，
+允许能量乘任意固定常数。这一模型比较尚未建立，
+第一行单列则仍可用第 \ref{fourentropy} 节的判据。

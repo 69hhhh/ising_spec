@@ -1,0 +1,148 @@
+\section{打开第二个双粒子通道后的有限谱窗}\label{ext2}
+\begin{prop}\label{p:ext2}
+在命题 \ref{p:ext} 的输入下，另采用 \src{multiframe} 的多通道重建、
+\src{seam} 的固定能量盒接边比较以及 \src{seam2} 的局部估计和原有低带结论。
+命题 \ref{p:ext} 的上界可再取 $5.645$。
+\end{prop}
+在第 \ref{ext} 节中改取
+\[
+ b_0=5.645,\quad d=4.66,\quad
+ (c,c',c'')=(2.825,2.826,2.827),\quad \delta=10^{-5}.
+\]
+有 $b_0<2c,\ b_0-1+\delta<d<2D,\ b_0<1+2D$。圆柱低端取
+$c''+10\delta<\beta<\min(1+C,2B,3)$，使 $\beta-1$ 到 $C$ 仍有正余量。
+下文的 $\beta$ 为能量，记 $Z'_L=Z_L-\delta_0$，$Z_L$ 是真空归零后的能量迹，
+$Y_L=\log_* Z_L$，沿原二倍序列取极限。下面证明改变上界时需要的各项。
+原来的 $5.23$ 论证可独立使用。
+
+\subsection{两条孤立带与全部有序双列}
+单端截在 $\beta-1+\epsilon<C$，$\epsilon>0$ 充分小。对支撑在这段正能量的光滑测试 $g$，
+\src{seam2} 定理 1 给出
+\[
+ Z'_L(g)=L(I_A+I_B)(g)+O_g(L^{-\infty}),\qquad
+ I_i(g)=\int g(\sqrt{i^2+p^2})\,\dd p/(2\pi).
+\]
+这里没有二次卷积。取孤立列 $V^i_x=C^i_x\Omega$，动量值
+$\psi_i(p)e^{\ii xp}$，$i=A,B$，平台在单端内窗为一。设
+$Q_L=\sum_{i,x}|V^i_{L,x}\rangle\langle V^i_{L,x}|$。单端 Gram 在动量网格
+上为 $\delta_{ij}\psi_i^2 g(e_i)$ 模任意幂小，$e_i=\sqrt{i^2+p^2}$。
+所以 $1,Q_L,Q_L^2$ 乘 $|g|^2(H_L)$ 后的迹相同至任意幂，
+网格和与上式积分的差用光滑 Poisson 求和。平方范数相消，再用紧窗维数的多项式界得
+$\|(1-Q_L)g(H_L)\|_1=O_g(L^{-\infty})$。用更宽的单端平台也成立。
+这一步只用了原接边结论中二以下的部分。
+
+对 $f\in C_c^\infty((0,\beta))$，选 $\chi$ 在其支撑邻域为一，在正内窗紧支。
+写 $\mathcal P=\{AA,AB,BA\}$，$U^{ij}_{xy}=\chi(\mathsf H) C^i_x C^j_y\Omega$。
+按 \src{multiframe} 第 2、7 节及 \src{seam2} 第 4 节有
+\begin{equation}\label{multiordered}
+  \chi(\mathsf H)^2=
+  \tfrac12\sum_{ij\in\mathcal P,x,y}|U^{ij}_{xy}\rangle\langle U^{ij}_{xy}|+
+     \sum_x L_x .
+\end{equation}
+为核对归一化，将 $BA$ 源先互换两动量，与 $AB$ 源作归一化的和、差。
+相隔大时保持原插入次序的两列之差在真空上任意幂小，来自两列之差的平方范数分组。
+差列与任一普通列的混合 Gram 也没有主项，按重建稿的奇源论证给联合光滑余核。
+于是和源的系数为一，$AA$ 源系数为 $1/\sqrt2$。在全部有序源上，普通主投影为
+$E=(1+\mathsf P)/2$，$\mathsf P$ 同时换标号与动量。
+加有限个单位置列，以该稿的光滑逆修正重建，得 $W\mathcal M W^*=\chi(\mathsf H)^2$，
+$\mathcal M-1$ 联合光滑，$W$ 的双列部分正是 $U^{ij}_{xy}/\sqrt2$。
+余核的 Fourier 系数及附加单位置列给出 $L_x$，所有内部位移快速下降。
+宽单端平台在输出截断外的源用 \src{multiframe} 第 7 节的混合 Gram 除法。
+这也允许取下文降低算子所需的宽列。
+
+\subsection{接边的两个方向}
+用位置格距 $\ell$，$\dd\mu=\ell\dd p/(2\pi)$。按 \src{seam2} 第 2--7 节的
+$R$ 长交换段、$\Lambda_R,\widehat b_R,q_R,\mathcal B_R$ 记号，定义
+\[
+\begin{aligned}
+ k_{i,t}(g)&=\int e^{\ii tp}\psi_i^2 g(e_i)\dd\mu,\quad p_i=k_{i,0},
+ & r_{ij,t}&=\delta_{ij} k_{i,t}*k_{i,-t},\\
+ a_{ij,t}(f)&=\langle U^{ij}_{0t}, f(\mathsf H)U^{ij}_{0t}\rangle
+       -(p_i*p_j+r_{ij,t})(f),&
+ J(f)&=I_A(f(2\,\cdot\,)),\\
+ d(f)&=\ell^{-1}\operatorname{tr}(f(\mathsf H)L_0)
+       +(2\ell)^{-1}\sum_{ij,t}a_{ij,t}(f).
+\end{aligned}
+\]
+普通分组保证 $a,r$ 快降。只在 $AA$ 有交换，$\sum_{ij,t}r_{ij,t}(f)=\ell J(f)$。
+$\beta/2<B$，故横向两次卷积比较不变，
+\[
+ \Lambda_{2R}(f)-\Lambda_R(f)=R(2\mathcal Y(f)-J(f))+O_f(R^{-\infty}),
+ \qquad \mathcal Y=\lim_L Y_L/L .
+\]
+竖向的 $q_R$ 取到 $\beta-1+\epsilon$，现在是两种 $q_{i,x}$ 之和，
+$q_{i,x}(g)=\langle V^i_x,g(\mathsf H)\mathcal B_R V^i_x\rangle$。
+仍只有两次及以下卷积，$\Lambda_R$ 等于单侧的 $2\widehat b_R$ 加两份均激发时
+减去能量加倍参照迹的极限，再减 $2q_R*q_R$。
+
+具体地，令 $i_x=\mathbf1_{[0,R)}(x)$，$d_x$ 为到端点的距离，
+$n=\max(d_x,d_y)$，$t=y-x$。在单侧双列迹中，标号 $ij$ 的位置项为
+\[
+ (q_{i,x}*q_{j,y})(f)+i_x E_{i;j,y}(f)+i_y E_{j;i,x}(f)
+        +i_x(a_{ij,t}+r_{ij,t})(f)+O_{N,f}((1+n)^{-N}),
+\]
+\[
+ E_{i;j,y}(f)=\int\psi_i^2
+ \langle V^j_y,f(e_i+\mathsf H)\mathcal B_R(\chi(e_i+\mathsf H)-1)V^j_y\rangle\dd\mu .
+\]
+当 $|t|\le n/128$，两位置同在段内或同在段外，用整组分离。
+否则先分离距端点较远的位置，普通组给 $p_i$ 或 $p_j$，右平台留在另一组内，
+即为上述 $E$。每个 $E$ 对到端点的距离快降，固定 $i,j$ 对 $y$ 求和为零，
+因为第 $j$ 个单端的框架和与能量对易，固定 $p$ 后可循环去掉右平台。
+$L_x$ 的和为 $(R/\ell)\operatorname{tr}(f(\mathsf H)L_0)+O_f(1)$。
+在两份均激发时，先在两端插入上述 $Q_L$。普通跨副本交换内积含
+$\langle V^i_x,g(\mathsf H)V^j_y\rangle$，故只在同标号时保留。
+对最短位移用同样的两种分组，段内的直配扣除参照交换，段外的交换与参照抵消，
+位置项为 $q_{L,R,i,x}*q_{L,R,j,y}-i_x r_{ij,t}$ 加同一阶误差。
+每种标号中 $n\le k$ 的位置对至多 $O((1+k)^2)$，故总误差有界。
+固定 $R$ 时低带迹范数界允许取卷积极限。两项依次为
+\[
+ (q_R*q_R)(f)+RJ(f)+2R d(f)+O_f(1),\qquad
+ (q_R*q_R)(f)-RJ(f)+O_f(1).
+\]
+故 $\Lambda_R(f)=2Rd(f)+O_f(1)$，横向比较给 $\mathcal Y=d+J/2$。
+沿二倍序列的迅速收敛用 \src{detector} 第 3 节，遂有
+\begin{equation}\label{seamnew}
+ Z_L(f)=\tfrac12(Z'_L*Z'_L)(f)+L(d(f)+J(f)/2)+O_f(L^{-\infty}) .
+\end{equation}
+这里只需局部迹密度，不需要识别 $AB$ 的相位导数。
+
+\subsection{低带充满性与五位置证明的改动}
+记 $\mathcal F_L=W_L\mathcal M_L W_L^*$ 为式 \eqref{multiordered} 的周期化。
+按 \src{seam2} 第 8 节，对 $g=1,f$ 把 $W_L^*g(H_L)W_L$ 写成
+$\chi(h)^2g(h)E$ 加光滑核的网格限制及任意幂小误差。
+$2\mathcal F_L-\mathcal F_L^2$ 乘 $f(H_L)$ 后取迹，主项的直配给式
+\eqref{seamnew} 的卷积半数，交换给 $LJ/2$。含光滑核的项共同给 $Ld(f)$，
+因为在平面上 $W^*W\mathcal M W^* f(\mathsf H)W=W^* f(\mathsf H)W$，
+而式 \eqref{multiordered} 中扣除直配和交换的每格迹就是 $\ell d(f)$。
+每个光滑项用网格求和，剩余任意幂小。于是
+$\operatorname{tr} f(H_L)(1-\mathcal F_L)^2=O_f(L^{-\infty})$，
+在闭内窗得迹范数逼近。平移和相同的局部项可以更换，理由同该节的平方迹估计。
+
+在第 \ref{ext} 节的 $P_2$ 中现在用 $\mathcal P$ 的全部有序列。
+$P_1$ 仍含 $A,B,C$。局部修正两端的能量仍 $\ge2-2\delta$，故能取净升幅
+$>2-3\delta$ 的提升。$0<H_L<c$ 时，两次降低只能用 $\mathcal P$ 且终点是真空。
+一次降低落到正能量时，首项只可能用 $A,B$，再在 $c-1+\delta<C$ 的正带插入
+$Q_L$，得同一 $P_{2,L}$。因 $2B-2\delta>c$，无 $BB$ 项。
+真空端仍给 $P_{1,L}+S_L$。对两个位置分别求和仍强制相同动量差，
+左平台只要求 $c+4\delta<c'$。故原 $R_L$ 在低端的迹范数估计成立。
+五次截断与高低卷积只用 $b_0<6(1-\delta), b_0<2c$。
+
+最后核对其余改动。在 $d$ 以下双槽轻端 $<D$，重端 $<4$，三槽至多一条非孤立腿，
+四槽只有 $AAAA,AAAB$。第 \ref{ext} 节的角核消失论证只需三槽之一有非零静止荷，
+将该槽取作变速的第三槽即可。双槽的共同快度平移仍用一条纯列和一条孤立列。
+三槽若含嵌入壳，取该端的同一滤波提升，另外两孤立腿用普通提升，
+在三个分离速度盒上先独立化。共同平移微分是三个单端项之和，
+嵌入端的 $t(E-e_i)\phi(\epsilon t(E-e_i))$ 估计不变，两个孤立端都在壳上。
+所需纯单端质量和局部能量在稍大的窗内仍 $<4$。
+故低窗的接合、四槽重建及右重建的证明仍适用。
+
+在 $b_0$ 下，三至五槽至多一条非孤立腿。
+四槽允许 $AAAY$，五槽为 $AAAAA$ 或 $AAAAB$。任取三槽，单端能量 $<b_0-2<4$，
+成对能量 $<b_0-1<d$，故可对这三槽本身用第 \ref{ext} 节的两次相遇次序论证。
+这给出含内部重数的相邻交换所需的全部辫关系，其余槽张量恒等。
+最大切口的每个真子组仍至多四槽且能量 $<d$，五位置 Gram、降低后的紧性、
+四维径向展开、闭图与反向波算子部分的维数以及所用上界均不变。
+这就给出命题 \ref{p:ext2} 的延伸论证。
+
+

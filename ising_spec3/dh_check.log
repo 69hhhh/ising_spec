@@ -1,0 +1,6 @@
+47 thresholds [6.296023995698919 +/- 1.67e-16] [6.361162373839677 +/- 3.77e-16] known D groups ['AAA', 'AAB', 'AB', 'AC', 'AD', 'BB', 'BC']
+rank after deleting one order AD [(7, 11, 13), (11, 13, 17), (7, 13, 17), (7, 11, 17), (7, 11, 13), (7, 11, 13), (7, 11, 13), (7, 11, 13)]
+rank after deleting one order AH [(7, 11, 13), (11, 13, 17), (7, 13, 17), (7, 11, 17), (7, 11, 13), (7, 11, 13), (7, 11, 13), (7, 11, 13)]
+triple 1 rank 2 minors [334455, 973104]
+triple 2 rank 8 minors [208604, 273886, 394252, 459334, 473088, 527878, 688254, 800052]
+PASS 47. No test of the actual low-mass joint charges.

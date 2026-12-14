@@ -1,0 +1,10 @@
+channel 1 7 L [4.4200000000 +/- 3e-15] L+m-mu [1.4637048 +/- 1.47e-9] 4gL-M^2 [20.218899 +/- 4.24e-7]
+channel 2 7 L [5.0380339887 +/- 4.99e-11] L+m-mu [2.6997728 +/- 2.40e-8] 4gL-M^2 [25.163170 +/- 4.87e-7]
+channel 3 7 L [5.4090437907 +/- 3.66e-11] L+m-mu [3.4417924 +/- 2.00e-8] 4gL-M^2 [28.131249 +/- 9.79e-8]
+channel 4 7 L [5.8248671724 +/- 2.80e-11] L+m-mu [4.2734391 +/- 4.33e-8] 4gL-M^2 [45.856908 +/- 3.95e-7]
+channel 1 8 L [4.4200000000 +/- 3e-15] L+m-mu [0.61026566 +/- 4.75e-9] 4gL-M^2 [12.479217 +/- 2.59e-7]
+channel 2 8 L [5.0380339887 +/- 4.99e-11] L+m-mu [1.8463336 +/- 3.28e-8] 4gL-M^2 [17.423489 +/- 1.69e-7]
+channel 3 8 L [5.4090437907 +/- 3.66e-11] L+m-mu [2.5883532 +/- 3.68e-8] 4gL-M^2 [20.391568 +/- 4.17e-7]
+Higher spectator bounds and rank comparisons PASS.
+Charge jets at orders 7 and 11 PASS.
+PASS. Finite estimates only. No test of analytic continuation or spectral reconstruction.

@@ -1,0 +1,607 @@
+Two rational CDD families: signs of strip divisors and 2 x 1024 fusions PASS
+Phi_60 Bezout, graph, 64 divisor functions, diagonal signs: PASS
+All charge-compatible ordered-by-input fusions: 128 pole orders: {1: 66, 3: 37, 5: 16, 7: 6, 9: 2, 11: 1}
+Fusion checks with 8 spectators: 1024
+Zero weight <=4: 8 oriented orbit patterns, 2 reflected sets: [(1, 11, 19, 29), (7, 13, 17, 23)]
+Schur complement and hyperbolic Fourier identities: PASS
+11 2 10 12
+12 6 8 12 14
+13 1 3 9 11^2 13
+14 5 7 9 11 13 15
+15 2 4 8 10^2 12^2 14
+16 5 7^2 9 11 13^2 15
+17 3 5 7 9^2 11^2 13^2 15
+18 4 6^2 8^2 10^2 12^2 14^3
+22 2 6 8 10 12^2 14
+23 5 7^2 9 11 13^2 15
+24 3 5 7 9^2 11^2 13^2 15
+25 4 6^2 8^2 10^2 12^2 14^3
+26 1 3 5 7^2 9^2 11^3 13^3 15
+27 3 5^2 7^2 9^3 11^3 13^3 15^2
+28 2 4^2 6^2 8^3 10^4 12^4 14^4
+33 2^2 4 8 10^3 12^3 14
+34 4 6^2 8^2 10^2 12^2 14^3
+35 1 3^2 5 7 9^3 11^4 13^3 15
+36 4 6^3 8^3 10^2 12^3 14^4
+37 2 4^2 6^2 8^3 10^4 12^4 14^4
+38 3 5^3 7^4 9^4 11^4 13^5 15^3
+44 2 4 6^2 8^2 10^3 12^3 14^3
+45 3 5^2 7^3 9^3 11^3 13^4 15^2
+46 2 4^2 6^2 8^3 10^4 12^4 14^4
+47 2 4^2 6^3 8^4 10^4 12^5 14^5
+48 1 3^2 5^3 7^4 9^5 11^6 13^6 15^3
+55 2^2 4^2 6^2 8^3 10^5 12^5 14^4
+56 3 5^3 7^4 9^4 11^4 13^5 15^3
+57 1 3^2 5^3 7^4 9^5 11^6 13^6 15^3
+58 2 4^3 6^5 8^6 10^6 12^7 14^8
+66 2^2 4^2 6^3 8^4 10^5 12^6 14^5
+67 2 4^3 6^4 8^5 10^6 12^6 14^7
+68 1 3^3 5^4 7^5 9^7 11^8 13^8 15^4
+77 2^2 4^3 6^5 8^6 10^7 12^8 14^8
+78 1 3^3 5^5 7^7 9^8 11^9 13^10 15^5
+88 2^3 4^5 6^7 8^9 10^11 12^12 14^12
+length 4 directed cycles 8
+length 6 directed cycles 8
+strict polynomial comparisons 58
+All numerator coefficients > 1e-8: PASS
+Any nontrivial column dominates a reflected four-zero kernel: PASS
+Mass basis, 64 nonnegative products and 8-channel test: 11 12 13 14 15 16 24 25 PASS
+R30=0, R31=-1, nonnegative R1..R29 and R[k]=R[30-k]: PASS
+seed 1 count 4 angles 1 11 19 29
+seed 2 count 4 angles 7 13 17 23
+seed 3 count 6 angles 2 10 12 18 20 28
+seed 4 count 6 angles 6 10 14 16 20 24
+seed 5 count 8 angles 3 9 11 13 17 19 21 27
+seed 6 count 8 angles 6 8 12 14 16 18 22 24
+seed 7 count 10 angles 4 8 10 12 14 16 18 20 22 26
+seed 8 count 12 angles 5 7 9 11 13 15 15 17 19 21 23 25
+Integer and fractional columns, shift actions: PASS
+16 cycles, mean sine > 0.506248402249 ; mass and norm gaps: PASS
+400 subintervals: phase between 2.697016436919625 and 3.567096063756641
+cos < -0.90 and rapidity grid coverage: PASS
+Residue field, nonzero entries and differential ranks: PASS
+Leading triples, exact lifts modulo p, and quadruple identities: PASS
+CG and BBC thresholds: [5.20738424926 +/- 2.13e-13] [5.22511176824 +/- 3.67e-12]
+Threshold lists, cut margins and BB specializations: PASS
+Target [(3, 2), (6, 1)] (M,N,c7) mod p (659014, 712026, 764659)
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+BBB 12 7
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AAAAA 25 169
+All bounded systems and lower escape tests: PASS
+Target [(2, 1), (2, 2), (3, 3)] (M,N,c7) mod p (169025, 70184, 232902)
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+BBB 12 7
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AAAAA 25 169
+All bounded systems and lower escape tests: PASS
+Residue field, nonzero entries and differential ranks: PASS
+Leading triples, exact lifts modulo p, and quadruple identities: PASS
+Triple lifts, ranks, distinct coefficients: PASS
+Four: 2 1 dimension 4 lifts [(0, 12, 48), (4, 6, 44), (16, 54, 56)]
+Four: 4 1 dimension 2 lifts [(3, 5, 51), (9, 55, 57)]
+Four: 6 1 dimension 0 lifts []
+Four: 4 6 dimension 7 lifts [(13, 19, 54), (13, 33, 58), (19, 41, 0), (27, 47, 2), (41, 47, 6)]
+Threshold [5.36116237383968 +/- 3.38e-15]
+Threshold [5.39391096310861 +/- 2.03e-15]
+Target F (686901, 19889, 582016)
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+BB 0 1
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+BBB 12 7
+BBC 15 132
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AABB 22 640
+AAAAA 25 169
+PASS F
+Threshold [5.62320763089573 +/- 1.12e-15]
+Threshold [5.64093514987186 +/- 4.96e-15]
+Target G (618965, 952034, 621305)
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+AD 8 9
+BB 0 1
+BC 8 9
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+ACD 16 153
+BBB 12 7
+BBC 15 132
+BCC 15 131
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AAAD 22 451
+AABB 22 640
+AABC 23 1367
+AAAAA 25 169
+AAAAB 27 1019
+PASS G
+Extended column checks PASS, lower estimate [19.05369182666 +/- 1.65e-12]
+Symbolic four-leg degree identities PASS
+Additional common roots at z=0 PASS
+Channel 1 2
+Pair errors: {2: 0.018882554746870797, 1: 0.14639008544480445}
+Channel 1 3
+Pair errors: {2: 0.027842931238365603, 1: 0.21855278011765497}
+Channel 1 4
+Pair errors: {2: 0.03709667764677002, 1: 0.2981094230355452}
+AAA 1 [0.01198144 +/- 1.96e-9]
+Channel 1 5
+Pair errors: {2: 0.04871423553542892, -7: 1.996523380279541, 1: 0.2561978526516971}
+AAA 1 [0.01869213 +/- 2.11e-9]
+AAB 1 [0.01011920 +/- 9.09e-10]
+Channel 1 6
+Pair errors: {2: 0.05408814169097159, 1: 0.2427345188200383, -7: 2.252735026180744}
+AAA 1 [0.02251151 +/- 2.19e-9]
+AAB 1 [0.01315525 +/- 3.88e-10]
+AAC 1 [0.01074129 +/- 2.25e-9]
+AAAA 1 [0.1114198 +/- 2.44e-8]
+Channel 2 4
+Pair errors: {1: 0.13033710435664445, -7: 1.0341245215386152, 2: 0.02332842456523829}
+AAA 1 [0.004782174 +/- 1.80e-10]
+AAB 1 [0.001678744 +/- 2.61e-10]
+AAC 0 [0.8036837 +/- 4.41e-8]
+AAAA 1 [0.02250148 +/- 3.91e-9]
+Channel 2 5
+Pair errors: {1: 0.12001276378953554, 2: 0.030443613860324046, -7: 1.363134873099625}
+AAA 1 [0.007269782 +/- 1.90e-10]
+AAB 1 [0.003776534 +/- 1.65e-10]
+AAC 1 [0.002548670 +/- 8.91e-11]
+AAD 0 [0.8482137 +/- 1.98e-8]
+ABB 1 [0.004076763 +/- 3.62e-10]
+AAAA 1 [0.03517555 +/- 9.32e-10]
+Positive chirality pole checks PASS. See mixed_check.py for BF / AAY.
+Mass, angle, error and contraction estimates PASS
+pass 2 polar 0 1 Counter({0: 2377, 13: 1222, 7: 1064, 11: 92}) 20
+pass 2 taylor 0 1 Counter({0: 553, 7: 498, -1: 56}) 17
+pass 2 taylor 0 1 Counter({0: 334, 7: 210, 11: 76, 13: 49}) 12
+pass 2 taylor 0 1 Counter({0: 46, 7: 40, 11: 6, 13: 1}) 14
+pass 5 polar 0 1 Counter({0: 1143, 7: 625, 11: 306, 13: 213}) 17
+pass 5 taylor 0 1 Counter({0: 596, 7: 506, -1: 91}) 16
+pass 5 taylor 0 1 Counter({0: 832, 7: 501, 11: 200, 13: 75, -1: 57}) 19
+pass 2 center 0 -1 Counter({11: 2, 0: 1}) 0
+pass 2 center 1 -1 Counter({0: 35, 7: 20, 11: 16}) 5
+pass 2 center 0 1 Counter({11: 3, 0: 2}) 1
+pass 2 center 1 1 Counter({0: 35, 7: 20, 11: 16}) 5
+Intervals: -1 denotes the analytically excluded large real root case.
+Mixed BF / AAY check PASS
+Threshold [5.50919081207675 +/- 1.34e-15] AAA AAB AAC AAD AAY ABB ABC ABD ABY ACC ACD ACY BBB BBC AAAA AAAB AAAC AAAD AAAY AABB AAAAA
+Threshold [5.57432919021751 +/- 3.88e-15] AAA AAB AAC AAD AAY ABB ABC ABD ABY ACC ACD ACY BBB BBC AAAA AAAB AAAC AAAD AAAY AABB AAAAA
+AAC residues, antipodal margins and thresholds PASS
+Quartet 7 1 dimension 0 lifts []
+Quartet 7 2 dimension 0 lifts []
+Quartet 5 1 dimension 1 lifts [(0, 2, 58)]
+Quartet 4 5 dimension 10 lifts [(9, 23, 55), (9, 29, 57), (13, 15, 53), (13, 37, 59), (23, 47, 1), (31, 51, 3), (37, 51, 5), (45, 47, 7)]
+All new leading forms PASS
+BH finite-field sample 988865 351300 280143
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+AD 8 9
+BB 0 1
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+ACD 16 153
+BBB 12 7
+BBC 15 132
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AAAD 22 451
+AABB 22 640
+AAAAA 25 169
+BH bounded systems PASS
+Mass basis, 64 nonnegative products and 8-channel test: 11 12 13 14 15 16 24 25 PASS
+R30=0, R31=-1, nonnegative R1..R29 and R[k]=R[30-k]: PASS
+seed 1 count 4 angles 1 11 19 29
+seed 2 count 4 angles 7 13 17 23
+seed 3 count 6 angles 2 10 12 18 20 28
+seed 4 count 6 angles 6 10 14 16 20 24
+seed 5 count 8 angles 3 9 11 13 17 19 21 27
+seed 6 count 8 angles 6 8 12 14 16 18 22 24
+seed 7 count 10 angles 4 8 10 12 14 16 18 20 22 26
+seed 8 count 12 angles 5 7 9 11 13 15 15 17 19 21 23 25
+Integer and fractional columns, shift actions: PASS
+Seed 1 winding increment on i2, i=1..4: 4 8 8 10
+Seed 2 winding increment on i2, i=1..4: 8 12 14 16
+Seed 3 winding increment on i2, i=1..4: 8 14 16 20
+Seed 4 winding increment on i2, i=1..4: 10 16 20 24
+Seed 5 winding increment on i2, i=1..4: 12 20 24 30
+Seed 6 winding increment on i2, i=1..4: 14 22 28 32
+Seed 7 winding increment on i2, i=1..4: 16 26 32 40
+Seed 8 winding increment on i2, i=1..4: 20 32 40 48
+Minimal divisors, winding, sine weights, tail margins, entropy fraction PASS
+Common causal gap 1.25, kernel at zero imaginary part > .09
+Moment of order 11/3 after removing the first atom < 9.1
+Blaschke factors at i: b0 > .015 and remaining squared modulus > .74
+Forced three-particle moment on the finite window > 10.1
+Two-residue check with q_x >= sqrt(3), M > 300: lower bound > 10.3
+All rational comparisons passed. Analytic inputs are not checked here.
+loss below, above [0.01575235484 +/- 2.27e-12] [5.092425521e-7 +/- 4.62e-17]
+Single and joint strict lower bounds: [0.79586285 +/- 3.80e-9] [0.96144623 +/- 1.99e-9]
+No extra atom <= 13.002. Any two distinct extra directions have mass sum > 4.96 A.
+Cut widths and FF thresholds: [5.9125904029 +/- 3.53e-11] [5.9453389922 +/- 4.16e-12]  < 5.95
+FF sample (392736, 196368, {7: 116322, 11: 628389, 13: 717308, 17: 4162, 19: 856954, 23: 943831, 29: 513344})
+Leading triple 1 3 5 (2, -1)
+Leading triple 1 4 5 (8, -3)
+Leading triple 2 2 5 (4, -4)
+Leading triple 5 5 4 (11, -11)
+Leading triple 2 2 2 (10, -10)
+AAAF lift and rank 3 (0, 2, 58)
+FFAA nonzero pair sums: dimension 2, both ranks 3
+AYY: degree 12 and 20 after removing diagonal, gcd 1
+Bounded witnesses by slots (including residual systems)
+2 {'1 1': (0, 1), '1 2': (8, 9), '1 3': (8, 9), '1 4': (8, 9), '2 2': (0, 1), '2 3': (8, 9), '2 4': (8, 9), '3 3': (0, 1), '3 4': (8, 9), '4 4': (0, 1)}
+3 {'1 1 1': (12, 7), '1 1 2': (15, 132), '1 1 3': (15, 132), '1 1 4': (15, 132), '1 2 2': (15, 131), '1 2 3': (16, 153), '1 2 4': (16, 153), '1 3 3': (15, 131), '1 3 4': (16, 153), '1 4 4': (15, 131), '2 2 2': (12, 7), '2 2 3': (15, 132), '2 2 4': (15, 132), '2 3 3': (15, 131)}
+4 {'1 1 1 1': (19, 37), '1 1 1 2': (22, 450), '1 1 1 3': (22, 450), '1 1 1 4': (22, 451), '1 1 2 2': (22, 640), '1 1 2 3': (23, 1367), '1 2 2 2': (22, 450)}
+5 {'1 1 1 1 1': (25, 169), '1 1 1 1 2': (27, 1019)}
+Unknown rows: ['AAY', 'ABY', 'ACY', 'ADY', 'AYY', 'BBY', 'AAAY']
+Mass sample and first two distinct homogeneous coefficients: PASS
+CH sample (401456, 454468, {7: 529616, 11: 455375, 13: 439599, 17: 971782, 19: 711304, 23: 915148, 29: 637948})
+AYY at the CH sample: degree 14,22; gcd 1
+Leading triples and both rank tests PASS
+Leading quadruple 3 1 dimension 3 [(1, 9, 49), (11, 51, 59)]
+Leading quadruple 7 1 dimension 0 []
+Leading quadruple 7 3 dimension 3 [(1, 3, 58), (3, 57, 0), (57, 59, 2)]
+Bounded known rows 2 10 degree and rank maxima 8 9
+Bounded known rows 3 14 degree and rank maxima 16 153
+Bounded known rows 4 7 degree and rank maxima 23 1367
+Bounded known rows 5 2 degree and rank maxima 27 1019
+AF, AG, BF for J: no finite solution, degree 8, pivots 9
+AAJ, ABJ, ACJ, BBJ and AAAJ: no nonzero leading solution
+Sample [(8, 1)] (432815, 432815, {7: 79310, 11: 750633, 13: 737408, 17: 737408, 19: 750633, 23: 79310, 29: 432815})
+2 9 8 9 ['AY', 'BY', 'CY']
+3 6 16 153 ['AAY']
+4 2 22 450 []
+Sample [(1, 2), (8, 1)] (432817, 932856, {7: 79438, 11: 752681, 13: 745600, 17: 868480, 19: 274840, 23: 467270, 29: 260230})
+2 10 8 9 ['AY', 'BY', 'CY', 'DY', 'YY']
+3 13 16 153 ['AAY', 'ABY', 'ACY', 'BBY']
+4 6 23 1367 ['AAAY']
+5 2 27 1019 []
+AJ checks passed. No assertion about the unknown static charges.
+24 finite CDD examples, winding, crossing and 24576 fusion comparisons PASS 1.0495596229589014e-13
+Matrix status by unordered channel: {'spec2_with_CDD': 6, 'spec3_draft_with_CDD': 15, 'spec3_embedded_draft_with_CDD': 6, 'spec3_approximation_draft_with_CDD': 6, 'spec3_disc_draft_with_CDD': 2, 'conditional_AAZ_with_CDD': 1}
+64 entries, 128 mass triangles, 66 direct simple poles PASS
+Unitarity/crossing max error 2.2161397592622634e-14
+2048 numerical bootstrap comparisons, worst error 1.3130704916239821e-14
+56 5 2 2 6 1 1 22 25 6.175 6.193
+47 4 1 5 7 3 1 14 15 45 6.297 6.362
+28 2 4 4 8 1 1 24 44 6.402 6.428
+66 6 2 2 6 1 1 22 26 6.437 6.455
+38 8 1 1 3 1 1 11 18 6.773 6.784
+57 7 1 3 5 2 1 13 17 37 6.848 6.881
+67 7 2 2 6 1 1 22 27 7.110 7.128
+48 4 4 4 8 1 1 44 7.189 7.215
+58 5 4 4 8 1 1 44 45 7.740 7.767
+77 7 1 5 7 3 1 15 17 57 7.783 7.848
+68 8 2 2 6 1 1 22 28 8.002 8.020
+78 7 4 4 8 1 1 44 47 8.675 8.701
+88 8 4 4 8 1 1 44 48 9.567 9.594
+Pair filters: 18 11 13 14 15 17 18 22 24 25 26 27 28 37 44 45 47 48 57
+Higher cuts: ['28', '47', '48', '57']
+Max pair filter 48
+9A rank exponents [-2, 0, 6, 10, 12, 16, 18, 22, 28]
+13 directed reductions, 26 divisor checks passed. Spectral filters not certified.
+Triple lifts, ranks, distinct coefficients: PASS
+Four: 2 1 dimension 4 lifts [(0, 12, 48), (4, 6, 44), (16, 54, 56)]
+Four: 4 1 dimension 2 lifts [(3, 5, 51), (9, 55, 57)]
+Four: 6 1 dimension 0 lifts []
+Four: 4 6 dimension 7 lifts [(13, 19, 54), (13, 33, 58), (19, 41, 0), (27, 47, 2), (41, 47, 6)]
+target A gap 2.000000000 checks 2 {'B': (0, 1), 'C': (0, 1)}
+target B gap 2.000000000 checks 2 {'A': (0, 1), 'C': (0, 1)}
+target C gap 2.000000000 checks 2 {'A': (0, 1), 'B': (0, 1)}
+target D gap [2.618033989 +/- 2.51e-10] checks 4 {'A': (0, 1), 'B': (0, 1), 'C': (0, 1), 'AA': (12, 11)}
+target F gap [2.989043791 +/- 2.64e-10] checks 6 {'A': (0, 1), 'B': (0, 1), 'C': (0, 1), 'D': (0, 1), 'AA': (12, 11), 'AB': (15, 16)}
+target G gap [3.236067977 +/- 5.00e-10] checks 9 {'A': (0, 1), 'B': (0, 1), 'C': (0, 1), 'D': (0, 1), 'F': (0, 1), 'AA': (12, 11), 'AB': (15, 16), 'AC': (15, 16), 'AAA': (19, 37)}
+target H gap [3.956295201 +/- 4.68e-10] checks 14 {'A': (0, 1), 'B': (0, 1), 'C': (0, 1), 'D': (0, 1), 'F': (0, 1), 'G': (0, 1), 'AA': (12, 11), 'AB': (15, 16), 'AC': (15, 16), 'AD': (15, 16), 'BB': (12, 11), 'BC': (15, 16), 'AAA': (19, 37), 'AAB': (21, 236)}
+target J gap [4.809734345 +/- 2.56e-10] checks 27 {'A': (0, 1), 'B': (0, 1), 'C': (0, 1), 'D': (0, 1), 'F': (0, 1), 'G': (0, 1), 'H': (0, 1), 'AA': (12, 11), 'AB': (15, 16), 'AC': (15, 16), 'AD': (15, 16), 'AF': (15, 16), 'AG': (15, 16), 'BB': (12, 11), 'BC': (15, 16), 'BD': (15, 16), 'BF': (15, 16), 'CC': (12, 11), 'CD': (15, 16), 'AAA': (19, 37), 'AAB': (21, 236), 'AAC': (21, 236), 'AAD': (21, 238), 'ABB': (21, 236), 'ABC': (22, 274), 'AAAA': (25, 169), 'AAAB': (28, 817)}
+66 bounded systems pass including residual pair checks to order 13.
+1 old 0.96 new 1.6 padded 1.62 minimum slack 0.3
+2 old 1.6 new 2.24 padded 2.26 minimum slack 0.3398
+3 old 2.24 new 2.88 padded 2.9 minimum slack 0.3398
+4 old 2.88 new 3.52 padded 3.54 minimum slack 0.3398
+5 old 3.52 new 4.16 padded 4.18 minimum slack 0.3398
+6 old 4.16 new 4.84 padded 4.86 minimum slack 0.2998
+3025 ordered two-copy split counts and inverse series: PASS
+Band 5.95 -> 6.86 rebuild 5.9 slots 6
+Band 6.86 -> 7.76 rebuild 6.8 slots 7
+Band 7.76 -> 8.66 rebuild 7.7 slots 8
+Band 8.66 -> 9.595 rebuild 8.6 slots 9
+Widths PASS. Analytic estimates not tested.
+Sample mod 1000081 root 860013 E (2, 3, 5) factors [38, 64847, 29670, 305274, 550391, 441099, 618594, 492259, 965555, 709749, 745569] product 582847
+Degrees 35,42. Degree bound 730. Degenerate and regular tests passed.
+No unknown physical static values tested.
+known groups F ['AAA', 'AAB', 'AC', 'AD', 'BB', 'BC']
+known groups G ['AAAA', 'AAB', 'AAC', 'AD', 'AF', 'BB', 'BC', 'CC']
+pair 5 AC gcd degree 2
+pair 5 AD gcd degree 2
+pair 5 BB gcd degree 2
+pair 5 BC gcd degree 0
+pair 6 AD gcd degree 2
+pair 6 AF gcd degree 2
+pair 6 BB gcd degree 2
+pair 6 BC gcd degree 2
+pair 6 CC gcd degree 2
+triple 5 1 dimension 1 det [622358]
+triple 5 2 dimension 5 det [68038, 251386, 435778, 466683, 897717]
+triple 6 2 dimension 4 det [163605, 322476, 750169, 858966]
+triple 6 3 dimension 6 det [132517, 223068, 353766, 364483, 781353, 903794]
+quadruple G dimension 3 points and scaled determinants {(67580, 442478): 360367, (433391, 443909): 309151, (130270, 421954): 636596}
+PASS 56,66 reciprocal and high-moment rank certificates
+47 thresholds [6.296023995698919 +/- 1.67e-16] [6.361162373839677 +/- 3.77e-16] known D groups ['AAA', 'AAB', 'AB', 'AC', 'AD', 'BB', 'BC']
+rank after deleting one order AD [(7, 11, 13), (11, 13, 17), (7, 13, 17), (7, 11, 17), (7, 11, 13), (7, 11, 13), (7, 11, 13), (7, 11, 13)]
+rank after deleting one order AH [(7, 11, 13), (11, 13, 17), (7, 13, 17), (7, 11, 17), (7, 11, 13), (7, 11, 13), (7, 11, 13), (7, 11, 13)]
+triple 1 rank 2 minors [334455, 973104]
+triple 2 rank 8 minors [208604, 273886, 394252, 459334, 473088, 527878, 688254, 800052]
+PASS 47. No test of the actual low-mass joint charges.
+J Hankel determinant 480077
+leg A order 7 cosine at upper mass [0.96682685692 +/- 4.96e-12] upper [5.8097343447 +/- 4.42e-11]
+leg B order 11 cosine at upper mass [0.97552788174 +/- 3.47e-12] upper [6.4277683335 +/- 5.98e-12]
+leg C order 7 cosine at upper mass [0.97747413245 +/- 3.19e-12] upper [6.7833861168 +/- 4.72e-11]
+all high two-leg witnesses after one deletion pass
+neutral A and B windows pass
+A Z ['A', 'AA', 'AAA', 'AB', 'AC', 'BB', 'W']
+A AZ ['A', 'AA']
+A BZ ['A']
+A CZ ['A']
+A AAZ ['A']
+B Z ['AA', 'AAA', 'AAB', 'AAC', 'AB', 'AC', 'AD', 'AF', 'AW', 'B', 'BB', 'BC', 'CC', 'W']
+B AZ ['AA', 'AB', 'AC', 'B', 'W']
+B BZ ['AA', 'B']
+B CZ ['AA', 'B']
+B AAZ ['B']
+C Z ['AA', 'AAA', 'AAAA', 'AAB', 'AAC', 'AB', 'ABB', 'AC', 'AD', 'AF', 'AG', 'AW', 'BB', 'BC', 'BD', 'BW', 'C', 'CC', 'W']
+C AZ ['AA', 'AAA', 'AB', 'AC', 'BB', 'C', 'W']
+C BZ ['AA', 'AB', 'C', 'W']
+C CZ ['AA', 'C']
+C AAZ ['AA', 'C']
+B AAA 3 [369733, 415686, 546267]
+B AAB 6 [83989, 113238, 303598, 432067, 621960, 671055]
+B AAC 8 [93054, 184475, 228424, 838807, 846889, 903307, 941787, 980056]
+C AAA 3 [416668, 901825]
+C AAB 8 [68946, 85786, 111685, 205349, 268843, 344659, 391181, 847748]
+C AAC 6 [225793, 259852, 300622, 570358, 729830, 939082]
+C ABB 8 [28465, 239403, 390379, 424973, 493328, 605859, 617647, 738947]
+C AAAA {(74184, 666644): 867572, (728049, 727600): 579851, (920771, 725312): 725176}
+PASS. The absence of joint J coincidences on the physical spectrum is not tested.
+7 loss [0.06513837814 +/- 7.59e-13] bounds [1.989043791 +/- 2.64e-10] [2.997344368 +/- 4.74e-10] negative columns [0.4178631193 +/- 1.43e-11] [0.07824988628 +/- 2.10e-12]
+Channel 1 7 upper [4.956295201 +/- 4.68e-10]
+Channel 2 7 upper [5.574329190 +/- 2.18e-10]
+Channel 3 7 upper [5.945338992 +/- 2.05e-10]
+Channel 4 7 upper [6.361162374 +/- 1.61e-10]
+8 loss [0.02634822799 +/- 1.32e-12] bounds [0.1236235088 +/- 2.42e-12] [1.126370084 +/- 1.27e-10] negative columns [0.08760346369 +/- 2.20e-12] [0.08760346369 +/- 2.20e-12]
+Channel 1 8 upper [5.809734345 +/- 2.56e-10]
+Channel 2 8 upper [6.427768333 +/- 4.95e-10]
+Channel 3 8 upper [6.798778135 +/- 4.81e-10]
+PASS. Static coincidences, moving packet estimates and analytic inputs are not tested.
+A Z ['A', 'AA', 'AAA', 'AB', 'AC', 'BB', 'W']
+A AZ ['A', 'AA']
+A BZ ['A']
+A CZ ['A']
+A AAZ ['A']
+B Z ['AA', 'AAA', 'AAB', 'AAC', 'AB', 'AC', 'AD', 'AF', 'AW', 'B', 'BB', 'BC', 'CC', 'W']
+B AZ ['AA', 'AB', 'AC', 'B', 'W']
+B BZ ['AA', 'B']
+B CZ ['AA', 'B']
+B AAZ ['B']
+C Z ['AA', 'AAA', 'AAAA', 'AAB', 'AAC', 'AB', 'ABB', 'AC', 'AD', 'AF', 'AG', 'AW', 'BB', 'BC', 'BD', 'BW', 'C', 'CC', 'W']
+C AZ ['AA', 'AAA', 'AB', 'AC', 'BB', 'C', 'W']
+C BZ ['AA', 'AB', 'C', 'W']
+C CZ ['AA', 'C']
+C AAZ ['AA', 'C']
+New upper end [6.7987781354807 +/- 2.27e-14]
+7 loss [0.06513837814 +/- 7.59e-13] bounds [1.989043791 +/- 2.64e-10] [2.997344368 +/- 4.74e-10] negative columns [0.4178631193 +/- 1.43e-11] [0.07824988628 +/- 2.10e-12]
+Channel 1 7 upper [4.956295201 +/- 4.68e-10]
+Channel 2 7 upper [5.574329190 +/- 2.18e-10]
+Channel 3 7 upper [5.945338992 +/- 2.05e-10]
+Channel 4 7 upper [6.361162374 +/- 1.61e-10]
+8 loss [0.02634822799 +/- 1.32e-12] bounds [0.1236235088 +/- 2.42e-12] [1.126370084 +/- 1.27e-10] negative columns [0.08760346369 +/- 2.20e-12] [0.08760346369 +/- 2.20e-12]
+Channel 1 8 upper [5.809734345 +/- 2.56e-10]
+Channel 2 8 upper [6.427768333 +/- 4.95e-10]
+Channel 3 8 upper [6.798778135 +/- 4.81e-10]
+PASS. Static coincidences, moving packet estimates and analytic inputs are not tested.
+Seven channels including C as spectator of DD, 14 divisor identities PASS
+D from three A, lifts and determinants {(737441, 856636): (3, 5, 51), (564542, 9840): (9, 55, 57)} {(737441, 856636): 334455, (564542, 9840): 973104}
+Middle target A AAAZ known side, rest [('AAA', '')]
+Middle target B BAAZ known side, rest [('AAB', ''), ('AB', 'A')]
+Middle target C CAAZ known side, rest [('AAC', ''), ('AC', 'A')]
+Middle target C AAAZ known side, rest [('AAA', '')]
+Middle target C AABZ known side, rest [('AAB', ''), ('AB', 'A')]
+Middle target C AACZ known side, rest [('AAC', ''), ('AC', 'A')]
+Middle target C AAAAZ known side, rest [('AAA', 'A'), ('AAAA', '')]
+PASS. No test of the strict joint coincidences on the physical spectrum.
+v 2 s 130913 indices [2, 3, 4] multiplicity 3 fiber bound 3
+v 4 s 301905 indices [4] multiplicity 1 fiber bound 1
+v 5 s 35514 indices [1] multiplicity 1 fiber bound 1
+v 8 s 39231 indices [3] multiplicity 1 fiber bound 1
+v 12 s 91684 indices [1, 3] multiplicity 2 fiber bound 2
+v 14 s 210222 indices [2, 3] multiplicity 2 fiber bound 2
+v 16 s 789863 indices [2] multiplicity 1 fiber bound 1
+v 20 s 1 indices [1, 2] multiplicity 3 fiber bound 2
+v 24 s 908400 indices [1] multiplicity 1 fiber bound 1
+v 25 s 964571 indices [1] multiplicity 1 fiber bound 1
+PASS. GCD degree 16, 15 exact pairs and multiplicity at least two at (20,1). Static model data not tested.
+channel 1 7 L [4.4200000000 +/- 3e-15] L+m-mu [1.4637048 +/- 1.47e-9] 4gL-M^2 [20.218899 +/- 4.24e-7]
+channel 2 7 L [5.0380339887 +/- 4.99e-11] L+m-mu [2.6997728 +/- 2.40e-8] 4gL-M^2 [25.163170 +/- 4.87e-7]
+channel 3 7 L [5.4090437907 +/- 3.66e-11] L+m-mu [3.4417924 +/- 2.00e-8] 4gL-M^2 [28.131249 +/- 9.79e-8]
+channel 4 7 L [5.8248671724 +/- 2.80e-11] L+m-mu [4.2734391 +/- 4.33e-8] 4gL-M^2 [45.856908 +/- 3.95e-7]
+channel 1 8 L [4.4200000000 +/- 3e-15] L+m-mu [0.61026566 +/- 4.75e-9] 4gL-M^2 [12.479217 +/- 2.59e-7]
+channel 2 8 L [5.0380339887 +/- 4.99e-11] L+m-mu [1.8463336 +/- 3.28e-8] 4gL-M^2 [17.423489 +/- 1.69e-7]
+channel 3 8 L [5.4090437907 +/- 3.66e-11] L+m-mu [2.5883532 +/- 3.68e-8] 4gL-M^2 [20.391568 +/- 4.17e-7]
+Higher spectator bounds and rank comparisons PASS.
+Charge jets at orders 7 and 11 PASS.
+PASS. Finite estimates only. No test of analytic continuation or spectral reconstruction.
+Coverage, chiral signs and geometric bounds PASS
+F:AAA row deletion (39228, 774344) [8996, 151617, 852505, 622358]
+groups 5 ['AC', 'AD', 'AF', 'AG', 'BB', 'BC', 'BD', 'CC', 'CD', 'AAA', 'AAB', 'AAC', 'AAD', 'ABB', 'AAAA']
+constant test (1, 2) 52 3310 729 728 727
+rank 3 5 1 3 0
+constant test (1, 2) 52 3310 729 728 727
+rank 3 5 1 4 0
+constant test (1, 2) 52 3310 729 728 727
+rank 3 5 2 1 0
+constant test (2, 4) 80 1845 441 436 435
+rank 4 5 0
+groups 7 ['AF', 'AG', 'BD', 'CC', 'CD', 'AAC', 'AAD', 'ABB', 'AAAA']
+constant test (1, 2) 52 3310 729 728 727
+rank 3 7 1 3 0
+constant test (1, 2) 52 3310 729 728 727
+rank 3 7 1 4 0
+constant test (1, 2) 52 3310 729 728 727
+rank 3 7 2 1 0
+constant test (2, 4) 80 1845 441 436 435
+rank 4 7 0
+PASS. No analytic assumptions or physical static data are tested.
+budget 0 ['AAA', 'AAAA', 'AAAB', 'AAB', 'AAC', 'AAD', 'AAW', 'AB', 'ABB', 'ABC', 'AC', 'AD', 'AF', 'AG', 'AW', 'BB', 'BC', 'BD', 'BF', 'BW', 'CC', 'CD', 'CW', 'D', 'W']
+budget 1 ['AAA', 'AAB', 'AB', 'AC', 'AD', 'AW', 'BB', 'BC', 'D', 'W']
+budget 2 ['AAA', 'AB', 'AC', 'D', 'W']
+budget 3 ['AB', 'D', 'W']
+budget 4 ['AB', 'D', 'W']
+Threshold and JJ geometry PASS
+Hankel determinant 4 262598
+Hankel determinant 8 480077
+D triple rank after deletion 1 2
+AAB extra zero-component rank 636117
+AAB extra zero-component rank 416419
+D triple rank after deletion 2 8
+D from AB x^2 + 52453*x + 698180
+AAAB cancellation 5 57 x + 583887 976416
+AAAB cancellation 55 3 x + 416193 705526
+constant test (1, 2) 52 3310 729 728 727
+rank 3 4 1 3 0
+constant test (1, 2) 52 3310 729 728 727
+rank 3 4 2 1 0
+constant test (2, 4) 80 1845 441 436 435
+rank 4 4 0
+AAAB
+constant test (1, 1) 52 5526 1431 1419 1418
+ABC
+constant test (1, 1) 38 2671 780 780 779
+AAD
+constant test (1, 2) 40 1723 441 441 440
+PASS. No low-spectrum hypothesis was numerically assumed or verified.
+Sturm 10 0 U,V 0.7667023052862422 0.4387609086545185
+Grid 85 x 60, lower bound 1.5841988032694816 attained in cell 999 1
+PASS. Exclusion under specified norm bounds, no test of the actual extra directions.
+7.19 threshold, ordinary and extra slots, curves A,B,C,AA PASS
+Leading coefficient for DJ against AA: [-0.000897200882981332738 +/- 3.62e-22]
+Analytic charge flow, regularity, reconstruction and physical identification are not certified.
+mod 1000081 gcd x^2 + 567271*x + 357051 roots [130909, 301901]
+1 5 (7,) [3.89115682333 +/- 3.15e-12]
+1 25 (4, 6) [5.62320763090 +/- 4.27e-12]
+2 14 (2, 5) [4.57432919022 +/- 2.50e-12]
+2 16 (8,) [4.78338611675 +/- 2.82e-12]
+196113 30 Counter({(0, 7): 40967, (7, 0): 25871, (7, 1): 21612, (11, 0): 7215, (11, 1): 2392})
+PASS. Non-real third component reduced to four real families. No unknown spectra tested.
+signed secant cubics 1000081 244 20 20
+disc 1.0000000000000000000000000000000000000000000000000000 [3.8911568233268538180782625567199050498529814456701393 +/- 4.62e-53] [0.00325500153308744327355314813273200308070117739184990 +/- 3.79e-54]
+disc [2.4048671723720653480488684587713910954747536986740865 +/- 3.28e-53] [3.8911568233268538180782625567199050498529814456701393 +/- 4.62e-53] [0.090667230975489085005746556157026615317509976295005 +/- 5.11e-52]
+disc [2.4048671723720653480488684587713910954747536986740865 +/- 3.28e-53] [4.7833861167528130668613886397098334208010965364803033 +/- 3.16e-53] [0.019865846282263059188127996994779163031150217247175 +/- 4.04e-52]
+opposite ray [3.9562952014676112758571334957391990649194756177253542 +/- 2.85e-53] [3.8911568233268538180782625567199050498529814456701393 +/- 4.62e-53] 6.32 3 [0.7961476007338056379285667478695995324597378088626771 +/- 1.45e-53] [0.0162351250328318457063780516987239584597779406813935 +/- 6.96e-53]
+opposite ray [4.8097343447441306960977369175427821909495073973481730 +/- 6.55e-53] [3.8911568233268538180782625567199050498529814456701393 +/- 4.62e-53] 6.32 1 [1.2228671723720653480488684587713910954747536986740865 +/- 3.56e-53] [0.055091876425867385514778071226471056144411027945899 +/- 5.25e-52]
+opposite ray [4.8097343447441306960977369175427821909495073973481730 +/- 6.55e-53] [4.7833861167528130668613886397098334208010965364803033 +/- 3.16e-53] 6.32 1 [1.6493671723720653480488684587713910954747536986740865 +/- 3.56e-53] [0.0118535446311446687355614474422765136056843263075020 +/- 7.80e-53]
+opposite ray [3.9562952014676112758571334957391990649194756177253542 +/- 2.85e-53] [3.8911568233268538180782625567199050498529814456701393 +/- 4.62e-53] 6.75 4 [0.5811476007338056379285667478695995324597378088626771 +/- 1.43e-53] [0.0062968230895374798770847193864420878339174754816826 +/- 9.80e-53]
+opposite ray [4.8097343447441306960977369175427821909495073973481730 +/- 6.55e-53] [3.8911568233268538180782625567199050498529814456701393 +/- 4.62e-53] 6.32 2 [1.2228671723720653480488684587713910954747536986740865 +/- 3.56e-53] [0.0261542215743728189956285667958930421065229533084288 +/- 7.56e-53]
+Finite margins only. Analytic extension and spectrum are not tested.
+Signed real AAZ inequalities PASS. No assumption on model eigenvalues tested.
+short-time lower bound [0.0466533439334 +/- 2.57e-14]
+slope bounds [1.11189009562 +/- 2.47e-12] [0.975304057987 +/- 4.81e-13]
+high-energy K bound [0.000304567977918 +/- 1.11e-16] gap coefficient [0.144852608000 +/- 1e-17]
+External J time cuts PASS. Analytic continuation and spectral limits are not tested.
+Z [2.7833861167528131 +/- 3.32e-17] qmax [1.7185492476097 +/- 6.63e-15]
+boxes Counter({'splits': 57, 7: 37, 11: 21})
+Either |xi7| > 2-sigma7(J) = [2.747238274932 +/- 3.05e-13] or |xi11| > 29.
+bycount row d, uncut J between 0.009 and 0.012 on [14.82,14.86].
+PASS. This does not certify an exclusion on the actual static space.
+ABD spectator margin [0.0833877412 +/- 2.44e-11]
+ABD spectator margin [0.0281163583 +/- 6.95e-13]
+A+D vs H, order 7 difference [-6.44878184 +/- 1.04e-9]
+A+D vs H, order 7 difference [256.485617 +/- 4.68e-7]
+geometric margins PASS
+pair 1 4 cut 3.41
+pair 2 3 cut 3.61
+pair 2 4 cut 4.03
+    AAAA reduced resultant degrees 36 45
+pair 3 3 cut 3.98
+pair 1 6 cut 4.22
+    AAAA reduced resultant degrees 36 45
+pair 2 5 cut 4.58
+    AAAA reduced resultant degrees 36 45
+pair 3 4 cut 4.40
+    AAAA reduced resultant degrees 36 45
+pair 3 5 cut 4.95
+pair 1 7 cut 4.98
+ABC vs AAD
+known triple / quadruple samples PASS
+
+tmp\pdfs\scattering.log:1061:Output written on tmp/pdfs/scattering.pdf (279 pages).
+

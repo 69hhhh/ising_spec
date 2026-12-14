@@ -1,0 +1,12 @@
+1 old 0.96 new 1.6 padded 1.62 minimum slack 0.3
+2 old 1.6 new 2.24 padded 2.26 minimum slack 0.3398
+3 old 2.24 new 2.88 padded 2.9 minimum slack 0.3398
+4 old 2.88 new 3.52 padded 3.54 minimum slack 0.3398
+5 old 3.52 new 4.16 padded 4.18 minimum slack 0.3398
+6 old 4.16 new 4.84 padded 4.86 minimum slack 0.2998
+3025 ordered two-copy split counts and inverse series: PASS
+Band 5.95 -> 6.86 rebuild 5.9 slots 6
+Band 6.86 -> 7.76 rebuild 6.8 slots 7
+Band 7.76 -> 8.66 rebuild 7.7 slots 8
+Band 8.66 -> 9.595 rebuild 8.6 slots 9
+Widths PASS. Analytic estimates not tested.

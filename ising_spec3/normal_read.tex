@@ -1,0 +1,89 @@
+\section{以高阶能量系数读取单壳}\label{normalread}
+继续用式 \eqref{shiftednormal}。记 $\mu=\lambda^2-p^2$，
+$\mu-J^2=(\lambda_*/p)h+h^2/(4p^2)$。
+在固定小盘 $|h|<r_0$ 内所有 $b_l(\mu)$ 都全纯。
+先固定足够小的 $r\ll r_0$，以后不再随 $X,n$ 改变。
+对 $N$ 在 $L_n=X^2 n$ 和 $2L_n$ 之间，置
+\begin{equation}\label{readN}
+ B_{n,N}(z)=
+ \frac{\lambda_*}{2p}(\ii r)^N
+ [(h+\ii r)^{N-1}]
+                  \sum_l b_l(\mu)R_{l,n}(\lambda,p).
+\end{equation}
+方括号取 Taylor 系数。在 $1<t<2$ 取非负光滑紧支函数 $\chi$，
+积分为一，按 $\chi(N/L_n)$ 加权平均并使总权为一，记所得为 $B_n(z)$。
+引理 \ref{offsetdisc} 和 Cauchy 估计给闭矩形上的界
+\begin{equation}\label{readcost}
+                    |B_n(z)|\le C_O\exp(C X^2 n).
+\end{equation}
+这里以及下节，闭矩形上的全纯性指每个点有全纯邻域。
+
+\subsection{两个实端的公式}
+在 $y=0,\pi$，$p$ 取实值，写
+$h'=2p(E-\lambda_*)$，$\mu'=E^2-p^2$。
+在 $|h'|$ 足够小的窗取光滑平台 $\eta(h')$，近零为一。
+可在选定这些窗以后再固定上面的 $r$。
+在两个实端均有
+\begin{equation}\label{readreal}
+ B_{n,N}=
+  \lambda_* \sum_l\int \eta(h') b_l(\mu')
+      \left(\frac{\ii r}{h'+\ii r}\right)^N D_{l,n}(\dd E,p)
+                       + O_{\mathcal D'}(e^{-c X^2 n}) .
+\end{equation}
+固定 $X$，分布测试在 $x$ 的实紧段；允许支撑段、$X$ 影响前常数。
+说明如何控制减除。对实 $p$ 在单位对数段测试，
+取 $\lambda_0=-\ii$（底）或 $\ii$（顶）。
+将 $(E-\lambda)^{-1}$ 在 $\lambda_0$ 减去前 $a n$ 项，$a$ 固定充分大。
+所得核为
+\[
+       \frac{(\lambda-\lambda_0)^{an}}
+                {(E-\lambda_0)^{an}(E-\lambda)} .
+\]
+由引理 \ref{degcausal} 证明开头的单位块估计，积分在相应半平面成立。
+它与原变换相差关于 $\lambda$ 的多项式：变回时间后，在非零时间
+它正给同一半线分解，差只支撑在零。可在外部先取实空间动量测试，
+以能量截断取极限；减除项在非零时间无贡献。
+多项式次数至多 $C n$，由虚轴向无穷的幂界可知。
+在 $\lambda_0$ 的半径 $1/2$ 圆上两式均有
+$C_O e^{C n X}$ 的分布界，故整个多项式在 $|h|\le r_0/2$
+仍有该型界，取固定阶 $p$ 测试导数也一样。
+这里当 $\lambda$ 改取实 $p$ 的函数时，
+先在多项式各系数上作用该函数的幂。未减除的全纯表达式亦可逐个
+小盒按能量展开后代入，因所用实边的能量虚部有固定符号。
+
+对平台外的谱，减除核在 $|h|\le r_1$ 全纯，
+$r_1>0$ 小于平台内半径的一半。远能量用上述可和式，
+其余块只付 $e^{C n X}$。平台内去掉减除项，再以
+$b_l(\mu')$ 代 $b_l(\mu)$，差商在同一盘全纯，界亦同。
+全部全纯误差在 $|h+\ii r|=2r$ 用 Cauchy 估计，
+取 $3r<r_1$，得到 $C_O e^{C n X}2^{-N}$ 乘固定阶测试半范数。
+余下由 $(E-\lambda)^{-1}=2p/(h'-h)$ 即得式 \eqref{readreal}。
+特别地，对恰在壳上的原子该核为一，乘 $\lambda_*$
+给第 \ref{outer} 节 $(k^2-J^2)/(-2)$ 的同一归一化。
+
+\begin{prop}\label{readbottom}
+在实底，令 $u=\operatorname{arsinh}(p/J)$。
+对充分大 $X$，有某个 $\delta_1>0$ 独立于 $X$，使
+\[
+     B_n(x)=\langle J,0|O_R^\dagger|J,u\rangle
+                    +O_{\mathcal D'}(e^{-\delta_1 n}).
+\]
+\end{prop}
+\begin{proof}
+实底只有正频排序。原子由引理 \ref{prepY} 及 $P_n(0,0)=1$
+给出所写项。等阈值表的贡献按第 \ref{tiefilter} 节指数小，
+因为在实窗核的模不超过一。若需在外腿和转移间作联合测试，
+只付固定阶导数的 $N$ 幂，由阈值表上的一致指数界吸收。
+具体可在总动量的紧盒上以外包与中间谱间的 Fourier 绝对展开估计，
+衰减的 $P_n$ 在中间三槽波包上作乘子；
+当外腿静止系需先平均时，$P_n$ 在真空谱上与该共同助推无关。
+
+严格较低的表在 $h'$ 的固定小盘有式 \eqref{strictcost} 的解析密度。
+确实 $E=\lambda_*+h'/(2p)$，
+转移快度为 $\log(2p)-\frac12\log\mu'+O(p^{-2})$，
+变量替换及 Jacobian 只付固定幂。
+在内平台取对称小段 $[-b,b]$，把积分移到上方同宽小矩形的
+其余三条边。其上 $|\ii r/(h'+\ii r)|\le c_0<1$，
+外侧实段也有这个界。由 $N\ge X^2 n$ 可吸收式 \eqref{strictcost}。
+选择中所有半径和 $\delta_1$ 可独立于固定输出，所需起始 $n$ 可变。
+\end{proof}

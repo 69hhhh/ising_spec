@@ -1,0 +1,114 @@
+\section{仅用两种低阶静止荷的充分条件}\label{twocharge}
+本节给出可以按质量窗检查的算子不等式。它避免在实际谱上搜索复三槽根。
+这里统一使用 $\xi_j$，即 $A$ 的值为 $1$、已知方向为 $\sigma_j(m)$ 的静止荷，
+不除以 $m^j$。反射把正手征与反手征互换。
+
+\begin{thm}\label{twostatic}
+在命题 \ref{finalstatic} 的分析输入下，检验每个额外原子的静止空间。
+以下三项足以得出同一全矩阵结论：
+\begin{equation}\label{twonorm}
+\begin{array}{rll}
+ 2.436<m<2D-2 & |\xi_7|\le 1.50,\quad |\xi_{11}|\le 2.08,\\
+ 2D-2\le m\le J-1 & \xi_7\ge-1.50,\quad
+                       \xi_{11}\ge-2.08\ \text{（后者只到 }J-B\text{）},\\
+ 2.436<m<2.601 & \ker \xi_7\cap\ker \xi_{11}=0 .
+\end{array}
+\end{equation}
+不等式按厄米矩阵序理解。最后一项可换回较弱的 $\mathcal N_{2.601}$。
+额外方向指去掉八种已知联合数据及其副本后所余的共同本征方向。
+\end{thm}
+\begin{proof}
+由反射可在任一手征用前两行。末行足以排除十四个荷的共同零方向。
+第 \ref{paircount} 节已排除质量不超过 $2.436$ 的额外方向。
+对式 \eqref{EHpm} 取 $t\ge1$ 的手征，故 $q\le1$。
+第十一次给 $\xi_{Y,11}\le\sigma_{11}(H)-1<-2.088$，与假设矛盾。
+对式 \eqref{ejpm} 的 $KZ$，第 \ref{jointj} 节已证明 $K+Z\le J$ 且分量实正。
+同样选取 $K$ 的快度非负的一手。对 $K=A,C$，第七次给
+$\xi_{Z,7}\le \sigma_7(J)-\sigma_7(K)<-1.747$。
+对 $K=B$，第十一次给 $\xi_{Z,11}<- .547-1.618$。
+这里 $H-1<J-B$，所用不等式均在指定质量窗内。
+
+\subsection*{三槽的多项式约束}
+设 $AAZ$ 有解，$2.436<Z<2D-2$。交换两手使第三分量为
+$Zq$，$r=|q|\le1$，取复共轭后可写 $q=r e^{\ii\phi}$，$0\le\phi\le\pi$。
+两条 $A$ 的和与倒数和均非零，否则二者同为零而 $Z=J$。
+令
+\[
+ P=(J-Zq)/2,\qquad s=(J-Zq)(J-Z/q),\qquad
+ w=1-4/s=x+\ii y .
+\]
+这两条分量是 $P(1\pm\sqrt w)$。写
+\[
+ G_j(w)=2\sum_{k=0}^{(j-1)/2}\binom j{2k}w^k,\qquad
+ P^jG_j(w)+q^j\xi_{Z,j}=\sigma_j(J).
+\]
+由 $(1+\sqrt w)^j+(1-\sqrt w)^j=0$ 可知各根为
+$-\tan^2((2k+1)\pi/(2j))$，$0\le k\le(j-3)/2$，故
+$|G_j(x+\ii y)|\ge|G_j(x)|$。
+由 $|P|\ge\re P\ge(J-(2D-2)r)/2>\ell(r)=.9868+1.404(1-r)$ 得
+\begin{equation}\label{twoG}
+ |G_7(x)|\le U(r)=\frac{.748+1.50r^7}{\ell(r)^7},\qquad
+ |G_{11}(x)|\le V(r)=\frac{.548+2.08r^{11}}{\ell(r)^{11}} .
+\end{equation}
+两上界均递增。若 $r\le .915$，下列十次多项式应在某个实点非正：
+\[
+ G_7(x)^2/U(.915)^2+G_{11}(x)^2/V(.915)^2-2.
+\]
+它在零点处为正，Sturm 计数给出全实轴零个根，矛盾。
+
+\subsection*{余下区域中相位的控制}
+现在 $.915\le r\le1$。
+由 $J-Z>1.9736$、$11.65<JZ<13.45$ 得
+\begin{align*}
+ \re s&=(J-Z)^2-JZ(1-r)^2/r+JZ(r+r^{-1})(1-\cos\phi)\\
+ &>1.9736^2-13.45(1-r)^2/r+23.30(1-\cos\phi)>3.788 .
+\end{align*}
+故 $x\ge1-4/\re s>-.057$，而 $\phi\ge .15$ 时 $x>.012$。
+凡 $x\ge .012$，有 $\ell(1)^7G_7(.012)>2.248$，与式 \eqref{twoG} 矛盾。
+以下限于 $-.057\le x\le .012$，$0\le\phi\le .15$。令 $\psi=-\arg P$，则
+\[
+ 0\le y=\frac{4JZ(r^{-1}-r)\sin\phi}{|s|^2}\le .67\phi,\qquad
+ .80\phi\le\psi\le1.425\phi,\qquad
+ \sin(7\psi)\ge 3.5\phi .
+\]
+事实上 $\tan\psi=Zr\sin\phi/(J-Zr\cos\phi)$，以
+$2.436\cdot .915\le Zr<2.81$ 及正弦余弦的低阶界得
+$.85\phi\le\tan\psi\le1.425\phi$。用 $\arctan t\ge t-t^3/3$ 于下界，
+再用 $7\psi<\pi/2$ 即可。
+
+由三次式直接算得
+\[
+ \re G_7(w)=G_7(x)-(70+42x)y^2\ge G_7(x)-71y^2,\qquad
+ \im G_7(w)=(42+140x+42x^2-14y^2)y\ge33y.
+\]
+因 $33\cdot3.5>71\cdot .67$，虚部在转动后的贡献补足实部损失，故
+\begin{equation}\label{twoRe}
+       \re(P^7G_7(w))\ge |P|^7\cos(7\psi)G_7(x).
+\end{equation}
+
+\subsection*{有理区间检验}
+用 $1/1000$、$1/400$ 分别等分两坐标为 $85$、$60$ 段，记闭矩形为
+$[r_0,R]\times[h,h']$。$G_7,G_{11}$ 在 $[-.057,.012]$ 严格递增，
+由两导数的实根计数及零点处符号检验。在此区间二分 $18$ 次，
+若 $G_{11}$ 在中点的值小于 $-V(R)$ 则移动左端，否则移动右端。
+记最终左端为 $l$。由式 \eqref{twoG}，必有
+\[
+ x\ge x_0=\max\left\{l,\
+ 1-\frac{4}{1.9736^2-13.45(1-r_0)^2/r_0+
+             23.30(h^2/2-h^4/24)}\right\}.
+\]
+丢掉 $x_0\ge .012$ 的矩形。写 $T=7\cdot1.425 h'$，
+$c_T=1-T^2/2+T^4/24-T^6/720$。在每个剩余矩形，
+有理算术给 $c_T>0,\ G_7(x_0)>0$。由式 \eqref{twoRe}、$\sigma_7(J)<-.747$，
+\[
+ |\xi_{Z,7}|\ge\frac{.747+\ell(R)^7 c_T G_7(x_0)}{R^7}>1.50 .
+\]
+最后一个下界的逐格最小值约为 $1.58419$。
+这与第一行的假设矛盾，排除全部复三槽分量。应用命题 \ref{finalstatic}。
+\end{proof}
+
+\flag{复算范围。}
+\src{two_charge_check.py} 对八种已知数据用球算术核对常数，
+对实根数、二分和逐格界用精确算术。已知数据都满足相应的两个模上界，
+两个值各自非零。程序没有给出任何额外方向的静止荷值。
+式 \eqref{twonorm} 是充分条件，不能从已知八行的检验推出它在整个低谱上成立。

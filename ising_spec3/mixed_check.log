@@ -1,0 +1,14 @@
+Mass, angle, error and contraction estimates PASS
+pass 2 polar 0 1 Counter({0: 2377, 13: 1222, 7: 1064, 11: 92}) 20
+pass 2 taylor 0 1 Counter({0: 553, 7: 498, -1: 56}) 17
+pass 2 taylor 0 1 Counter({0: 334, 7: 210, 11: 76, 13: 49}) 12
+pass 2 taylor 0 1 Counter({0: 46, 7: 40, 11: 6, 13: 1}) 14
+pass 5 polar 0 1 Counter({0: 1143, 7: 625, 11: 306, 13: 213}) 17
+pass 5 taylor 0 1 Counter({0: 596, 7: 506, -1: 91}) 16
+pass 5 taylor 0 1 Counter({0: 832, 7: 501, 11: 200, 13: 75, -1: 57}) 19
+pass 2 center 0 -1 Counter({11: 2, 0: 1}) 0
+pass 2 center 1 -1 Counter({0: 35, 7: 20, 11: 16}) 5
+pass 2 center 0 1 Counter({11: 3, 0: 2}) 1
+pass 2 center 1 1 Counter({0: 35, 7: 20, 11: 16}) 5
+Intervals: -1 denotes the analytically excluded large real root case.
+Mixed BF / AAY check PASS

@@ -1,0 +1,187 @@
+\section{三槽检验中非实第三分量的完全分类}\label{phasereal}
+本节不用第 \ref{twocharge} 节的静止荷大小假设。
+只在式 \eqref{ejpm} 中讨论 $AAZ$，故 $2.436<Z<2D-2<2.81$。
+所谓非实指第三条腿的分量非实。即使第三分量为实，
+两条 $A$ 仍可为一对共轭根；下面的实多项式检验保留了这种情形。
+
+\begin{thm}\label{fourreal}
+令第三分量为 $Zq$，$q\notin\R$。
+允许交换两套荷及分量，取复共轭，交换两个 $A$。
+式 \eqref{ejpm} 的这些解恰由下表的四行给出：
+\[
+\begin{array}{cccl}
+ \toprule k&l&Y&\text{质量近似值}\\\midrule
+ 1&5&H&3.891157\\
+ 1&25&D+G&5.623208\\
+ 2&14&B+F&4.574329\\
+ 2&16&J&4.783386\\\bottomrule
+\end{array}
+\]
+在每行取唯一的 $0<r<1<a$ 满足
+\begin{equation}\label{realY}
+          a+Zr=a^{-1}+Z/r=Y .
+\end{equation}
+三个分量和额外方向的静止值应为
+\begin{equation}\label{fourform}
+ \begin{gathered}
+ (z_1,z_2,z_3)=(a e^{\ii k\gamma},\,e^{\ii(k-l)\gamma},\,Zr e^{\ii k\gamma}),\\
+ \xi_{Z,j}=\frac{\sigma_j(Y)-a^j}{r^j},\qquad
+ \xi'_{Z,j}=r^j\{\sigma_j(Y)-a^{-j}\}\qquad(j\in\mathcal J).
+ \end{gathered}
+\end{equation}
+$Y=D+G,B+F$ 表示数的和，$\sigma_j$ 按加法作用。
+结论不给这两个数指定物理单壳。
+\end{thm}
+
+\begin{proof}
+由分圆恒等式
+\[
+                    J\zeta^k=Y+\zeta^l
+\]
+及其所有共轭，式 \eqref{fourform} 直接满足两套方程。
+每行 $Y>1+Z$，故式 \eqref{realY} 在指定范围有唯一解。
+证明反向。写 $q=r e^{\ii\phi}$，$0<r\le1$，$0<\phi<\pi$。
+将前两条分量各乘 $e^{-\ii\phi}$ 得 $a,b_0$，此处尚可为复数。
+令 $c=\cos\phi$，并写
+\[
+ P=a+b_0=J e^{-\ii\phi}-Zr,\quad
+ Q=a^{-1}+b_0^{-1}=J e^{\ii\phi}-Z/r .
+\]
+两和都非零。由两套静止值均为实数，得到
+\begin{equation}\label{twoimag}
+ \begin{aligned}
+  \im(a^j+b_0^j)&=-\sigma_j(J)\sin(j\phi),\\
+  \im(a^{-j}+b_0^{-j})&=\sigma_j(J)\sin(j\phi).
+ \end{aligned}
+\end{equation}
+这一步只使用厄米性，并未假定反射固定该方向。
+
+\paragraph{两个倒数和。}
+置 $X=a+a^{-1},\,Y_0=b_0+b_0^{-1}$，以及
+\[
+        S=X+Y_0=P+Q\in\R,\qquad
+        U=XY_0=PQ-4+S^2/(PQ)=u+\ii v .
+\]
+由 $\Pi_7(t)=t^7-7t^5+14t^3-7t$，
+式 \eqref{twoimag} 的第七次相加给
+\begin{equation}\label{v7}
+ 0=\im\{\Pi_7(X)+\Pi_7(Y_0)\}
+    =-7Sv\,\big((S^2-2u-2)(S^2-2u-3)-u^2-v^2\big).
+\end{equation}
+下一小节的区间证书给出，满足式 \eqref{twoimag} 的点上，
+$S$ 及括号均不为零。因此 $U$ 为实数。
+
+若 $r=1$，$Q=\bar P$，两条倒数作为无序对即原两条的共轭，
+两套静止值相同。可直接用第 \ref{rest} 节式 \eqref{restpoly} 的消元，
+它在 $q\ne\pm1$ 时只需各分母非零。
+该节所有约化解要求 $s=|Jq-Z|^2<4$ 且 $|\sin\phi|=\sin(i\gamma)$，
+$1\le i\le4$。若 $i\ge2$，
+\[
+          s\ge(J-2.81)^2+2J\cdot2.436(1-\cos(2\gamma))>4 .
+\]
+若 $i=1$，表中 $s\le 2+2\cos(8\gamma)<3.4$，
+也与 $s\ge(J-2.81)^2$ 矛盾。
+故 $r<1$。
+
+现在 $X,Y_0$ 或为实数，或为共轭非实数。
+后者使 $b_0=\bar a$ 或 $1/\bar a$，
+分别导致 $P$ 为实数或 $Q=\bar P$，均不可能。
+故 $X,Y_0$ 为实数，$a,b_0$ 每一个都为实数或在单位圆上。
+二者不能都在单位圆上，否则 $Q=\bar P$；
+也不能都为实数。交换后可设 $a$ 为实数，$b_0=e^{-\ii\alpha}$，
+其中 $0<\alpha<\pi$。于是
+\[
+        \sin\alpha=J\sin\phi,\qquad
+        \sin(j\alpha)=\sigma_j(J)\sin(j\phi).
+\]
+
+\paragraph{只剩两个角度。}
+用第 \ref{rest} 节的 $R_j$，置 $t=-4\sin^2\phi$。
+由正弦比值，
+\[
+             J R_j(J^2t)-\sigma_j(J)R_j(t)=0 .
+\]
+在 $p=1000081,\zeta\mapsto860013$ 的素位，
+第七、十一次的多项式各保持次数三、五，
+首一公因式为 $t^2+567271t+357051$。
+故特征零公共根至多两个。上表的分圆恒等式已给出
+$-4\sin^2(k\gamma)$，$k=1,2$ 两个不同精确根。
+于是 $\phi=k\gamma$ 或 $\pi-k\gamma$。
+又 $Y=J\cos\phi-\cos\alpha$ 必满足式 \eqref{realY}。
+若 $\cos\phi<0$，$Y$ 为表中某一数的负值，$|Y|>1+Z$，
+而 $a<0$ 给 $Y^2=1+Z^2+Z(a/r+r/a)\le(Z-1)^2$，矛盾。
+故取正余弦，$\alpha=l\gamma$ 恰为表中两种选择。
+$a-a^{-1}=Z(r^{-1}-r)>0$，由 $Y>1+Z$ 排除负根。
+按式 \eqref{twoimag} 所用旋转代回原荷式即为式 \eqref{fourform}。
+\end{proof}
+
+\subsection{七次荷因式分解后的区间证书}
+\src{phase_real_check.py} 用三坐标 $r,Z,c$，
+初盒为 $[0,1]\times[2.435546875,2.8125]\times[-1,1]$。
+用有序对 $(x,y)$ 表示 $x+\ii y\sin\phi$，
+乘法中用 $\sin^2\phi=1-c^2$。从而虚部除以 $\sin\phi$
+不需在端点附近作小分母除法。以下写 $p_0=P,q_0=rQ$。
+令
+\[
+ D_0=p_0q_0=(Jr-Z)(J-Zr)+JZ(1+r^2)(1-c)
+                    +\ii JZ(1-r^2)\sin\phi .
+\]
+用 $|D_0|^2=|p_0|^2|q_0|^2$，其中
+\[
+ |p_0|^2=(J-Zr)^2+2JZr(1-c),\qquad
+ |q_0|^2=(Jr-Z)^2+2JZr(1-c).
+\]
+若可除，先用
+\[
+ S=2Jc-Z(r+r^{-1}),\qquad
+ U=(D_0+S^2r^2\overline{D_0}/|D_0|^2)/r-4
+\]
+检查 $S$ 及式 \eqref{v7} 的括号均离零。
+此类盒已得到 $v=0$，无须再分。
+其余盒用 $w_0=1-4r/D_0$ 及
+$F_j(w)=\sum_h\binom j{2h}w^h$。
+由两二次式，式 \eqref{twoimag} 要求以下两项虚部均为零：
+\[
+ p_0^j F_j(w_0)-2^{j-1}\sigma_j(J)e^{-\ii j\phi},
+ \qquad
+ q_0^j F_j(w_0)-2^{j-1}r^j\sigma_j(J)e^{\ii j\phi}.
+\]
+取 $j=7,11$。若 $|q_0|^2$ 的下界不足，改用第二手，
+两根的和为 $q_0$，积为 $r q_0/p_0$，按幂和递推直接验
+$j=7,11,13$，此时目标为 $r^j\sigma_j(J)e^{\ii j\phi}$。
+若 $|p_0|^2$ 的下界亦不足，直接细分。
+没有通过上述任一项检验的盒，按三边长乘 $(1,1/4,1)$ 的最大者等分。
+二进端点用包含检查后转为 Arb 球，细分总计 $196113$ 个节点，
+最大深度 $30$。$40967$ 个叶盒直接验证了两因子，
+其余 $57090$ 个叶盒排除了虚部方程的解。
+程序还在整系数分圆环中核对了四条恒等式，
+对式 \eqref{v7} 则用整数多项式展开。
+
+\subsection{全矩阵判据的实变量版本}
+\begin{prop}\label{realcriterion}
+在命题 \ref{finaltwo} 的研究输入下，可用以下三项检验得到同一全矩阵结论。
+这三项的合取与 $\mathcal E_H^\pm,\mathcal E_J^\pm$ 的合取等价。
+\begin{enumerate}
+\item 在额外静止谱上排除式 \eqref{EHpm} 及第 \ref{jointj} 节的
+$KZ$ 正实解，包括阈值。
+\item 对 $2.436<Z<2D-2$，排除式 \eqref{jgcd} 中允许的\emph{实}公共根。
+这是一个实变量的检验，无须再求复公共根。
+\item 对相同质量范围，排除式 \eqref{fourform} 中 $Y=D+G,B+F$
+两行，允许两套静止荷交换。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+定理 \ref{fourreal} 第一行就是第一项内 $Y$ 目标为 $H$ 的实重合，
+第四行就是 $AZ$ 对 $J$ 的实重合。
+其余两行由第三项处理。$q$ 为实时，$t=J/(Zq)$ 实，
+幂和式同时处理实根及共轭的两条 $A$。
+反向每个失败的检验均直接给出式 \eqref{EHpm} 或式 \eqref{ejpm} 的解。
+\end{proof}
+
+第三项若只求充分条件，可在相应小窗用极粗的下界 $\xi_7\ge-1000$ 保证。
+因为 $a+a^{-1}=Y+(1-Z^2)/Y$，两行均有 $a>2.69$，
+$|\sigma_7(Y)|<1.43$。故式 \eqref{fourform} 在一手给 $\xi_{Z,7}<-1000$。
+四行共同也有 $a>1.40$，从而 $\xi_{Z,7}<-9$。
+这些解说明实静止荷本身并不强迫第三分量实。
+选定任意允许的 $Z$ 再按式 \eqref{fourform} 指定两套静止值，
+就能得到复解。这不表示在模型谱内找到了任何一个这样的方向。

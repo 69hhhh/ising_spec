@@ -1,0 +1,93 @@
+\section{第七壳的第二个顶点与两条重腿的反射}\label{parity}
+沿用第 \ref{physical} 节的 $-k,-L$，分别为 $AA(2)\to C$、
+$AC(3)\to F$ 的固定盘系数。后一个是 \src{aac_angles} 第 5 节的 $-N$，
+此处的字母按 \src{bg_anchors} 区分 $F,G$ 两个归一化。
+$\mathcal P$ 表示空间反射在静止重数空间的作用。
+
+\begin{prop}\label{evenlast}
+在命题 \ref{target} 及 \src{aac_fibers} 定理 1、\src{aac_angles} 第 5--7 节
+的研究输入下，对所有固定盘 $O$，$CC$ 在 $4\gamma$ 至多有简单极点，且
+\begin{equation}\label{CCH}
+ \Res_{4\gamma}\B_{CC}^O(C_2,C_{-2})
+     =\frac{L}{k}\,g_H^{\rm res}\B_{H,v_H}^O .
+\end{equation}
+特别地，右端系数非零。命题 \ref{target} 选出的两个单位向量满足
+\[
+       \mathcal P v_X=v_X,\qquad
+       \xi_{X,j}v_X=\xi'_{X,j}v_X=\sigma_j(X)v_X
+       \quad(X=H,J;\ j\in\mathcal J).
+\]
+这里 $\xi,\xi'$ 表示两套静止荷矩阵。未要求任一重数空间为一维。
+\end{prop}
+
+\begin{proof}
+把 $AAC$ 三条输入的角依次取成
+\[
+       3\gamma+r+t,\qquad \gamma+t,\qquad -2\gamma ,
+       \qquad \mathcal G(r,t)=\B^O_{AAC}.
+\]
+在原点有两条分解
+\[
+ A_3+A_1=C_2,\quad C_2+C_{-2}=H_0,\qquad
+ A_1+C_{-2}=F_{-1},\quad A_3+F_{-1}=H_0 .
+\]
+此行指分量与荷相加，由 $H=\zeta^3+\zeta+\zeta^{-1}+\zeta^{-3}$
+和分圆自同构直接得到。此处尚未使用 $CC$ 的留数。
+
+总质量平方及三对质量平方均非零。按 \src{aac_fibers} 定理 1，
+在两角复邻域，公共分母的曲线只能来自所列各对的质量平方。
+在原点，$AA$ 角差为 $2\gamma$，两组 $AC$ 差为 $5\gamma,3\gamma$。
+前者 $5\gamma$ 不在该表，后者给 $F^2$。
+故同时考察所有允许分母后，只需保留 $r=0,t=0$ 两条可能的极面。
+这里没有用 $s-H^2$ 作总端唯一分母。特别是，即使式 \eqref{EH}
+在交点有解，也不会从该点产生第三条曲线。
+
+\newpage
+由 \src{aac_angles} 第 5--7 节两面一般点至多简单。两条旁观腿
+分别在所融合二腿的小弧之外，因而在长弧上有
+\begin{align*}
+  \Res_{r=0}\mathcal G
+   &=-k\,\B_{CC}^O(C_{2+t/\gamma},C_{-2}),\\
+  \Res_{t=0}\mathcal G
+   &=-L\,\B_{AF}^O(A_{3+r/\gamma},F_{-1}).
+\end{align*}
+具体地，第二式是该稿第 7 节的 $AC(3)$。
+第一式用其第 5 节 $AA(2)$ 和第 6 节固定位置比较。
+右侧 $CC$ 的普通起点及总乘子已在第 \ref{physical}、\ref{geometry} 节验证，
+可在 $C$ 旁观腿与第一条 $A$ 反向处以较低总间隙 $2C$ 起步。
+在两式中可以将同一组的输入连同各自的动量一起调换书写顺序，
+因为在分离盘变换内只是互换积分变量。沿长弧无须经过两腿同向点。
+先在普通开段取系数，再作一变量亚纯延拓。
+
+于是 $rt\mathcal G$ 在原点外的足够小邻域全纯，Hartogs 定理补上原点。
+限制到第一条轴立即得到 $CC$ 极阶至多为一。
+两次限制后所得的值为
+\[
+ (rt\mathcal G)(0,0)
+   =-k\,\Res_{4\gamma}\B_{CC}^O
+   =-L\,\Res_{4\gamma}\B_{AF}^O .
+\]
+两次剩下的正角差是 $4\gamma+t$ 与 $4\gamma+r$，导数均为一。
+由命题 \ref{target} 得式 \eqref{CCH}。对非标量盘同样可先配平自旋，
+再按该命题的旋转极限恢复，因为两条路径的总分量完全相同。
+
+对 $CC,DD$ 的商，在正角差 $\theta$ 处把输入置于
+$\theta/2,-\theta/2$。选同一个反射偶代表作两条相同的腿。
+先在靠近反向的普通开段用纯质量总乘子作变换，空间反射后
+交换积分变量，于是对 $X=C,D$ 有
+\[
+ \B^{\mathcal P O}_{XX}(\theta/2,-\theta/2)
+         =\B^O_{XX}(\theta/2,-\theta/2).
+\]
+纯质量表示可取总间隙 $2$，因总向量在反向处为零且两单端均有严格余量。
+与原表示在普通开段用公共增乘相等，故此式按亚纯意义延续。
+反射与交换合起来保持所取正角差，留数无负号。
+共同转动不改变在目标处取得的简单留数。
+在 $4\gamma,2\gamma$ 分别取系数，使用式 \eqref{CCH} 与
+命题 \ref{target} 的 $DD$ 式，两系数非零，壳系数张成给所求偶性。
+最后以空间反射共轭正手征荷即可。无需假设异手征荷两两交换。
+\end{proof}
+
+因而在式 \eqref{EH} 的无解条件下，第 \ref{last} 节的 $AH$ 公式
+在另一速度序上用相同的 $v_H$。这里没有证明该条件。
+对 $J$ 也只确定了所选方向的反射性，未从 $DD$ 留数推断 $AJ$ 物理换序。

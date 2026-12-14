@@ -1,0 +1,4 @@
+loss below, above [0.01575235484 +/- 2.27e-12] [5.092425521e-7 +/- 4.62e-17]
+Single and joint strict lower bounds: [0.79586285 +/- 3.80e-9] [0.96144623 +/- 1.99e-9]
+No extra atom <= 13.002. Any two distinct extra directions have mass sum > 4.96 A.
+Cut widths and FF thresholds: [5.9125904029 +/- 3.53e-11] [5.9453389922 +/- 4.16e-12]  < 5.95

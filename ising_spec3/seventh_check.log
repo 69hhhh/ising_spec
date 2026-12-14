@@ -1,0 +1,36 @@
+Threshold [5.50919081207675 +/- 1.34e-15] AAA AAB AAC AAD AAY ABB ABC ABD ABY ACC ACD ACY BBB BBC AAAA AAAB AAAC AAAD AAAY AABB AAAAA
+Threshold [5.57432919021751 +/- 3.88e-15] AAA AAB AAC AAD AAY ABB ABC ABD ABY ACC ACD ACY BBB BBC AAAA AAAB AAAC AAAD AAAY AABB AAAAA
+AAC residues, antipodal margins and thresholds PASS
+Quartet 7 1 dimension 0 lifts []
+Quartet 7 2 dimension 0 lifts []
+Quartet 5 1 dimension 1 lifts [(0, 2, 58)]
+Quartet 4 5 dimension 10 lifts [(9, 23, 55), (9, 29, 57), (13, 15, 53), (13, 37, 59), (23, 47, 1), (31, 51, 3), (37, 51, 5), (45, 47, 7)]
+All new leading forms PASS
+BH finite-field sample 988865 351300 280143
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+AD 8 9
+BB 0 1
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+ACD 16 153
+BBB 12 7
+BBC 15 132
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AAAD 22 451
+AABB 22 640
+AAAAA 25 169
+BH bounded systems PASS

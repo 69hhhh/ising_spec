@@ -1,0 +1,17 @@
+known groups F ['AAA', 'AAB', 'AC', 'AD', 'BB', 'BC']
+known groups G ['AAAA', 'AAB', 'AAC', 'AD', 'AF', 'BB', 'BC', 'CC']
+pair 5 AC gcd degree 2
+pair 5 AD gcd degree 2
+pair 5 BB gcd degree 2
+pair 5 BC gcd degree 0
+pair 6 AD gcd degree 2
+pair 6 AF gcd degree 2
+pair 6 BB gcd degree 2
+pair 6 BC gcd degree 2
+pair 6 CC gcd degree 2
+triple 5 1 dimension 1 det [622358]
+triple 5 2 dimension 5 det [68038, 251386, 435778, 466683, 897717]
+triple 6 2 dimension 4 det [163605, 322476, 750169, 858966]
+triple 6 3 dimension 6 det [132517, 223068, 353766, 364483, 781353, 903794]
+quadruple G dimension 3 points and scaled determinants {(67580, 442478): 360367, (433391, 443909): 309151, (130270, 421954): 636596}
+PASS 56,66 reciprocal and high-moment rank certificates

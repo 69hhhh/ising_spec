@@ -1,0 +1,3 @@
+16 cycles, mean sine > 0.506248402249 ; mass and norm gaps: PASS
+400 subintervals: phase between 2.697016436919625 and 3.567096063756641
+cos < -0.90 and rapidity grid coverage: PASS

@@ -1,0 +1,253 @@
+\section{CDD 零点与单种粒子的变分判据}\label{count}
+\subsection{量纲、假设和结论}
+只用 $S_{11}$，置 $K=(2\pi\ii)^{-1}S'/S$，卷积对快度 Lebesgue 测度。
+$\delta$ 表示零点的单位质量。对 $r>0$（逆温度乘第一质量），记 $E_r(t)=r\cosh t$，
+$e_r=E_r/(2\pi)$。使用乘过逆温度的粒子密度 $f$ 和空穴密度 $g$，定义
+\begin{align}
+ g&=e_r+(K-\delta)* f,\qquad
+ s(f,g)=(f+g)\log(f+g)-f\log f-g\log g,\notag\\
+ Y_K(r)&=\sup_{f\ge0,\ g\ge0}\int_\R [s(f,g)-E_r f]\,\dd t .
+ \label{YY}
+\end{align}
+取 $0\log0=0$，只须非负光滑紧支 $f$，要求全轴 $g\ge0$。
+这首先是一个由实相位定义的数学量。归一化使自由费米子 $K=0$ 时
+$\lim_{r\downarrow0}Y_0(r)=\pi/12$，由逐点极值及
+$\int_0^\infty\log(1+e^{-x})\dd x=\pi^2/12$ 得出。
+
+\begin{thm}[单种粒子的间隔]\label{t:gap}
+用前卷 \src{aa_divisor}、\src{abd}、\src{phase} 的函数论结论和式 \eqref{phi}。
+若 $I\ne1$，有以下二择。
+\begin{enumerate}
+\item 若有指数项 $a>0$ 或右半带零点总重数大于四，则某 $r_*>0$ 以下
+$Y_K(r)=+\infty$。
+\item 否则右半带恰有四个零点，且
+$\liminf_{r\downarrow0}Y_K(r)\ge\pi/6$。
+\end{enumerate}
+因而只需 $\liminf_{r\downarrow0}Y_K(r)<\pi/6$ 即可确定 $S=S_*$。
+\end{thm}
+\flag{模型中待证的充分输入。} 设 $Z_L(\beta)$ 为圆周真空已扣除的热迹，
+$\beta=r/m_1$。以下单向比较足够：
+\begin{equation}\label{bridge}
+ Y_K(r)\le \limsup_{L\to\infty}\frac{\beta}{L}\log Z_L(\beta)+o(1),
+ \qquad r\downarrow0 .
+\end{equation}
+只沿一列趋零亦可。前卷圆柱构造和两轴互换使右边趋于 $\pi/12$：
+小圆周缩回定长后临界基态 Casimir 系数为 $-\pi c/6$，$c=1/2$，
+无量纲扰动为 $O(\beta^{15/8})$，由 \src{m2_plane}（相邻第一续卷）
+的相对型界得底能连续，体能修正为 $O(\beta^2)$。亦见 \src{energy} 第 2 节。
+\eqref{bridge} 只需允许第一种散射态的熵下界，未假定八种态完备。
+\src{virial}、\src{by3} 控制的是固定总能窗下的卷积对数，
+其估计没有对粒子数与 $L$ 同阶的子空间给出均匀下界。
+因此本节与下两节把 \eqref{bridge} 作为待证命题。关于 CDD 与热力学的物理背景见
+\href{https://arxiv.org/abs/2106.11999}{Camilo 等}。下文的变分证明不调用其数值解。
+
+\subsection{离散零点与相位核}
+固定 $x>0$，在 $x+\ii h\gamma$ 以零点为正记 $I$ 的阶数 $n_x(h)$。
+它在 $0<h<30$ 非负，端点为零，关于 $15$ 对称，平移 $30$ 反号。
+对任一 $0\le d<2$，置 $a_j=n_x(d+2j)$，$a_{j+15}=-a_j$。由 \eqref{phi}
+\[
+   a_{j+8}+a_{j+7}-a_{j+5}-a_{j+4}-a_{j+3}+a_{j+1}+a_j=0 .
+\]
+若非空轨道的重数不大于四，则只能是四。\src{bootstrap.py} 的
+\src{zero_census} 枚举从 $0,\ldots,14$ 中带重复取一至四项，逐行验上式。
+幸存的下标多重集是
+\[
+ \{k,k+3,k+5,k+8\}\ (0\le k\le6),\quad \{0,5,9,14\}.
+\]
+总重数恰四时只能有一轨，反射要求 $d=0$ 或 $1$，再用端点及对称性，
+角标只有
+\begin{equation}\label{patterns}
+                    (1,11,19,29),\quad(7,13,17,23).
+\end{equation}
+
+记
+\[
+ p_y(t)=\frac{\sin y}{2\pi(\cosh t-\cos y)},\quad
+ V=\sum_{h\in\{2,10,12\}}(p_{h\gamma}+p_{\pi-h\gamma}),\quad
+ A_0=\delta+V .
+\]
+由前卷 \src{abd} 第 5 节的 Green 分解，取下边界内法向导数得到
+\begin{equation}\label{kernel}
+ K=-V+\frac{a}{2\pi}\cosh t+
+ \sum_{x>0}\sum_y\big[p_y(t-x)+p_y(t+x)\big].
+\end{equation}
+内层列出该 $x$ 上的角 $y$，按重数计。事实上单个零点贡献来自
+$\frac12\log[(\cosh(t-x)-\cos(v+y))/(\cosh(t-x)-\cos(v-y))]$
+在 $v=0$ 的导数，符号由 Cauchy--Riemann 方程确定。
+无限尾在实紧段连同导数正常收敛，因 $\sum e^{-x}\sin y<\infty$。
+有 $\int p_y=1-y/\pi$，故 $\|V\|_1=3$，每一整组 $x$ 连同左镜像
+贡献的质量恰为该 $x$ 的零点数。非恒定而无零点的 $I$ 只能有 $a>0$，
+因为 $I(0)=1$。若增加非负核，原可行 $f$ 仍可行且熵不减。
+
+\section{发散情形的紧支试探}\label{many}
+若 $a>0$，取平顶光滑非负紧支 $f$，$0\le f\le1$，并使
+$a\int f/(2\pi)>5$。因 $A_0*f\le4$，有 $(K-\delta)*f\ge1$。
+故任意 $T f$ 均可行，熵的齐次性和关于第二变量的单调性给出
+\[
+ Y_K(r)\ge T\left(\int s(f,1)-r\int f(t)\cosh t\,\dd t\right).
+\]
+括号在足够小的正 $r$ 时为正。
+
+若右半带重数大于四，从 \eqref{kernel} 取有限个完整的 $x$ 组，
+正核之和记为 $W$，质量 $N>4$。只需证明存在非零紧支非负 $f$，
+使 $(W-A_0)*f\ge0$ 且与 $f$ 同时严格正于某开集。置 $Q_0=W-A_0$，
+\[
+ D(s)=\int_{s}^\infty (u-s)Q_0(\dd u),\qquad s\ge0 .
+\]
+先证 $D(s)>0$。固定一组 $x>5.15$，使用 \src{phase} 第 1 节的零点下界。
+其右移部分质量至少二，均值为 $x$。
+当 $s\le x-1$ 时对正部函数用 Jensen 得贡献至少 $2(x-s)\ge2$。
+负部至多 $\int_0^\infty u V(u)\dd u<6/\pi<2$。
+后一界是因为 $p_y+p_{\pi-y}$ 在 $u\ge0$ 的尾为
+$\pi^{-1}\arctan(\sin y/\sinh u)$，至多 $2e^{-u}/\pi$。
+
+当 $s\ge x-1$ 时，$u\ge s$ 上有 $|u-x|\le u-x+2$，
+所以 $\sum_y p_y(u-x)\ge e^{x-2-u}\sum_y\sin y/(4\pi)$。
+按 \src{abd} 的自融合分组，$\sum_y\sin y\ge 2\sin(\pi/3)$。
+在 $u>4$ 有 $V(u)\le 6e^{-u}/(\pi(1-e^{-8}))$，
+因而右移部分严格大于 $V$。这也说明 $D(s)$ 在充分大的 $s$ 上
+夹在两个严格正的常数乘 $e^{-s}$ 之间。结合连续性，夹逼可扩至 $s\ge0$。
+
+取 $f_R(t)=(R-|t|)_+$。偶性及一次矩为零给出
+\[
+ (Q_0*f_R)(t)=(N-4)f_R(t)+D(|t-R|)+D(|t+R|)-2D(|t|).
+\]
+这是将三角形折线分解为三个正部函数的直接结果。
+$|t|\le 3R/4$ 时首项一致压过最后一项，$|t|>3R/4$ 时
+$D(\lvert |t|-R\rvert)/D(|t|)$ 一致趋于无穷。
+故大 $R$ 时全轴严格为正。再卷积小的非负光滑紧支核保留正性。
+如上以任意大常数同时放大密度与该正下界，即证发散。
+
+
+\section{恰好四个零点的临界情形}\label{kink}
+此时 $a=0$，令 $W$ 为唯一一组的正核。$\int K=1$，上节线性放大中的严格差消失。
+以下只构造 \eqref{YY} 的试探密度。所用非线性方程是辅助方程，无须先把它认作模型的热力学方程。
+
+\subsection{两个正核}
+取 Fourier 变换 $\widehat f(k)=\int e^{\ii kt}f(t)\dd t$，记 $z=\gamma k$，
+$C_j=\cosh(jz)$。有 $\widehat p_y=\sinh((\pi-y)k)/\sinh(\pi k)$。
+这也可从 $p_y$ 在 $0<y<\pi$ 内调和、下边界为 $\delta$、上边界为零，
+变换后解常系数方程得到。故
+\[
+ \widehat A_0=\frac{C_{15}+C_{13}+C_5+C_3}{C_{15}}
+       =\frac{4 C_9 C_5 C_1}{C_{15}},\quad
+ W=A_0*P,\,
+ \widehat P(k)=\cos(kx)
+ \begin{cases}
+  1/C_1,&\text{第一表},\\
+  C_3/(C_9 C_1),&\text{第二表}.
+ \end{cases}
+\]
+两表指式 \eqref{patterns}。$P$ 是光滑偶概率密度，具有指数尾。
+事实上 $\cosh(ak)/\cosh(b'k)$ 在 $0\le a<b'$ 时是一个非负偶密度的变换，
+由区间宽 $2b'$ 的上述 Poisson 核在距中线 $a$ 处取两边之和即得；
+乘 $\cos(kx)$ 是左右平移的平均。
+
+另有
+\begin{equation}\label{D}
+     A_0^{-1}=\delta-D,\qquad D\ge0,\quad \int D=3/4,\quad
+                        \int e^{\pm t}D(t)\dd t=1 ,
+\end{equation}
+此处 $D$ 表示卷积核。令 $G_0$ 是边 $13,35,57,78,86,62,84$ 的邻接矩阵，
+$G'$ 删第一点，$\widehat q=(2C_1)^{-1}$。树上行列式展开给
+$\widehat A_0=[(1-\widehat q G_0)^{-1}]_{11}$，详见 \src{bootstrap.py}
+的 \src{check_fourier}，按不相交边集求和验证 Laurent 多项式等式。
+Schur 补给
+\[
+ D=q*q*\sum_{n\ge0}(G'^n)_{33}q^{*n}
+\]
+（保留原编号）。$G_0$ 有严格正质量特征向量，特征值 $2\cos\gamma$，
+删一点后谱半径严格降低。$q$ 是非负核，指数矩 $\widehat q(\pm\ii)=1/(2\cos\gamma)$，
+故级数带该权仍收敛。完整行列式在此为零，子式不为零，得到 \eqref{D}。
+两个核以及一阶导数都可积，对 $D$ 可将微分打在第一个 $q$ 上。
+
+\subsection{单调构造}
+固定 $3/4<p<1$。以 $K_p=-V+pW$ 代 $K$ 只降低变分上确界。
+写 $L(y)=\log(1+e^{-y}),\ h(y)=y+L(y)$，
+$k_p=\int K_p=4p-3\in(0,1)$，$y_0$ 为 $y_0=-k_pL(y_0)$ 的唯一解。
+取 $E$ 为 $r\cosh t$ 或 $e^t$。构造
+\begin{equation}\label{eps}
+ \eps=E-K_p*L(\eps),\qquad y_0\le\eps,\qquad |\eps-E|\le M_p ,
+\end{equation}
+$M_p$ 与 $r$ 无关。因 $(\delta-D)*E=0$，对右端有序迭代应采用
+\[
+           T(y)=D*h(y)-pP*L(y) .
+\]
+这个映射保序，常数 $y_0$ 不动。由 $E+C$ 开始向下迭代，
+$C=4L(y_0)>0$，第一步不超过 $E+C$，因为
+$T(y)-E=D*(y-E)+(D-pP)*L(y)$。
+此式同时表明所有迭代与 $E$ 的差有统一界，
+例如 $M_p=4(1+p)L(y_0)+C$。单调收敛并用支配收敛得到不动点。
+在有界差上可乘回 $A_0$，由
+$A_0*(D-pP)=V-pW$ 得式 \eqref{eps}。
+同一构造对可比较的 $E$ 保序，对平移及反射等变。
+对 $E=e^t$ 因此得到非降解，左端极限是 $y_0$，右端为正无穷。
+左端用 \eqref{eps}、有界的 $L$ 和常数解唯一性即可。卷积给出连续可微性。
+
+\subsection{确实有可行试探密度}
+令 $\eps_r$ 为上述有质量的解，简写 $L_r=L(\eps_r),\ h_r=h(\eps_r)$。
+对 $s>r$ 定义
+\[
+ f_{r,s}=\frac{r(L_r-L_s)}{2\pi(s-r)},\qquad
+ g_{r,s}=\frac{r(h_s-h_r)}{2\pi(s-r)} .
+\]
+两者非负，式 \eqref{eps} 的差给 $g_{r,s}=e_r+(K_p-\delta)*f_{r,s}$。
+下面论证取 $s\downarrow r$ 时可在积分中用熵的切平面。
+
+置 $a=L_r-L_s\ge0$。因 $\delta-K_p=A_0*(\delta-pP)$ 的 Fourier 乘子实且正，
+$\int a(h_s-h_r)\le(s-r)\int a\cosh t$。又
+$- \dd h/\dd L=e^y$，所以
+\[
+ \int e^{E_r-M_p} a^2\le(s-r)\int a\cosh t .
+\]
+上述积分有限，因 $L_r\le e^{M_p-E_r}$。用加权 Cauchy 得
+$\|a\|_1=O_r(s-r)$。故
+$0\le\eps_s-\eps_r\le(s-r)(\cosh t+C_r)$，用了 $K_p$ 有界。
+等价地对固定 $r$，$f_{r,s}$ 有超指数尾的一致上界，
+$0\le g_{r,s}\le C'_r(1+\cosh t)$。
+在非零处 $g_{r,s}/f_{r,s}$ 介于 $e^{\eps_r},e^{\eps_s}$ 之间。
+恒等式 $s(f,g)=h(y)f+L(y)g$ 在 $y=\log(g/f)$ 成立。
+将 $y$ 换成 $\eps_r$ 所生误差至多
+\[
+  (\eps_s-\eps_r)\left(f_{r,s}+e^{-\eps_r}g_{r,s}\right)
+\]
+（两密度同零时取零），因此积分误差趋零。
+对切平面代入空穴等式和 \eqref{eps}，用核的偶性，恰得
+\[
+    \int [h_r f_{r,s}+L_r g_{r,s}-E_r f_{r,s}]
+                    =\int e_r L_r .
+\]
+可先将 $f$ 缩至 $(1-\eta) f$，则新空穴至少为 $\eta e_r$，
+再作紧支截断及光滑逼近。因 $K_p\in L^1$，
+一致范数下的足够小误差不破坏非负性。截断在固定紧集上两密度收敛，
+紧集外熵非负，能量尾任意小。依次取极限并用 Fatou，
+故原来只取紧支试探也有 $Y_K(r)\ge\int e_r L_r$。
+
+\subsection{缩放极限与严格差}
+以 $t\mapsto t+\log(2/r)$ 平移，驱动项为 $e^t+(r^2/4)e^{-t}$。
+构造的解随 $r\downarrow0$ 下降，局部极限满足 \eqref{eps}，
+因卷积中 $L$ 一致有界。它等于 $e^t$ 的上述解：
+一方面由单调性不小于此解，另一方面对固定次数的迭代先取极限，
+再取所有次数的下确界即得上界。固定次数时用有界差形式作支配收敛。
+由偶性，两端指数的积分相等。记所得解为 $\eps$，$\ell=L(\eps)$，
+Fatou 给
+\[
+    \liminf_{r\downarrow0}Y_K(r)\ge \frac1\pi \int_\R e^t\ell(t)\dd t .
+\]
+因 $\ell$ 单调、$\int|\ell'|=L(y_0)$，对式 \eqref{eps} 微分并交换两个积分得
+\[
+ \int e^t\ell=\int_{y_0}^\infty L(y)\dd y
+       +\int \ell(K_p*\ell')=\int_{y_0}^\infty L(y)\dd y
+                                      -\frac{k_p}2 L(y_0)^2.
+\]
+最后一步用偶性将两项平均，即对 $\ell(t)\ell(t-u)$ 积分一次全导数。
+令 $z_0=(1+e^{y_0})^{-1}$，用 $y_0=-k_p L(y_0)$，右侧化为
+\[
+  \int_0^{z_0}\frac{-\log(1-z)}z\dd z+
+              \frac12\log z_0\log(1-z_0).
+\]
+$p\uparrow1$ 时 $y_0\downarrow-\infty$（有限点不可能有 $y=-L(y)$），
+故上式趋于 $\sum_{n\ge1}n^{-2}=\pi^2/6$。这完成定理 \ref{t:gap} 的证明。
+整个推导只比较试探密度的数值，没有从辅助积分方程推出式 \eqref{bridge}。
+
+

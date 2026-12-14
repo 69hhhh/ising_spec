@@ -1,0 +1,12 @@
+AF, AG, BF for J: no finite solution, degree 8, pivots 9
+AAJ, ABJ, ACJ, BBJ and AAAJ: no nonzero leading solution
+Sample [(8, 1)] (432815, 432815, {7: 79310, 11: 750633, 13: 737408, 17: 737408, 19: 750633, 23: 79310, 29: 432815})
+2 9 8 9 ['AY', 'BY', 'CY']
+3 6 16 153 ['AAY']
+4 2 22 450 []
+Sample [(1, 2), (8, 1)] (432817, 932856, {7: 79438, 11: 752681, 13: 745600, 17: 868480, 19: 274840, 23: 467270, 29: 260230})
+2 10 8 9 ['AY', 'BY', 'CY', 'DY', 'YY']
+3 13 16 153 ['AAY', 'ABY', 'ACY', 'BBY']
+4 6 23 1367 ['AAAY']
+5 2 27 1019 []
+AJ checks passed. No assertion about the unknown static charges.

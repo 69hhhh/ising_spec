@@ -1,0 +1,6 @@
+Common causal gap 1.25, kernel at zero imaginary part > .09
+Moment of order 11/3 after removing the first atom < 9.1
+Blaschke factors at i: b0 > .015 and remaining squared modulus > .74
+Forced three-particle moment on the finite window > 10.1
+Two-residue check with q_x >= sqrt(3), M > 300: lower bound > 10.3
+All rational comparisons passed. Analytic inputs are not checked here.

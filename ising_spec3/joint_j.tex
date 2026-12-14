@@ -1,0 +1,121 @@
+\section{第八壳的两手征判据}\label{jointj}
+第 \ref{ajs} 节的 $\mathcal E_J$ 只看一套荷。本节用两套荷和共同的分量，
+并去掉该节用于闭包边界的额外单手征限制。以下使用第 \ref{crossq} 节的共同静止标架。
+仍以 $Z$ 表示八种所选数据及其副本以外的方向，质量也记为 $Z$。
+
+\begin{equation}\label{ejpm}
+ \begin{gathered}
+  T=KZ\ (K=A,B,C)\quad\text{或}\quad T=AAZ,\qquad m(T)<2D,\quad z_i\in\C^*,\\
+  \sum z_i=\sum m_i^2/z_i=J,\qquad
+  \sum e_{i,j}z_i^j=\sum e'_{i,j}(m_i^2/z_i)^j=\sigma_j(J)
+                                       \quad(j\in\mathcal J).
+ \end{gathered}
+\end{equation}
+称 $\mathcal E_J^\pm$ 为在实际低谱中不存在式 \eqref{ejpm} 的解。
+两套 $e,e'$ 必须来自同一个静止方向。
+$\mathcal E_J$ 蕴含 $\mathcal E_J^\pm$，本节不假定反向蕴含。
+
+\subsection{单端与退化分量}
+\begin{prop}\label{junit}
+采用第 \ref{paircount}、\ref{crossq} 节的研究输入。
+若 $\mathcal E_J^\pm$ 成立，则第八壳可取两手征单端，间隙 $g_J=2D$。
+反之若式 \eqref{ejpm} 有解，总动量及两手征总荷的多项式若消去该整支连续道，
+则在指定第八壳上也为零。
+\end{prop}
+\begin{proof}
+对已知表，单手征由引理 \ref{smallcost} 足够。
+未知双槽在该总质量处只有二次式两根，取极限没有逃逸。
+对 $AAZ$，在不变量像逼近第八壳时用共同伸缩令 $M=J$，于是 $N'\to J$。
+若有无穷分量，至少两条无穷，且三条不能都无穷。
+两条最高中有一条 $A$，故第七次的首项先给两系数相同，
+再由奇幂和的差商给出两条实际和趋零。
+剩下一条的一次和及反向一次和都趋于 $J$，要求其质量为 $J$，
+与 $Z<2D-2$ 及 $A<J$ 矛盾。若有零分量，对反手征作同样的论证。
+故只余式 \eqref{ejpm} 的实际解。按定理 \ref{windowcriterion}
+取有限个分离式及去除其它质量原子的因子，
+在预置的第八方向归一化。两手征的替换均保留单端间隙。
+
+反之整支连续乘子消失，意味着它对独立实快度在非空开集为零。
+它是分量的 Laurent 多项式，故在整个复环面为零。
+即使式 \eqref{ejpm} 的解非实，在此解代入也给零。
+这一步只说明用整支的总荷多项式分割时有障碍。
+\end{proof}
+
+\subsection{双槽只剩实根}
+若 $K+Z>J$，余弦定理给 $J=K e^{\ii\alpha}+Z e^{-\ii\eta}$，
+$\theta=\alpha+\eta$，取正角取向。因 $Z>2.436>K$ 且 $Z<2D-K$，
+\[
+ \cos\theta=\frac{J^2-K^2-Z^2}{2KZ}>
+ \frac{J^2-K^2-(2D-K)^2}{2K(2D-K)} .
+\]
+对 $K=A,B,C$，右边依次大于 $.9668,.9755,.9774$。
+依次取 $j=7,11,7$，均有
+$0<\eta<\theta<\pi/j$，$\sigma_j(K)>0>\sigma_j(J)$。
+由静止值实性却应有
+$\sigma_j(K)\sin(j\theta)=\sigma_j(J)\sin(j\eta)$，矛盾。
+
+故双槽只需在 $Z\le J-K$ 取正实根。
+若 $Z<J-K$，写 $J=K e^{\alpha}+Z e^{-\eta}$，
+则 $K\sinh\alpha=Z\sinh\eta$，两参数同号非零。
+若两手征在 $Z$ 上的第 $j$ 静止值相同，则
+\[
+       \sigma_j(K)\sinh(j(\alpha+\eta))=\sigma_j(J)\sinh(j\eta)
+\]
+仍不可能。空间反射因此给同质量上的另一个正交方向。
+等号 $Z=J-K$ 时只能是两套静止值均为
+$\sigma_j(J)-\sigma_j(K)$，此时不要求重数至少二。
+
+\subsection{三槽的单变量检验}
+令 $z$ 是 $Z$ 的分量，置 $t=J/z$，
+$u_i=z_i/z$ 为两条 $A$ 的比值，$v=u_1u_2$。
+一次和及倒数和给
+\[
+ u_1+u_2=t-1,\qquad v=\frac{t-1}{J^2-Z^2t},\qquad
+ t'=\frac{J^2}{Z^2t}.
+\]
+事实上 $(J^2-Z^2t)v=t-1$，因 $Z<J$，有
+$t\notin\{0,1,J^2/Z^2\}$。反向两个比值恰为 $1/(Z^2u_i)$。
+沿用第 \ref{static} 节的幂和 $P_j$，记 $l=(j-1)/2$，令
+\[
+  L_j(t;E)=(J^2-Z^2t)^l
+     \left[e_{J,j}t^j-E-P_j\!\left(t-1,\frac{t-1}{J^2-Z^2t}\right)\right].
+\]
+这是次数至多 $d_j=j+l\le43$ 的多项式。
+式 \eqref{ejpm} 对这个 $Z$ 的三槽成立，当且仅当下面十四个多项式
+的最大公因式去掉 $t(t-1)(J^2-Z^2t)$ 的全部因子后仍非常数：
+\begin{equation}\label{jgcd}
+            L_j(t;e_{Z,j}),\qquad
+               t^{d_j} L_j\!\left(\frac{J^2}{Z^2t};e'_{Z,j}\right).
+\end{equation}
+反向取保留的复根，按和与积恢复两根 $u_i$ 即得原解。
+这里没有把 $u_i$ 或 $t$ 预先限制为实数。
+此式需要模型在实际静止方向上的精确输入，有限精度近似为零不能证明有解。
+
+\subsection{三槽幂和的导数}
+下节还需要一个不使用倒数和的结论。
+令 $a,b',c$ 是 $AAZ$ 的三个非零同手征分量，和为一，
+且 $a^j+(b')^j+e_{Z,j}c^j=e_{J,j}$。
+若 $a+b'\ne0$，则七个高次行对三个分量的导数有秩三，
+在 $a=b'$ 时用两条 $A$ 的和与积及 $c$ 作坐标。
+\begin{proof}
+除去行因子 $j$。在两个 $A$ 不同的情形，前两列为
+$(a^{j-1})_j,((b')^{j-1})_j$，因 $(a/b')^2\ne1$
+且所有行差的最大公因式为二，二列独立。
+若两条 $A$ 相同，则用平均值和半差的平方，前两列的张成改为
+$(a^{j-1})_j,((j-1)a^{j-2})_j$。
+根据齐次伸缩，若秩不足三，$(e_{J,j})_j$ 也在这两列的张成内。
+按步长六移位，这样的向量有同一个二阶递推，重根时亦然。
+故以下三阶行列式应为零：
+\[
+       \det\begin{pmatrix}
+        \sigma_7(J)&\sigma_{13}(J)&\sigma_{19}(J)\\
+        \sigma_{11}(J)&\sigma_{17}(J)&\sigma_{23}(J)\\
+        \sigma_{17}(J)&\sigma_{23}(J)&\sigma_{29}(J)
+       \end{pmatrix}.
+\]
+这里从 $e_{J,j}$ 到 $\sigma_j(J)$ 仅分别乘行列的非零幂。
+\src{light_j_check.py} 在前述素位给行列式 $480077$，矛盾。
+\end{proof}
+若 $a+b'=0$，则反向两分量也相消；
+只要再有反向一次和 $J^2$，即要求 $Z=J$，在三槽预算下不可能。
+

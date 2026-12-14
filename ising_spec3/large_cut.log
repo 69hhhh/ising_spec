@@ -1,0 +1,48 @@
+Residue field, nonzero entries and differential ranks: PASS
+Leading triples, exact lifts modulo p, and quadruple identities: PASS
+CG and BBC thresholds: [5.20738424926 +/- 2.13e-13] [5.22511176824 +/- 3.67e-12]
+Threshold lists, cut margins and BB specializations: PASS
+Target [(3, 2), (6, 1)] (M,N,c7) mod p (659014, 712026, 764659)
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+BBB 12 7
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AAAAA 25 169
+All bounded systems and lower escape tests: PASS
+Target [(2, 1), (2, 2), (3, 3)] (M,N,c7) mod p (169025, 70184, 232902)
+A 0 1
+B 0 1
+C 0 1
+D 0 1
+AA 0 1
+AB 8 9
+AC 8 9
+AAA 12 7
+AAB 15 132
+AAC 15 132
+AAD 15 132
+ABB 15 131
+ABC 16 153
+ABD 16 153
+ACC 15 131
+BBB 12 7
+AAAA 19 37
+AAAB 22 450
+AAAC 22 450
+AAAAA 25 169
+All bounded systems and lower escape tests: PASS

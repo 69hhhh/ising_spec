@@ -1,0 +1,195 @@
+\section{四种粒子的实根熵与圆柱比较的允许损失}\label{fourentropy}
+令 $J$ 是八个标号的非空子集，$n=|J|$，$m=(m_i)_{i\in J}$ 为其质量列向量。
+记下标 $J$ 为主子矩阵。第 \ref{count} 节的变分式改用
+\[
+ E_i=r m_i\cosh t,\quad e_i=E_i/(2\pi),\qquad
+ g=e+(K_J-\delta\mathbf1)*f,\qquad
+ \sum_{i\in J}\int_\R [s(f_i,g_i)-E_i f_i]\dd t .
+\]
+实根方程 \eqref{BA} 按种类取量子数。明确地，令
+$\mathcal S_{ij}(t)=(-1)^{\mathbf1_{i=j}}\exp(\ii\delta_{ij}(t))$，
+$\delta_{ij}$ 为实奇函数，$\delta_{ij}'=2\pi K_{ij}$；
+原点符号由第 \ref{matrix} 节及反射成对的余因子给出。
+对种类为 $i$ 的第 $a$ 个根取
+\begin{equation}\label{ba4}
+ \frac{r m_i}{2\pi}\sinh\theta_{ia}
+  +\frac1{2\pi B_L}\sum_{j\in J,b'}\delta_{ij}(\theta_{ia}-\theta_{jb'})
+ =\frac{q_{ia}}{B_L},\qquad q_{ia}\in\Z+\frac{n_i-1}{2}.
+\end{equation}
+每种内严格递增，$n_i$ 为该种总数，$B_L=L/\beta$。总能量
+$\mathcal E=\sum_{i,a}E_i(\theta_{ia})$。
+
+\begin{thm}\label{jointcount}
+在定理 \ref{schurminor} 下，若 $I\ne1$，记 $C_n=n\pi/6$。
+对任意 $\epsilon>0$，充分小的固定 $r$ 和其后充分大的 $L$，
+存在同一种数向量 $(n_i)$ 的实根族，雅可比一致正定，满足
+\begin{equation}\label{entropy4}
+ B_L^{-1}\log\#\{\text{该族实根解}\}\ge 2C_n-\epsilon,\qquad
+ B_L^{-1}\max\mathcal E\le C_n+\epsilon .
+\end{equation}
+每种粒子数为 $O(B_L)$，快度在共同紧窗内，常数及紧窗可依赖 $r,\epsilon$。
+取 $J=\{1,2,3,4\}$ 只用已有物理识别的十项相位，
+此时熵减能量的下界趋于 $2\pi/3$。
+\end{thm}
+
+\subsection{主块的逆与常数解}
+\begin{proof}
+用式 \eqref{matrixminor} 的 $P$，固定 $0<p<1$，先降到
+\[
+        K_p=-V_J+pP*G_J,\qquad
+        \delta\mathbf1-K_p=(\delta-pP)*G_J.
+\]
+实频率上右边一致正定，因为 $\widehat G$ 正定且 $\widehat P\le1$。
+设 $D=\delta\mathbf1-G_J^{-1}$（取卷积逆），$T$ 为 $J$ 的补集。
+由式 \eqref{matrixgreen} 的 Schur 补，
+\[
+ \widehat D=\widehat q\,\mathsf A_{JJ}+
+ \widehat q^{\,2}\mathsf A_{JT}
+ (\mathbf1-\widehat q\,\mathsf A_{TT})^{-1}\mathsf A_{TJ}.
+\]
+空补集时后一项为零。每项为非负核的变换。
+以较大矩阵的正质量特征向量和特征值 $2\cos\gamma$ 为依据，
+任何真主子矩阵的谱半径均严格小于这个数。
+因此上式的级数在 $e^{\pm t}$ 权下均收敛。
+按 $T$ 分块解质量特征方程再代回即得
+\begin{equation}\label{vectorD}
+       \int e^{\pm t}D(t)m\dd t=m,\qquad D_0 m<m,\quad D_0=\widehat D(0).
+\end{equation}
+严格号逐项成立，因每行的正核在原点外有正质量。
+$D_0$ 在 $\max_i |y_i|/m_i$ 范数中的算子范数小于一。
+
+沿用 $L(y)=\log(1+e^{-y}),\ h(y)=y+L(y)$，向量函数逐项取值。
+常数映射 $y\mapsto D_0 h(y)-pL(y)$ 保序，
+可以直接给出上下解。
+充分大的 $u>0$ 使 $um$ 为上解，因为 $D_0m<m$。
+$-v m$ 为下解，只须
+$(1-p)v m_i\ge p\exp(-v m_i)$，可取 $v=1+2|\log(1-p)|$。
+在盒内常数解唯一。确实常数方程等价于
+\[
+ h(y)=(1-p)\widehat G_J(0)L(y).
+\]
+两解之差与 $L$ 的差作内积，左边非正，右边正定。
+保序迭代于是给出唯一常数解 $y^p$。由下解估计，
+$(1-p)L(y^p)\to0$，因而 $h(y_i^p)\to0$，
+即每个 $y_i^p\to-\infty$。
+
+\subsection{变分极值与两个独立的渐近量}
+对 $E=rm\cosh t$ 或 $E=me^t$，按第 \ref{kink} 节使用
+\[
+ \mathcal T(y)=D*h(y)-p P*L(y).
+\]
+从 $E+u m$ 开始向下迭代，取 $u$ 充分大。
+由式 \eqref{vectorD} 有
+$\mathcal T(y)-E=D*(y-E)+(D-pP\mathbf1)*L(y)$。
+这既验证上解，又因 $D_0$ 的严格范数界及 $y\ge y^p$ 而给出
+$\|\varepsilon-E\|_\infty\le M_p$，一致于 $r$。
+极限 $\varepsilon$ 满足
+\[
+  \varepsilon= E-K_p*L(\varepsilon),\qquad \varepsilon\ge y^p .
+\]
+只在有界差上乘回 $G_J$。对两种驱动，解保序，
+指数驱动的解各分量非降，左端极限为 $y^p$。
+右移 $t\mapsto t+\log(2/r)$ 后，有质量的解逐点降至指数驱动的解。
+这里固定次迭代先收敛，再取各次的下确界；反向界由保序性给出。
+
+以 $Y_p(r)$ 表示降核后的变分上确界。有精确公式
+\begin{equation}\label{Yvec}
+ Y_p(r)=\int e\cdot L(\varepsilon_r),\qquad
+ \lim_{r\downarrow0}Y_p(r)=
+ c_p=\frac1\pi\sum_{i\in J}
+  \left(\int_{y_i^p}^{\infty} L(y)\dd y+\frac12y_i^p L(y_i^p)\right).
+\end{equation}
+第一式上界把熵以 $h(\varepsilon_r) f+L(\varepsilon_r)g$ 逐项控制，
+利用核的对称性消去 $f$。下界取第 \ref{kink} 节的差商
+$f=r(L_r-L_s)/(2\pi(s-r)),\ g=r(h_s-h_r)/(2\pi(s-r))$，$s>r$。
+此处 $L_r=L(\varepsilon_r),h_r=h(\varepsilon_r)$。均非负且满足空穴方程。
+令 $a=L_r-L_s$。由 $\delta\mathbf1-K_p$ 的正定性，
+\[
+ \sum_i\int e^{E_i-M_p} a_i^2
+ \ \le\ \int a\cdot(h_s-h_r)
+ \ \le\ (s-r)\int a\cdot m\cosh t .
+\]
+故 $\sum_i\|a_i\|_1=O_r(s-r)$，卷积界和熵切平面误差逐项同第 \ref{kink} 节。
+先缩小试探留出严格空穴，再截断光滑化，得到第一式等号。
+
+第二式分别平移两端。右端平移后，$L$ 的自变量趋于指数驱动解，
+积分因子有可积上界 $m_i e^t\min(L(y_i^p),\exp(M_p-m_i e^t))$。
+对指数驱动解写 $\ell=L(\varepsilon)$。向量 $\ell$ 的各分量导数绝对可积。
+对称偶核的分部积分给
+\[
+ \int\ell\cdot(K_p*\ell')
+     =-\tfrac12 L(y^p)^\top\widehat K_p(0)L(y^p)
+     =\tfrac12 y^p\cdot L(y^p) .
+\]
+按第 \ref{kink} 节对每项换元即得式 \eqref{Yvec}，
+并有 $c_p\to n\pi/6$。
+
+\paragraph{把能量和熵分开。}
+固定空穴方程，把能量代价乘 $a>0$。对应上确界为
+$Y_p(ar)/a$，因为在 $ar$ 下同时把 $f,g$ 乘 $a$。
+若试探的能量积分为 $U$，它在 $a=1$ 处距离最优值不超过 $\eta$，
+则对 $0<d<1$ 有
+\[
+ \frac{Y_p(r)-\eta-Y_p((1+d)r)/(1+d)}d
+ \le U \le
+ \frac{Y_p((1-d)r)/(1-d)-Y_p(r)+\eta}d .
+\]
+令 $r,\eta$ 趋零后再令 $d$ 趋零，能量趋于 $c_p$，熵趋于 $2c_p$。
+因此先取 $p$ 充分近一，再取小的 $r$ 和充分好的紧支试探，
+两项误差可同时任意小。改回实际核时，空穴及熵只增，能量不变。
+
+\subsection{有限实根及其稳定性}
+在每种粒子上用第 \ref{bethe} 节的小区间和 Stirling 计数。
+计数函数为
+\[
+ Z_i(t)=\frac{r m_i\sinh t}{2\pi}
+        +\sum_j\int\frac{\delta_{ij}(t-u)}{2\pi}f_j(u)\dd u ,
+\]
+导数为 $f_i+g_i$。先把所有密度同乘一个略小于一的数，
+使按 $K_p$ 和实际核所算的空穴均有严格余量。
+每种单独定 $n_i$ 和格点平移。所有经验测度的弱收敛对有限个种类同时一致，
+故残差为 $o(1)$。按 $K_p$ 计算的雅可比有一致正下界。
+具体地，把非对角卷积矩阵连同其对角项乘上 $0\le\lambda\le1$，
+对角计数函数导数保持不变。极限核方程
+$b_i u_i=\lambda\sum_j(K_{p,ij}*(f_j u_j))$ 中
+$b_i=e_i+(K_p*f)_i$，这里 $f$ 表示已缩小的密度。
+用 $f_i\overline u_i$ 配对求和，
+卷积项至多为 $\sum_i\int |f_i u_i|^2$。
+严格空穴即排除非零核。有限矩阵的最大范数逆界按第 \ref{bethe} 节的
+等度连续子列论证，逐一取有限种的共同子列。由 $\lambda=0$ 的正对角起步即有正定性。
+
+换到实际核，增加的二次型为
+\[
+ \frac{1}{2B_L}\sum_{ia,jb'}(K_J-K_p)_{ij}(t_{ia}-t_{jb'})
+                        |z_{ia}-z_{jb'}|^2\ge0.
+\]
+对实际核，若最大范数逆界失败，仍有共同子列给极限方程的非零连续解。
+以 $f_i\overline u_i$ 配对，新增项为上式的积分版本，仍非负。
+故逆界保持，初值处的固定线性修正给真正的根。
+实际计数函数导数在紧窗严格为正，逐种保持次序。
+各格的对数数目及渐近能量相加就给式 \eqref{entropy4}。
+\end{proof}
+
+\subsection{排除全部非空列所需的比较}
+取前四种，$C=C_4=2\pi/3$，本段 $C$ 只表示这个系数。
+按第 \ref{count} 节输入，真实圆柱紫外系数 $C_{\rm Is}=\pi/12=C/8$。设对任意小的 $\epsilon$，
+沿趋零的 $r$ 和其后趋大的 $L$，真实态数满足
+\begin{equation}\label{fractionalbridge}
+ \log N_L\big(\rho (C+\epsilon) B_L\big)
+           \ \ge\ \tau(2C-\epsilon) B_L-o(B_L),\qquad
+                  \rho,\tau>0,\qquad 8\tau^2>\rho .
+\end{equation}
+只在反设 $I\ne1$ 下需要这样的结论。则一定有 $I=1$。
+事实上在逆温度 $a\beta$ 处用热迹作上界，除以 $B_L$ 后依次取极限得
+\[
+              2\tau C \le a\rho C+C_{\rm Is}/a .
+\]
+取 $a=\sqrt{C_{\rm Is}/(\rho C)}$ 即矛盾。
+例如按原能量上界只须保住实根对数计数下界的 $36\%$。
+如果保住全部对数下界，允许能量乘任一严格小于八的正常数。
+这也可用第 \ref{bethe} 节的 Gram 矩阵充分条件按同一温度优化。
+
+\flag{仍缺的模型输入。}
+式 \eqref{entropy4} 是实相移方程的计数，没有证明式 \eqref{fractionalbridge}。
+四种粒子均有物理两两换序，尚不能保证当粒子数与体积同阶时，
+相应根族能在圆柱上给出足够多的独立低能态。

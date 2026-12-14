@@ -1,0 +1,4 @@
+short-time lower bound [0.0466533439334 +/- 2.57e-14]
+slope bounds [1.11189009562 +/- 2.47e-12] [0.975304057987 +/- 4.81e-13]
+high-energy K bound [0.000304567977918 +/- 1.11e-16] gap coefficient [0.144852608000 +/- 1e-17]
+External J time cuts PASS. Analytic continuation and spectral limits are not tested.

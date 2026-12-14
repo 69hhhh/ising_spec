@@ -1,0 +1,109 @@
+\section{一个只涉及三个静止值的充分判据}\label{static}
+本节给出上一节两项条件的代数检验。
+只看 $2D$ 以下的正质量原子，取两套静止矩阵的共同标架。
+去掉与指定八种方向有相同质量及相同两套静止数据的全部方向，
+记剩余有限维直和为 $\mathcal N$。因前四壳单重，$\mathcal N$ 中的质量大于 $2.436$。
+$\mathcal N$ 对空间反射不变。对其中每一条共同方向 $Z$，只记录正手征的
+\[
+               E=(E_7,E_{11},E_{13}),\qquad E_j=\xi_{Z,j}/m_Z^j .
+\]
+以下的 $a_{X,j}$ 指已知常数 $e_{X,j}$。
+
+\subsection{四个双槽因子}
+对 $(X,K)=(H,A),(J,A),(J,B),(J,C)$ 置
+\[
+ \begin{split}
+   B_{XK,j}(t)&=a_{X,j}t^j-a_{K,j}(t-1)^j-E_j,\\
+   D_{XK}(E)&=\operatorname{Res}_t(B_{XK,7},B_{XK,11}).
+ \end{split}
+\]
+若双槽 $KZ$ 的一次和为 $M\ne0$，$Z$ 分量为 $z\ne0$，
+用 $t=M/z$，把 $a_{X,j}$ 临时换成实际的总幂和除以 $M^j$，
+则两个式子同时为零。清掉 $M$ 的分母后是整个像上的多项式关系，
+因为一般点稠密。因此即使只在像闭包中包含 $h_X$，也必有 $D_{XK}=0$。
+这一步不需要把复根解释成正能量。
+
+\subsection{三槽因子与退化分量}
+对 $AAZ$ 只需比较 $J$。以 $P_l(u,v)$ 表示和为 $u$、积为 $v$
+的两个数的 $l$ 次幂和，$P_0=2,P_1=u,P_l=uP_{l-1}-vP_{l-2}$。
+令
+\[
+   F_j(t,v)=a_{J,j}t^j-E_j-P_j(t-1,v),\qquad
+   R_k(t)=\frac{\operatorname{Res}_v(F_7,F_k)}{(t-1)^3},
+   \quad k=11,13 .
+\]
+记 $r=(k-1)/2$。两个 $v$ 次数为 $3,r$。
+Sylvester 矩阵各行是 $v^i F_7\ (0\le i<r)$
+及 $v^i F_k\ (0\le i<3)$ 的系数。
+除常数项外每个系数含 $t-1$，因所有 $j$ 为奇数。
+最高三列没有常数项移入，故 $R_k$ 是多项式。
+在 $t=1$ 约掉这三列的公因子再取行列式得到
+\[
+                  R_k(1)=\pm k^3(a_{J,7}-E_7)^r .
+\]
+实际三槽的两个 $A$ 分量除以 $z$ 后记为 $u_1,u_2$，
+取 $t=M/z,\ v=u_1u_2$，则 $u_1+u_2=t-1$。
+仍先把 $a_{J,j}$ 替换为实际归一化幂和。
+在 $M z(t-1)\ne0$ 时两个 $R_k$ 有公共根。
+因此令
+\[
+                      D_{AA}(E)=\operatorname{Res}_t(R_{11},R_{13}),
+\]
+在将 $a$ 视为变量、清除 $M$ 的分母后得到整个像上的关系。
+取闭包再代入 $h_J$ 即给 $D_{AA}(E)=0$。
+特别地，这一必要条件包括 $t=1$、某个分量趋零和无穷分量相消的极限。
+
+\paragraph{两个次数。}
+取 $t,v$ 的权为 $1,2$，$F_j$ 的权至多 $j$。
+行列式每项选出的原多项式中 $v$ 指数之和为
+$\binom{r+3}2-\binom r2-\binom32=3r$。
+因此 $\deg_t R_k\le 7r+3k-6r-3=r+3k-3$，分别为 $35,42$。
+各系数关于 $E$ 次数至多 $r+3$，分别为 $8,9$。
+取结式时一律按这些上界固定矩阵尺寸，不因个别代入后降次而缩小。
+
+\subsection{一个多项式和一个有限维核}
+构造实分圆系数多项式
+\begin{equation}\label{diagpoly}
+ \mathcal P(E)=
+  (E_7^2+E_{11}^2+E_{13}^2)
+  \prod_{X\in\{D,F,G,H,J\}}(E_7-a_{X,7})
+  \prod_{XK\in\{HA,JA,JB,JC\}}D_{XK}(E)\cdot D_{AA}(E).
+\end{equation}
+\begin{prop}\label{onestatic}
+$\mathcal P$ 非零，总次数不超过 $730$。
+在上述研究输入下，若
+\begin{equation}\label{staticdet}
+    \ker\big(\mathcal P(\mathsf E_7,\mathsf E_{11},\mathsf E_{13})
+                                |_{\mathcal N}\big)=0,
+\end{equation}
+则八个所选方向的两个速度次序均有式 \eqref{full} 的物理等距关系。
+这里 $\mathsf E_j$ 在静止空间上为按质量 $j$ 次幂归一的正手征矩阵。
+采用第 \ref{trimoment} 节的分析论证后，因子为第 \pageref{allblocks} 页的表。
+\end{prop}
+\begin{proof}
+总次数上界为 $2+5+4(7+11)+42\cdot8+35\cdot9=730$。
+在前述素位代入 $E=(2,3,5)$，按式 \eqref{diagpoly} 的次序得到
+\[
+ \begin{gathered}
+ 38,\quad64847,29670,305274,550391,441099,\\
+ 618594,492259,965555,709749,\qquad745569 .
+ \end{gathered}
+\]
+乘积为 $582847\bmod1000081$。这里按通常结式
+$\operatorname{Res}(f,g)=\operatorname{lc}(f)^{\deg g}\prod_{f(\alpha)=0}g(\alpha)$
+取号。程序 \src{static_check.py} 在 $t=2,3,\ldots,d+2$ 取值插值
+两个多项式，$d=35,42$，验证实得次数达上界，再算结式。
+全部系数的分母在所用素位为单位，故此检验足以证明非恒零。
+
+若式 \eqref{staticdet} 成立，每个未知共同方向上至少有一个非零荷。
+已知方向的静止值非零，故式 \eqref{nonblank} 成立。
+所有待查单槽用第七阶区分，双槽及三槽由刚才的必要条件排除。
+反射把每个反手征三元组送到 $\mathcal N$ 内某个正手征三元组，
+因此一次检验可用于两个手征。应用命题 \ref{staticfinish} 即得结论。
+\end{proof}
+\flag{判据的实际状态。}
+此处 $E=(2,3,5)$ 是检验多项式非恒零的代数样本。
+还未在模型的 $\mathcal N$ 上证明式 \eqref{staticdet}。
+即使某个方向使 $\mathcal P=0$，也只说明该充分判据失效，
+仍可按其质量筛掉超过上端的槽表、使用其余四阶荷或回到两手征的联合判据。
+没有用一般三元组避开代数曲面来替代模型的谱估计。
