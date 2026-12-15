@@ -1,0 +1,119 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{16344C}\definecolor{jade}{HTML}{006960}\definecolor{warn}{HTML}{943E22}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,urlcolor=jade,pdftitle={磁性 Ising 模型单粒子重数的圆柱判据}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=1em,afterskip=.55em},
+subsection={format=\normalsize\bfseries\color{jade},beforeskip=.65em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性 Ising 标度极限\quad / \quad 谱计数}
+\fancyhead[R]{\small\color{jade}单粒子重数的圆柱判据}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\ii}{\mathrm i}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\B}{\mathcal B}
+\newcommand{\eps}{\varepsilon}\newcommand{\F}{\mathcal F}\newcommand{\Y}{\mathcal Y}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\flag}[1]{\textbf{\color{warn}#1}}\newcommand{\err}{O(L^{-\infty})}
+\setlist{nosep,leftmargin=1.7em}\allowdisplaybreaks[2]\raggedbottom
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.19em}
+\numberwithin{equation}{section}
+\begin{document}
+\noindent{\small\color{jade}\bfseries 研究续稿 \quad / \quad 条件定理与尚缺的模型估计 \hfill 2026 年 12 月 15 日}\par
+\vspace{5pt}{\LARGE\bfseries\color{ink}从圆柱连通迹检验单粒子重数}\par
+\vspace{4pt}{\large 相移计数、正热迹比较与排除第九个方向的充分条件}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{要检验的量}
+取第一质量为一。计数对象为去掉真空后
+$\mathsf M=(H^2-P^2)^{1/2}$ 的质量原子，每个原子计入快度直积分中的内部维数。
+这包含嵌在连续谱中的本征空间，也包含与磁化场正交的方向。
+沿用前卷选定的八个方向和质量，写 $\gamma=\pi/30$，
+\[
+\begin{array}{c|cccc}
+ i& A&B&C&D\\\hline
+ m_i&1&2\cos(6\gamma)&2\cos\gamma&2m_B\cos(7\gamma)\\[2pt]
+ i& F&G&H&J\\\hline
+ m_i&2m_B\cos(4\gamma)&m_Bm_C&m_B m_D&m_Cm_D
+\end{array}
+\]
+令 $Z_L=\Tr E_{H_L}(\dd E)$ 包含真空，$H_L$ 已扣真空能量，$L$ 为圆周长。
+用能量卷积，记
+\[
+ Y_L=\frac1L\log_* Z_L
+   =\frac1L\sum_{r\ge1}\frac{(-1)^{r-1}}r (Z_L-\delta_0)^{*r}.
+\]
+在固定紧能窗内只取有限项，使用圆柱谱隙下极限至少为一。
+取 $0\le\psi\in C^\infty_c((0,1))$，归一化为
+$\int_0^1\psi(u)u^{-1/2}\dd u=1$。定义
+\[
+ f_{x,\eps}(E)=\pi\sqrt{2/(x\eps)}\,\psi((E-x)/\eps),\qquad
+ D^+(x)=\limsup_{\eps\downarrow0}\limsup_{L\to\infty}Y_L[f_{x,\eps}].
+\]
+$L$ 可限于前卷使用的二倍序列。先固定 $\eps$，不要求圆柱误差对缩窗一致。
+八方向参照值为
+\begin{equation}\label{atom}
+              d_8(x)=\sum_{\substack{1\le i\le8,\ k\ge1\\ k m_i=x}}
+                          \frac{(-1)^{k-1}}{k^2}.
+\end{equation}
+例如 $d_8(2)=-1/4$，$d_8(3)=1/9$。一个质量为 $3$ 的新方向会在已有
+$1/9$ 上另加一。两种粒子的质量和即使恰等于 $x$，也不产生此尺度的项。
+
+\flag{本文达到的结论。}
+定理 \ref{nophase}（第 \pageref{nophase} 页）在指定单壳数据、局部场和圆柱输入下，
+由真空压力等式得到八条单重壳及散射态的满性。实际两体振幅无需预先给出。
+定理 \ref{conditionalexist} 用双副本接边代替单壳存在性，命题 \ref{twoonly}
+只需七阶和十一阶两种高阶荷。定理 \ref{eightmat} 可将单壳数据换为八个严格的欧氏矩不等式。
+\par 定理 \ref{dense} 另给只需压力单侧上界的判据。
+定理 \ref{radialpressure} 说明压力等式所需的临界模型条件。
+圆周真空能量及相关截断见第 \ref{cutoff} 节附近。
+\flag{尚未从格点模型无条件验证全部输入。} 未决项见第 \pageref{summary} 页。
+\newpage
+\input{forest}
+\input{physical}
+\input{thermal}
+\input{residual}
+\input{lifts}
+\input{propagate}
+\input{recursion}
+\input{strip}
+\input{pencil}
+\input{zeros}
+\input{fusion}
+\input{indicator}
+\input{circles}
+\input{pairs}
+\input{criticalstrip}
+\input{window}
+\input{arcgas}
+\input{percolation}
+\input{wardcolumn}
+\input{chord}
+\input{unitary}
+\input{annulus}
+\input{opensew}
+\input{sectors}
+\input{contact}
+\input{spectator}
+\input{wardannulus}
+\input{vacuum}
+\input{cutoff}
+\input{positive}
+\input{ribbon}
+\input{double}
+\input{reduction}
+\input{twisted}
+\input{integer}
+\input{prepare}
+\input{pairread}
+\input{phase}
+\input{legproof}
+\input{localturn}
+\input{fullcount}
+\input{seamfill}
+\input{expold}
+\input{seamcount}
+\input{twospins}
+\input{momtest}
+\input{status}
+\end{document}

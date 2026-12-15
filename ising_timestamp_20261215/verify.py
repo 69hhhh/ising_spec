@@ -14,4 +14,4 @@ def check(d):
         if {n:sha(z.read(n)) for n in z.namelist()}!=files:raise ValueError(d)
     print(d,len(files),'files OK',sha(Path(m).read_bytes()))
 if __name__=='__main__':
-    for d in ['ising_spec','ising_spec1','ising_spec2','ising_spec3']:check(d)
+    for d in ['ising_spec','ising_spec1','ising_spec2','ising_spec3','ising_spec4']:check(d)

@@ -1,0 +1,145 @@
+\newpage
+\section{用同边界圆环排除临界零点}\label{annulus}
+本节用一个圆环的迹代替第 \ref{criticalstrip} 节要求的
+$U_i(x)\ge\exp(a m_i x^{16/15})$。不预设低温边界熵，也不预设边界流的终点。
+记 $p=16/15$，$x=e^{v/p}$ 是实手征耦合，
+$L=x^p=e^v$ 是同一变量的长度标度，$d_i=a m_i L$。
+
+\subsection{所需的圆环等式}
+在三个手征模 $s=0,1,2$ 的第 $n$ 级上，记 $M_{i;s,n}(x)$ 为第 $i$ 行的矩阵，
+其真空值为 $U_i(x)=M_{i;0,0}(x)$。令
+\[
+   (h_0,h_1,h_2)=(0,1/16,1/2),\qquad
+   (b_0,b_1,b_2)=(1/2,1/\sqrt2,1/2).
+\]
+这里 $b_s$ 是模变换矩阵的真空行。
+例如 \href{https://arxiv.org/abs/hep-th/0411189}{Cardy 的边界 CFT 讲义}
+式 (37)–(39) 给出未扰动单位边界的规范。本文对扰动后的情形明确列出所需条件。
+
+\begin{enumerate}[label=(A\arabic*)]
+\item 以 $v$ 为变量，各能级上的矩阵有定理 \ref{type} 的反射、乘积范数不等式
+和粗型，第一行实轴型至多 $a$，负端型为零。真空满足精确八行乘积式，
+$U_i$ 为第 \ref{criticalstrip} 节的整函数，第一行正端型恰为 $a>0$。
+\item 对所有 $L,W>0$，令 $y=4\pi W/L$。有下有界的自伴 $K_i(W)$，
+不依赖 $L$，使同边界圆环值满足
+\begin{equation}\label{twochannels}
+ \Tr e^{-L K_i(W)}
+   =e^{y/48}\sum_{s,n} b_s e^{-y(h_s+n)}
+             \Tr\!\left(M_{i;s,n}(L^{1/p})^* M_{i;s,n}(L^{1/p})\right).
+\end{equation}
+要求两边有限。没有额外的 $L$ 依赖标量归一化。
+\item 有 $|U_i(z)|\le U_i(\operatorname{Re}z)$，
+且 $f_i(x)=\log U_i(x)$ 在实轴凸、偶、有限。
+\end{enumerate}
+(A3) 的一种充分条件是单边扰动、另一边为单位边界的迹，以与 $z$ 无关的
+正因子正规化后趋于 $U_i$，并且可在有限维截断中写成
+$\Tr\exp(A+z B)$，$A,B$ 自伴，扰动符号可由共轭翻转。
+\newpage
+此时第 \ref{criticalstrip} 节末的 Schatten 估计给模界。
+在 $B$ 项相对于 $A+xB$ 的一阶导数上用迹 Cauchy，不难具体得到凸性：
+在 $A+xB$ 的本征基上，二阶导数为
+$\sum_{jk}|B_{jk}|^2\int_0^1 e^{t\lambda_j+(1-t)\lambda_k}\dd t$。
+只保留对角项即足以控制一阶导数平方除以零阶值。取点态正极限仍保留
+对数凸性。这里极限在 $x=0$ 的值为 $Q_i$，所以实轴下界至少为 $Q_i$。
+
+\begin{thm}[临界圆环判据]\label{annuluscrit}
+在 (A1)--(A3) 下，所有 $U_i(e^{v/p})$ 在闭带 $|\operatorname{Im}v|\le\gamma$
+无零点，实轴对数恰等于临界参照解 $s_i(v)$。
+因而在无穷远有
+\[
+             0\le f_i(x)-a m_i x^p\le 13/(a m_i x^p).
+\]
+\end{thm}
+\begin{proof}
+先在每个固定 $W$ 上让 $L\to\infty$。
+由定理 \ref{type} 的型刚性，真空各行的实轴对数上极限除以 $L$
+等于 $a m_i$。式 \eqref{twochannels} 中只保留真空，且
+$\lim_{L\to\infty}L^{-1}\log\Tr e^{-LK_i(W)}=-\inf\operatorname{spec}K_i(W)$。
+所以 $\inf\operatorname{spec}K_i(W)\le-2a m_i$，这对任意 $W$ 成立。
+由于热算子为迹类，谱底是本征值，回代即得对所有 $L,W$
+\[
+                     e^{-2d_i}\Tr e^{-LK_i(W)}\ge1 .
+\]
+关键是先固定 $W$，此后才允许按 $L$ 选取宽度。
+
+另一方面，定理 \ref{type} 及式 \eqref{explicit} 的参照解上界给
+$\|M_{i;s,n}\|\le \exp(d_i+13/d_i)$，不依赖 $(s,n)$。
+各模的第 $n$ 级维数至多为整数分拆数，$n\ge1$ 时再以 $2^{n-1}$ 控制。
+将真空项独立保留，置
+\[
+    E(y)=\tfrac12\left((1+\sqrt2 e^{-y/16}+e^{-y/2})
+                         (1+e^{-y}/(1-2e^{-y}))-1\right).
+\]
+\newpage
+对于 $y>\log 2$，非真空总权至多 $E(y)$。故
+\[
+        e^{2(f_i(x)-d_i)}\ \ge\ 2e^{-y/48}-2e^{26/d_i}E(y).
+\]
+分别取 $y=80,40$，可得
+\begin{equation}\label{positivelower}
+ \begin{aligned}
+         e^{f_i(x)-d_i}&>0.35&& (d_i\ge8),\\
+         e^{f_i(x)-d_i}&>0.74&& (d_i\ge26).
+ \end{aligned}
+\end{equation}
+这里仅使用两个固定形状的圆环。常数由 \src{bounds.py} 再作有理数核验。
+
+现在证明在内半带 $|U_i|>1$。写 $z=e^{v/p}=x+\ii y'$，
+$D=a m_i x^p$，$r=0.14$。若 $D\le26$，由 (A3) 及凸性，
+在 $\omega=e^{\ii\theta}$ 上有
+\[
+ \log|U_i(x(1+r\omega))|-f_i(x)
+ \le \frac{f_i(12x)-f_i(x)}{11}\,r(\cos\theta)_+
+ \le 1.3D r(\cos\theta)_+ .
+\]
+用了 $f_i(x)\ge\log Q_i,\ f_i(12x)\le12^p D+\log Q_i$，
+且 $12^p/11<1.3$。沿用定理 \ref{criticaltest} 中的偶部盘比较，
+这次调和主函数中心值至多 $1.3 D r/\pi<0.058D$，故
+\[
+          |U_i(z)|\ge e^{f_i(x)}(e^{-0.058 D}-0.13)>1 .
+\]
+最后一步在 $D\le8$ 用 $Q_i>2.4$，在 $8<D\le26$ 用 $0.35e^8$。
+若 $D>26$，则在实中心 $v_0=\operatorname{Re}v$ 有 $d_i(v_0)\ge D$，
+由 \eqref{positivelower}，
+$U_i(e^{v_0/p})e^{-s_i(v_0)}>0.74 e^{-1/2}>0.44$。
+在开带用与定理 \ref{criticaltest} 相同的 Schwarz--Pick 比较，
+内半带上归一化模至少为 $0.44-(\sqrt2-1)>0$，
+乘回 $e^{\operatorname{Re}s_i}\ge e^{25}$ 后大于一。
+
+将每个外半带点移向实轴 $\ii\gamma$ 的距离，精确乘积式的右边不为零，
+故闭带无零点。在正端内半带，
+$|T_i e^{-d_i}|$ 有统一正下界，因为 $\operatorname{Re}(s_i-d_i)\ge0$。
+再按命题 \ref{zeros} 的移位证明，用另一因子的统一上界把下界传到外半带。
+\newpage
+负端有 $U_i(0)=Q_i>0$，中间紧集由连续性控制。
+所以 $\log|T_i|-\operatorname{Re}d_i$ 在闭带双侧有界。
+调和延拓和第 \ref{strip} 节的唯一性给 $f_i=s_i$，
+从而得到所断言的实轴估计。
+\end{proof}
+
+\subsection{第一行型与固定能级的关系}
+第一行真空级数若为第 \ref{arcgas} 节的正级数，
+则用引理 \ref{void} 中独立盒下界和式 \eqref{absolute} 上界，
+其正轴型 $a$ 自动有限且严格正。以下说明为何在辅助的固定能级上不会
+引入更大的型。
+
+考虑由单位、外部一对自旋，或内外各两个自旋生成的矩元，
+外部点与弧圆有固定正距离。取弧上相邻单位道，
+额外点数固定。引理 \ref{cross} 的证明中与这些固定点的交互只花固定常数，
+因为 $\log|r e^{\ii\theta}-z_j|$ 的总变差一致有界。
+若还要作有限个 Ward 导数，可用小全纯坐标变化。平方块中内部的变化为
+第 \ref{wardcolumn} 节的 $V_f$，模有与弧数无关的界。
+外点的对数导数在弧圆上也一致有界。故小参数盒上的相对估计至多
+$C$ 乘原来的正级数，Cauchy 给固定阶导数同样的型界。
+内外各两个自旋取费米子融合道时，先在固定小圆上抽出该道的首项，
+再用 Ward 导数；小圆半径固定，不需与 $x$ 一起趋零。
+这涵盖三个不可约最高权模中的逐级有限维矩元，
+前提是线在这些外点上按所述临界单位道实现。其它行的粗型可由有限乘积、
+加减和复转角得到。于是 (A1) 的型部分可从第一行开始检验。
+
+\paragraph{尚须验证的部分。}
+命题 \ref{metrics} 解决了八个手征箭头表示能否同时选正定内积的问题。
+(A2) 要把自伴的边界传播和闭通道的矩阵平方迹在同一正规化下接合，
+(A3) 要有单边的相应极限。未扰动的 Cardy 等式本身不验证带任意数目
+边界插入的这些等式。本节给出的临界无零点判据不使用边界熵的单调性，
+也不使用对红外固定边界的猜测。

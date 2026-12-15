@@ -1,0 +1,127 @@
+\section{上界的另一组充分条件：允许转移函数在带内有零点}\label{strip}
+现在单独研究 \eqref{upper}。本节给出比较原理，把待证的物理输入明确到
+一组边界不等式和一个实轴渐近系数。这里的带变量 $v$ 是辅助谱参数。
+所构造的比较函数完全由参照表决定，未把它认作真实转移算子。
+
+置 $\mathsf A$ 为八点邻接矩阵，边依次为
+$13,35,57,78,86,62,84$。则 $\mathsf A m=2\cos\gamma\,m$。
+令 $R_0=0,\ R_1=I,\ R_{a+1}=\mathsf A R_a-R_{a-1}$。置
+\[
+ p_y(v)=\frac{\sin y}{2\pi(\cosh v-\cos y)},\quad
+ W(v)=\sum_{a=1}^{29} R_a p_{a\gamma}(v),\qquad
+ q(v)=\frac1{4\gamma\cosh(\pi v/(2\gamma))}.
+\]
+这里 $W$ 指卷积核。由整数递推有 $R_a\ge0$（$1\le a\le29$），
+$R_{30}=0$，$R_{30-a}=R_a$。对前卷散射表有
+\begin{equation}\label{kernel}
+        K=-\mathsf A W,\qquad W=qI+q*\mathsf A W.
+\end{equation}
+第一式可把每个角标 $a$ 的块拆为 $-p_{a\gamma}-p_{(30-a)\gamma}$，
+在中点 $15$ 两份均计，逐项比对 $\mathsf A R_a$。
+第二式用
+$\widehat p_y(k)=\sinh((\pi-y)k)/\sinh(\pi k)$、
+$\widehat q(k)=1/(2\cosh(\gamma k))$，首式在 $k=0$ 取极限。
+前一变换对 $k>0$ 把 $e^{\ii k v}$ 积分上移 $2\pi\ii$，带内两极点在
+$\ii y,\ii(2\pi-y)$，即得；后一变换上移 $2\gamma\ii$ 计算中点留数。
+递推消项给 $(2\cosh(\gamma k)I-\mathsf A)\widehat W=I$。
+整数关系和相位表由 \src{check.py} 复核。
+
+\subsection{实轴上的极大解}
+令 $d_i(v)=t m_i\cosh(v)/(2\cos\gamma)$，
+$\Phi_i(s)=\log(1+\exp((\mathsf A s)_i))$，逐点取值。
+则 $q*\mathsf A d=d$，因为 $\int q(v)e^{\pm v}\dd v=1/(2\cos\gamma)$。
+令 $s=d+W*l$，$l$ 如 \eqref{tbaeq}。由 \eqref{kernel}
+\[
+       l_i=\log(1+\exp(-(\mathsf A s)_i)),\qquad
+                       s=q*\Phi(s).
+\]
+对给定 $d$，后式在 $s-d$ 有界的类中有唯一实解。
+事实上 $u\mapsto q*(\Phi(d+u)-\mathsf A d)$ 保序，
+在 $\sup_{i,v}|u_i(v)|/m_i$ 范数下压缩常数为 $\cos\gamma<1$。
+这也在所有 $t>0$ 给出实解，且从零修正开始迭代得 $s\ge d$。
+对下文只需充分大的 $t$。
+
+\newpage
+\begin{lem}[带内次调和比较]\label{maximum}
+固定 $t$，设 $T_i$ 在 $|\operatorname{Im}v|<\gamma$ 全纯，连续到边界。
+设 $\log|T_i|-\operatorname{Re}d_i$ 在闭带有共同有限上界，并满足
+\begin{equation}\label{boundary}
+   |T_i(v+\ii\gamma)T_i(v-\ii\gamma)|
+          \ \le\ 1+\prod_{j\sim i}|T_j(v)|\qquad(v\in\R).
+\end{equation}
+则实轴上 $\log|T_i(v)|\le s_i(v)$，不论带内有无零点。
+\end{lem}
+\begin{proof}
+令 $u_i=\log|T_i|- \operatorname{Re}d_i$。
+次调和函数 $u_i$ 有上界，先以 $\max(u_i,-N)$ 截去负端，
+在矩形中作调和比较并让竖边趋于无穷。带中线对每侧的 Poisson 核均为 $q$，
+可由指数共形变换到半平面，或对上下边数据作 Fourier 变换解调和方程得到。
+竖边调和测度趋零。再令 $N\to\infty$，由单调收敛允许负无穷。
+两个边上的 $\operatorname{Re}d_i$ 之和恰为 $(\mathsf A d)_i$。
+记 $a_i(v)=\log|T_i(v)|$，则 \eqref{boundary} 给 $a\le q*\Phi(a)$，
+约定出现零因子时相应乘积为零。
+设 $M=\sup_{i,v}(a_i(v)-s_i(v))_+/m_i$，它有限。
+用 $\Phi$ 保序及标量函数 $\log(1+e^x)$ 的导数在 $[0,1]$ 内，
+\[
+        a\le q*\Phi(s+Mm)\le s+M\cos\gamma\,m .
+\]
+因此 $M=0$。特别地，不需要先对 $T_i$ 选择全纯对数。
+\end{proof}
+
+\subsection{只读第一行的一个系数}
+由 $R_a m=\sin(a\gamma)m/\sin\gamma$、$R_{30}=0$ 和
+$\mathsf A$ 的对称性，
+\[
+ \lim_{v\to+\infty}e^v W(v)
+   =\frac{1}{\pi}\sum_{a=1}^{29}\sin(a\gamma)R_a
+   =\frac{15}{\pi\sin\gamma}\frac{mm^{\mathsf T}}{\|m\|^2}.
+\]
+具体地，该和的每一列均为 $\mathsf A$ 的 $2\cos\gamma$ 本征向量，
+递推移项可直接验证。连通性和严格正的 $m$ 给该本征值单重，
+作用于 $m$ 即由 $\sum_{a=1}^{29}\sin^2(a\gamma)=15$ 确定常数。
+因 $l$ 偶且在两端超指数下降，$e^vW(v)$ 有界，
+用支配收敛和 \eqref{Feight} 得
+\begin{equation}\label{coefficient}
+ \lim_{v\to+\infty}e^v(s_i(v)-d_i(v))=
+    \kappa m_i F_8(t),\qquad \kappa=\frac{30}{\sin\gamma\,\|m\|^2}.
+\end{equation}
+\newpage
+\begin{prop}[真空能量的单侧判据]\label{defect}
+对每个充分大的 $t$，若有满足引理 \ref{maximum} 的八个函数，且
+\begin{equation}\label{readout}
+        \kappa F(t) \ \le\
+           \limsup_{v\to+\infty} e^v(\log|T_1(v)|-d_1(v)),
+\end{equation}
+则 $F(t)\le F_8(t)$。
+\end{prop}
+\begin{proof}
+由比较引理及 \eqref{coefficient}，右边至多为 $\kappa F_8(t)$，且 $\kappa>0$。
+\end{proof}
+若从物理缺陷构造得到精确的 $T$ 系统
+$T_i^+T_i^-=1+\prod_{j\sim i}T_j$，三角不等式就给 \eqref{boundary}。
+式 \eqref{readout} 需要真空能量归一化，特别要扣除 $d_1$ 的两种指数项。
+只有主导的 $e^v$ 项无法确定它。
+
+\paragraph{这条路线的逻辑限制。}
+用参照式本身可以造出使 \eqref{boundary} 取等的函数。
+例如在带内令 $\log T_i=d_i+q*l_i+q*(\mathsf A W*l)_i$，
+按核的全纯延拓理解卷积。其余项是上下边相同数据的调和延拓的全纯版本，
+在实轴取实值。因 $l$ 及 $W*l$ 光滑且迅速下降，
+到边界的值可由移线或 Fourier 变换取到。两个边值之和恰为
+$(\mathsf A d)_i+l_i+(\mathsf A W*l)_i=\Phi_i(s)$。
+这只产生 \eqref{coefficient} 的参照值，若再要求 \eqref{readout}，
+就已把所需的压强比较写入前提。真正有用的 $T_i$ 必须从模型独立构造，
+或另行证明 \eqref{upper}。
+
+\paragraph{文献与适用范围。}
+\href{https://arxiv.org/abs/2504.05277}{Ambrosino、Runkel、Watts 的缺陷构造}
+讨论了含 $(1,2)$ 扰动在内的非局部守恒量。
+这里提出用带不等式而仅在一个分量上取物理渐近系数。
+本文没有由该文得到满足所需归一化的八个函数。
+\href{https://arxiv.org/abs/2111.05134}{Camia、Jiang、Newman 的综述}
+说明磁化二点函数与质量谱的联系。本文计数还包括二点函数未检出的质量方向。
+
+\paragraph{复核范围。}
+\src{check.py} 复核相位块、质量等式、森林展开及重复动量权重。
+程序不验证圆柱与平面的误差、真实转移算子的存在或式 \eqref{readout}。
+\flag{目前的结果为条件性排除定理，尚未完成对原模型的全谱排除。}

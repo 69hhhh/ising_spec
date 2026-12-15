@@ -1,0 +1,136 @@
+\section{直接比较正热迹，去掉低窗满性}\label{therm}
+这里给出另一条排除额外粒子的路线。它只用正迹的下界，
+不需要定理 \ref{firstthm} 的 (i)。本节的 $F(t)$ 为圆周长 $t$ 上的真空压力扣除体项，
+即 \src{ising_spec2/seam.tex} 的记号。置 $R_L(t)=\Tr\exp(-tH_L)$。
+所用圆柱输入为换轴恒等式和对充分大实 $L,t$ 的界
+\begin{equation}\label{axis}
+ \log R_L(t)=L F(t)-t F(L)+\log R_t(L),\qquad
+ |F(L)|\le C e^{-cL},\quad 0\le\log R_t(L)\le Ct e^{-cL}.
+\end{equation}
+记 $F_8(t)=Y_8[e^{-tE}]$。下节证明该积分在大 $t$ 绝对收敛，并给出不涉及
+真实态数的独立定义。
+
+\begin{thm}[正热迹的单侧比较]\label{pressure}
+给定一个额外单粒子方向，质量 $x>0$ 可任意大，允许同壳正交。
+固定 $b>x$。假设 \eqref{axis}，以及对八种参照网格在 $b$ 以下的所有扇区，
+再加一条质量为 $x$ 的单槽，有第 \ref{transfer} 节的列估计 \eqref{gram}。
+则存在任意大的常数 $A_0$，对每个固定 $A\ge A_0$，沿所用圆周序列令 $t=A\log L$，
+有
+\begin{equation}\label{strict}
+       \liminf_{L\to\infty}\sqrt{2\pi t/x}\, e^{tx}
+                        \big(F(t)-F_8(t)\big)\ \ge 1.
+\end{equation}
+有 $r$ 条同时可用的正交附加列时，右边可换成 $r$。
+\end{thm}
+\begin{proof}
+取 $x<a<a'<b$。令 $0\le\chi\le1$ 光滑，在 $[0,a]$ 为一，在 $[a',\infty)$ 为零。
+在有限能窗内所有以下估计可作用到随 $L$ 变化的
+$g_t(E)=\chi(E)e^{-tE}$。说明一致性。用稍大的固定紧支撑，
+负能一侧乘一固定光滑平台。各固定阶半范数至多为 $C_j(1+t)^j e^{ct}$
+（此处 $c$ 为负端宽度）。取 $t=A\log L$，这是可被任意幂误差吸收的固定次幂。
+对 \eqref{gram} 中逐测试成立的误差，用与定理 \ref{firstthm} 相同的一致有界原理，
+包括所有位置、切口。$Q,Q_0$ 及等距修正不随 $t$ 改变。
+第 \ref{transfer} 节的正迹下界于是给
+\begin{equation}\label{direct}
+ R_L(t)\ \ge\ B_L[g_t]+L I_x[g_t]-O_N(L^{-N})
+\end{equation}
+对每个 $N$ 成立。单槽项可换成 $L I_x[e^{-tE}]$，损失至多
+$C L e^{-(t-1)a}$。此处只需新方向的一条单槽，不计含它的任何多体态。
+
+\newpage
+在紧能窗上用定理 \ref{gridtheorem} 的卷积指数。写 $k=\lfloor a'\rfloor$，
+则
+\[
+              B_L[g_t]=\sum_{j=0}^k \frac{L^j}{j!}
+                            Y_8^{*j}[g_t]+\err .
+\]
+$Y_8$ 支撑在 $[1,\infty)$。固定 $t_0$ 使
+$C_0=\int e^{-t_0 E}\dd|Y_8|<\infty$。
+对 $j\le k$ 撤去 $\chi$ 的总误差至多
+$C(1+L)^k e^{-(t-t_0)a}$。对 $j>k$ 的无截断指数尾用
+$|F_8(t)|\le C_0 e^{-(t-t_0)}$，得 $O((Le^{-t})^{k+1})$。
+取
+\[
+         A> \max\{1,\ (k+1)/(a-x),\ (k+1)/(k+1-x)\}.
+\]
+则两种误差均为 $o(L e^{-tx}/\sqrt t)$，单槽截断也满足这一界。
+没有在增长体积上对无截断的真实热迹使用相移网格公式。
+由变量 $u=\sqrt t\,p$ 及支配收敛，
+\[
+ I_x[e^{-tE}]=\frac1{2\pi}\int_\R e^{-t\sqrt{x^2+p^2}}\dd p
+          \sim \sqrt{x/(2\pi t)}\,e^{-tx}.
+\]
+例如 $t(\sqrt{x^2+u^2/t}-x)\ge u^2/(2x+|u|)$ 对 $t\ge1$ 成立。
+因此 \eqref{direct} 给出
+\[
+ R_L(t)\ge e^{L F_8(t)}
+       +L\sqrt{x/(2\pi t)}\,e^{-tx}(1+o(1)).
+\]
+这里 $x\ge1$，$LF_8(t)\to0$，附加项也趋零。取对数，
+用 \eqref{axis} 除以 $L$，其误差为 $O(t e^{-c L}/L)$，得 \eqref{strict}。
+\end{proof}
+
+\begin{prop}[全轴判据]\label{suff}
+若八方向存在，且对任意单个候选正交方向可在某个 $b>x$ 上作上述列比较，
+下式即足以推出物理单粒子恰为八个方向：
+\begin{equation}\label{upper}
+      \text{对每个 }B>0,\qquad F(t)\le F_8(t)+O_B(e^{-Bt})\qquad(t\to+\infty).
+\end{equation}
+若只对某个 $B$ 有此上界，则排除所有 $x<B$ 的额外方向，但列比较仍须在对应窗成立。
+\end{prop}
+\begin{proof}
+若有一条额外方向，取 $B>x$，\eqref{upper} 与 \eqref{strict} 矛盾。
+\end{proof}
+本命题无需存在最轻的额外方向，也不要求其余原子局部有限。
+若取 $x=m_8$，额外重数同样给严格矛盾。若只研究含附加方向的某一有限窗，
+下节的 $F_8$ 甚至可换成有限棵树的积分，保留 $\sum_i r_i m_{a_i}<B$ 的所有项即可。
+\flag{必须由真实模型证明 \eqref{upper} 或给出其它上界。}
+\newpage
+\section{参照函数的收敛及独立计算}\label{tba}
+八方向相位取 \src{ising_spec3/RESULTS.md} 表中所列乘积。
+记 $n_{ijh}$ 为块 $[h]$ 的指数，$s_h=\sin(h\gamma)$，
+\[
+ K_{ij}(v)=\frac{\phi_{ij}(v)}{2\pi}
+   =-\frac{\cosh v}{\pi}\sum_{h=1}^{15}
+                    \frac{n_{ijh}s_h}{\sinh^2 v+s_h^2}.
+\]
+负号来自 $\partial_v\log ((\sinh v+\ii s_h)/(\sinh v-\ii s_h))$。
+每个块的负核积分为一。令 $M=\max_i\sum_j\|K_{ij}\|_1<\infty$，
+$E_i(v)=m_i\cosh v$，$*$ 在下式中为快度卷积及矩阵乘法。
+
+\begin{prop}\label{fixed}
+对充分大的 $t$，有唯一满足 $\|l\|_\infty\le2e^{-t}$ 的实解
+\begin{equation}\label{tbaeq}
+ l_i(v)=\log(1+\exp(-tE_i(v)+(K*l)_i(v))).
+\end{equation}
+式 \eqref{trees} 中八种表的有号测度满足
+$\int e^{-tE}\dd|Y_8|(E)<\infty$，并有
+\begin{equation}\label{Feight}
+       F_8(t)=\sum_i\int_{\R}E_i(v)l_i(v)\frac{\dd v}{2\pi}.
+\end{equation}
+\end{prop}
+\begin{proof}
+取 $z=e^{-t}$，使 $2Mz\le1/4$、$z\le1/8$。在半径 $2z$ 的球上，
+绝对值级数以映射
+\[
+  C_i(u)=-\log\big(1-\exp(-tE_i+(|K|*u)_i)\big)
+\]
+控制。因 $\exp(1/4)<4/3$，其上界不超过
+$(4/3)z/(1-(4/3)z)<2z$，Lipschitz 常数至多 $2z M<1$。
+同样适用于 \eqref{tbaeq}，故有唯一小解。
+从零开始迭代 $C$，按树的高度单调得到绝对值和，逐点至多 $2e^{-tE_i}$。
+后一个界可乘根的 $E_i$ 积分。
+
+具体地，每次展开对数选一个循环长 $r$，给权 $e^{-trE_i}/r$，
+再展开 $\exp(r(|K|*u)_i)$，给 $d$ 个子树的权 $r^d/d!$。
+边 $j\to i$ 的快度积分带 $|K_{ij}|$，即 \eqref{trees} 中
+$|\phi_{ji}|/(2\pi)$。把子树根以下的标号分配给各枝，$d!$ 正好消去枝的次序，
+对指定根的 $q-1$ 个其它标号得到 $1/(q-1)!$。再对根求和、除以 $q$，
+即得该式的 $1/q!$ 及全部根。改回符号时每点乘 $(-1)^{r-1}$，
+每边用 $K$，故取根积分正是 \eqref{Feight}。
+\end{proof}
+式 \eqref{tbaeq} 是八种粒子对应的热力学 Bethe 拟设（TBA）方程。
+这里是从受控的固定阶参照计数推出它的低温展开。
+其小解的唯一性只作用于已经满足此方程的对象。
+\flag{尚未证明真实的 $F$ 等于 \eqref{Feight}。}
+\newpage

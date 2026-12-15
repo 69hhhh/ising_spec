@@ -1,0 +1,165 @@
+\section{只在一个散射扇区内作除法}\label{lift}
+
+前卷 \src{ising_spec2/frame4.tex} 及 \src{ising_spec3/extension.tex}
+在所有目标扇区之间对交织差作除法，本节只压缩到源扇区自己的散射像。
+
+固定一个 $n\ge2$ 的物种表，在通常总动量 $p$ 的纤维上工作，
+$u\in\R^{n-1}$ 为前 $n-1$ 条动量，最后一条由总动量确定。
+有界区域可嵌入较大的动量环面，平台支撑在坐标片内。
+源能量 $h(p,u)=\sum e_i$ 在 $u$ 上严格凸，唯一极小值为
+$\tau(p)=\sqrt{p^2+(\sum m_i)^2}$，紧盒内 Hessian 有一致正下界。
+所有条件在稍宽的内平台上使用。设 $E$ 是相位置换投影，
+$W$ 是已知扇区的散射等距，令 $U=W E\rho(h)$，其中 $\rho$ 光滑紧支；
+$HU=Uh$。$\mathcal J$ 为该扇区的初步合成，右端已有相同的带截断。
+本节用以下条件：
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal J^* H^j\mathcal J-U^* H^j U$ 对 $j=0,1,2$ 在两个源变量上有光滑核，
+各阶界对通常 $p$ 一致。$\mathcal J$ 的输出能量有界。
+\item $e^{\ii tH}(\mathcal J-U)e^{-\ii th}$ 在两个时间方向强趋零。
+可在逐纤维成立或在紧总动量直积分中成立，后一种用测试 $p$ 的弱极限。
+\end{enumerate}
+条件 (a) 中的 $H$ 表示物理能量。
+条件 (b) 需要物理相遇后的两侧等距识别。
+在直积分版本中，以下关于强极限的应用只用弱极限为零。
+
+\begin{lem}[同一阈值的压缩]\label{same}
+令 $D=\mathcal J-U$、$T=H\mathcal J-\mathcal J h$。
+在上述条件下 $D,T$ 在相对源动量 $u$ 上均为光滑的物理空间向量核，
+每阶范数对通常 $p$ 一致。结论不要求 $\operatorname{Ran}W$ 之外的任何谱分解。
+\end{lem}
+\begin{proof}
+展开 $T^*T$，$U$ 的项精确消去，故由 (a) 它是光滑核。
+对源 Fourier 基 $e_d$，$\|T e_d\|^2$ 是此核的对角 Fourier 系数，
+随 $|d|$ 任意幂下降，故 $T$ 有所述向量核。写
+\[
+             K=U^*D,\qquad C=U^*T=hK-Kh .
+\]
+只在本表的源积分空间取目标，目标动量记为 $v$。
+$C(v,u)$ 的任意有限阶 $u$ 导数的上确界对 $v$ 平方可积，
+由任意高阶的向量 Sobolev 界在源变量上嵌入得出。
+\newpage
+先在 $h(v)>\tau(p)$ 的内片验证 $C(v,u)$ 在 $h(u)=h(v)$ 上为零。
+对 $e^{\ii th}K e^{-\ii th}$ 的时间导数从 $-R$ 到 $R$ 积分。
+由 (b) 两端之差弱趋零。将源测试支撑于 $\nabla_u h\ne0$ 的坐标片，
+用 $h(u)$ 作一坐标，Fourier 反演把积分还原为 $2\pi\ii$ 乘
+$C$ 在等能面上与测试的积分，测度含 $|\nabla_u h|^{-1}$。
+余项由上述平方可积上界和分部积分控制。在直积分版本中同时测试 $p$，
+再取可数稠密测试及源变量的连续版本。故对几乎处处的 $(p,v)$，消失在整个等能面上。
+
+在极小点附近用带参数的 Morse 坐标 $h(u)=\tau(p)+|w|^2$。
+对 $r^2=h(v)-\tau(p)>0$，光滑函数 $g$ 在半径 $r$ 球面上为零时，
+\[
+ \|g/(|w|^2-r^2)\|_{C^j}\le C_j\|g\|_{C^{j+2}}
+\]
+可在较小球上一致使用，见 \src{frame4.tex} 第 2 节。
+球内沿直线用二阶差商，外部减去商在中心的 $j$ 阶 Taylor 式，
+再分别在 $r\le |w|\le2r$ 缩放作一次差商及在 $|w|\ge2r$ 直接微分。
+其余坐标片用正则差商或直接除。
+临界目标 $r=0$ 在本表的 $v$ 测度下为零；
+\textbf{这里不会遇到目标低于源阈值的另一条通道。}
+因此 $C(v,u)/(h(v)-h(u))$ 给出有全部源导数的 Hilbert--Schmidt 核。
+它与 $K$ 之差交织 $h$。此商的共轭时间演化弱趋零，
+因逐纤维紧且 $h$ 的谱绝对连续，直积分下用一致界。
+由 (b) 差必为零。于是 $K$ 是源光滑的向量核。
+
+最后使用正性，而不向未知谱作除法：
+\[
+       \|D e_d\|^2=
+       \langle e_d,(\mathcal J^*\mathcal J-U^*U)e_d\rangle
+                 -2\operatorname{Re}\langle e_d,K e_d\rangle .
+\]
+右侧两项均任意幂下降，所以 $D$ 自身也有光滑向量核。
+\end{proof}
+
+\paragraph{为何还需另一步。}
+光滑向量核只说明相对位置大时 $D e_d$ 很小。
+若相对位置有界，直接丢弃 $D$ 会损失与体积同阶的迹。
+下节从有局部表达的 $T$ 恢复这个修正项，不对未知谱施加实轴逆的假设。
+\newpage
+\section{用有限差分恢复局部修正}\label{interp}
+将目标 $H$ 按谱值 $\lambda$ 表示，内部测度及重数任意。
+上节的结论给出
+\[
+ T(p,\lambda;u)=(\lambda-h(p,u))D(p,\lambda;u).
+\]
+我们只对固定物理能量盒、紧源盒讨论。可把源平台外的向量核延为零。
+以下估计对 $p$ 一致，不需要对变动的物理纤维关于 $p$ 求导。
+
+\begin{lem}[避开未知谱的插值]\label{interplem}
+对任意整数 $m\ge1$ 和充分小的 $\delta>0$，存在光滑标量乘子 $b_j(p,\lambda,u)$，
+$1\le j\le m+2$，使得取第一坐标方向 $e$ 时
+\begin{align}
+ \sup_{p,u}\left\|D(p,\cdot;u)-
+     \sum_{j=1}^{m+2} b_j(p,\cdot,u) T(p,\cdot;u+j\delta e)\right\|
+           &\le C_m\delta^m, \label{approx}\\
+        |\partial^\alpha b_j| &\le C_{m,\alpha}\delta^{-2-2|\alpha|} .
+\end{align}
+范数为完整目标纤维的范数，$p$ 取本质上确界。
+\end{lem}
+\begin{proof}
+令 $h_j=h(p,u+j\delta e)$，方向二阶导数下界为 $c>0$。
+在所有 $j$ 中至多两个满足 $|\lambda-h_j|<c\delta^2/8$。
+否则对三个指标 $i<j<k$，两端连线在中间位置比 $h_j$ 至少高
+$c(j-i)(k-j)\delta^2/2$，而三个值与同一个 $\lambda$ 太近。
+
+取光滑 $0\le q\le1$，在 $[-1/2,1/2]$ 为零，$|x|\ge1$ 时为一。
+令 $q_j=q(8(\lambda-h_j)/(c\delta^2))$。
+对大小为 $m$ 的子集 $S$ 取
+\[
+    w_S=\frac{\prod_{j\in S}q_j}{\sum_{|A|=m}\prod_{j\in A}q_j},\qquad
+    b_j=\sum_{S\ni j} w_S
+       \frac{1}{\lambda-h_j}\prod_{\substack{k\in S\\ k\ne j}}\frac{k}{k-j}.
+\]
+分母之和至少为一，零附近的比值延为零。
+故有声明的导数界。每个 $S$ 在乘上 $T$ 后给从 $m$ 个节点到零点的
+Lagrange 插值，权重 $w_S$ 在谱上作用，算子范数至多一。
+先对不带权重的 $D$ 作 Hilbert 空间值 Taylor 展开到 $m-1$ 阶，
+余项由引理 \ref{same} 一致控制。再乘 $w_S$ 求和即得 \eqref{approx}。
+这一步同样允许 $\lambda=\tau(p)$ 有原子，或有未知的奇异连续谱。
+\end{proof}
+\newpage
+\subsection{在位置列上使用}
+固定一个有正余量的源盒和物理能量平台。将 $b_j$ 在所有标量变量上光滑截断后
+作周期 Fourier 展开，频率以 $\ell^1$ 范数计，维数记为 $d$。
+若只保留频率 $\le R$，对 $0<\alpha<1/2$ 取 $\delta=R^{-\alpha}$，
+则尾部绝对和对任一 $k>d$ 有上界
+\[
+       C_{m,k}\delta^{-2-2k}R^{d-k}
+            =C_{m,k} R^{d+2\alpha-(1-2\alpha)k}.
+\]
+故尾误差可取任意逆幂。保留部分的绝对和至多 $C_m R^{d+2\alpha}$。
+每一项在 $\lambda$ 上是带谱平台的时间乘子，在 $p,u$ 上是格位置平移；
+对 $u$ 作平移换元后，源 Fourier 基只增加常相位。若有固定测试平台，
+可并入乘子再作同一展开。选择动量圆与格位置为对偶，
+在坐标片内用稍宽平台，平移不跨周期端点。
+因此对基列 $e_d$（此处 $d$ 重新表示位置指标），
+$D e_d$ 可在 $O_m(R^{-\alpha m})$ 误差内写为以下向量的有限线性组合：
+\[
+            e^{\ii tH}\,\chi(H) T e_{d'},\qquad
+         |d'-d|\le C R,\quad |t|\le C R ,
+\]
+允许另作 $O(R)$ 的共同空间平移。误差对基列一致，
+因为其源模为一，\eqref{approx} 可直接积分。
+又 $T e_{d'}=H\mathcal J e_{d'}-\mathcal J h e_{d'}$，
+后项中平滑延拓的 $h$ 只增加快速下降的格位移。
+由此 $U e_d=\mathcal J e_d-D e_d$ 的近似只需原合成的局部列。
+
+\paragraph{阶数的次序。}
+若只要求圆周 $L$ 上的误差为 $O(L^{-N})$，取 $R=L^\beta$，$0<\beta<1$，
+先取 $m>(N+1)/(\alpha\beta)$，再选 Fourier 截断估计的阶数。
+每一所需精度可用不同列。由于带角标的常数可能随 $m$ 增长，
+不能据此断言存在一条固定的绝对收敛算子级展开。
+定理 \ref{dense} 只需对反设中的固定 $B,y,A$ 选足够大的有限阶；
+相应证明中所有矩阵维数、位置求和和等距修正均只损失固定幂。
+若采用随精度变化的列，应把 \eqref{gram} 直接验证到所需的阶数，
+并包含随 $L$ 的热测试，不能把不同精度的常数当成一致。
+
+\paragraph{尚待验证的应用。}
+上述引理给同一扇区的解析步骤。为达到 \eqref{gram}，
+仍需构造满足 (a)、(b) 的初步合成，控制多次相遇与不同切口的局部配对，
+并证明允许这些随尺度变化的谱乘子。仅在真空上近似同一个向量，
+不足以把两个局部算子在其它态上直接互换。
+\newpage
+
+
+

@@ -1,0 +1,137 @@
+\newpage
+\section{对角模型的真空单重性和标度常数}\label{positive}
+在压力路线中可以去掉两项输入，分别是 $F$ 的全轴实解析性和
+\eqref{leading} 中第一质量的精确重数系数。
+
+\subsection{左右模上的正算子锥}
+在完整对角临界空间上作等距识别
+\[
+ \mathcal H=\bigoplus_a\mathcal V_a\otimes\overline{\mathcal V_a}
+            =\bigoplus_a \mathcal S_2(\mathcal V_a).
+\]
+$\mathcal S_2$ 表示 Hilbert--Schmidt 类。取每块半正定的闭自对偶锥
+$\mathcal P$。要求物理体插入按第 \ref{spectator} 节的手征规范给出，
+即在点 $1$，从 $a$ 至 $s$ 是 $\Phi_{sa}\otimes\overline{\Phi_{sa}}$，
+全点作用理解为夹在严格正热段之间。还要求从真空用严格分离的体自旋点列
+生成稠密集。这两条是对角临界空间的输入。
+
+\begin{prop}\label{positivity}
+在以上条件及第 \ref{cutoff} 节的阻尼界下，$g>0$ 时 $H(g)$ 的最低本征值单重，
+基态在零动量，与临界真空重叠非零。$E(g)$ 在全实轴实解析。
+\end{prop}
+\begin{proof}
+自由热段作用为 $X\mapsto e^{-tL_0} X e^{-tL_0}$。
+角度 $\theta$ 的自旋取
+$A_{sa}(\theta)=e^{\ii\theta L_0}\Phi_{sa}e^{-\ii\theta L_0}$，
+其作用是从各源块到靶块的 $X\mapsto A_{sa} X A_{sa}^*$。
+因此对 $X,Y\in\mathcal P$，$\langle Y,e^{-T H(g)}X\rangle$
+的每一个有序积分项都是非负数之和。各项是
+$\|Y_b^{1/2}M X_a^{1/2}\|_{\mathcal S_2}^2$，其中 $M$ 是一条
+从 $a$ 到 $b$ 的手征路径，含两端及中间严格正的热段。
+不对无界的点场单独作保正断言。
+\newpage
+有序展开可先在每个手征模独立截断 $L_0$，在两侧取张量积。
+第 \ref{window} 节的加权型估计（在完整空间用相同点界）给范数预解收敛。
+对任一固定 $T$，把各热段对半分给相邻场，乘积范数至多
+$C_T^{n+1}\prod_{j=0}^n s_j^{-2\alpha}$，其中 $s_j$ 是热间隔，
+$1/8<\alpha<1/2$。单纯形积分给阶乘衰减，故以上保正性传到极限。
+各项在正间距的开集上连续。
+
+若 $X,Y$ 非零而上述配对对一切 $T>0$ 为零，
+则每条路径的每组正间隔及角度均给零。
+在每个模中取由 $\operatorname{ran}X_a^{1/2}$ 出发的所有路径终值的闭线性包，
+包括只有热段的路径。所得闭子空间族非零，且逐块正交于
+$\operatorname{ran}Y_b^{1/2}$。它在每个热段及
+$e^{-sL_0}A_{ba}(\theta)e^{-tL_0}$ 下不变，亦在伴随下不变，
+因为反向的相应矩阵正是伴随。故逐块正交补也是不变族。
+两族均在 $L_0$ 的谱投影下不变，只有一族含手征真空。
+从手征真空出发的路径生成所有手征模，
+因为否则体自旋生成的向量全落在该真子空间族张量其共轭之内，
+与稠密性矛盾。故其中一族为零，矛盾。
+
+最低谱投影为保正半群经正倍数归一化的强极限，故保正。
+实自伴 Hilbert--Schmidt 向量的正负部使锥线性张成实空间，
+而该实空间的复化为全空间。若实基态 $Z=Z_+-Z_-$ 含两个非零部分，
+则对某个 $T$ 有 $\langle Z_+,e^{-TH(g)}Z_-\rangle>0$，
+改用 $Z_++Z_-$ 即严格增大同范数的二次型，矛盾。
+两个相互正交的实基态也不可能同时在锥中。故最低本征值单重。
+角旋转保持锥和 Hamiltonian，故固定正的单位基态。取 $Y$ 为临界真空
+即知重叠非零。最后用共同型域的解析扰动论；零点真空本来单重，
+负轴由自旋翻转得到。
+\end{proof}
+
+\newpage
+\subsection{参照压力的紫外系数}
+\begin{lem}\label{uv}
+对第 \ref{pencil} 节由实轴不动点定义的函数，有
+$\displaystyle\lim_{t\downarrow0}tF_8(t)=\pi/12$。
+\end{lem}
+\begin{proof}
+在 $v\ge0$ 置 $w=v-\log(2/t)$，令 $r_i(w)=m_i e^w$。
+此时 $t E_i(v)=m_i(e^w+t^2e^{-w}/4)$，在积分域内夹在 $r_i$ 与 $2r_i$ 间。
+固定 $w$ 后，第 \ref{strip} 节的不动点趋于把 $d$ 换成
+$r/(2\cos\gamma)$ 的解 $s$。逐次迭代可用支配收敛，
+有界修正的迭代余项有共同几何界。写
+$\epsilon=\mathsf A s$，$l_i=\log(1+e^{-\epsilon_i})$，
+$J=\mathsf A W$，则
+\[
+   \epsilon=r+J*l,\qquad
+   \lim_{t\downarrow0} tF_8(t)=\frac1\pi\sum_i\int_{\R}r_i l_i\dd w .
+\]
+第二式用了原解的偶性和 $2r_i e^{-r_i}$ 的支配。
+令 $w\to-\infty$，同一迭代论证给常数解，
+记 $Y_i=\exp(\epsilon_i(-\infty))$，由 $2s=\Phi(s)$ 得
+$Y_i^2=\prod_{j\sim i}(1+Y_j)$。
+
+为说明积分分部，把 $s$ 从 $d$ 开始按 $s\mapsto q*\Phi(s)$ 迭代。
+各次对 $w$ 非减，故 $\epsilon$ 非减，$l$ 非增。
+由于 $J,J'$ 可积，函数光滑且 $l'\in L^1$。
+把 $r'=\epsilon'-J*l'$ 乘 $l$，积分时用 $J$ 实对称、偶，
+有 $\int l\cdot(J*l')=\int l'\cdot(\epsilon-r)$。
+所有交换均绝对可积，$r l$ 两端趋零，右端 $l$ 超指数下降。
+因此
+\[
+ 2\int r\cdot l\dd w
+    =\int(\epsilon'\cdot l-\epsilon\cdot l')\dd w
+    =2\sum_i\mathcal L\!\left(\frac1{1+Y_i}\right),
+\]
+其中 $\mathcal L$ 为 Rogers 二重对数，最后一步直接用其导数。
+\newpage
+由 \href{https://arxiv.org/abs/0909.5480}{Nakanishi 的单键 Dynkin 图二重对数恒等式}
+（该文式 (1.5)、(1.6) 与主定理），在 $E_8$、级数二的情形，
+$\sum_i \mathcal L(Y_i/(1+Y_i))=(2\cdot248/32-8)\pi^2/6$。
+取补量给所求和为 $(8-15/2)\pi^2/6=\pi^2/12$。
+\end{proof}
+
+\subsection{低温只用指数率}
+\begin{lem}\label{gaprate}
+假设 \eqref{axis}，圆周真空单重，沿所用二倍圆周序列有
+$\operatorname{gap}(H_L)\to1$。则
+$\displaystyle\lim_{t\to\infty}t^{-1}\log F(t)=-1$。
+\end{lem}
+\begin{proof}
+选常数 $p$ 使 $cp>2$，对每个大 $t$ 选 $pt\le L<2pt$ 的序列成员。
+置 $\Delta_L=\operatorname{gap}(H_L)$。对任意固定 $0<\nu<1$，
+\[
+ e^{-t\Delta_L}\le R_L(t)-1
+   \le e^{-(1-\nu)t\Delta_L}R_L(\nu t)
+   =e^{-(1-\nu)t\Delta_L}(1+o(1)).
+\]
+末步用 \eqref{axis} 中对换变量后的热迹界。
+故 $\log R_L(t)$ 有相同的上下指数率界，而 $L F(t)$ 与它之差
+至多 $O(t e^{-cL})$，比下界还小。让 $\nu\downarrow0$ 即可。
+\end{proof}
+
+\begin{prop}\label{noone}
+在定理 \ref{allpressure} 中，若有命题 \ref{positivity} 及引理
+\ref{gaprate} 的输入，则可同时删去 $F$ 实解析和 \eqref{leading} 两个假设。
+\end{prop}
+\begin{proof}
+由 \eqref{volume} 与命题 \ref{positivity} 得正轴实解析。
+如 \eqref{matchformula} 先比较二次项和常数项，余下
+$c_1 F(t)/(2\pi)=\kappa a F_8(at)$。
+由引理 \ref{gaprate} 先定 $a=1$。由 $E(0)=0$ 和 \eqref{volume}，
+$\lim_{t\downarrow0}tF(t)=\pi/12$。引理 \ref{uv} 定出 $c_1=2\pi\kappa$。
+这条路线没有在低温系数中预设第一粒子单重。
+\end{proof}
+

@@ -1,0 +1,177 @@
+\newpage
+\section{从角色模变换到带有限边界点的双迹}\label{wardannulus}
+\subsection{真空道不需要一般的环面换基矩阵}
+在平直坐标 $w$ 上记 $a=2\ii W,\ b=L$。开通道的圆周期为 $a$，
+热周期为 $b$；闭通道分别为 $b,-a$。
+固定 $w_1,\ldots,w_n$，取不除以配分函数的应力张量迹
+$G^{(n)}_t(a,b;\boldsymbol w)$，圆柱坐标中的场为
+\[
+   T_a(w)=\alpha^2\left(\sum_k L_k e^{-k\alpha w}
+                                  -\frac{c_{\rm vir}}{24}\right),
+ \qquad \alpha=2\pi\ii/a,\qquad c_{\rm vir}=1/2 .
+\]
+闭通道用 $\alpha'=2\pi\ii/b$。$\alpha b=\pi L/W$，
+$\alpha'(-a)=4\pi W/L$ 均为正数，热因子为
+$e^{-\alpha b(L_0-c_{\rm vir}/24)}$。特别地，闭通道的常数为 $y/48$。
+
+\begin{lem}\label{Tvac}
+对所有 $n$，有
+\[
+    G^{(n)}_t(a,b;\boldsymbol w)
+       =\sum_j {\sf S}_{tj} G^{(n)}_j(b,-a;\boldsymbol w).
+\]
+在互不相交坐标盘内对 $T$ 的乘积作 Laurent 系数抽取后，
+同一等式适用于任意有限个真空模后裔，均用原来的局部平直坐标。
+\end{lem}
+\begin{proof}
+$n=0$ 是三个角色的变换。取 $\tau=-b/a$，
+三个角色按 $0,1,2$ 的顺序为
+\[
+   \frac{\sqrt{\vartheta_3/\eta}+\sqrt{\vartheta_4/\eta}}2,\quad
+   \frac{\sqrt{\vartheta_2/\eta}}{\sqrt2},\quad
+   \frac{\sqrt{\vartheta_3/\eta}-\sqrt{\vartheta_4/\eta}}2 .
+\]
+这里 $\vartheta_k=\vartheta_k(0|\tau)$，$\eta$ 为 Dedekind 函数。
+沿正虚轴取正根，Poisson 求和下 $2,4$ 交换，$3$ 保持，
+故得 \eqref{spectators} 前的矩阵。
+
+设等式已对 $n$ 及以下成立，记两侧共同的 $n$ 点函数为 $G$。
+再添一个 $T(w)$。两侧对 $w$ 均为双周期亚纯函数：
+圆周期由整数模给出，热周期由迹循环和 $T$ 的局域性给出。
+局部 $TT$ 奇部由四次极点 $c_{\rm vir}/2$、
+二次极点 $2T$、一次极点 $\partial T$ 决定，因此两侧之差是常数。
+\newpage
+为确定常数，选一基本平行四边形，内含各点，边上无点。
+以同一顶点为起点沿 $a,b$ 的积分记为 $I_a,I_b$。
+对任一侧，在正向的边 $b,a,-b,-a$ 上对 $wG^{(n+1)}$ 用留数定理得
+\begin{equation}\label{periodidentity}
+          b I_a-a I_b=2\pi\ii\left(2n+\sum_j w_j\partial_{w_j}\right)G.
+\end{equation}
+原点平移的附加项因 $\sum_j\partial_{w_j}G=0$ 消失。
+所有导数在标记的平直坐标保持不变时取，取迹的时间缝放在无点的边上。
+开通道沿圆积分只留零模，得 $I_a^{\rm op}=-2\pi\ii\partial_b G$。
+闭通道加权和同理给 $I_b^{\rm cl}=2\pi\ii\partial_a G$，
+正号来自热周期 $-a$。
+共同伸缩所有长度，$G$ 齐次次数为 $-2n$。
+所以 $b I_a^{\rm op}-a I_b^{\rm cl}$ 已等于 \eqref{periodidentity} 右边。
+与开通道自身的 \eqref{periodidentity} 比较，得到
+$I_b^{\rm cl}=I_b^{\rm op}$，常数差为零。
+这些计算可先在时间无重合的实矩形上做，平直坐标的复导数由解析延拓理解。
+最后，由真空模由负 Virasoro 模生成，用小围道抽出所需系数即可。
+\end{proof}
+
+\subsection{两个闭通道模上的边界向量}
+为避免把拼接符号当成等式，先明确要读出的矩阵。对 $j=0,2$，
+一侧的有序点取一条闭合边界路径，在所占小弧内按任意二叉树合并，
+重数上的系数按引理 \ref{samecross} 读取，取迹，保留总道 $0$。
+在圆坐标 $w$ 中将所得真空模后裔放入 $\mathcal V_j$，
+若切口处标号是 $a$，再乘 $d_a(j)$。称此矩阵块为 $\mathcal U_{A;j}$。
+从小弧内向给定同序的圆周点延拓。该定义使用了
+$\operatorname{Hom}(x\otimes j,j)=0$ 对 $x\ne0$ 成立。
+等价地，在单位及费米子模块之间保持 $j$ 的环线只可能发出真空道。
+\newpage
+这里需要明确单位道与临界线矩阵的相接。
+若线用第 \ref{fusion} 节的酉基，且围绕一个无标记的 $j$ 模的标号 $a$ 闭圈
+按量子迹计，则空环线的特征值为
+\[
+ \frac1{d_j}\sum_{k\in a j}d_k R^{aj}_k R^{ja}_k
+     =d_a(j)\qquad(j=0,2).
+\]
+当 $j=0$ 时即量子维数；当 $j=2$ 时只有 $a=1$ 取负号。
+在标记尚处于小弧时，按结合矩阵将与 $a$ 相接的自旋先在弧内合并，
+真空模的所有后裔可由 $T$ 的小围道得到。剩下的无标记环不改变 Virasoro 模，
+故正好留下同一个 $d_a(j)$。这个论证给出检验临界线与
+$\mathcal U$ 相等的局部规范，不使用开通道的谱。
+
+\begin{prop}[双迹的有限点等式]\label{annsum}
+在上述手征规范中，取第 \ref{spectator} 节两种 $c$ 的开通道直和。
+固定两边界上的任意有限组同边互异的点，开通道的总时间序迹等于
+\begin{equation}\label{sumfinite}
+ e^{y/48}\sum_{j=0,2}\Tr_{\mathcal V_j}
+ \left(e^{-y L_0/2}\mathcal U_{A;j}
+                  e^{-y L_0/2}\mathcal U_{B;j}^{*}\right).
+\end{equation}
+式中 $y=4\pi W/L$，两组标记分别按外圆和反射后的内圆的局部坐标读取。
+\end{prop}
+\begin{proof}
+先在两小弧中融合。由引理 \ref{samecross}，可选取两边的时间不交叠，
+且所有树内合并都只产生单边的重数系数。
+由引理 \ref{cancel}，每条边输出的总道只剩单位。
+这些真空后裔的环面迹由引理 \ref{Tvac} 换周期，且
+\eqref{spectators} 给出恰好两个 $d_a(j)d_b(j)$ 权。
+两点组相距半个闭通道热周期，故两个传播长度相等。
+由此逐项得到 \eqref{sumfinite}。
+
+具体地，在闭通道坐标 $z'=\exp(2\pi\ii w/L)$ 中，
+每个初级场以沿正向角的切向局部坐标取值，包含导数因子。
+在另一边反射对应 $z'\mapsto1/\bar z'$，
+保留实角，颠倒径向次序。真空后裔以实 OPE 系数从同边有序点产生；
+对 $T$ 的乘积按 $L_k^*=L_{-k}$ 反射，上述平直坐标中的
+$(2\pi\ii/L)^2$ 为实数。分离点的 $T$ 局域，反向顺序不改变其解析值。
+\newpage
+于是在真空后裔的小围道系数上，反射边给共轭矩阵元；
+右侧的重数路径系数也已经取共轭。
+这解释了 \eqref{sumfinite} 的伴随及为何不能任意漏去半绕相位。
+
+手征块在严格分离的小弧内有收敛的逐次融合展开。
+可以取一个层层嵌套的融合区域，逐级使用亏格一结合性，
+先在更小的闭子区域抽取系数。等式在此开集成立。
+在每边固定一个角度切口，保持各自的点序，配置空间为两个单纯形的乘积；
+异边同时间的分界面由引理 \ref{samecross} 光滑接合。
+闭通道侧可先在径向小错位上取迹，再向分离的等半径点延拓。
+严格正的两侧热间隔使半柱切面上的展开为 Hilbert 配对：
+对有限多个固定插入，先把各同边点作小的径向分离，
+相应向量的交叉内积由反射后的环面迹给出，反射点组相距正热间隔。
+当错位趋零时，全部交叉内积在无碰撞集有共同极限，
+因而是范数 Cauchy 族。故延拓后的值仍为 \eqref{sumfinite}，
+并给分离紧集上的局部有界性。
+\end{proof}
+
+\subsection{只用一个宽长比}
+两侧取同一个 $A=D_i$，积分所有边界点。由
+$\dd\tau\,\Phi_{\rm phys}=(L/(2\pi))^{15/16}\dd\theta\,\Phi_{\rm circ}$
+可取与 $L$ 无关的开通道系数 $(2\pi)^{15/16}$，
+使线变量为 $x=L^{15/16}$，允许另作统一的正尺度重定标。
+角度整体平移投影到同能级。按命题 \ref{openclose} 的截断和反射平方和证明，
+\eqref{sumfinite} 对所有阶求和后给
+\[
+ \Tr e^{-L\widetilde K_i(W)}
+ =e^{y/48}\sum_{j=0,2}\sum_n e^{-y(h_j+n)}
+                 \Tr|\mathcal U_{i;j,n}(x)|^2 ,
+\]
+其中 $\widetilde K_i$ 是开通道两种标号的直和。单边取单位对象
+同样给线性迹，在 $W\to\infty$ 时除以 $e^{y/48}$ 留下 $U_i(x)$，
+因此也得到 (A3)。此处 $\mathcal U_{i;j,n}$ 表示整条线的积分级数，
+不再是单个角度组的矩阵。
+
+\newpage
+\begin{thm}[两个中间标号的临界判据]\label{newzero}
+设 (A1) 在 $j=0,2$ 上成立，且临界两模线按上述局部手征规范实现，
+即积分级数为这些能级上的实际 $M_{i;j,n}$。则定理 \ref{annuluscrit}
+的结论成立。无需另给包含手征自旋模的圆环式 \eqref{twochannels}。
+\end{thm}
+\begin{proof}
+在固定 $W$ 下用双迹的真空项得
+$\inf\operatorname{spec}\widetilde K_i(W)\le-2a m_i$。
+对任意 $L,W$，正规化后的开迹至少为一。
+闭迹中的真空权现在为一，非真空总权至多
+\[
+     \widetilde E(y)=(1+e^{-y/2})(1+e^{-y}/(1-2e^{-y}))-1.
+\]
+其余两模按定理 \ref{type} 与 \eqref{explicit} 的共同上界，
+在 $D=a m_i L\ge8$ 时取 $y=12$ 得
+\[
+        U_i(x)^2 e^{-2D}
+       \ \ge\ e^{-12/48}-e^{26/8}\widetilde E(12)
+       \ >\ (0.84)^2 .
+\]
+常数在 \src{bounds.py} 用有理区间复核。此界同时蕴涵
+\eqref{positivelower} 的两条不等式。由单边的模界、对数凸性及定理
+\ref{annuluscrit} 的内半带比较和外半带移位，结论随之成立。
+\end{proof}
+
+\paragraph{减少的输入。}
+原来要求一般的双边界圆环拼接。现在只需在临界柱上确认两种简单外腿
+$j=0,2$ 的单圈满足上述单位道规范，并有相应的 (A1)。
+开通道是在本节单独构造的辅助空间，不要求把它与带边界的格点 Ising 系统等同。
+对于带体磁场的柱，仍需检验第 \ref{sectors} 节的有限点图。

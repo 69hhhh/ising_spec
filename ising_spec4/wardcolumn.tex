@@ -1,0 +1,146 @@
+\newpage
+\section{用两个外部自旋点计算临界次项}\label{wardcolumn}
+这一节给出从式 \eqref{arcweight} 到临界列次项的计算。
+在一份手征自旋模上，记 $h_\sigma=1/16$，
+$|\sigma(z)\rangle=e^{zL_{-1}}|\sigma\rangle=\sum_{n\ge0}z^n v_n$。
+取 $\|\sigma\|=1$，则 $\|v_n\|^2=u_n=(1/8)_n/n!$，
+$w_n=v_n\otimes\bar v_n$，$d_n=2(n+h_\sigma)$。
+
+\subsection{明确使用的块}
+在 $|z|<1$ 和无穷远插入一对外部自旋。右端态为 $|\sigma(z)\rangle$，
+左端态先取 $\langle\sigma|$，再允许其右乘有限个正 Virasoro 模。
+令 $f$ 是单位圆邻域及圆内全纯的坐标变换，接近恒等且
+$f(0)=0,\ f'(0)=1$。具体取有限个向量场 $z^{k+1}\partial_z$，
+$k\ge1$，的小参数流的复合。取混合 Taylor 系数等同于在左端插入相应的
+正模乘积，采用 $[L_k,\sigma(z)]=(z^{k+1}\partial_z+(k+1)h_\sigma z^k)\sigma(z)$
+的 Ward 约定。线插入点的坐标也随之变换，积分参数与原始权重保持不动。
+无弧时的单位作用给 $f'(z)^{h_\sigma}$。
+
+在非空 $P$ 上，把该手征块除以真空弧权和 $f'(z)^{h_\sigma}$。
+写 $q=e^{\ii\theta}$，$q'=e^{\ii\phi}$，定义
+\begin{align*}
+ B_f(\theta,\phi)&=\log\frac{f(q)-f(q')}{q-q'},\\
+ U_{f,z}&=-\frac14\int\eta(\theta)
+             \,\partial_\theta\log(f(q)-f(z))\dd\theta,\\
+ V_f&=\frac18\int\!\!\int\eta(\theta)\eta(\phi)
+           \partial_\theta\partial_\phi B_f(\theta,\phi)\dd\theta\dd\phi .
+\end{align*}
+对角线按连续延拓。归一化的外部自旋块为
+\begin{equation}\label{pairprobe}
+          G_P(f,z)=\left\langle e^{U_{f,z}+V_f}\right\rangle_P^{1/2}.
+\end{equation}
+所用配对把每个有向弧的两点融到单位，外部两点也融到单位。
+在弧同时缩短时选择趋于一的分支。
+\newpage
+验证 \eqref{pairprobe}。在式 \eqref{boson} 里固定外对的内点电荷为正，
+外点送到无穷远。其余所有电荷构成
+$\sum_j\epsilon_j(\delta_{a_j}-\delta_{b_j})=\partial_\theta\eta$。
+与外点相互作用给 $U_{f,z}$，对有向弧积分导数保留整周绕数。
+内部的坐标改变对每个异点对给 $B_f/4$ 乘电荷积。
+每个自旋的 Jacobian 在平方块中给 $\log f'/8$，
+正是补成全二重和所需的对角项。两次分部积分给 $V_f$。
+这是对固定弧张开支路的计算，不能把跨圆周的角差随意改成最短角差。
+
+在 $f=\mathrm{id}$、$z=0$ 时，式 \eqref{pairprobe} 的平方为
+$\langle\cos(\int\eta/4)\rangle_P>0$，因为占用总长度严格小于 $2\pi$。
+由此可连续选正根。对每个固定紧的参数小盒，$|z|\le r_0<1$，
+$|U_{f,z}|+|V_f|\le C$，故 $|G_P|\le C'$，
+后者也适用于可能靠近零点的弧族。取 Taylor 系数时，
+使用固定融合块在不碰撞参数域中的全纯性。若只从平方公式出发，
+则需保留这条全纯开方条件；正轴根的存在本身不证明全纯开方。
+
+\begin{prop}[正模矩元]\label{jet}
+对上述块，在固定小参数盒上有
+\[
+ \mathbb E_X\!\left[f'(z)^{h_\sigma}G_P(f,z)\right]
+  =f'(z)^{h_\sigma}
+   -\frac{s_X}{4}(z\partial_z+h_\sigma)f'(z)^{h_\sigma}
+   +O(R^2\log(1/R)).
+\]
+误差也适用于任意固定阶的 Taylor 系数。空族取 $G=1$。
+\end{prop}
+\begin{proof}
+符号翻转使 $U$ 的奇次项消失。在定理 \ref{concentrate} 证明中得到的合规弧族上，
+二点、四点相关均非负，积分分别为 $O(R),O(R^2)$。
+于是
+\[
+ \langle |U|^2\rangle_P\le C R,\quad
+ \langle |U|^4+|V|^2\rangle_P\le C R^2 .
+\]
+用有界性、Cauchy 及 $\cosh U$ 的展开得到
+$\langle e^{U+V}\rangle_P=1+\langle V+U^2/2\rangle_P+O(R^2)$。
+\newpage
+由原点的正支路，取根后一次修正为 $\langle V/2+U^2/4\rangle_P$。
+不合规族由一致模上界和概率 $O(X^{-5})$ 控制，故可以用 \eqref{delta}
+计算一次修正。$V$ 的对角项角平均为零，因为 $B_f$ 在两个圆内变量上全纯，
+$\partial_\theta\partial_\phi$ 消去含常数因子的项，取对角后无常数项。
+对 $U^2$ 则有
+\[
+ \frac1{2\pi}\int_0^{2\pi}
+    \left(\frac{q f'(q)}{f(q)-f(z)}\right)^2\dd\theta
+  =\frac1{2\pi\ii}\oint \frac{q f'(q)^2}{(f(q)-f(z))^2}\dd q
+  =1+\frac{z f''(z)}{f'(z)}.
+\]
+角导数给 $\ii^2=-1$，所以相对修正为
+$-s_X(1+z f''/f')/64$。代入 $h_\sigma=1/16$ 即得。
+取稍小参数盒，Cauchy 公式给系数估计。
+\end{proof}
+
+\paragraph{怎样应用于转移算子。}
+设临界 $B_X(0)$ 在自旋扇区按左手征作用，记为 $B_X^{\rm ch}\otimes I$，
+并与 $D$ 对易。令 $b_X$ 为其在总真空的本征值，假定 $b_X=1+O(1/X)$。
+使用以下明确的识别：
+\begin{enumerate}[label=(C\arabic*)]
+\item 临界第一行真空级数按 \eqref{arcweight} 归一化为 $\mathbb E_X$，
+非空弧的外部自旋矩元除以 $b_X$ 后正是 \eqref{pairprobe} 的平均，
+包括有限正模的 Ward 导数。空族另有固定有界的标量作用，误差为
+$O(e^{-cX})$ 乘相应无线块。
+\item 对 $|z|<1$ 的对称外点 $z,1/\bar z$，同一条线也按该单位配对，
+使用下面 \eqref{radialpair} 的双点块。空族约定同上。
+\end{enumerate}
+这两条指定了作用于所需矩元的缝合规范。
+第 \ref{fusion} 节有限维递推本身不提供此识别。
+由 (C1)，因正 Virasoro 模在最高权对偶向量上生成逐级全部对偶，
+命题 \ref{jet} 得到对每个固定 $n$ 的向量式
+\begin{equation}\label{fixedcolumn}
+  X(b_X-B_X(0))w_n=\frac{X b_X s_X}{8}d_n w_n+o_n(1).
+\end{equation}
+这里 $XR^2\log(1/R)\to0$。每个固定能级只用有限多个矩元，
+没有把求和维数看成一致有界。
+
+\newpage
+\subsection{从径向两点函数控制全部高能尾}
+写 $A_X=X(b_X-B_X(0))$，$A_X^{\rm ch}=X(b_X-B_X^{\rm ch})$。
+暂设 $X s_X=O(1)$，且对某个固定 $C_0\ge0$ 有 $A_X+C_0 I\ge0$。
+这两项会在下一节用实耦合界讨论。
+对 $|z|=r<1$，以 $P_z(\theta)=(1-|z|^2)/|e^{\ii\theta}-z|^2$
+记 Poisson 核，其角积分为 $2\pi$。归一化的双点块为
+\begin{equation}\label{radialpair}
+       G_P(z)=\left\langle\cos\left(\frac14
+                       \int\eta(\theta)P_z(\theta)\dd\theta\right)
+                    \right\rangle_P^{1/2}.
+\end{equation}
+确实，两个外部电荷给出
+$\partial_\theta\log((q-z)/(1-\bar z q))=\ii P_z(\theta)$。
+角的绝对值小于 $\pi/2$，故取正根。
+由 $1-\sqrt a\le1-a$ 对 $0\le a\le1$ 成立，及非负两点核，
+\[
+ 0\le1-\mathbb E_X G_P(z)
+ \le\frac1{32}\int\!\!\int\mathbb E_X C_P(\theta,\phi)P_z(\theta)P_z(\phi)
+         \dd\theta\dd\phi
+ \le\frac{s_X}{32}\frac{1+r^2}{1-r^2}.
+\]
+最后一步用 $2ab\le a^2+b^2$、旋转不变性和 Poisson 核平方积分。
+因此 (C2) 与 $\||\sigma(z)\rangle\|^2=(1-r^2)^{-1/8}$ 给
+\[
+  0\le\sum_{n\ge0}r^{2n}\langle v_n,(A_X^{\rm ch}+C_0 I)v_n\rangle
+                \le C(1-r^2)^{-9/8}.
+\]
+取 $r^2=e^{-1/N}$，由各项非负，前 $2N$ 项之和至多 $C N^{9/8}$。
+令 $\chi=D^{-1}V\Omega$，$P_{>N}$ 在磁化列上选 $n>N$。则
+\begin{equation}\label{formtail}
+ \langle P_{>N}\chi,(A_X+C_0 I) P_{>N}\chi\rangle\le C N^{-7/4}.
+\end{equation}
+具体地，在每个 $M<n\le2M$ 段，把上面的部分和乘
+$\sup_{n>M}u_n/d_n^2\le C M^{-23/8}$，再按二倍段求和。
+这里右手征因子的范数平方给 $u_n$，丢掉它会改变尾指数。

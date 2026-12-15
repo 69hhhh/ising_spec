@@ -1,0 +1,248 @@
+\newpage
+\section{磁轴的级数外推与统一截断误差}\label{cutoff}
+下面改进命题 \ref{lowertrunc}，确定 \eqref{vacmap} 在零动量截断下的首项误差。
+\href{https://arxiv.org/pdf/1106.2448\#page=8}{Giokas 与 Watts，第 4.2 节}
+在二阶微扰中用换道矩阵读出高能级的贡献。这里将这一方法用于一整段
+随截断增长的外能级，随后在真实基态和截断基态上分别作变分比较。
+本节只用对角临界 Ising 的矩阵元、结合性和阻尼估计，
+与缺陷线、八质量及其散射识别无关。
+
+\subsection{一个外能窗上的手征矩阵估计}
+记 $\Phi_{sa}=\mathcal Y^s_{1a}(|1\rangle,1)$，采用第 \ref{spectator} 节的规范，
+$\Pi_{s,n}$ 是 $\mathcal V_s$ 中 $L_0=h_s+n$ 的投影，
+$P^a_M$ 在 $\mathcal V_a$ 限制 $L_0\le M$，$M\ge1$。
+使用 $\|e^{-t L_0}\Phi_{sa}e^{-t L_0}\|\le C(1+t^{-1/16})$。
+除了引理 \ref{openheat} 的证法，也可直接从前卷附录 A 的
+全点自旋阻尼界得到此式。其从 $a$ 到 $s$ 的对角模块是手征块
+与其共轭的张量积，取算子范数再开方即可。
+令 $u_n=(1/8)_n/n!$。
+
+\begin{lem}\label{chiralcut}
+存在与外能窗无关的常数 $K,C$，当 $n\ge K M$ 时，有
+\[
+ \left\|P^b_M\Phi_{bs}\Pi_{s,n}\Phi_{sa}P^a_M
+             -u_n\,F^{11a}_b[0,s]\,\delta_{ab}P_M^a\right\|
+      \le C n^{-7/8}\sqrt{M/n}.
+\]
+不同模间的第二项理解为零。
+\end{lem}
+\begin{proof}
+置 $h=1/16$。左边首项是下式在零点的第 $n$ 个 Taylor 系数：
+\[
+ K_s(z)=P_M^b\Phi_{bs} z^{L_0-h_s}\Phi_{sa}P_M^a
+  =z^{h-h_s}P_M^b\Phi_{bs}\mathcal Y^s_{1a}(|1\rangle,z)
+                      z^{L_0}P_M^a .
+\]
+零点已消去分支，故可延拓到 $\C\setminus[1,\infty)$。
+\newpage
+$|z|=e^t>1$ 时，把两个自旋交换，得到有限个
+\[
+ z^{-h_s} P_M^b z^{L_0}\Phi_{bs'}z^{-L_0}\Phi_{s'a}z^{L_0}P_M^a
+\]
+的线性组合，系数为固定辫子换道矩阵元。中间热段平分，
+在两个外端补同样的热段再付出 $e^{tM}$，得到
+$\|K_s(z)\|\le C(1+t^{-1/8})e^{C M t}$。
+$|z|=e^{-t}<1$ 时用原次序也有此界。在 $1$ 附近绕一次的延拓满足同一上界，
+因为仅作一次固定的辫子变换，恢复其它道的 $z^{h-h_s}$ 比例也有界。
+
+在 $z=1$ 附近写 $K_s=(1-z)^{-1/8}A_s(z)+(1-z)^{3/8}B_s(z)$，
+其中两系数全纯。这由先融两个自旋的收敛展开给出，
+$A_s(1)=F^{11a}_b[0,s]\delta_{ab}P_M^a$，单位道首项系数为一。
+绕行一周两次幂的相对因子为 $-1$，故各项是两个分支的固定线性组合。
+取 $r=c/M$，$c$ 为小的绝对常数。在 $z=1+re^{\ii\theta}$ 上，
+$|\log |z||\asymp r|\cos\theta+r/2|$，其 $-1/8$ 次幂的角平均为
+$O(r^{-1/8})$，对小 $r$ 一致。这也处理了圆与单位圆的两个交点。
+故 $A_s,B_s$ 在此圆的范数平均分别为 $O(1),O(r^{-1/2})$。
+Cauchy 公式给在 $|1-z|<r/2$ 中
+\[
+ \|A_s(z)-A_s(1)\|\le CM|1-z|,\qquad \|B_s(z)\|\le C\sqrt M.
+\]
+
+从 $K_s$ 中减去 $(1-z)^{-1/8}A_s(1)$，把系数围道向外推到割线两侧。
+在 $z=e^t,\ 0<t<c'/M$，余项两侧之差的范数至多
+$C(Mt^{7/8}+\sqrt M\,t^{3/8})$。乘 $e^{-nt}\dd t$ 积分给
+$O(n^{-7/8}\sqrt{M/n})$。其余部分用
+$C(1+t^{-1/8})e^{CMt}$ 积分，$K$ 取大即为
+$O(n^{-7/8}e^{-c''n/M})$。无穷大圆不贡献，端点小圆由局部展开也消失。
+被减去项的系数恰为 $u_n A_s(1)$。
+\end{proof}
+
+\newpage
+\subsection{左右级数相同与二次型的首项}
+在对角模型的零动量空间中，$P_M$ 仍为 $D\le M$，
+$D=L_0+\overline L_0$，$Q_N=1-P_N$。取
+\[
+        W_N=D^{-1/2}Q_N V P_N,\qquad
+        c_{\rm tail}=\frac{2^{11/4}}{7\,\Gamma(1/8)^2}.
+\]
+\begin{prop}\label{tailidentity}
+存在常数 $K_0,C$，$N\ge K_0 M,\ M\ge1$ 时，
+\[
+ \left\|P_M W_N^*W_N P_M-c_{\rm tail} N^{-7/4}P_M\right\|
+       \le C N^{-7/4}\sqrt{M/N}.
+\]
+\end{prop}
+\begin{proof}
+因 $V$ 为角平均，源、靶及中间态都在零动量。
+中间模为 $s$ 时，两个手征级数必须恰为同一个 $n$，
+中间投影为 $\Pi_{s,n}\otimes\overline{\Pi_{s,n}}$。
+外端均投到零动量后，角平均矩元就是点场矩元。
+因此从外模 $a$ 到 $b$ 的块等于对 $s,n$ 求和，每项为引理
+\ref{chiralcut} 左边首项与其共轭的张量积，再限制外端的能量与动量，
+除以 $2(n+h_s)$，条件是 $2(n+h_s)>N$。
+用能量不超过 $M$ 的两个手征投影已足够。
+误差每项至多为 $C n^{-11/4}\sqrt{M/n}$，并且只有三个模标号。
+主项在 $a=b$，其系数含有 $\sum_s|F^{11a}_a[0,s]|^2=1$。
+将下限改为 $n>N/2$ 及分母改为 $2n$，总误差 $O(N^{-11/4})$。
+由 Gamma 函数比值的渐近式，
+\[
+       \sum_{n>N/2}\frac{u_n^2}{2n}
+       =\frac1{2\Gamma(1/8)^2}\frac4{7}(N/2)^{-7/4}
+                       +O(N^{-11/4}).
+\]
+得证。若分别求和两个手征能级，会失去一个整幂的衰减。
+\end{proof}
+
+\newpage
+\subsection{从外能窗到真实基态}
+用 $G=(1+|g|)^{8/7}$。下面所有常数与实 $g$ 及能窗无关。
+对 $v$ 取真实基态或截断基态，归一为一，截断上限记为 $J$，可为无穷大。
+记 $b_v(m)=\|Q_m v\|$。由命题 \ref{lowertrunc} 的分块估计可得
+\[
+       -C G\le E(g)\le E_J(g)\le0 .
+\]
+事实上取 $m=C'G$ 控制高块和混合项，低块的势能损失至多
+$C |g|m^{1/8}$，混合项至多 $Cg^2 m^{-3/4}$，两者均为 $O(G)$。
+对 $m\ge C'G$，在 $(m,J]$ 上用本征方程，右端是
+$g\,{\bf1}_{m<D\le J} V P_m v$。在这一高块上
+$D-gV-E_J\ge D/2$，因此
+\begin{equation}\label{groundtail}
+  b_v(m)\le 2 |g|m^{-1/2}\|W_m v\|
+        \le C |g| m^{-7/8}.
+\end{equation}
+$m\ge J$ 时第一项为零。再将 $P_m$ 分为 $P_{m/K_0}$ 和其补，
+前段用命题 \ref{tailidentity}，后段用 $\|W_m\|\le C m^{-3/8}$。
+代入 \eqref{groundtail} 的第一步，得到
+\[
+     b_v(m)\le C\bigl(|g|m^{-11/8}+|g|^2m^{-7/4}\bigr),
+                            \qquad m\ge C''G.
+\]
+
+\begin{thm}[临界磁轴的变分截断]\label{cutenergy}
+令
+\[
+ \eta_N=\sqrt{G/N}+|g|^2 N^{-5/4}.
+\]
+若 $N\ge C_3 G$ 且 $\eta_N\le1$，则在第 \ref{spectator} 节的
+对角自旋规范及本节阻尼界下，
+\begin{equation}\label{cutleading}
+          E_N(g)-E(g)=c_{\rm tail}\,g^2 N^{-7/4}
+                               \big(1+O(\eta_N)\big).
+\end{equation}
+特别地，在固定的实耦合紧集上，去掉首项后余项为 $O(g^2 N^{-9/4})$。
+\end{thm}
+\newpage
+\begin{proof}
+取上述两种基态，分别置 $p=P_N v/\|P_N v\|$。
+由 \eqref{groundtail} 分母至少为 $1/2$，因此 $p$ 仍满足两条尾估计。
+先在 $P_{N/K_0}$ 内按 $G$ 和其后各二倍窗分解 $p=\sum_j p_j+p_>$，
+其中最后一段 $p_>$ 在 $D>N/K_0$。低段上限为
+$m_j=\min(2^jG,N/K_0)$，到达右端即停止。
+由 \eqref{groundtail} 及范数界有 $\|p_j\|\le C2^{-7j/8}$。
+对 $p_j,p_k$ 的配对用命题 \ref{tailidentity}，
+误差除以 $N^{-7/4}$ 后，和至多
+\[
+ C\sqrt{G/N}\sum_{j,k\ge0}2^{\max(j,k)/2-7(j+k)/8}=O(\sqrt{G/N}).
+\]
+剩余段满足
+\[
+ N^{7/8}\|W_N p_>\|
+ \le C N^{1/2}\|p_>\|
+ \le C\bigl(|g|N^{-7/8}+|g|^2 N^{-5/4}\bigr)
+ \le C'\eta_N .
+\]
+这里取 $C_3$ 足够大。故
+$\|W_N p\|^2=N^{-7/4}(c_{\rm tail}+O(\eta_N))$，包括交叉项。
+
+记 $E=E(g)$。在 $Q_N$ 上令
+$S=D^{-1/2}Q_N(D-gV-E)Q_N D^{-1/2}$。
+由命题 \ref{lowertrunc} 及 $|E|\le CG$ 有
+$\|S-I\|\le C(|g|N^{-7/8}+G/N)$，增大 $C_3$ 可令其小于 $1/2$。
+在高块精确配方，给任意单位低向量 $p$ 以
+\[
+ 0\le \langle p,(D-gV)p\rangle-E
+                -g^2\langle W_Np,S^{-1}W_Np\rangle .
+\]
+若 $p$ 来自真实基态，等号成立，首项至少为 $E_N$，
+由此得到 $E_N-E$ 的上界。若 $p$ 是截断基态，首项为 $E_N$，
+得到相反的下界。两者的末项均由上面的估计及
+$\|S^{-1}-I\|=O(\eta_N)$ 控制，故首项相同。
+\end{proof}
+
+\newpage
+\subsection{对应到文献的级数，并同时消去体项和首项误差}
+\href{https://arxiv.org/pdf/hep-th/0112167\#page=27}{Fonseca 与 Zamolodchikov，第 6 节开头}
+取占据模数绝对值总和的一半为级数，在零动量截到 $L$。
+以下的 $L$ 专指该级数。热扰动参数 $m=0$ 时，按前卷附录 A
+的两个能量表，NS 扇区有 $D=2\,\mathrm{level}$，R 扇区另加 $1/8$。
+故该投影夹在 $P_{2L}$ 与 $P_{2L+1/8}$ 之间。
+两端用定理 \ref{cutenergy}，按变分原理夹逼，
+在固定实磁场及固定 $R$ 时，物理能量满足
+\begin{equation}\label{FZasym}
+ E^{(L)}_0(R)-E_{\rm true}(R)
+   = \frac{2\pi}{R}\frac{2g^2}{7\Gamma(1/8)^2}\,L^{-7/4}
+          +O_R(L^{-9/4}).
+\end{equation}
+这里 $g$ 按 \eqref{vacmap}，自旋按本稿单位二点函数。
+这给出了式 (6.5) 在磁轴上的渐近幂次，但不能保证用 $10,11,12$
+三档拟合已进入渐近区。独立的一致性检查是只取二阶微扰：
+真空产生的两份后裔权之积为 $u_n^2$，于是差的 $g^2$ 系数正是
+$\sum_{n>L}u_n^2/(2n+1/8)$，首项与 \eqref{FZasym} 一致。
+\src{cutoff.py} 给出该正尾的双侧数值区间。
+
+令 $k\ge2$ 为固定整数，定义只涉及两个有限矩阵最低值的差
+\[
+  \Delta_{k,L}(R)=k^{-1}E^{(kL)}_0(kR)-E^{(L)}_0(R).
+\]
+在 $R\ge1$、$L\ge C_k R^3$ 时，
+$G=O(R^{15/7})$，故定理 \ref{cutenergy} 适用于两端。
+因 $R^{11/4}L^{-7/4}$ 在 $(R,L)$ 同时放大 $k$ 倍时恰好乘 $k$，
+\eqref{vacmap} 里的未知体项及 \eqref{FZasym} 里的首项自动抵消。得到
+\begin{equation}\label{twosize}
+ \Delta_{k,L}(R)= F(R)-k^{-1}F(kR)
+   +O_k\left(R^{107/28}L^{-9/4}+R^{13/2}L^{-3}\right).
+\end{equation}
+这里 $107/28=11/4+15/14$。不需要先求 $e_\infty$。
+\newpage
+\begin{prop}[一个发散序列的有限矩阵判据]\label{oneseries}
+设定理 \ref{dense} 的列比较、局部逼近及换轴条件在任意固定窗内成立，
+设 $F(R)=O(e^{-cR})$，$c>0$。对每个任意大的固定 $B$，
+选整数 $k$ 使 $ck>B$，固定 $\delta>0$，取
+\[
+     L(R)=\left\lceil e^{4(B+\delta)R/9}\right\rceil .
+\]
+若对各个这样的 $B$，能找出一个 $R_j\to\infty$ 使得
+\begin{equation}\label{twoineq}
+       \Delta_{k,L(R_j)}(R_j)\le F_8(R_j)+O_B(e^{-BR_j}),
+\end{equation}
+则八个已知方向的散射像张成物理空间。也可以在右侧把 $F_8$ 换成
+式 \eqref{trees} 中所有阈值严格小于 $B$ 的有限项之和。
+\end{prop}
+\begin{proof}
+由 \eqref{twosize}，误差为 $o(e^{-BR})$，另一端的压力也为此阶。
+故在序列上得到 \eqref{upper}。若漏失一个测试向量，
+如定理 \ref{dense} 选定 $y<B$ 和大常数 $A$，令逆温度为 $R_j$，
+另在可用的二倍序列中挑圆周长 $\ell_j$ 使
+$e^{R_j/A}\le\ell_j<2e^{R_j/A}$。
+该定理只要求 $R_j=A\log\ell_j+O(1)$，故下界中
+$c_v e^{-R_j y}$ 仍与压力上界矛盾。
+参照展开的余项由低温绝对收敛给 $O_B(e^{-BR})$。
+\end{proof}
+
+\paragraph{这一替代判据的局限。}
+条件 \eqref{twoineq} 仍涉及无穷多个不同大小的矩阵，
+两篇截断论文的有限数据没有证明这个条件。
+即使对一个固定的 $B$，也需要一列趋于无穷的圆周；
+精确对角化任意固定数目的矩阵都不足以推出结论。
+另一方面，若已能从临界转移函数直接证明 $F=F_8$，
+\eqref{twoineq} 便自动成立，无需再作截断计算。

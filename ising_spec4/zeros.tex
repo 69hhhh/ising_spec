@@ -1,0 +1,88 @@
+\newpage
+\section{小正耦合的零点能否从无穷远进入}\label{zero}
+本节给出从临界函数到 \eqref{matched} 所用无零点条件的充分判据。
+重点在于变动圆周时，不能只在每个固定快度紧集上作连续变形。
+写
+\[
+  X=at e^v,\qquad Y=at e^{-v},\qquad
+  d_i(v;at)=\alpha_i(X+Y),\qquad \alpha_i=\frac{m_i}{4\cos\gamma}.
+\]
+为避免混淆，下面 $v$ 可取复值，$t$ 仍为正实数。
+称 $T_i(v;t)$ 的正规化为 $N_i=e^{-d_i}T_i$。
+
+\begin{prop}[从两条临界轴向内延拓]\label{zeros}
+对 $0<t<t_0$ 假设以下条件。
+\begin{enumerate}[label=(\roman*)]
+\item $T_i$ 关于 $v$ 在 $|\operatorname{Im}v|\le2\gamma$ 的邻域全纯，
+满足精确乘积式，实轴取实值并有反射对称 $T_i(v;t)=T_i(-v;t)$。
+在 $|\operatorname{Im}v|\le\gamma$ 上 $|N_i|$ 有与 $t$ 无关的上界。
+\item 在 $|X|+|Y|$ 有界的区域，$T_i$ 是 $X,Y$ 及 $t$ 的连续函数在
+$XY=a^2t^2$ 上的限制，连续至 $t=0$ 的两条轴。
+在 $X,Y$ 任一为零的极限轴上，另一变量辐角在 $[-\gamma,\gamma]$ 内时，
+极限值非零；在非负实半轴上取正值，原点亦然。
+\item 实轴上 $N_i$ 在 $X\to+\infty$ 时一致趋于一，允许 $0<t<t_0$。
+\end{enumerate}
+则对充分小的 $t$，八个函数在闭带 $|\operatorname{Im}v|\le\gamma$
+无零点且实轴正，$\log|N_i|$ 在此闭带上下有界。
+\end{prop}
+\begin{proof}
+由反射只需处理 $\operatorname{Re}v\ge0$。若沿某列实中心 $u$
+有 $at e^u\to\infty$，则 $N_i(u+z;t)$ 在开带是正规族，
+在实轴上逐点趋于一。解析唯一性给整个开带局部一致收敛。
+因此对所有充分大的 $at e^u$，在 $|\operatorname{Im}v|\le\gamma/2$ 内，
+$|N_i|\ge1/2$。这一步只控制带的内半部。
+
+对 $\gamma/2\le\operatorname{Im}v\le\gamma$，令 $z=v-\ii\gamma$。
+因 $z$ 在内半带，$\operatorname{Re}(\mathsf A d(z))_i$
+随 $at e^{\operatorname{Re}v}$ 一致趋于正无穷。故
+\[
+ |N_i(v)N_i(v-2\ii\gamma)|
+   =\left| e^{-(\mathsf A d(z))_i}+\prod_{j\sim i}N_j(z)\right|
+   \ge 2^{-\deg(i)-1}.
+\]
+\newpage
+第二个因子在闭带内有上界，故第一个因子有正下界。下半部改为向上移。
+这样即使零点可以无限靠近边沿，仍不能在两远端出现。
+在 $|X|+|Y|$ 有界的其余部分，若无一致下界，取 $t\downarrow0$ 的收敛子列，
+极限必在一条闭轴上，与 (ii) 矛盾。实轴上取值连续且远端为正，故处处正。
+\end{proof}
+
+\subsection{实轴尾项只需测试临界的真空}
+下述引理进一步说明条件 (iii) 的一种来源。
+设对每个 $i$ 都有算子族 $B_{i,X}(g)$，实耦合自伴，
+$\psi_g$ 为其本征向量，本征值为 $e^{-\alpha_i X}T_i(v;t)$。
+设它们作用在 $\Omega$ 上满足 \eqref{growth}，且
+$B_{i,X}(0)\Omega=b_{i,X}\Omega$，其中 $b_{i,X}\to1$。
+当 $t$ 小时 $|\langle\Omega,\psi_g\rangle|$ 有共同正下界。
+由引理 \ref{affine}，对一切充分小的正耦合一致有
+\[
+ |e^{-\alpha_i X}T_i(v;t)-b_{i,X}|
+   \le \frac{\|(B_{i,X}(g)-B_{i,X}(0))\Omega\|}
+                 {|\langle\Omega,\psi_g\rangle|}
+   =O(X^{-7/8}).
+\]
+再用 $Y=a^2t^2/X$ 得 (iii)。
+因此不必对每个非零耦合的基态另行建立复谱参数下的无穷远渐近式。
+
+\subsection{临界磁化向量的显式尾}
+在 $2\pi$ 圆周的临界归一化下，用
+$(1-z)^{-1/8}=\sum_{n\ge0} u_n z^n$，$u_n=(1/8)_n/n!$。
+圆周两点函数的角平均给
+\[
+ \langle V\Omega,e^{-\tau D}V\Omega\rangle
+       =e^{-\tau/8}\sum_{n\ge0} u_n^2 e^{-2n\tau},
+ \qquad \|P_{2n+1/8}V\Omega\|=u_n .
+\]
+这是将 $e^{-\tau/8}|1-e^{-\tau+\ii\theta}|^{-1/4}$ 展成两串，
+保留相等指标。由
+$u_n=\prod_{k=1}^n(1-7/(8k))\le(n+1)^{-7/8}$，
+对 $N\ge1$ 有 $\sum_{n\ge N}u_n^2\le (4/3)N^{-3/4}$。
+若 $B_X(0)$ 保持能级，对 $d=2n+1/8$ 的单列能证
+\[
+ \|X(b_X-B_X(0))P_d V\Omega\|
+       \le C d(1+n)^\beta u_n,\qquad \beta<3/8 ,
+\]
+则 \eqref{critical} 第二式的范数有界性自动满足，
+且逐级极限可提升为强极限。此处只给出了足够的增长次数，
+未证明实际转移算子满足上述估计。
+

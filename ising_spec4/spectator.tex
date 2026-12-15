@@ -1,0 +1,165 @@
+\newpage
+\section{用两个中间标号消去非真空边界道}\label{spectator}
+这里给出第 \ref{annulus} 节的替代路线。开通道取两块直和，
+其辅助标号 $c$ 分别为 $0,2$。两个边界上的自旋分别融合之后，
+只要任一边的总道为费米子，它在总迹中的系数就是零。
+于是高亏格计算只需真空模后裔的环面迹，不必假设一般带边界自旋的圆环公式。
+
+\subsection{手征场和相位}
+以下采用对角 Ising 共形场论的手征模 $\mathcal V_t$，$t=0,1,2$，
+最高权 $0,1/16,1/2$。对允许的三元组，用 $\mathcal Y_{x t}^s$ 表示
+从 $\mathcal V_t$ 到 $\mathcal V_s$、场标号为 $x$ 的交织算子。
+在正实坐标按最高权首项取规范
+\[
+ C(x,t,s)=
+ \begin{cases}
+  1/\sqrt2,& (x,t,s)\text{ 是 }(1,1,2)\text{ 的排列},\\
+  1,&\text{其余允许道}.
+ \end{cases}
+\]
+见 \href{https://arxiv.org/abs/2104.10094}{Moriwaki，式 (1.9)}。
+三个位置的对称性和酉最高权模上的 $L_k^*=L_{-k}$ 保证
+单位正实点的最高权场取伴随时只需交换源和靶。
+先对最高权矩元检验，再用 Virasoro 对易关系归纳到后裔即可。
+
+沿正实轴用从右往左的作用次序，把先与输入融合的道 $b$
+换为先融两个相邻场的道 $e$，系数为 $F^{xyt}_s[e,b]$。
+在上述规范中它是第 \ref{fusion} 节的实矩阵。
+检查时四自旋的两块为
+\[
+ [z(1-z)]^{-1/8}\sqrt{(1\pm\sqrt{1-z})/2},\qquad 0<z<1 .
+\]
+换 $z$ 与 $1-z$ 给 Hadamard 矩阵。两自旋两费米子时，
+去掉同序区间内无零点的正幂因子，两种交替排列留下 $1-2z$，
+另两种配对次序无变号；比较两端首项恰得
+$F^{212}_1=F^{121}_2=-1$。这一点也可由两费米子在双分支点
+$a,b$ 上的核
+\[
+ \frac1{2(u-v)}
+  \left(\sqrt{\frac{(u-a)(v-b)}{(u-b)(v-a)}}+
+        \sqrt{\frac{(u-b)(v-a)}{(u-a)(v-b)}}\right)
+\]
+乘自旋二点函数读出，见
+\href{https://arxiv.org/abs/1008.2863}{Ardonne 与 Sierra 的混合块公式}。
+\newpage
+含单位及四费米子的允许标量为一。正半绕的相位由首项
+$\exp(\ii\pi(h_s-h_x-h_t))$ 给出，分别为第 \ref{fusion} 节的 $R$。
+下面使用手征算子的球面和环面结合、严格有序乘积的收敛及不相撞区域的解析延拓，
+可采用 \href{https://arxiv.org/abs/math/0303049}{Huang 的亏格一交织算子定理，
+第 4 节及定理 7.2}。所用 $L(1/2,0)$ 是有理、$C_2$ 有限的正能量简单
+Virasoro 极小模型。具体须区分场的平面坐标和圆柱坐标。
+
+令条带坐标为 $w=\tau+\ii r$，$0\le r\le W$，
+$z=e^{\pi w/W}$。在左端 $r=0$ 用正实点处的圆柱场。
+在右端 $r=W$ 用负实点处的场，以两端朝外时间递增为正实局部坐标。
+在单位半径上其矩元定义为
+\[
+  \Phi^{\,R}_{x;st}
+     =e^{\ii\pi(L_0-h_s)}\Phi^{\,L}_{x;st}e^{-\ii\pi(L_0-h_t)},
+    \qquad \Phi^{\,L}_{x;st}=\mathcal Y_{xt}^s(|x\rangle,1).
+\]
+两端同乘 $(\pi/W)^{h_x}$。上式的整数级相位去掉了半绕时的最高权相位。
+特别地两次右端场的同侧融合仍用同一个实 $F$。
+左、右交换次序时对应的是 $F^{xty}_s$。其理由是把负实点 $-v$、
+原点、正实点 $u$ 平移到 $0,v,u+v$，$u,v>0$。
+右端的支路按
+$\mathcal Y_{t y}^k(\xi,v)|y\rangle$ 平移回去定义，
+与上式相等可由最高权首项和偏斜对称性验证。
+两个次序正是先融 $ty$ 或先融 $xt$，没有让左、右点互绕一圈。
+因此这里的混合换序只用实结合矩阵。
+
+\subsection{开通道的具体构造}
+用 $A,B$ 表示两端的重数空间及其箭头，度量取命题 \ref{metrics} 所给的正定度量。
+先把度量换成标准内积。右侧取共轭重数空间，反射时使用相应的共轭箭头。
+固定 $c\in\{0,2\}$，取
+\[
+   \mathcal K_{A,c,B}
+      =\bigoplus_{a,b,t:\ t\in(ac)b} A_a\otimes\overline{B_b}
+                  \otimes\mathcal V_t,\qquad
+   H_0=\frac{\pi}{W}(L_0-1/48).
+\]
+写 $k=ac,\ m=cb$，因 $c$ 可逆，这都是单标号。
+\newpage
+令 $p(a,c,b;t)=F^{acb}_t[k,m]$。不允许的条目置零。
+在从 $t$ 到 $s$ 的场矩元前，左侧 $a\to A'$、右侧 $b\to B'$ 分别乘
+\begin{align}
+ \mathcal L_x(a,A';c,b;t,s)
+     &=p(a,c,b;t)p(A',c,b;s)F^{x a m}_s[A',t],\\
+ \mathcal R_y(b,B';c,a;t,s)
+     &=F^{k b y}_s[t,B'].
+\end{align}
+此外乘对应的重数箭头。实际插入 $x=y=1$，其它值用于合并。
+各直和块的内积再乘
+$\nu_{abt}=\sqrt{d_t/(d_a d_b)}$，其中 $(d_0,d_1,d_2)=(1,\sqrt2,1)$
+在此处表示量子维数。程序 \src{spectator.py} 逐项检查
+\[
+ \nu_{A'bs}\mathcal L_1(a,A';c,b;t,s)
+      =\nu_{abt}\mathcal L_1(A',a;c,b;s,t)
+\]
+及右侧对应式，包括两项的符号。因而两边插入均对称。
+使用引理 \ref{openheat} 得到下有界自伴的开通道型和。
+每个 $W$ 固定时，$L$ 只进入热迹的长度。
+以 $(-1)^a$ 或 $(-1)^b$ 共轭可以独立翻转一侧扰动。
+
+\begin{lem}[同边结合与异边交换]\label{samecross}
+两次左标记 $a\xrightarrow{y}a'\xrightarrow{x}a''$ 融至总道 $z$
+时，场前的系数为
+$F^{xya}_{a''}[z,a']\mathcal L_z(a,a'';c,b;t,s)$。
+右侧有相同规则。左右标记的相关函数在两个时间换序时光滑相接。
+\end{lem}
+\begin{proof}
+左式需将
+$\sum_jF^{xyt}_s[z,j]\mathcal L_y(a,a';c,b;t,j)
+\mathcal L_x(a',a'';c,b;j,s)$
+与所列式比较。右式两处都改为 $\mathcal R$。
+左右交换则检查
+\begin{align*}
+ &\sum_j F^{xty}_s[v,j]\mathcal R_y(b,b';c,a;t,j)
+                      \mathcal L_x(a,a';c,b';j,s)\\
+ &\hspace{25mm}=\mathcal L_x(a,a';c,b;t,v)
+                       \mathcal R_y(b,b';c,a';v,s).
+\end{align*}
+\src{spectator.py} 对这三组各枚举 $320$ 项，均为 $\mathbb Q(\sqrt2)$ 中的等式。
+重数矩阵沿各自的边乘，异边互不影响。结合球面结合性即给局部恒等式；
+在环面迹中使用同一融合系数，换序点空间相隔 $W$，故无碰撞极点。
+\end{proof}
+\newpage
+\subsection{两个中间标号的求和}
+两边分别作任意有限次插入并取迹。由于重数路径必须闭合，
+每边的自旋数均为偶数。先在两个不相交小弧上分别融合，
+得到 $x,y\in\{0,2\}$ 及其后裔。重数路径和内部融合树的系数
+不依赖 $c$，只留下
+\[
+  \sum_{c=0,2}\mathcal L_x(a,a;c,b;t,s)
+                     \mathcal R_y(b,b;c,a;s,t).
+\]
+\begin{lem}\label{cancel}
+此和仅当 $x=y=0,\ t=s$ 时可非零，此时为
+$\sum_{c=0,2}N_{(ac)b}^{t}$，$N$ 是 Ising 融合重数。
+\end{lem}
+\begin{proof}
+若左侧留下 $2$，须 $a=1$。当 $b\ne1$ 时，$s=t=1$，
+$cb$ 在 $0,2$ 间互换，$F^{21(cb)}_1$ 在两次取值中异号。
+当 $b=1$ 时 $s=2-t$，若右侧为零便不能闭合。
+若右侧也为 $2$，两次的左侧系数之比从
+$p(1,c,1;t)p(1,c,1;s)$ 得到 $-1$，右侧不变。
+单独右侧为 $2$ 的情形由 $F^{(ac)12}_1$ 同理。
+两个单位道都保留时每个允许项为一。
+程序对 $324$ 个标号组合再作复核。
+\end{proof}
+
+因此留下的每一小弧都只向外发出真空模的态。
+令 $\chi_t$ 为手征角色，令
+\[
+ {\sf S}=\frac12\begin{pmatrix}1&\sqrt2&1\\ \sqrt2&0&-\sqrt2\\1&-\sqrt2&1\end{pmatrix},
+ \qquad d_a(j)={\sf S}_{aj}/{\sf S}_{0j}.
+\]
+两个周期交换后，真空模后裔的迹与角色按同一矩阵变换。
+此处可以只对手征应力张量使用 Ward 恒等式，详见下节。
+所需 $27$ 个系数是
+\begin{equation}\label{spectators}
+    \sum_{c=0,2}\sum_t N_{(ac)b}^t\,{\sf S}_{tj}
+       ={\bf1}_{j=0,2}\,d_a(j)d_b(j).
+\end{equation}
+直接乘矩阵即可。特别是转到闭通道后既不含 $j=1$，
+也没有额外的 $1/2$ 归一化因子。

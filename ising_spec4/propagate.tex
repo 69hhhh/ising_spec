@@ -1,0 +1,82 @@
+\section{用一个非仿射荷接合所有高阶波算子}\label{propagate}
+引理 \ref{same} 的条件 (b) 在三槽以上可由同一组 Gram 估计和一个荷推出。
+这一步不使用未知扇区的谱。取所选七阶荷的一个手征，
+$q(\boldsymbol p)=\sum_j c_j e^{-7\theta_j}$，已知八种的 $c_j$ 均非零。
+设 $Q$ 在固定物理能窗有界、自伴、与 $H$ 和总动量强对易。
+令 $P$ 为带相位的槽投影，与 $h,q$ 对易，目标 Gram 主项为 $\rho(h)^2P$。
+此处尚未选定 $U$。
+
+\begin{prop}\label{chargeglue}
+设 $n\ge3$，初步合成 $\mathcal J$ 在紧总动量盒上有界，输出在固定能窗内。
+假设
+\[
+ \mathcal J^*H^j\mathcal J-\rho(h)^2h^jP
+       \quad(j=0,1,2)
+\]
+是引理 \ref{same} 同类的光滑核，且
+$T_Q=Q\mathcal J-\mathcal J q$ 有同类的光滑源向量核。
+则两时间端的强极限
+\[
+ U_\pm=\lim_{s\to\pm\infty}e^{\ii sH}\mathcal J e^{-\ii sh}
+\]
+存在且相同。公共极限满足 $U^*U=\rho(h)^2P,\ HU=Uh,\ QU=Uq$。
+在 $\rho=1$ 的内窗是所需等距，且引理 \ref{same} 适用。
+\end{prop}
+\begin{proof}
+$T=H\mathcal J-\mathcal J h$ 由前述平方核计算有光滑源向量核。
+对支撑在 $\nabla_u h\ne0$ 的光滑源包，分部积分使
+$\|T e^{-\ii sh}f\|$ 任意幂下降。强极限由时间积分及稠密性得到。
+同理 $T_Q e^{-\ii sh}f$ 趋零；由能窗荷界及时间平移给两种交织。
+Gram 中的光滑项逐纤维紧，故共轭后弱趋零，得两侧的同一等距关系。
+
+令 $d_j=\partial_{p_j}(c_j e^{-7\theta_j})$，则
+\[
+     d_j= -\frac{7c_j}{m_j}\frac{(1-v_j)^4}{(1+v_j)^3},
+      \qquad v_j=\tanh\theta_j .
+\]
+在总动量固定的坐标中，$\nabla_u h=(v_j-v_n)_{j<n}$，
+$\nabla_u q=(d_j-d_n)_{j<n}$。
+在全动量盒内，第一、第二和最后一条的三点 $(v,d)$ 几乎处处不共线。
+固定两条不同速度的直线后，第三条的非仿射解析曲线只能在零测集与它重合。
+再用 Fubini 传到通常总动量。
+\newpage
+因此只须测试紧支于两梯度线性独立处的 $f$。在其支撑上有
+\[
+           |\nabla_u(sh+Nq)|\ge c_f(|s|+|N|).
+\]
+对 $N\ge1$，把 $e^{-\ii Nq}f$ 代入全时间差，反复作向量值分部积分得
+\[
+ \|(U_+-U_-)e^{-\ii Nq}f\|
+ \le\int_\R\|T e^{-\ii(sh+Nq)}f\|\dd s
+ \le C_{f,k}\int_\R (|s|+N)^{-k}\dd s .
+\]
+因两侧都交织同一个自伴荷，左边恰为 $\|(U_+-U_-)f\|$。
+令 $N$ 趋于无穷，所得等式由稠密性延伸。未逐个跟踪各次相遇；
+二槽相位已进入 $\mathcal J$ 的 Gram 主项。二槽本身相对变量只有一维，
+上式不适用，须另用已知的两体散射等距。
+\end{proof}
+
+\subsection{正交性和荷误差的检查}
+若两个表的混合 Gram 是光滑核，则同一时间端的极限像互相正交。
+当一端至少两槽时，该端自由演化逐纤维弱趋零，混合核紧即可。
+另一个可用的检查是把两块共同放入 Gram，保留表指标的 Kronecker 符号。
+单槽之间的正交性单独使用。引理 \ref{same} 只作用于各自的对角块。
+
+对 $T_Q$ 可以只检验
+\[
+ \mathcal J^*Q^j\mathcal J-\rho(h)^2 q^j P
+       \quad (j=1,2)
+\]
+的核光滑性，展开 $T_Q^*T_Q$ 即可。
+也可以直接对位置列验证 $\|T_Q e_X\|$ 随相对直径快速下降，
+但若只给物理全空间范数，还要控制总动量的逐纤维界。
+例如 $T_Q^*T_Q$ 的矩元对两构形合并直径快速下降，
+则共同平移求和绝对收敛，得到所需逐纤维估计。
+
+\paragraph{归一化。}
+若源先包含同一物种表的所有排列，$P$ 为全排列平均，
+限制到一个固定物种次序时需乘 $\sqrt{n!/\prod_i n_i!}$，
+$n_i$ 为各物种的出现次数。确实，保留原物种顺序的置换有 $\prod_i n_i!$ 个，
+因此该次序上 $P$ 的压缩为 $(\prod_i n_i!/n!)E_n$。
+这与第 \ref{transfer} 节只在相同物种内取投影的约定相容。
+\newpage

@@ -1,0 +1,180 @@
+\newpage
+\section{从真空压力等式恢复逐动量光滑计数}\label{twisted}
+以下给出另一条路线，目标是连已知方向的三十六个两体相位也从压力中读出。
+此路线用压力等式而非单侧界。先把 \eqref{axis} 补成带空间平移的版本，
+参考前卷附录 A.9。记
+\[
+ \mathcal R_L(t,x)=\Tr e^{-tH_L+\ii xP_L},\qquad
+ Z_L(x)[f]=\Tr f(H_L)e^{\ii xP_L},\qquad x\in\R/L\Z .
+\]
+要求扣除面积项后的环面函数
+$\exp(t F(L))\mathcal R_L(t,x)$ 只依赖由 $(L,0),(x,t)$
+生成的有向欧氏格，允许同时旋转。通常的斜换轴加 $P_L\in(2\pi/L)\Z$
+就足够，因为换基群由交换两轴并变一轴的号、加上另一轴生成。
+实际输入还包括低温热迹界 \eqref{axis} 对所有足够大的实参数成立。
+在网格 \eqref{grid} 的计数中同样乘上 $e^{\ii x\sum p_i}$，记为 $\B_L(x)$。
+本节将 $Y_{\rm grid}$ 加上总动量坐标 $\sum r_i p_i$，仍按 \eqref{trees}
+积分，记其为 $Y$。
+
+\begin{thm}[逐动量计数]\label{fibertrace}
+若 $F(t)=F_8(t)$ 在充分大实 $t$ 成立，并有上述环面输入，
+则对任意固定紧能窗、任意 $f\in C_c^\infty$，在该窗内
+\begin{align}
+ Z_L(x)[f]-\B_L(x)[f]&=\err\quad\text{对所有 }x\text{ 一致},\label{uniformtwist}\\
+ \Tr_{P_L=2\pi n/L} f(H_L)
+       -\B_{L,\,2\pi n/L}[f]&=\err\quad\text{对所有 }n\in\Z\text{ 一致}.
+                                                        \label{individual}
+\end{align}
+参照网格用八种质量和表 \src{S.json}。也可将每种异种相位乘以相反序互逆的常相位，
+保持同种相位不动，结论不变。没有要求真实的单个能级满足网格方程。
+\end{thm}
+
+\newpage
+\subsection{选取一条短的原始周期}
+置 $M=\lfloor L^{1/4}\rfloor$。由抽屉原理再约分，
+可为每个 $x$ 选择互素的 $a,k$，$1\le k\le M$，满足
+\[
+    y=kx-aL,\quad |y|\le L/M,\qquad d=\sqrt{(kt)^2+y^2}.
+\]
+选择与 $t$ 无关。对固定 $\eta>0$ 及 $\eta M\le t\le M$
+有 $\eta M\le d\le C L^{3/4}$。该向量原始，故可补成定向格基。
+新空间周长为 $d$，逆温度为 $Lt/d\ge c_\eta L^{1/2}$，新平移任意。
+因此新迹与一的距离至多
+$\mathcal R_d(Lt/d,0)-1=O(e^{-c'_\eta L^{1/2}})$，由斜换轴得
+\begin{equation}\label{twistheat}
+  \log\mathcal R_L(t,x)=\frac{Lt}d F_8(d)+O(e^{-c''_\eta L^{1/2}}).
+\end{equation}
+这里 $tF(L)$ 可归入误差。由热迹界两边都靠近零，选近一的对数即可。
+
+在 \eqref{trees} 中作共同快度平移，使原来各腿之和静止。
+写总动量和总能量为 $\mu\sinh v,\mu\cosh v$，根的能量为
+$m_o\cosh(v+\beta_o)$，其中 $\mu,\beta_o$ 仅依赖相对快度。
+参照表的 $\phi_{ab}$ 全为偶函数，全部相对快度取反使 $\beta_o$ 变号，
+故根项只留下 $m_o\cosh\beta_o\cosh v$。由 $kt>0$，
+\[
+ \int_\R e^{-\mu kt\cosh v+\ii\mu y\sinh v}\cosh v\dd v
+   =\frac{kt}d\int_\R e^{-\mu d\cosh v}\cosh v\dd v .
+\]
+可将 $v$ 平移虚角 $\arctan(y/(kt))$，奇项消失。
+绝对收敛由命题 \ref{fixed} 按移位前后分别控制。因此
+\begin{equation}\label{twistfunctional}
+   \frac{Lt}d F_8(d)=\frac Lk\int e^{-ktE+\ii y p}\dd Y(E,p).
+\end{equation}
+
+\newpage
+\subsection{截到固定能窗}
+这里和下面取能量卷积，动量已对偶化。
+\begin{lem}\label{laptest}
+对任意固定紧支光滑 $f$，有
+\[
+  (\log_* Z_L(x))[f]=\frac Lk\int e^{\ii y p} f(kE)\dd Y(E,p)+\err .
+\]
+误差对 $x$ 一致，给定误差阶仅用 $f$ 的有限阶半范数。
+\end{lem}
+\begin{proof}
+两边在 $t$ 处的 Laplace 值按 \eqref{twistheat}、\eqref{twistfunctional}
+之差指数小。取 $t_0=C\log L$，$C$ 充分大，
+$\mathcal R_L(t_0,0)-1\le1/2$。真迹的卷积对数在此权下总变差有界，
+参照侧同理由 $Y$ 的绝对指数矩及支撑下界一得到。
+故在每一固定盒 $[0,K]$ 上，两者总变差至多为 $L$ 的固定幂。
+这里不需要各动量上的先验态数界。
+
+写 $s=e^{-E}$，$f(-\log s)$ 在零附近恒零。
+支撑限于 $s\ge 4\delta$，$\delta>0$ 固定。
+先用次数 $m=\lfloor M/2\rfloor$ 的 Bernstein 算子 $B_m$，
+取 $I-(I-B_m)^r$，再乘
+$\Pr\{\operatorname{Bin}(m,s)\ge\lceil\delta M\rceil\}$。
+得到的多项式只用 $[\delta M,M]$ 内整数幂，系数绝对和至多
+$2^r3^M\|f\|_\infty$。一致误差 $O_{f,r}(M^{-r})$。
+事实上 $I-B_m$ 由 $C^{j+2}$ 到 $C^j$ 的范数为 $O_j(m^{-1})$：
+第 $j$ 阶导数以 $j$ 次差分表示，将差分写为 $j$ 重平均，
+所得取样点相对 $s$ 的均值偏差和二阶矩均为 $O_j(m^{-1})$，
+另有因子 $(m)_j^{\rm fall}/m^j=1+O_j(m^{-1})$。
+二项概率平台在支撑上与一仅差指数小。
+\newpage
+以上近似取 $\eta=\delta$。选 $K$ 足够大，使
+$3^M e^{-(\delta M-t_0)K}$ 指数小，再选 $r$ 吸收紧盒总变差的固定幂。
+每个整数幂的 Laplace 误差足以吸收 $3^M$，故得结论。
+\end{proof}
+
+\subsection{相移网格的有理平移}
+证明同一公式对 $\log_* \B_L(x)$ 成立。沿用第 \ref{forest} 节的循环记号，
+写 $G_i=Lp_i+(r_i-1)\delta_{a_i a_i}(0)+
+\sum_{j\ne i} r_j\delta_{a_i a_j}(\theta_i-\theta_j)$。
+Poisson 求和项带相位
+\[
+             x\sum_i r_i p_i-\sum_i l_iG_i,\qquad l_i\in\Z.
+\]
+若某个 $l_i\ne a r_i/k$，该项任意幂小。确实对有界 $l_i$，
+偏导中的自由部分绝对值至少
+$(L-|y|\max r_i)/k\ge L/(2k)$，其余导数有界；
+对无界频率，在最大指标上用 $cL\max|l_i|$ 分部积分。
+这里可先令 $0\le x<L$，循环长在固定能窗有界。
+若没有一组整数 $l_i=a r_i/k$ 则无保留项。
+
+其余项必有 $r_i=k u_i,\ l_i=a u_i$。
+互异循环间的相位成对相消，因为
+$l_i r_j=l_j r_i=ak u_i u_j$。同一循环内常数相移使符号变成
+\[
+      \eta_{a_i}^{(r_i-1)(1-a u_i)}=\eta_{a_i}^{u_i-1}.
+\]
+当 $u_i$ 为偶数两指数均奇，当它为奇数则由 $a,k$ 互素知两指数均偶。
+因此平移留下的仅是 $e^{\ii y\sum u_i p_i}$ 及该循环符号。
+每个顶点的 $1/r_i$ 带一个 $1/k$，每条边的 $r_j$ 带一个 $k$。
+对每个树分量恰留下 $L/k$。沿森林取卷积对数，得引理
+\ref{laptest} 的同一主项。
+
+\newpage
+两边在固定能窗内取有限次卷积指数。卷积时各因子可先截到固定盒，
+使用前述有限阶半范数及多项式总变差，故仍有 \eqref{uniformtwist}。
+乘 $e^{-2\pi\ii n x/L}$ 后在一周上取平均，得 \eqref{individual}。
+异种常数只进入已相消的交叉项。定理 \ref{fibertrace} 得证。\hfill$\square$
+
+\paragraph{需要完整的平移区间。}
+若只在 $x$ 固定时令 $L$ 趋于无穷，就只看到 $k=1$ 的展开。
+例如 $x=L/2$ 时，两个相同标号的二循环可以保留，
+$x=0$ 附近的估计不能给出总动量指标的奇偶依赖。
+上面按原始周期选取了与逆温度无关的 $k$，这是反演到能量测试所需的一致性。
+
+\subsection{新开双槽相对自由网格的差}
+固定总动量 $p_L=2\pi n/L$ 趋于 $p$。对两种标号 $i\le j$，
+置 $d_{ij}=1+\mathbf1_{i=j}$，$\tau_p=\sqrt{(m_i+m_j)^2+p^2}$，
+\[
+ E_p(w)=\sqrt{p^2+m_i^2+m_j^2+2m_i m_j\cosh w},\qquad
+ e^{\ii\delta(w)}=S^*_{ij}(w).
+\]
+本节以后上标 $*$ 在 $S^*_{ij}$ 中表示 \src{S.json} 的参照函数。
+自由网格取 $S=1$，同种按普通对称性，保留重复点。
+\begin{lem}\label{pairdensity}
+对固定光滑紧支能量测试 $f$，双槽参照迹减自由迹趋于
+\[
+ D_p[f]=
+     \frac1{\pi d_{ij}}\int_0^\infty \delta'(w) f(E_p(w))\dd w
+                  -\frac{\mathbf1_{i=j}}2 f(\tau_p).
+\]
+\end{lem}
+\newpage
+\begin{proof}
+先按带标号的双槽。固定 $p_L$ 后只解一条方程
+$L p_1+\delta(w)=2\pi n_1$，$p_2=p_L-p_1$。
+另一方程由逆关系自动成立。$w$ 对 $p_1$ 严格递增。
+一维 Poisson 求和的非零频任意幂小，零频减去自由值恰为
+$\int_\R\delta'(w)f(E_{p_L}(w))\dd w/(2\pi)$。
+实表的导数为偶函数。若 $i=j$，还要除二并处理对角。
+参照网格有相等点当且仅当 $n$ 为奇数，因 $\delta(0)=\pi\bmod2\pi$，
+它在取商时需减半。自由网格在 $n$ 为偶数有相等点，取商时需加半。
+相减后不论奇偶恒给 $-f(\tau_{p_L})/2$。
+\end{proof}
+
+令 $C_p(E)=D_p((-\infty,E])$ 表示上式有号测度的累积分布。
+在阈值右侧有
+\begin{equation}\label{phasecount}
+     \exp(2\pi\ii C_p(E_p(w)))=
+       \begin{cases}
+             S^*_{ii}(w),&i=j,\\
+             S^*_{ij}(w)^2,&i<j .
+       \end{cases}
+\end{equation}
+同种用 $S^*_{ii}(0)=-1$，异种用 $S^*_{ij}(0)=1$。
+式 \eqref{phasecount} 只取决于累积量模整数的值。
+这正是下一节从未必完备的双槽列能够读出的量。

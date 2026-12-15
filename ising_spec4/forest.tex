@@ -1,0 +1,92 @@
+\section{固定能窗的连通相移计数}\label{forest}
+本节只作参照空间的计算。种类数有限，$m_a\ge1$。
+设平滑实相位满足
+$S_{ab}(t)=\exp(\ii\delta_{ab}(t))$，
+$\delta_{ab}(t)+\delta_{ba}(-t)\in 2\pi\Z$，
+$\eta_a=S_{aa}(0)=\pm1$，写 $\phi_{ab}=\delta'_{ab}$。
+故 $\phi_{ab}(t)=\phi_{ba}(-t)$。只需要所用实紧段上的光滑性。
+固定测试上端 $b<\infty$，只出现 $n\le b$ 个槽。
+以 $p_i=m_{a_i}\sinh\theta_i$、$e_i=m_{a_i}\cosh\theta_i$ 记动量、能量。
+相移网格由
+\begin{equation}\label{grid}
+ Lp_i+\sum_{j\ne i}\delta_{a_i a_j}(\theta_i-\theta_j)=2\pi k_i,\qquad k_i\in\Z
+\end{equation}
+确定。同种槽按置换取商，$\eta_a=-1$ 时删去同种量子数重复的轨道。
+$\B_L$ 为总能量计数，含真空。可将相位延拓为有界导数，保持反向关系；
+固定 $n$ 时左边除 $L$ 是恒等加 Lipschitz 常数 $O_b(L^{-1})$ 的映射，
+故大 $L$ 时每点唯一，置换同种槽与解方程相容。
+
+\begin{thm}[任意固定阶的阈值系数]\label{gridtheorem}
+在每个紧能窗内有局部有限有号测度 $Y_{\rm grid}$ 使得对固定光滑紧支测试
+\[
+ \log_*\B_L=L Y_{\rm grid}+\err,\qquad
+ Y_{\rm grid}[f_{x,\eps}]=
+        \sum_{a,k:\,km_a=x}\frac{\eta_a^{k-1}}{k^2}
+              +O_x(\sqrt\eps).
+\]
+若 $x$ 是几条阈值之和或正好在其它连续谱内部，结论保持。
+\end{thm}
+\subsection{重复动量的权重}
+先对各同种对称群平均。恒等置换以外，置换的每个长 $r$ 的循环强制
+$r$ 个相等的量子数，且附加因子 $\eta_a^{r-1}$。
+这可直接按每个网格点的稳定子验证。负号时稳定子的符号和只保留自由轨道，
+正号时稳定子大小抵去轨道重复。
+设共有 $q$ 个循环，按有序循环表求和后总因子为
+\[
+               \frac1{q!}\prod_{i=1}^q\frac{\eta_{a_i}^{r_i-1}}{r_i}.
+\]
+确实一个指定种类的循环型计数除以阶乘得到
+$\prod_r(r^{n_r}n_r!)^{-1}$，重新排列各类循环即给上式。
+同一循环中的快度相等，不同循环之间不再限制重复。每循环保留一个格点方程
+\[
+ Lp_i+(r_i-1)\delta_{a_i a_i}(0)
+              +\sum_{j\ne i}r_j\delta_{a_i a_j}(\theta_i-\theta_j)=2\pi k_i .
+\]
+\newpage
+\subsection{行列式及取对数}
+设 $\phi_{ij}=\phi_{a_i a_j}(\theta_i-\theta_j)$。
+以快度为变量的 Jacobian 是
+\[
+ D_{ii}=Le_i+\sum_{j\ne i}r_j\phi_{ij},\qquad D_{ij}=-r_j\phi_{ij}\quad(i\ne j).
+\]
+Poisson 求和的零频给 $\det D\prod_i\dd\theta_i/(2\pi)$。
+非零频 $\ell$ 取 $|\ell_i|$ 最大处，沿该坐标的相位导数模至少
+$L|\ell_i|/2$，高阶导数 $O_b(L|\ell_i|)$。测试固定紧支，行列式的各固定阶
+导数为 $O_b(L^q)$，反复分部积分并对 $\ell$ 求和得 $\err$。
+各阶只需有限个半范数，故随后有限次卷积仍可使用这一误差。
+
+把第 $i$ 行写成根项 $Le_i{\bf e}_i^\top$ 和边项
+$r_j\phi_{ij}({\bf e}_i-{\bf e}_j)^\top$ 的和。逐行展开。
+有向环使行向量线性相关；无环时每分量恰有一个根，
+按到根距离排序，剩余行列式是对角为一的三角阵。因此出现所有指向根的森林。
+测试的总能量为 $\sum r_i e_i$，不同分量之间为卷积。
+按带标号集合分割，森林的卷积对数只保留一棵树。
+更具体地，卷积指数第 $j$ 项的 $1/j!$ 抵消分量次序，
+分配 $q$ 个标号的多项式系数把各分量阶乘恢复为 $1/q!$。
+每个根恰给一个 $L$，得到
+\begin{equation}\label{trees}
+ Y_{\rm grid}[f]=
+ \sum_{q\ge1}\frac1{q!}
+ \sum_{\boldsymbol a,\boldsymbol r}
+ \int f\Big(\sum_i r_i e_i\Big)
+   \prod_i\left(\frac{\eta_{a_i}^{r_i-1}}{r_i}\frac{\dd\theta_i}{2\pi}\right)
+   \sum_{\substack{\text{树 }T\\\text{根 }o}}e_o
+                         \prod_{i\to j\in T} r_j\phi_{ij}.
+\end{equation}
+每个光滑测试只需有限种表和紧快度域，故这是局部有限有号测度。
+此处 $q$ 计循环数，与实际腿数 $\sum_i r_i$ 有别。
+
+\subsection{缩窗}
+若 $q\ge2$，取 $z_i=2\sqrt{r_i m_{a_i}}\sinh(\theta_i/2)$，总能量化为
+$\sum_i r_i m_{a_i}+|z|^2/2$。所有密度在有界盒上光滑有界。
+若 $x$ 高于阈值，环带体积为 $O_x(\eps)$；等于阈值则为 $O(\eps^{q/2})$；
+低于阈值时最终为零。故归一化测试后的总贡献为 $O_x(\sqrt\eps)$。
+若 $q=1$，令 $M=rm_a$、$p'=r m_a\sinh\theta$，则贡献为
+\[
+ \frac{\eta_a^{r-1}}{r^2}\,I_M[f],\qquad
+ I_M[f]=\int_\R f(\sqrt{M^2+p'^2})\frac{\dd p'}{2\pi}
+       =\int_M^\infty\frac{E f(E)}{\pi\sqrt{E^2-M^2}}\dd E .
+\]
+代入即得 $I_x[f_{x,\eps}]=1+O_x(\eps)$，其它 $M$ 为 $O_x(\sqrt\eps)$。
+这证明了定理 \ref{gridtheorem}。八方向表中 $\eta_i=-1$，遂得 \eqref{atom}。\hfill$\square$
+\newpage

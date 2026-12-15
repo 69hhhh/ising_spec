@@ -1,0 +1,159 @@
+\newpage
+\section{用两个小的 Ising 融合空间得到八行递推}\label{fusion}
+现在对实际缺陷候选做有限维代数计算。这一步不取热力学极限。
+本节将证明两列具体的短正合列以及从它们到八行方程的有理恒等式。
+把有限维计算传递给磁扰动基态需要下一节的拼接条件。
+
+\subsection{约定及两种作用}
+取 Ising 简单标号 $0,1,2$ 分别为单位、自旋、费米子。本节的 $0$ 不是零对象。
+$1\otimes1=0\oplus2$，其余 $a\otimes b=|a-b|$。
+写 $e\in ab$ 表示允许该中间标号。$F^{abc}_d[e,f]$ 把先融 $ab$ 的道
+和先融 $bc$ 的道相连，不合规时取零。所用实正交规范为
+\[
+ F^{111}_1=2^{-1/2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+ \quad F^{121}_2=F^{212}_1=-1,
+\]
+其余允许的标量取一。辫子为
+\[
+ R^{11}_0=e^{-\ii\pi/8},\qquad R^{11}_2=e^{3\ii\pi/8},
+ \qquad R^{12}_1=R^{21}_1=-\ii,\qquad R^{22}_0=-1,
+\]
+含单位时为一。这些公式亦可当作下面纯代数命题的定义。
+
+一个对象 $U$ 给出三重数空间 $U_a$ 及两族矩阵
+$f^U_{Aa},g^U_{Aa}:U_a\to U_A$，$A\in1a$。
+分别看成 $1\otimes U\to U$ 与 $U\otimes1\to U$。
+令 $U[k]$ 将 $f,g$ 分别乘 $\zeta^k,\zeta^{-k}$，$\zeta=e^{\ii\pi/32}$。
+在标量谱参数 $v$ 上这对应移动 $\ii k\gamma$，
+因为手征权 $1/16$ 给 $(1-1/16)\gamma=\pi/32$。
+$U[32]\simeq U$，同构在 $U_a$ 上为 $(-1)^a$。
+
+乘积空间 $(UV)_s=\bigoplus_{a,b:s\in ab}U_a\otimes V_b$。
+从 $(a,b;s)$ 到 $(A,B;t)$ 的左作用为
+\begin{align*}
+ &\delta_{Bb} F^{1ab}_t[A,s]\, f^U_{Aa}\otimes I\\
+ &\quad+\delta_{Aa}\sum_e F^{1ab}_t[e,s]R^{1a}_e F^{a1b}_t[e,B]\,
+                         I\otimes f^V_{Bb}.
+\end{align*}
+右作用为
+\begin{align*}
+ &\delta_{Aa} F^{ab1}_t[s,B]\, I\otimes g^V_{Bb}\\
+ &\quad+\delta_{Bb}\sum_e F^{ab1}_t[s,e]R^{b1}_e F^{a1b}_t[A,e]\,
+                         g^U_{Aa}\otimes I .
+\end{align*}
+两式分别移动左、右端的自旋线。矩阵元为零的项略去。态射须按三个标号分块且
+同时交织 $f,g$。以下计算只用两个因子的乘积。
+\newpage
+令 $U$ 的维数为 $(1,1,0)$，两种作用在 $0\leftrightarrow1$ 间的四个数均为一。
+另以 $\lambda,\widetilde\lambda$ 整体缩放左、右作用。因此所有齐次交织
+同时适用于任意 $\lambda,\widetilde\lambda$。
+在 \href{https://arxiv.org/abs/2504.05277}{Ambrosino、Runkel、Watts}
+式 (2.17) 的约定中，可把体项系数先取一。
+在外标号 $a=c=0$ 时两边均为零，在 $a=c=1$ 时依次按 $b=0,2$ 得两向量
+\[
+  2^{-1/2}\big(-2\ii\sin(\pi/8),2\ii\sin(3\pi/8)\big),
+           \qquad (1-2^{-1/2},-2^{-1/2}).
+\]
+前者等于后者的 $-2\ii\sin(3\pi/8)$ 倍。其余无允许道。
+所以在该规范下可用两种作用的整体乘积吸收体项系数。
+此为局部的代数对易检验，转为实场时还须固定场归一化和线的方向。
+
+\begin{prop}[两列有限维短正合列]\label{short}
+在上述显式矩阵规则下存在同一对象 $W_0$，维数 $(1,1,1)$，使
+\begin{align*}
+ 0&\longrightarrow U\longrightarrow U[-10]U[10]\longrightarrow W_0\longrightarrow0,\\
+ 0&\longrightarrow W_0\longrightarrow W_0[-10]W_0[10]
+                 \longrightarrow U W_0[16]\longrightarrow0 .
+\end{align*}
+这里箭头首尾的 $0$ 表示零对象。
+\end{prop}
+\begin{proof}
+给出有限消元证明，逐项的可执行版本为 \src{fusion.py}。
+只需在域 $K=\mathbb Q[w]/(w^{16}+1)$ 中计算，其中 $w=\zeta^2$，
+$\sqrt2=w^4+w^{-4}$。对欲求的单射 $A\to B$，按 $s,i,j$ 的字典序
+给三个矩阵 $J_s$ 的条目编号，依次读入
+\[
+    (J_t M^A_{ts}-M^B_{ts}J_s)_{ij}=0,\qquad M=f,g.
+\]
+每行从左至右清除已有主元，以第一个剩余非零元归一化后存入。
+三个步骤的未知数、秩及单射各块的列秩如下。
+\[
+\begin{array}{c|r|r|c}
+ A\to B &\# &\operatorname{rank}&(\operatorname{rank}J_s)_{s=0,1,2}\\\hline
+ U\to U[-10]U[10]&4&3&(1,1,0)\\
+ W_0\to W_0[-10]W_0[10]&10&9&(1,1,1)\\
+ Z\to U W_0[16]&17&16&(2,3,2)
+\end{array}
+\]
+\newpage
+第一行取商定义 $W_0$，第二行取商定义 $Z$。具体将唯一自由元置一，
+倒序回代，再用 $J_s$ 的左零空间基作行得 $P_s$，
+解 $P_s D_s=I$。商上矩阵取 $P_t M^B_{ts}D_s$。
+程序重新相乘检验 $J$ 的交织式、单射性和 $P$ 的交织式；
+最后一行维数相等，所以单射即同构。这个计算没有假定张量积是半单的。
+\end{proof}
+
+\subsection{从两行到八行}
+设某个标量取值在上述正合列上可加，在所用乘积上可乘，移位与取值相容。
+写 $x_k,y_k$ 为 $U[k],W_0[k]$ 的取值，下标模 $32$。则
+\begin{equation}\label{two}
+ x_{k-10}x_{k+10}=x_k+y_k,\qquad
+ y_{k-10}y_{k+10}=y_k+x_k y_{k+16}.
+\end{equation}
+以下推导参考
+\href{https://arxiv.org/abs/cond-mat/9805241}{Suzuki 对 dilute $A_3$ 的量子 Jacobi--Trudi 构造}，
+直接在有理函数域内检验，不使用格点模型与磁性 Ising 的标度极限等价。
+
+令 $r_k=y_{k+16}$，$C_0(f;k)=1$，$C_1(f;k)=f_k$，
+\[
+ C_n(f;k)=f_{k-n+1}C_{n-1}(f;k+1)-C_{n-2}(f;k+2).
+\]
+这就是主对角依次为 $f_{k-n+1},f_{k-n+3},\ldots,f_{k+n-1}$、
+上下副对角为一的三对角行列式。置
+\begin{align*}
+ (T_1,T_3,T_5,T_7,T_8)_k&=(C_1,C_2,C_3,C_4,C_5)(x;k),\\
+ (T_2,T_6)_k&=(C_1,C_2)(r;k),\\
+ T_{4,k}&=y_{k+19}x_{k-37}-x_{k+9}.
+\end{align*}
+注意 $T_2$ 是平移了 $16$ 的 $y$。所有公式都只有加减乘，没有极点。
+\begin{prop}\label{fold}
+若 $x,y$ 是满足 \eqref{two} 的亚纯函数且不恒为零，则
+\[
+           T_{i,k-1}T_{i,k+1}=1+\prod_{j\sim i}T_{j,k}
+\]
+对第 \ref{strip} 节的图成立。若 $x,y$ 全纯，则八行也全纯。
+\end{prop}
+\newpage
+\begin{proof}
+三对角行列式删首尾行列给
+$C_n(f;k-1)C_n(f;k+1)=1+C_{n-1}(f;k)C_{n+1}(f;k)$。
+因此只须另外检验以下三式，写 $d_k=T_{4,k}$：
+\begin{align*}
+ C_5(x;0)&=C_3(r;0),\\
+ d_{-1}d_1&=1+C_5(x;0),\\
+ C_5(x;0)C_5(x;2)&=1+C_4(x;1)C_2(r;1)d_1 .
+\end{align*}
+这三式使用的 $x,y$ 下标都是偶数。令
+\[
+  b_j=(1,x_{10j},y_{10j},y_{10j+16},x_{10j+16},1).
+\]
+由 \eqref{two}，
+$b_{j+1,i}=(b_{j,i}+b_{j,i-1}b_{j,i+1})/b_{j-1,i}$
+对 $1\le i\le4$ 成立。在 $b_0,b_1$ 中间八个条目的有理函数域上，
+依次算至 $b_{17}$，得到 $b_{j+8,i}=b_{j,5-i}$，$0\le j\le9$。
+对任意偶数 $k$ 取 $j=13k/2\bmod16$，读第 $1,2,3$ 项作为 $x_k,y_k,r_k$。
+将上面三式各自移到左边，通分后分子依次为 $0,0,0$。
+逐项整数多项式计算见 \src{chains.py}。递推只除以非零亚纯函数，
+特殊点由恒等延拓处理。改变谱参数原点即给全部平移。
+\end{proof}
+
+在两种线耦合均为零的真空取值，$x=1+\sqrt2,\ y=2+\sqrt2$。
+八行常数为
+\[
+ (1+\sqrt2,2+\sqrt2,2+2\sqrt2,3+2\sqrt2,
+  5+3\sqrt2,5+4\sqrt2,9+6\sqrt2,16+12\sqrt2).
+\]
+它们均为正。这个事实只给原点附近的无零点性。
+\flag{命题 \ref{short} 与 \ref{fold} 解决了有限维代数问题。}
+要把它们用于定理 \ref{allpressure}，还要说明基态取值具有所用的加性和乘性，
+并控制整个谱参数扇区上的增长与零点。

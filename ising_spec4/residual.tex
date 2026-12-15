@@ -1,0 +1,92 @@
+\section{不为未知方向构造产生列}\label{residual}
+实际上可以把定理 \ref{pressure} 中额外单槽的要求也去掉。
+这一改进把高能端的物理输入完全限制在已知散射扇区和通常局部向量上。
+
+设 $\mathcal H_8$ 为真空与八种已知方向的有限粒子散射像的闭直和，
+$P_8$ 为相应正交投影。假定各扇区有交织能动量的等距 $W_n$，像互正交。
+以格动量圆的概率测度计，在第 \ref{transfer} 节的固定物种排列下，记
+\[
+       Y_X=W_n E_n \rho(h)e^{\ii\boldsymbol p\cdot X}.
+\]
+假定每个固定窗内有 \eqref{gram}，现在只对八种已知方向要求，
+并要求对紧能量截断的稠密局部测试列 $v$ 及其圆柱对应 $v_L$，
+$\|v_L\|\to\|v\|$，$v_L$ 的谱支撑可与平面所加的能量平台相同。
+
+另外要求
+\begin{equation}\label{mixed}
+ \limsup_{L\to\infty}\sum_{c,X}\chi_c(X/L)
+           |\langle U_X,v_L\rangle|^2\le\|P_8 v\|^2 .
+\end{equation}
+下文给出用同切口估计验证此式的方法。
+
+\begin{thm}[单侧压力界推出已知像的满性]\label{dense}
+在上述条件及 \eqref{axis} 下，若对某个 $B>1$ 有
+$F(t)\le F_8(t)+O(e^{-Bt})$，并且上述列条件在所有严格低于 $B$ 的窗成立，则
+\[
+                   \mathbf1_{[0,B)}(H)\le P_8 .
+\]
+若对任意 $B$ 成立，物理单粒子空间恰为八方向直和，且这些方向的散射态张成全空间。
+\end{thm}
+\begin{proof}
+反设有正能量的漏失。利用 $P_8$ 与平移对易及局部稠密性，选
+$y<B$ 和谱支撑紧含于 $(0,y)$ 的 $v$，使 $\|(1-P_8)v\|>0$。
+取 $y<a<a'<b<B$，沿用定理 \ref{pressure} 的 $\chi,g_t,Q_0$ 和等距像投影 $\Pi$。
+预留 $Q_0$ 的余量使它覆盖 $[0,a']$，并在此窗上 $\rho=1$。
+\eqref{kinv} 给
+\[
+ \|\Pi v_L\|^2\le(1+o(1))\|V^*v_L\|^2
+ \le(1+o(1))\|K\|
+        \sum_{c,X}\chi_c(X/L)|\langle U_X,v_L\rangle|^2.
+\]
+第二步是以 $\sqrt{\chi_c}R_X$ 为列的算子范数平方等于 $\|K\|$。
+在 $\rho$ 的整个支撑上，\eqref{kinv} 的逐项证明给 $K=\rho^2+O(1/L)$，
+取 $0\le\rho\le1$。由 \eqref{mixed}，
+$\liminf\|(1-\Pi)v_L\|^2\ge\|(1-P_8)v\|^2>0$。
+\newpage
+由于 $v_L$ 的谱支撑低于 $y$，有正算子不等式
+\[
+   e^{-tH_L}\ \ge\ e^{-ty}|v_L\rangle\langle v_L|/\|v_L\|^2 .
+\]
+在 $1-\Pi$ 上取迹，得到至少 $c_v e^{-ty}$，$c_v>0$。
+在 $\Pi$ 上用第 \ref{transfer} 节的等距压缩及 $e^{-tE}\ge g_t(E)$。
+取 $t=A\log L$。按定理 \ref{pressure} 中的截断计算，
+把 $A$ 增大到还满足
+\[
+     A(a-y)>k+1,\qquad A(k+1-y)>k+1,\qquad A(B-y)>1 ,
+\]
+得
+\[
+ R_L(t)\ \ge\ \exp(LF_8(t))+c_v e^{-ty}-o(e^{-ty}).
+\]
+而上界和换轴给 $R_L(t)\le\exp(LF_8(t))+o(e^{-ty})$，矛盾。
+这里一个局部向量提供常数级的额外计数就足够，无需整个动量带有正密度的附加列。
+
+最后，任意 $n\ge2$ 槽的质量平方是
+\[
+        \sum_i m_i^2+2\sum_{i<j}m_i m_j\cosh(\theta_i-\theta_j).
+\]
+固定除 $\theta_1$ 外全部快度后，关于 $\theta_1$ 严格凸，每个等值集至多两点。
+由 Fubini 没有质量原子。对任意质量 $m<B$，可在 $H<B$ 内取非空快度小段，
+用共同助推输运至全壳，因此单粒子计数亦按质量而非实验室能量得出。
+\end{proof}
+
+\subsection{混合配对所需的局部性}
+对于支撑在固定位置附近的截窗局部列 $v$，
+若同切口的平面比较也适用于 $v_L$，且当所有位置在距原点 $o(L)$ 的圆周弧内时
+可与 $v_L$ 一起提升到原点附近，则固定位置的配对收敛。
+具体地，合规切口离各点至少 $\eta L$，位置在原点附近时切口也远离原点；
+若提升差整周，可共同平移。再要求对任意 $N$ 有
+\[
+   |\langle U_X,v_L\rangle|\le
+   C_N(1+\max_i {\rm dist}_L(X_i,0))^{-N}
+\]
+或在半径 $L^\alpha$ 内同切口误差任意幂小、外部平方和趋零，
+其中 $0<\alpha<1$。用第一种假设可直接支配收敛；第二种先在内弧逐项换为平面。
+对平面列，格平移 Parseval 及 $E_n$ 正交性给
+\[
+       \sum_{n,\boldsymbol a,X}|\langle Y_X,v\rangle|^2
+            =\|\rho(H)P_8v\|^2\le\|P_8v\|^2 .
+\]
+故两种都给 \eqref{mixed}。这里允许未知谱在任意高能量有任何类型的重数，
+没有对它取散射极限。
+\newpage

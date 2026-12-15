@@ -1,0 +1,379 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{16344C}\definecolor{jade}{HTML}{006960}\definecolor{warn}{HTML}{943E22}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,urlcolor=jade,pdftitle={磁性 Ising 标度极限恰有八个粒子}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=1em,afterskip=.55em},
+subsection={format=\normalsize\bfseries\color{jade},beforeskip=.65em,afterskip=.3em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性 Ising 标度极限\quad / \quad 谱计数}
+\fancyhead[R]{\small\color{jade}排除额外单粒子方向}\fancyfoot[C]{\thepage}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\ii}{\mathrm i}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\B}{\mathcal B}
+\newcommand{\eps}{\varepsilon}\newcommand{\F}{\mathcal F}\newcommand{\Y}{\mathcal Y}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\flag}[1]{\textbf{\color{warn}#1}}\newcommand{\err}{O(L^{-\infty})}
+\setlist{nosep,leftmargin=1.7em}\allowdisplaybreaks[2]\raggedbottom
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.19em}
+\numberwithin{equation}{section}
+
+\newcommand{\tech}[1]{\textcolor{jade}{技术稿第 #1 节}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\old}{\mathrm{old}}
+\newcommand{\res}{\mathrm{res}}
+\begin{document}
+\noindent{\small\color{jade}\bfseries 第四卷 \quad / \quad 主证明 \hfill 2026 年 12 月 15 日}\par
+\vspace{5pt}{\LARGE\bfseries\color{ink}磁性 Ising 标度极限恰有八个粒子}\par
+\vspace{5pt}{\large 由前卷八个方向和散射表排除全部额外质量及同壳重数}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{计数对象与结论}
+在临界温度、非零实磁场的二维 Ising 标度极限中，
+取前卷的完整平面物理 Hilbert 空间及平移生成元 $H,P$。
+同时反转磁场与全部自旋保持平移谱，以下取正场。
+质量以最轻粒子为一。令 $\M=(H^2-P^2)^{1/2}$。
+每个正质量本征空间按快度直积分分解，计入其内部重数。
+以 $\gamma=\pi/30$ 记
+\[
+\begin{array}{c|cccc}
+  i&A&B&C&D\\ \hline
+  m_i&1&2\cos(6\gamma)&2\cos\gamma&2m_B\cos(7\gamma)\\[2pt]
+  i&F&G&H&J\\ \hline
+  m_i&2m_B\cos(4\gamma)&m_Bm_C&m_Bm_D&m_Cm_D
+\end{array}
+\]
+下文 $H$ 用作下标时表示第七种粒子。
+\begin{thm}[沿用前卷结论]\label{main}
+采用第 \ref{input} 节列明的前卷定理及其研究前提。
+则在去掉真空的物理空间上
+\[
+    \boxed{\quad\sigma_{\rm pp}(\M)=\{m_A,m_B,m_C,m_D,m_F,m_G,m_H,m_J\},
+         \qquad \operatorname{mult}_{\rm int}(m_i)=1 .\quad}
+\]
+更强地，八种粒子的有限散射态与真空张成稠密子空间。
+\end{thm}
+\paragraph{证明要点。}
+对每一质量 $\tau=m_i$，取略高于它的能窗。先扣除全由更轻粒子组成的散射态。
+由真实圆柱的光滑计数，剩余迹除以圆周长正好是一条质量 $\tau$ 的自由壳密度。
+下文证明平面余空间的逐动量迹在积分后至多为该密度。
+前卷已知的一条壳把这一上界用尽。处理完八个质量后，
+同一不等式的右端在任意固定能窗内均为零。
+\par\flag{证明范围。} 本文是相对于前卷的上界证明。
+前卷各定理仍带其原有分析及计算前提。本文所引技术稿为同目录
+\src{eight.pdf}，按节号和定理号定位。
+
+\newpage
+\section{使用的前卷结论}\label{input}
+以下按文件名给出确切的调用内容。长证明可直接从下一节开始读。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{八个物理方向。}
+取 \src{ising_spec2/eight_masses.tex} 定理 1 的八条质量壳。
+每壳至少有前卷选定的一个方向，静止荷按第一粒子归一。
+取 $s=7,11$，$\zeta=e^{\ii\gamma}$，$\sigma_s(\zeta)=\zeta^s$。
+一手征在该方向上取 $\sigma_s(m_i)e^{-s\theta}$。
+具体所用联合方向见技术稿第 174 页表列的三点系数及
+\src{ising_spec2/physical5.tex} 至 \src{physical8.tex} 的首个定理。
+不从单独一个磁化权重推断荷值。
+\item \textbf{实际散射。}
+取 \src{ising_spec3/RESULTS.md} 列出的三十六个实轴等距换序，
+含 \src{last_edge.tex} 全矩阵结论所用的实边识别及排除额外 CDD 因子的分析前提。对指定方向有
+$I^-_{ij}=I^+_{ij}S_{ij}$，快度差为正。
+使用同一方向、同一换序规范和同一 \src{S.json}。
+\item \textbf{圆柱。}
+取 \src{ising_spec_paper/appendix_a.tex} 的 A.1--A.5、A.7、A.10
+和附录 C.35 的圆柱谱隙下界，用 \src{ising_spec2/spectrum.tex}
+「热迹的两种界」。临界手征块采用\tech{30}所引的 Ising 模收敛和结合性定理。
+\item \textbf{局部场。}
+取前卷的谱条件、实助推及空间反射协变性、局域性和真空生成的稠密性。
+用 \src{ising_spec2/point.tex} 第 2--7 节的内态条件界、可用族及其局部替换，
+\src{trace3.tex} 的两截面传递，\src{ising_spec3/cross_charges.tex}、
+\src{bounded_charge.tex} 的荷交换和任意固定能窗界。
+\end{enumerate}
+用到的都是已指定方向上的物理结论，未假设这些方向已张满，
+也没有假设额外质量集合离散、有最小元或有磁化投影。
+仅在单重性确定之后才把一手征的结论通过反射用于另一手征。
+
+\newpage
+\section{真实圆柱的光滑总计数}\label{count}
+圆柱周长记为 $L$，$H_L$ 已扣该圆柱的真空能。
+记 $Z_L[f]=\Tr f(H_L)$，$R_L(t)=\Tr e^{-tH_L}$，
+$E_{\rm true}(L)=L e_\infty-F(L)$。由前卷矩形换轴及热迹界，
+\[
+ \log R_L(t)=L F(t)-tF(L)+\log R_t(L),\quad
+ |F(L)|\le Ce^{-cL},\qquad 0\le\log R_L(t)\le CL e^{-ct}.
+\]
+这些界对充分大的两实参数成立。
+附录 C.35 给 $\liminf\operatorname{gap}(H_L)\ge1$。
+反向取有第一壳投影的局部真空向量，减去其真空分量，
+在 $[1,1+\delta)$ 中保留非零谱质量。若某个子列隙至少 $1+\delta$，
+其中心化热配对均不超过向量范数平方乘 $e^{-t(1+\delta)}$。
+按 A.5 固定 $t$ 先取局部极限，平面的谱表示与这个对一切 $t>0$ 的界矛盾。
+因此隙趋于一。
+
+A.2、A.7 的联合角色相等给完整临界圆周空间，
+A.3 给点阻尼界，A.1、A.4 将外场圆柱识别为
+\[
+       \widehat H_L=\frac{2\pi}{L}(D-\tfrac1{24}-gV),
+                   \qquad g=g_0L^{15/8},
+\]
+其中 $D$ 为扣真空能的临界径向生成元，$V$ 为角平均自旋。
+故技术稿式 (13.4) 的标度关系就是
+$1/24-\inf\sigma(D-gV)=L(F(L)+L b_{\rm vol})/(2\pi)$。
+这给出技术稿定理 61 的两个输入，遂由该定理得（仅需充分大的实 $t$）
+\begin{equation}\label{press}
+                            F(t)=F_8(t).
+\end{equation}
+这里 $F_8$ 在大 $t$ 为按八种质量和前卷相移构成的连通树积分。
+\par\flag{压力等式的来源。} 式 \eqref{press} 是本卷的分析步骤。
+技术稿第 116 页定理 61 通过第 35、36 节把临界自旋块接到
+第 117--118 页定理 62 的辅助线构造。
+其中有限点拼接和反射约定见第 35 节，基态本征值的读出见第 24 节，
+尺度及系数的确定见第 34 节。实际模型一侧只用上述临界模型、含场真空和
+隙的指数率。参照函数一侧使用给定相移，不假设其散射态已经占满物理空间。
+单凭真空能量的首项或者有限个截断值不能得到 \eqref{press}。
+
+\newpage
+以 $\mathcal B_L$ 记能量 $\sum e_i$ 的辅助计数，含真空。其方程为
+\[
+ Lp_i+\sum_{j\ne i}\delta_{a_i a_j}(\theta_i-\theta_j)=2\pi k_i,\qquad
+ p_i=m_{a_i}\sinh\theta_i,\quad e_i=m_{a_i}\cosh\theta_i,\quad
+ e^{\ii\delta_{ab}}=S_{ab}.
+\]
+同种槽按置换取商，删去重复量子数，因为 $S_{aa}(0)=-1$。
+\begin{lem}\label{countlem}
+对任意固定紧支光滑函数 $f$，
+\[
+                       Z_L[f]-\mathcal B_L[f]=O_f(L^{-\infty}).
+\]
+\end{lem}
+\begin{proof}
+沿能量加法作卷积。技术稿定理 1、命题 5 给
+$\log_*\mathcal B_L=L Y_8+O(L^{-\infty})$ 以及
+$Y_8[e^{-tE}]=F_8(t)$，在大 $t$ 绝对收敛。
+对 $M=\lfloor\sqrt L\rfloor$ 及 $\eta M\le t\le M$，
+矩形换轴和 \eqref{press} 给 $\log_* Z_L-LY_8$ 的 Laplace 值
+为 $O(e^{-c' L})$。在 $t_0=C_0\log L$ 时 $R_L(t_0)-1<1/2$，
+两侧在此指数权下的总变差有界，故任一固定盒内只损失 $L$ 的固定幂。
+
+以 $u=e^{-E}$，在 $[0,1]$ 上将 $f(-\log u)$ 以次数 $M/2$
+的 Chebyshev 截断逼近，误差任意逆幂，系数绝对和至多 $C_f C^M$。
+乘上 $\Pr\{{\rm Bin}(\lfloor M/2\rfloor,u)\ge\lceil\eta M\rceil\}$，
+使最低幂为 $\lceil\eta M\rceil$。取 $\eta$ 使支撑上 $u>4\eta$，
+则乘平台只增加指数小误差。盒外用 $e^{-(\eta M-t_0)K}$ 吸收系数，
+$K$ 取足够大；盒内用任意逆幂的逼近精度。
+得两个卷积对数在光滑测试上的差为任意逆幂。
+各阶误差只用有限阶半范数，正隙使紧窗内卷积指数为有限和，
+故恢复计数后仍成立。
+\end{proof}
+这里只用了矩形环面。下文对真实柱态只用迹的正性和此总计数，
+不需要逐个能级的量子化公式。
+
+
+\newpage
+\section{用于已处理方向的局部列}\label{columns}
+说明怎样把前卷的局部结论用于技术稿定理 10。
+其中 (L2)、(L3) 由技术稿命题 74 给出，下面核对其输入。
+\paragraph{两截面与多点界。}
+在固定小圆内先用普通光滑磁化多项式 $A$。
+以 $u_r(A)$ 表示其在含场圆内产生的临界径向向量。
+前卷 \src{point.tex} 第 2 节在放大的方框边界给出
+\[
+  \limsup_{a\downarrow0}\sup_{\alpha}
+     |\mathbb E_h[A_a\mid\alpha]|\le C_h\|u_r(A)\|.
+\]
+这里 $a$ 是格距，$\alpha$ 遍历全部边界构形。给定边界后内部律相同，
+故此界适用于任意能容纳该框的圆柱及环面。
+多个放大框不相交时，同时在各自边界条件化，内部独立，常数相乘。
+对外侧两个截面向量取模，用正传递和 Cauchy 不等式，
+在扣去相同真空能后，整段的算子范数至多为这些常数之积。
+这一步允许插入在新时间方向没有严格次序，只要放大框在新空间方向分离。
+
+把这一界传到完整连续圆柱时，先在区间两侧加零场正热缓冲，
+在零场真空生成测试之间取矩元。由 A.2 这些测试在两表空间稠密，
+A.4 的局部源变分给出各矩元的极限，
+无插入传递的最大本征值由 A.5 的长柱极限识别。
+于是同一范数界对所有测试成立，去掉额外的外侧缓冲可先限在有限层，
+再用稠密性。这就是 \src{trace3.tex} 中两截面证明对经条件化插入的应用。
+固定半径下，\src{point.tex} 的可用内态及任意固定次荷替换
+可用圆内普通多项式在径向范数逼近。
+将一个因子换成逼近差，刚才的乘积界便给出一致算子范数收敛。
+逐因子取极限，得点场的两种切法及换轴等式。
+极限次序为先固定多项式与几何取格距极限，再逼近内态，
+没有使用对多项式次数一致的格距阈值。
+
+\newpage
+\paragraph{真空极限及荷的作用。}
+固定位置和间隔的普通矩收敛由 A.5 给出，同一乘积界将其传给可用内态。
+由局部真空向量的稠密性得各光滑内窗的稠密性。
+荷及局部替换由第 \ref{input} 节 (4) 在每个有限能窗间的交换子公式给出。
+因此 (E1)--(E3) 成立。技术稿命题 74 使用 $L^\beta$ 的位移及实时间时
+取逼近次数 $L^\alpha$，$\beta<\alpha<1$，
+换轴后的宏观空隙误差 $e^{-cL}$ 可吸收系数 $e^{O(L^\alpha)}$。
+所以可用于技术稿第 9 节的有限差分修正，而无需在圆柱上假定高阶荷精确守恒。
+
+\paragraph{旧像的投影。}
+称已经处理的一组物种为旧种。此时归纳已给每种单重性和真空上精确的局部产生列。
+两体换序采用前卷的相同单壳方向。在速度分离的盒上换用新的产生列不改变极限。
+取相同单壳包，两种纯列之差移到最右后真空值为零。
+对第八种等采用时间平均的情形，用 \src{ising_spec3/two_approx.tex}
+「普通列及时间平均」的比较。将一腿的平均列减去同一时刻的纯列，
+其真空值趋零，因为壳部分相消，平均后的非原子部分趋零。
+另一腿在固定能量带算子范数一致有界；平均的时间宽度为 $o(|t|)$，
+故可按类空分离将差移到真空，逐腿更换。
+不同壳规范的单腿相位在实轴对角换序中相消。
+故 (L1) 也成立。技术稿定理 10 只递归至所用表的子表，
+可只对旧种的所有表应用。
+三槽以上，技术稿命题 9 在自由速度分离的稠密包上给出两端相同的强极限。
+这些包在大时间下各腿相距与时间成正比，逐个切开宽空隙即可换成单端的乘积，
+余项由非驻相估计及定理 10 的切口比较控制。这验证了所用极限的物理识别，
+无需预设任意多体的渐近完备性。
+对十一阶荷也作一次同样的 Gram 平方计算，即得交织：
+若 $J$ 是初步合成，$q$ 是槽上荷之和，$(QJ-Jq)^*(QJ-Jq)$ 的独立项相消，
+余项为光滑核，因此在速度分离包自由演化后差趋零。
+故旧像上两套荷都以加和作用。
+
+记 $P_\old$ 为平面旧像投影，含真空。选 $b$ 及稍宽的两个平台。
+对每张质量和在该宽窗内的旧表，得到技术稿引理 67 的圆柱等距及像投影。
+诸像一起记为 $\Pi_L$。以格长 $\ell$ 令 $N=L/\ell$ 为整数，
+按全部格平移平均切口，$\Pi_L$ 与格平移对易。
+若没有旧种，取两端的真空投影。
+
+\newpage
+\section{单位长度内的余空间上界}\label{density}
+本节给出从总迹出发的比较。它不要求不同圆柱的同一动量块逐级收敛。
+取 $\ell$ 使平面能量 $<b$ 的动量落在
+$\mathbb T_\ell=(-\pi/\ell,\pi/\ell]$ 内，测度为 $\ell\dd p/(2\pi)$。
+格动量块以 $p_n=2\pi n/L\bmod 2\pi/\ell$ 标号，投影记为 $\mathcal P_n$。
+在柱上，包括所有折叠到该块的实际动量。取非负
+$f\in C_c^\infty((0,b))$。由技术稿第 4 节压缩及引理 67，
+\begin{equation}\label{residue}
+ \Tr(1-\Pi_L) f(H_L)(1-\Pi_L)
+       =\mathcal B_L[f]-\mathcal B^\old_L[f]+O_f(L^{-\infty}).
+\end{equation}
+确实，网格旧表上的等距压缩分别给 $f(h)$ 至任意逆幂误差，
+秩仅为多项式量级，再用引理 \ref{countlem}。
+左端为正算子的迹，无需 $\Pi_L$ 与能量精确对易。
+
+\begin{lem}[余迹的下半连续性]\label{fatou}
+令 $\mathcal K=(1-P_\old)\mathcal H$，$H(p)$ 为平面能量纤维。
+在 $b$ 以下有
+\begin{equation}\label{fatoueq}
+ \int_{\mathbb T_\ell}
+       \Tr_{\mathcal K(p)} f(H(p))\,\frac{\dd p}{2\pi}
+    \ \le\ \liminf_{L\to\infty}\frac1L
+       \Tr(1-\Pi_L) f(H_L)(1-\Pi_L).
+\end{equation}
+允许左边为无穷。真空已由旧像扣除。
+\end{lem}
+\begin{proof}
+取可数稠密的固定局部列 $v_j$，先减去真空，加支撑低于 $b$ 的内平台，
+并用可数平台穷竭。正质量部分由质量与快度直积分给出通常的动量纤维。
+局部列在几乎每个动量纤维张成稠密子空间，
+否则逐点正交补中可取非零可测截面，与全局稠密性矛盾。
+若只考察一个固定 $f$，可将这些列先限在稍宽于其支撑的低能带。
+
+\newpage
+对 $p_n\to p$ 令
+\[
+ w_{j,L}=(1-\Pi_L)\sqrt N\,\mathcal P_n v_{j,L},\qquad
+ w_j(p)=(1-P_\old(p))v_j(p).
+\]
+在共同满测集上，任意有限组 $w_{j,L}$ 的 Gram 矩阵以及其中插入
+$f(H_L)$ 的矩阵分别趋于 $w_j(p)$ 的相应矩阵。
+第一项是技术稿引理 68。说明该引理在这里无需逐动量计数：
+无旧像时将共同平移配对作 Fourier 求和，远距项由分组而快速下降，
+固定距离取同切口的平面极限。对旧像，用
+$\sum_{c,X}\chi_c |U_X\rangle\langle U_X|$ 在内平台代替 $\Pi_L$，
+误差算子范数 $O(1/L)$，因为技术稿式 (4.1)、(4.2)
+给出内带的框架算子为恒等加 $O(1/L)$。
+两个 $\sqrt N$ 与共同平移的归一化相消，剩余相对位置求和因分组而绝对收敛，
+极限是平面 Parseval 公式。此计算只涉及格投影。
+有 $f$ 的情形亦然，将 $f$ 乘至一个局部列，
+技术稿引理 67 给出 $[f(H_L),\Pi_L]=O(L^{-\infty})$。
+这也说明实际圆柱上的动量折叠不会漏掉正项。
+
+在给定通常 $p$ 处选任意有限线性无关子组。其 Gram 逆平方根连续，
+故柱上对应的正交化子组在 $f(H_L)$ 下的对角和趋于平面的对角和。
+前者不超过第 $n$ 块余迹。逐次取稠密子组即知该块余迹的下极限
+至少为 $\Tr_{\mathcal K(p)}f(H(p))$。
+将每块的非负余迹延成宽 $2\pi/L$ 的阶梯函数，
+用 $\dd p/(2\pi)$ 积分正好是总余迹除以 $L$。
+由 Fatou 引理得 \eqref{fatoueq}。
+\end{proof}
+\paragraph{系数为何是一。}
+纤维向量约定采用格动量概率测度，柱上以 $\sqrt N$ 归一化。
+迹积分来自格点密度 $L/(2\pi)$。两者的区别使一重单壳恰给
+$\int f(\sqrt{p^2+m^2})\dd p/(2\pi)$。
+
+
+\newpage
+\section{八次扣除及任意高质量的排除}\label{last}
+\begin{proof}[定理 \ref{main} 的证明]
+按 $A,B,C,D,F,G,H,J$ 的顺序进行。轮到 $X$ 时，令 $\tau=m_X$，
+已处理种类的全部散射像及真空为旧像。
+取 $\tau<b$，并把 $b$ 及所需较宽平台均取到低于下一种质量、$\tau+1$
+和技术稿引理 73 的上端 $g_X$。末轮略去下一种质量限制。
+初次旧像只有真空。归纳中未用 $X$ 作任何旧列。
+
+\paragraph{第一步，余迹由已知单壳用尽。}
+在此窗内一张不全由旧种组成的网格表只能是单槽 $X$。
+由 \eqref{residue}、\eqref{fatoueq} 和单槽 Riemann 和，
+\[
+   \int \Tr_{\mathcal K(p)}f(H(p))\,\frac{\dd p}{2\pi}
+      \ \le\ I_\tau[f]
+      :=\int_\R f(\sqrt{p^2+\tau^2})\,\frac{\dd p}{2\pi}.
+\]
+前卷已知的 $X$ 方向正交于旧像。旧单壳质量不同；
+旧多槽的质量平方为
+\[
+        \sum_a m_a^2+2\sum_{a<d}m_a m_d\cosh(\theta_a-\theta_d).
+\]
+固定其余快度后，它对第一快度严格凸，任一等值集至多两点；
+Fubini 定理排除所有多槽质量原子。
+因此这个已知方向在左侧已贡献整个 $I_\tau[f]$。
+又因 $f\ge0$，其正交补上的迹积分为零。
+用可数个非负平台穷竭 $(0,b)$，得此窗中精确的正交分解
+\begin{equation}\label{step}
+  {\bf1}_{(0,b)}(H)\mathcal H
+      ={\bf1}_{(0,b)}(H)
+        \big(\operatorname{Ran}P_\old\ \oplus\ \mathcal H_X\big) .
+\end{equation}
+$\mathcal H_X$ 是那一条已知方向。特别地，它在低快度带内没有同壳副本。
+内部重数由共同助推保持，故整条壳单重。
+此处也排除了本窗中旧像与指定单壳之外的任意连续谱。
+
+\newpage
+\paragraph{第二步，使这条壳可在下一轮作为局部列。}
+这是处理嵌入壳时必要的一步。由单重性及空间反射，
+两手征在这条壳上均有对应的指定值。
+记 $z_i=m_i e^{-\theta_i}$，$\widehat z_i=m_i^2/z_i$。
+对每张质量和小于 $g_X$ 的旧表，旧像的联合谱在
+\[
+       \left(\sum_i c_{i,s}z_i^s,\ \sum_i c_{i,s}\widehat z_i^s
+            \right)_{s=1,7,11},\qquad c_{i,s}=\sigma_s(m_i)/m_i^s
+\]
+的像内。技术稿引理 73 及命题 80 表明 $X$ 的静止值在这些像的
+复 Zariski 闭包之外。故有一个多项式，在全部旧表上为零且在该静止值非零。
+将各第一手征变量乘 $(m_X/(H-P))^s$，另一手征乘逆因子，
+再清分母。此共同快度平移保持旧表，且把 $X$ 壳送至静止。
+所得多项式作用于磁化场真空列，可由有限次局部荷替换和平移微分完成。
+磁化系数非零来自前卷，单重性保证它正是所选方向。
+在静止点附近取支持低于 $b$ 的紧转移平台，由 \eqref{step}
+所得真空列精确为所选壳的波包。除去非零快度系数，再以实助推覆盖任意紧带。
+第 \ref{columns} 节遂适用于增加 $X$ 的新旧种集合。八轮归纳闭合。
+
+\paragraph{最后一步，去掉能量上端。}
+现在给定任意有限 $b>0$，用八种的全部表构造旧像。
+本次 \eqref{residue} 右边两项完全相同，故 \eqref{fatoueq} 的右边为零。
+由正性，所有正能内窗均被散射像占满。取 $b\to\infty$，
+各窗的散射等距在速度分离包上相容，因它们是同一组局部产生列的物理极限。
+因而物理空间为这些像与真空的闭直和。
+多槽没有质量原子，八条单槽各一重，定理得证。
+\end{proof}
+\noindent\textbf{依赖范围。}
+本证明只把前卷的存在性、单壳数据、实际散射及模型构造作为已给结果。
+不用技术稿第 39、41、42、46--48、50 节的替代路线，
+没有重新证明八个磁化权重。
+\end{document}

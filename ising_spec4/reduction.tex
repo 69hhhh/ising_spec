@@ -1,0 +1,65 @@
+\newpage
+\section{以有限点拼接为输入的压力定理}\label{reduction}
+现在把新增各步合并。此定理是第 \ref{pencil} 节等式路线的进一步约化。
+它不用预设临界转移算子的局部荷渐近式、红外极限或无零点区。
+\begin{thm}\label{pressurefinite}
+取第 \ref{pencil} 节的物理圆柱，具有给定的临界 Hilbert 空间和体插入，
+型界如第 \ref{window} 节，临界真空简单。
+设 \eqref{volume} 成立，并有命题 \ref{positivity} 的对角自旋输入及引理 \ref{gaprate} 的换轴和谱隙输入。
+另作如下假设。
+\begin{enumerate}
+\item 采用第 \ref{fusion} 节的临界规范及第 \ref{sectors} 节的实标度和反射。
+具有 (F1)--(F3)，包括有限个外点、相邻单位对、(C1)、(C2) 的相应矩元，
+有限点的平移恒等式和体自旋变号。平移恒等式也可由命题 \ref{motion} 的局部输入代替。两种纯手征轴由左右反射对应。
+\item 在纯手征轴上，$j=0,2$ 的闭线在小弧内按第 \ref{wardannulus} 节的
+局部单位道展开，空圈给 $d_a(j)$。使用第 \ref{spectator} 节的临界手征场及其结合性。
+\end{enumerate}
+则 $F(t)=F_8(t)$ 对所有正 $t$ 成立。
+\end{thm}
+\begin{proof}
+首先在 $g=0$ 的手征轴上应用命题 \ref{matrixtransfer}、
+引理 \ref{exception} 及第 \ref{annulus} 节末的型估计。
+真空上 $x,y$ 在原点均为正，故乘积式为精确等式。
+据此满足 (A1)。由命题 \ref{annsum} 和定理 \ref{newzero} 得临界闭带
+无零点和
+\[
+ e^{-\alpha_i X}M_{i;0,0}=1+O(1/X)\quad(X\to+\infty),
+\]
+其中按第 \ref{sectors} 节取 $|\lambda|=cX^{15/16}$。
+在另一条轴上由反射同样成立。
+
+对实小耦合，$H(g)$ 是解析型族，在零点附近有简单可微的基态，
+与临界真空的重叠有统一正下界。其矩阵取值对有限的两个线参数
+连续到临界轴。具体可在 $\Omega$ 上作用端点线，再与 $\psi_g$
+配对并除以真空重叠。端点向量范数全纯，故也适用于复杂角度。
+\newpage
+在紧线参数和 $t\downarrow0$ 下，$XY=a^2t^2$ 的极限都在两条轴上。
+对于固定小 $t$，取 $v=0$ 时 $\lambda,\widetilde\lambda$ 均小，
+故 $x,y$ 基态值不恒为零。由命题 \ref{fold} 基态有精确八行乘积式。
+两端如需分别处理，只需将命题 \ref{zeros} 中的证明在负端再用一次，
+不依赖每个多项式在反射后逐项不变。
+
+对任意一行，$B_{i,X}(z)\Omega$ 在 $|z|\le X^{15/8}$ 的复增长
+由式 \eqref{absolute} 的双线范数给出，因为两个线参数的模
+都为 $O(X^{15/16})$。实轴用命题 \ref{alllevels} 的第一式。
+引理 \ref{affine} 及第 \ref{indicator} 节的有界常数版本给
+$\|(B_{i,X}(g)-B_{i,X}(0))\Omega\|=O(X^{-7/8})$，
+对实小耦合一致。于是命题 \ref{zeros} 的真空测试在正端适用，
+负端交换参数。闭带统一上界也由命题 \ref{alllevels} 给出。
+这验证了命题 \ref{zeros} 的输入，故基态在小正耦合满足 \eqref{matched}，
+并且 $\lambda_X(g)=1+O_g(1/X)$。
+
+基本行的实轴算子界是命题 \ref{alllevels} 第二式。
+式 \eqref{row} 由第 \ref{sectors} 节末的强连续性和有限矩元对易得到。
+对于 \eqref{midpoint}，$f_X(z)$ 用两侧真实体传播包住一条线，
+线耦合积独立于两侧的体参数。有限图的收敛给 \eqref{sandwich}：
+先留严格正的无线间隔，沿切面分别取内积，再令间隔消失，
+实轴上用线有界，复轴上用图的绝对支配。
+引理 \ref{longslab} 因此适用，给所需的二阶差。
+应用定理 \ref{columnread}，在同一子列上得到真空能量的读出公式，
+再由命题 \ref{noone} 的解析延拓、体项及两端指数和系数比较得结论。
+\end{proof}
+
+\paragraph{适用边界。}
+命题 \ref{ribboninput} 把上述两项有限点假设进一步缩到带坐标的球面输入。
+这里还要求临界规范与实际模型的物理矩元一致，不能仅凭有限维的代数消元确认。

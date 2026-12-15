@@ -1,0 +1,112 @@
+\newpage
+\section{指数型的刚性与统一算子界}\label{indicator}
+下面把第 \ref{strip} 节的带上界改成较弱的粗指数型假设和第一行的实轴型。
+不要求每行有精确的无穷远渐近，也不要求不可约能级上一维。
+
+设 $M_i(z)$ 是任意有限维内积空间上的矩阵全纯函数，在闭带的邻域定义。
+设 $M_i(\bar z)=M_i(z)^*$，且在实轴有
+\begin{equation}\label{normfusion}
+ \|M_i(v+\ii\gamma)\|^2\le 1+\prod_{j\sim i}\|M_j(v)\|.
+\end{equation}
+例如矩阵乘积式中两边移位互为伴随即给出此不等式。
+只要求某个有限 $C$ 使
+\[
+       \log^+\|M_i(v+\ii y)\|\le C(1+e^{|v|}),\qquad |y|\le\gamma.
+\]
+$C$ 允许依赖能级和外场。定义
+\[
+ h_i^\pm(y)=\limsup_{v\to+\infty}e^{-v}\log^+\|M_i(\pm v+\ii y)\|.
+\]
+设 $h_1^\pm(0)\le b_\pm$，$b_\pm\ge0$。
+\begin{thm}[第一行实轴型控制全部能级]\label{type}
+有 $h_i^\pm(0)=m_i h_1^\pm(0)$。写
+$d_i(z)=m_i(b_+e^z+b_-e^{-z})$，则实轴上
+\begin{equation}\label{sharp}
+                    \log\|M_i(v)\|\le s_i(v)
+\end{equation}
+其中 $s$ 为第 \ref{strip} 节对应此 $d$ 的唯一实解。
+在整个闭带有 $\log\|M_i(z)\|-\operatorname{Re}d_i(z)\le C_*$，
+$C_*$ 只依赖图，不依赖粗型常数、能级、$b_\pm$ 或维数。
+\end{thm}
+\begin{proof}
+先看正端，略上标。反射使上下边的范数相等。由 \eqref{normfusion} 有
+\[
+  2h_i(\gamma)\le(\mathsf A h(0))_i .
+\]
+设 $p_i=\log^+\|M_i\|$，它次调和。对任意 $\delta>0$，在 $v\ge0$
+的两个水平边上，$p_i(v\pm\ii\gamma)\le(h_i(\gamma)+\delta)e^v+C_\delta$。
+增大常数使在 $v=0$ 的竖边也有相应界。由半带最大值原理
+\[
+ p_i(v+\ii y)\le (h_i(\gamma)+\delta)e^v\cos y/\cos\gamma+C_\delta .
+\]
+具体地，在右边再加 $\epsilon e^{2v}\cos(2y)$，它在远端压倒粗型，
+最后令 $\epsilon\downarrow0$ 即可。
+\newpage
+令 $v\to\infty$ 再令 $\delta\downarrow0$，得到逐分量向量不等式
+\[
+ 2\cos\gamma\, h(0)\le 2 h(\gamma)\le \mathsf A h(0).
+\]
+与正向量 $m$ 作内积，首尾相等，所以全为等号。
+正特征向量的单重性给 $h(0)=h_1(0)m$，负端同理。
+半带比较式还说明，把 $b_\pm$ 都增大 $\epsilon>0$ 后，
+$\log\|M_i\|-\operatorname{Re}d_i^\epsilon$ 在闭带有上界。
+
+对这个略大的 $d^\epsilon$，引理 \ref{maximum} 的证明适用于
+$\log\|M_i\|$ 和式 \eqref{normfusion}，故有实轴上界 $s^\epsilon$。
+从 $0$ 迭代 $u\mapsto q*(\mathsf A u+\log(1+e^{-\mathsf A(d^\epsilon+u)}))$
+始终非负。压缩常数和第一步的范数有统一上界 $\cos\gamma<1$ 和
+$(\log 2)/2$，所以修正项有与参数无关的界。
+每个固定迭代次数由支配收敛可令 $\epsilon\downarrow0$，
+再用统一几何余项得到 \eqref{sharp}。
+由 \eqref{normfusion}、反射和实轴界，在上下两边有
+\[
+ \log\|M_i(v\pm\ii\gamma)\|
+ \le (\mathsf A d(v))_i/2+C_*=\operatorname{Re}d_i(v\pm\ii\gamma)+C_* .
+\]
+用 $\epsilon\cosh(2v)\cos(2y)$ 作屏障即得全带界。
+\end{proof}
+
+\paragraph{应用于实耦合。}
+令 $X=at e^v,\ Y=a^2t^2/X$，这里 $t=(|g|/g_0)^{8/15}$，
+$b_+=b_-=at/(4\cos\gamma)$。若在每个物理能级上有上述矩阵，
+则按能级取直和即得
+\[
+ \log\|\exp(-\alpha_i X)M_i(v)\|\le C_*+\alpha_i Y,\qquad
+         Y=\frac{a^2}{X}(|g|/g_0)^{16/15}.
+\]
+特别地，\eqref{growth} 的实轴一项实际可换成
+$C_*(1+|g|^{16/15}/X)$。引理 \ref{affine} 的证明只多了一个有界的
+Poisson 积分，结论不变。$g=0$ 可由真空向量连续性得到。
+这一估计还给命题 \ref{zeros} 的带上界部分。
+\newpage
+\subsection{甚至可以不要求能级上的矩阵递推}
+设只在算子作用于真空后的循环空间上有标量谱表示，
+对几乎处处的谱参数 $\omega$ 有各行标量函数 $M_i(v;\omega)$。
+若其粗型常数依赖 $\omega$，但第一行的型界 $b_\pm$ 在同一满测集上成立，
+上面的证明仍然逐点给统一界，经积分得到真空向量估计。
+以下是一个在离散圆柱谱上提取第一行型的方法。
+
+\begin{lem}[固定距离的两个圆周足够]\label{heatfilter}
+设 $H(g)$ 下有界并有离散谱，投影为 $P_e$。
+在每个能级上有矩阵 $M_1(v;e)$，令
+$w_v=\sum_e M_1(v;e)P_e\Omega$。设对某个固定 $\tau>0$，
+\[
+ \limsup_{v\to+\infty}e^{-v}
+ \log^+\langle w_{\pm v},e^{-\tau H(g)}w_{\pm v}\rangle\le 2 b_\pm .
+\]
+则每个固定 $e$ 上 $M_1(\pm v;e)P_e\Omega$ 的型至多 $b_\pm$。
+若对一组固定测试向量可作同一估计，且其投影张成该能级，则矩阵第一行的
+型条件成立。在单重能级上只需 $P_e\Omega\ne0$。
+\end{lem}
+\begin{proof}
+左边配对中的非负项包括
+$e^{-\tau e}\|M_1(\pm v;e)P_e\Omega\|^2$。
+对固定能级，选有限个张成向量，基变换常数在取型后消失。
+\end{proof}
+
+\paragraph{限制。}
+只有对一个向量的型界时，若能级简并，不能直接据此断定整块矩阵有同样的型。
+利用可同时对角化的各行时，可将投影再细分，仅保留真空投影非零的共同子块。
+在实轴外对易和伴随关系也需验证。本节免除了八行分别计算精确型的要求，
+仍需第一行型的正确归一化。只用某个足够大的 $b_\pm$
+会在 \eqref{matched} 中遗留指数误差。

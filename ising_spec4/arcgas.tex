@@ -1,0 +1,124 @@
+\newpage
+\section{临界第一行的相邻弧模型}\label{arcgas}
+以下各节研究式 \eqref{critical} 第二项。我们从显式的正手征块出发，
+先证明其中辅助符号的长程相关可以忽略，再用 Ward 变换求出临界磁化列的形状。
+除最后与转移算子相接的部分外，前两节是具体的正测度估计。
+
+在长度 $2\pi$ 的圆上，令 $P$ 是有限族有向弧 $I_j=[a_j,b_j]$，
+按正方向计，内部不交且端点互异。端点依次交替，允许跨越初始角。
+其余部分称为空隙。每族计一次，即对排序后的 $2m$ 点计两个交替配对。
+$d(x,y)=|e^{\ii x}-e^{\ii y}|$ 表示弦长，$\operatorname{dist}$ 表示短弧距离。
+定义
+\begin{align}
+ J_{jk}&=\frac14\log\frac{d(a_j,a_k)d(b_j,b_k)}
+                              {d(a_j,b_k)d(b_j,a_k)}
+     =\frac14\int_{I_j}\int_{I_k}\frac{\dd x\dd y}{4\sin^2((x-y)/2)},\label{arcedge}\\
+ W(P)&=\prod_{j=1}^m d(a_j,b_j)^{-1/8}
+     \left(2^{-m}\sum_{\epsilon\in\{\pm1\}^m}
+              \exp\bigg(\sum_{j<k}J_{jk}\epsilon_j\epsilon_k\bigg)\right)^{1/2}.
+       \label{arcweight}
+\end{align}
+第一式由 $\partial_x\partial_y\log d(x,y)=1/(4\sin^2((x-y)/2))$。
+第二式恰是 \eqref{boson} 中相邻单位对的正值。给定 $P$ 后，
+尖括号 $\langle\cdot\rangle_P$ 表示括号内按 Boltzmann 权归一化的平均，
+外层弧分布的密度正比于 $u^{2m} W(P)$，对排序端点取 Lebesgue 测度。
+$W(\varnothing)=1$，也允许仅给空族乘一个固定正系数。
+记外层期望为 $\mathbb E_X$，$u=c X^{15/16}$，$c>0$ 固定。
+有限归一化由引理 \ref{angle} 保证。写
+\[
+ \eta(x)=\sum_j\epsilon_j{\bf1}_{I_j}(x),\quad
+ C_P(x,y)=\langle\eta(x)\eta(y)\rangle_P,\quad
+ S(P)=\int\!\!\int C_P(x,y)\dd x\dd y,\quad s_X=\mathbb E_X S(P).
+\]
+$C_P\ge0$ 可由铁磁高温展开得到。$S(P)\le4\pi^2$。
+本节证明典型弧族不会让一个宏观区间被过于密集的弧完全覆盖。
+
+\newpage
+\subsection{空隙的局部概率}
+\begin{lem}\label{void}
+存在常数 $\delta,c_1,C,K>0$，使对任意固定弧段 $J$，长度
+$l\le1$，$Xl\ge1$，有
+\[
+ \mathbb P_X\big\{|\{x\in J:\operatorname{dist}(x,\cup P)\ge\delta/X\}|
+                          <\delta l\big\}\le C X^K e^{-c_1Xl}.
+\]
+常数可依赖 $u/X^{15/16}$。空集的距离取无穷大。
+\end{lem}
+\begin{proof}
+删除所有与 $J$ 相交的弧，记删下的族为 $E$，余族为 $P'$。
+固定余族积分时，所有弧都按空间顺序恢复，既没有额外的阶乘，也没有依赖
+$|P'|$ 的插放数。为处理配对跨过原点的情况，可将原点固定在 $J$ 左端，
+明确标出此点处在弧内还是空隙内。空族权的固定改变至多影响常数。
+
+分母中只保留 $E$ 全在 $J$ 内的情形。把 $J$ 切出 $\lfloor Xl\rfloor$
+个长 $X^{-1}$ 的盒，各盒或空或放一条弧。不同族间的指数交互在各自的
+零场符号平均下均值为零，Jensen 不等式得
+$W(P'\cup E)\ge W(P')\prod_{I\in E}d(a_I,b_I)^{-1/8}$。
+每盒的非空积分至少为
+\[
+ u^2\int_{0<a<b<1/X}(b-a)^{-1/8}\dd a\dd b
+              =c^2\int_{0<a<b<1}(b-a)^{-1/8}\dd a\dd b>0.
+\]
+故条件分母除以余族权后至少为 $c_2\exp(c_3 Xl)$，其中 $c_3>0$。
+
+下面对分子作上界。若 $P'$ 非空，$E$ 全部处在 $P'$ 中包含 $J$ 的那个空隙内。
+取覆盖 $E$ 的最小区间和包住 $P'$ 的对面区间，两个区间之间的空隙为
+$g_1,g_2$，按距离沿该空隙的长度计。对 \eqref{arcedge} 积分扩大区间，
+由交比式知
+\[
+ W(P'\cup E)/W(P')\le W(E)\exp\left(\tfrac12
+         \sum_{i\in E,j\in P'}J_{ij}\right)
+   \le C W(E)\prod_{\nu=1}^2\min(1,g_\nu)^{-1/8}.
+\]
+若某个 $g_\nu>\pi$，直接用弦长下界会丢失另一侧的尺度。
+此时可把大空隙的两端各延长相邻区间，直到剩下的空隙为 $\pi$，
+小空隙不变。若 $P'$ 为空，无需此因子。
+\newpage
+写 $n$ 为删下的族在 $J$ 内的端点数，$q$ 为其余端点数。
+由于每条删下的弧都碰到 $J$，只有两端的弧可能越界，$q\le2$。
+一条大弧可以从外面两次进入 $J$，这时仍只有两个端点。
+固定 $n,q$，在允许的排序域上有
+\begin{equation}\label{locsquare}
+ \int \left(W(P'\cup E)/W(P')\right)^2
+       \ \le\ \frac{C^{1+n}}{n!}\,
+          l^{n-K_0}\big((n+1)/l\big)^{n/8},
+\end{equation}
+$K_0$ 为固定常数，积分变量包含所有 $n+q$ 个新增端点。
+具体地，用 Cauchy 将 $W(E)^4$ 与两端隙的四次幂分开。
+为估计第一项，把 $J$ 的端点也作为分隔点，各新增点到最近点距离的负幂
+用它到左右间隙的负幂之和控制。由中性电荷界每点只需 $1/4$ 次幂，
+同一间隙至多 $1/2$ 次幂。$J$ 内的有序 Dirichlet 积分至多
+$C^{1+n} l^{n-n/4}(n+1)^{n/4}/n!$；外部长度至少 $2\pi-1$，至多两个点，
+积分有固定上界。第二项中，两端隙各为 $1/2$ 次幂，最外端点不同。
+在每一个允许的排序区域，先固定这至多两个端点，余下的内部体积至多
+$l^{n-j}/(n-j)!$，其中 $j\le\min(n,2)$。端点对固定边的 $1/2$ 次幂
+可积，积分一致有界。合并两项即得 \eqref{locsquare}。
+这里内部和外部的方向选择数有常数界，$n=0$ 时按空乘积处理。
+
+若 $J$ 中空隙总长度小于 $\varepsilon l$，排序域的体积至多为
+\[
+       C^{1+n}\frac{l^n}{n!}\varepsilon^{\lfloor n/2\rfloor}.
+\]
+因为内部的 $n+1$ 段按占用与空隙交替，至少有 $\lfloor n/2\rfloor$
+条空隙，其长度和小于 $\varepsilon l$。把单纯形上这组坐标先积掉即可，
+二项系数吸收进 $C^{1+n}$。用 Cauchy 与 \eqref{locsquare}，
+乘 $u^{n+q}$，得分子各项除以余族权后至多
+\begin{equation}\label{locpower}
+     C_\varepsilon X^{K_1}
+       \frac{[C\varepsilon^{1/4}(Xl)^{15/16}]^n}{(n!)^{15/16}} .
+\end{equation}
+这里 $C$ 与 $\varepsilon$ 无关，使用
+$(n+1)^n\le C^n n!$、$l^{-1}\le X$。
+\newpage
+取 $\varepsilon>0$ 足够小，\eqref{locpower} 的和小于
+$C_\varepsilon X^{K_1}\exp(c_3 Xl/2)$。再令 $\varepsilon=1$，
+只对 $n>C_4 Xl$ 求和。取 $C_4$ 充分大，由阶乘下界得几何尾。
+因此除指数小的例外，内部空隙总长度至少 $\varepsilon l$，且 $n\le C_4 Xl$。
+在每个空隙两端各去掉 $\delta/X$，所损失的总长度至多
+$2\delta(n+1)/X$。取 $\delta$ 充分小即得结论。
+\end{proof}
+
+\paragraph{空族。}
+对整个圆取不交的小盒，下界的同一个论证说明空族概率为 $O(e^{-c_5 X})$。
+因此在后面取 $X$ 倍的极限时，空族中各非扰动线的固定场作用可单独处理。
+只要它们在所用固定能级上有界，就不改变逐级极限。

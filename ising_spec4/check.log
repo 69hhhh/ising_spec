@@ -1,0 +1,74 @@
+﻿---- check.py ----
+Block multiplicities A R_h, reflection and parity: 64 x 29 PASS
+Integral row sums of |K|: [57, 91, 113, 135, 167, 181, 219, 269] contraction range t >= 8 PASS
+A m = 2 cos(pi/30) m in Q(zeta_60); rational rank 8 PASS
+All cycle types through 8 slots, both signs and 1/k^2 PASS
+Jacobian / enumerated forests / labelled cumulant samples q=1..6: [3, -162, 20194, -607110, -4549902, 41272338312] PASS
+All two-node omissions and Lagrange moments through order 16 PASS
+Finite algebra only. No physical pressure bound or convergence of local columns is tested.
+---- fusion.py ----
+X -> X[-10] X[10] -> Y on Ising multiplicity spaces PASS (1, 1, 1)
+Y -> Y[-10] Y[10] -> X Y[16] on Ising multiplicity spaces PASS (2, 3, 2)
+Intertwiners and ranks over Q(zeta_32), both actions. No analytic defect claims.
+---- chains.py ----
+Period 16 and reflection of four-row rational recurrence PASS
+Two continuants for node 8 agree PASS
+Node 4 endpoint and spectral reflection PASS
+Node 8 branching PASS
+Exact rational identities in 8 indeterminates over Q. No TBA input.
+---- bounds.py ----
+Upper bounds for d_i (s_i-d_i), rounded up to 1e-5: [1.32107, 1.85098, 3.06923, 3.36565, 5.45604, 6.03522, 8.70231, 12.92063]
+Small disk and large strip Schwarz bounds PASS
+Annulus lower bounds and both half-strip tests PASS
+Two-spectator annulus y=12 lower bound PASS
+---- unitary.py ----
+T1 dimensions (1, 1, 0) arrows, ranks, adjoints, positive pivots PASS
+T2 dimensions (1, 1, 1) arrows, ranks, adjoints, positive pivots PASS
+T3 dimensions (1, 2, 1) arrows, ranks, adjoints, positive pivots PASS
+T4 dimensions (1, 2, 2) arrows, ranks, adjoints, positive pivots PASS
+T5 dimensions (2, 3, 3) arrows, ranks, adjoints, positive pivots PASS
+T6 dimensions (2, 4, 3) arrows, ranks, adjoints, positive pivots PASS
+T7 dimensions (4, 6, 5) arrows, ranks, adjoints, positive pivots PASS
+T8 dimensions (8, 12, 8) arrows, ranks, adjoints, positive pivots PASS
+10 regular specializations, both arrows: generic interchange PASS
+Both arrows in every quotient and adjoint test. No analytic sewing tested.
+---- spectator.py ----
+Associativity left/right and mixed change of ordering [320, 320, 320] PASS
+Positive rescaling of opposite arrows [32, 32] PASS
+Two spectator traces 324 channels and 27 modular weights PASS
+---- cutoff.py ----
+Leading constant in FZ level convention [0.005033701485936135550 +/- 3.67e-22]
+L=10000  g^2 coefficient [5.03321e-10 +/- 5.36e-16]  ratio to leading [0.999901 +/- 6.75e-7]
+L= 1000  g^2 coefficient [2.8278735e-8 +/- 1.41e-16]  ratio to leading [0.99901618 +/- 7.06e-9]
+L=  100  g^2 coefficient [1.576214782e-6 +/- 5.25e-16]  ratio to leading [0.9902114389 +/- 6.10e-11]
+L=   50  g^2 coefficient [5.249912941e-6 +/- 4.39e-16]  ratio to leading [0.9805328594 +/- 2.60e-11]
+L=   12  g^2 coefficient [5.9969732035e-5 +/- 4.12e-16]  ratio to leading [0.92174721031 +/- 3.86e-12]
+L=   11  g^2 coefficient [6.9322106558e-5 +/- 2.96e-16]  ratio to leading [0.91500084182 +/- 5.02e-12]
+L=   10  g^2 coefficient [8.1187124126e-5 +/- 1.99e-16]  ratio to leading [0.90698415663 +/- 3.83e-12]
+L=    5  g^2 coefficient [0.000248186142542 +/- 2.75e-16]  ratio to leading [0.824304327134 +/- 4.08e-13]
+Arb bounds on vacuum second-order tails PASS (no finite-field fit)
+---- events.py ----
+Event order: A B C AA D AB F AC G BB AD BC H AF CC BD AG CD BF J DD BG AH CF CG DF BH DG AJ CH FF FG DH BJ GG CJ FH GH DJ FJ HH GJ HJ JJ
+Min gap: [0.0109562092634533 +/- 2.62e-17]
+Nonzero charges, distinct q7/m^7 for all 28 unlike pairs PASS
+Primitive-cycle parity sample k<=60, u<=40 PASS
+---- separate.py ----
+A 2 (0, 1, 7) highest spin 7
+B 2 (0, 1, 7) highest spin 7
+C 2 (0, 1, 7) highest spin 7
+D 4 (12, 11, 13) highest spin 13
+F 6 (15, 16, 13) highest spin 13
+G 9 (19, 37, 17) highest spin 17
+H 14 (21, 236, 19) highest spin 19
+J 27 (28, 817, 23) highest spin 23
+Finite reductions for 66 tables PASS. Maximum degree / rank / spin: (28, 817, 23)
+---- shortspin.py ----
+Through A 2 tables
+Through B 4 tables
+Through C 6 tables
+Through D 10 tables
+Through F 16 tables
+Through G 25 tables
+Through H 39 tables
+Through J 66 tables
+All-unit reductions, and positive spin 7/11 pair GCDs PASS

@@ -1,0 +1,78 @@
+\newpage
+\section{与截断费米子空间中的圆周真空能量对照}\label{vacuum}
+\href{https://doi.org/10.1142/S0217751X91002161}{Yurov 与 Al. B. Zamolodchikov（1991）}
+研究临界 Ising 自旋扰动的有限圆周 Hamiltonian；
+\href{https://aqora.io/papers/W2086136163}{可核到的摘要}
+报告了五级截断的数值真空能、部分质量和散射估计。
+以下公式编号均指
+\href{https://arxiv.org/abs/hep-th/0112167}{Fonseca 与 Zamolodchikov 的论文}。
+
+\subsection{能量、压力及可分辨的指数}
+按该文式 (2.3)、(2.4)，$E_0(R,m,h)$ 包含体项。
+该文的 $m$ 是热扰动参数，磁轴为 $m=0$。以第一物理质量为一，
+用 $e_\infty$ 表示该文 $F(0,h)$，把体能零点固定到
+式 \eqref{volume} 的同一规范，则
+\begin{equation}\label{vacmap}
+  E_{\rm true}(R)=\frac{2\pi}{R}(E(g)-1/24)
+       =R e_\infty-F(R),\quad e_\infty=-b_{\rm vol},
+       \qquad g=g_0 R^{15/8}.
+\end{equation}
+磁场整体符号由自旋翻转改变，实轴真空能不变。
+\flag{排除所需的是 $E_{\rm true}$ 的下界。}
+当体项已知，式 \eqref{upper} 正是对任意 $B$ 要求
+\[
+ E_{\rm true}(R)\ \ge\ R e_\infty-F_8(R)-O_B(e^{-BR}).
+\]
+常规 Rayleigh--Ritz 截断得到的最低能量在真实值上方，
+直接把它代入上式会把方向弄反。
+
+\href{https://arxiv.org/pdf/hep-th/0112167\#page=33}{该文式 (6.4)}
+使用单粒子项 $M_i K_1(M_iR)/\pi$，能量中带负号。
+本稿内该项由
+\[
+ \int_{\R}\frac{\dd p}{2\pi}e^{-R\sqrt{p^2+M_i^2}}
+  =\frac{M_i}{\pi}\int_0^\infty e^{-RM_i\cosh v}\cosh v\dd v
+  =\frac{M_i}{\pi}K_1(M_iR)
+\]
+直接得到，每个内部方向算一次。
+由式 \eqref{trees} 的绝对收敛，参照函数去掉全部八个单粒子项后，
+剩余有号测度的支撑在 $[2,\infty)$，因此余项是 $O(e^{-2R})$。
+\newpage
+该文的余项也保留到 $O(e^{-2M_1 R})$。在此精度下，质量 $x\ge2M_1$
+的单个新方向给 $O(R^{-1/2}e^{-xR})$，完全可以包含在余项中。
+甚至在 $x=2M_1$ 也不能分辨。文中式 (6.5) 对截断级数作三参数拟合，
+并在正文说明缺乏理论依据。该文基态能量分析的目标是提取体自由能，
+所以不能直接替代这里对全部指数率的证明。
+
+\subsection{给共形能量截断补上相反方向的误差}
+下面对 $m=0$ 的共形能量截断给一个可替代拟合的估计。
+不假定文献中的每种有限截断都恰等于此投影。
+置 $D=D_0$，$P_N={\bf1}_{D\le N}$，$Q_N=1-P_N$，
+$E_N(g)=\min\operatorname{spec} P_N(D-gV)P_N$，只在 $P_N$ 空间取谱。
+用前卷点插入估计的推论
+$\|P_M V P_M\|\le C(1+M)^{1/8}$。
+\begin{prop}\label{lowertrunc}
+存在只依赖该常数的 $C_1,C_2$，当 $N\ge1$ 且
+$C_1 |g|N^{-7/8}\le1/2$ 时，
+\[
+         E_N(g)-C_2 g^2 N^{-3/4}\le E(g)\le E_N(g).
+\]
+\end{prop}
+\begin{proof}
+在 $Q_N$ 上按区间 $(2^j N,2^{j+1}N]$ 分块。\par
+$D^{-1/2}Q_N V Q_ND^{-1/2}$ 的第 $(j,k)$ 块至多
+$C' N^{-7/8}2^{\max(j,k)/8-(j+k)/2}$，双重可和。
+$D^{-1/2}Q_N V P_N$ 的第 $j$ 块至多
+$C'N^{-3/8}2^{-3j/8}$，平方后按左端正交求和。
+对型向量 $v=p+q$，$p=P_Nv$，高块留下至少
+$\|D^{1/2}q\|^2/2$，与混合项配方至多损失
+$2g^2\|D^{-1/2}Q_N V P_N\|^2\|p\|^2$。
+取真空作测试给 $E_N\le0$，故低块所得的负下界可乘 $\|v\|^2$。
+上界由变分原理给出。
+\end{proof}
+按 \eqref{vacmap} 换回物理长度，误差为 $O(R^{11/4}N^{-3/4})$。
+固定 $B$ 时取 $N\ge e^{(4/3)(B+\delta)R}$、$\delta>0$ 可使此界小于
+$e^{-BR}$ 的量级。这只是充分尺度，仍需控制截断能量本身及体项。
+本节没有用数值外推断言全谱完备。
+
+

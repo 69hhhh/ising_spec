@@ -1,0 +1,60 @@
+\newpage
+\section{临界磁化列只需估到缓慢增长的能级}\label{window}
+式 \eqref{critical} 按 Hilbert 空间弱收敛来写比较方便。
+这里给出一个弱得多的版本，不需要对任意高能脉冲给出同一阶渐近。
+
+沿用 \src{ising_spec_paper/foundations.tex} 的型估计：对
+$1/8<\alpha<1/2$，$(1+D)^{-\alpha}V(1+D)^{-\alpha}$ 有界。
+记 $\mathcal H_s$ 为 $(1+D)^s$ 的图范数空间，负指标按对偶延拓。
+由型和的本征方程，$\psi_g\in\mathcal H_{1/2}$，且
+\[
+      (1+D)\psi_g=(1+E(g))\psi_g+gV\psi_g\ \in\mathcal H_{-\alpha}.
+\]
+因此 $\psi_g\in\mathcal H_s$ 对所有 $1/2<s<7/8$ 成立。
+这一步不要求基态在 $D$ 的算子定义域中。
+
+\begin{prop}[增长窗内的一列即可]\label{weak}
+在命题 \ref{eigen} 中保留 \eqref{critical} 的第一式和其余假设，
+第二式可改成如下要求。设 $s\in(1/2,7/8)$、$\rho>1/(8s)$，写
+$A_X=X(b_X-B_X(0))$，$d_n=2n+1/8$，$w_n=P_{d_n}V\Omega$。
+要求逐个固定 $n$ 有 $A_X w_n\to c_1d_n w_n$，并且
+\begin{equation}\label{onlywindow}
+   \sup_{X\ge X_0}\sum_{n\le X^\rho}
+       \frac{\|A_X w_n\|^2}{d_n^2(1+d_n)^{2s}}<\infty .
+\end{equation}
+则命题 \ref{eigen} 的结论仍成立。
+\end{prop}
+\begin{proof}
+由式 \eqref{row} 及引理 \ref{affine}，
+$\|D^{-1}A_XV\Omega\|\le C X^{1/8}$。
+在 $n>X^\rho$ 的尾部，其 $\mathcal H_{-s}$ 范数至多
+$C X^{1/8-\rho s}=o(1)$。在所余各级，\eqref{onlywindow} 给一致的
+$\mathcal H_{-s}$ 范数上界，逐级收敛及有限级的稠密性给弱收敛至 $c_1 V\Omega$。
+用 $\psi_g\in\mathcal H_s$ 配对即足以完成原证明。
+\end{proof}
+\newpage
+\paragraph{具体指数。}
+任意 $\rho>1/7$ 都可选。取 $s=27/32,\ \rho=3/20$，则
+$1/8-\rho s=-1/640$。用第 \ref{zero} 节的 $u_n$ 估计，
+在 $n\le X^{3/20}$ 上只要
+\[
+             \|A_X w_n\|\le C d_n(1+n)^\beta u_n,\qquad \beta<39/32 ,
+\]
+就有 \eqref{onlywindow}。特别地，允许 $d_n$ 外再损失整整一阶 $(1+n)$。
+此时求和尾的幂为 $2\beta-7/4-2s<-1$。
+更大的 $n$ 不再要求局部荷展开或逐级的多项式界。
+
+\paragraph{还可只用上界算子的一次矩。}
+若有 $B_X(0)\le b_X I$，则 $A_X$ 为正。
+若另证 $A_X$ 在能级 $d_n$ 上的范数至多 $C d_n(1+n)^{\beta_1}$，
+且 $\langle w_n,A_X w_n\rangle\le C d_n(1+n)^{\beta_2}u_n^2$，
+则 $\|A_X w_n\|^2\le\|A_X P_{d_n}\|\langle w_n,A_X w_n\rangle$。
+故只需 $(\beta_1+\beta_2)/2<39/32$。这一条是可选的改写，
+前述证明不用正性。
+
+\paragraph{仍然缺的临界信息。}
+逐级极限必须对整个 $P_{d_n}$ 内的向量成立，包括简并空间内偏离 $w_n$
+的分量。若只测 $\langle w_n,A_X w_n\rangle$ 的极限，
+一般不能给出与 $\psi_g$ 配对的极限。
+数值上固定截断或调节 $X$ 去拟合 $c_1$ 都不验证
+\eqref{onlywindow}。目前这一临界次项是利用等式路线识别压力的主要缺口之一。

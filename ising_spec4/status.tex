@@ -1,0 +1,40 @@
+\newpage
+\section{合并结论与尚待验证的输入}\label{summary}
+\begin{thm}[采用单侧压力界的条件定理]\label{combined}
+假设处在有质量隙、具有圆柱换轴式 \eqref{axis} 和局部稠密性的物理模型中。
+假设已选定第一节列出的八个方向，且有以下两项。
+\begin{enumerate}[label=(\arabic*)]
+\item 在任意固定能量窗，八方向散射像满足定理 \ref{dense} 所列的等距、
+正交、圆柱内积比较 \eqref{gram} 和混合比较 \eqref{mixed}，
+相位为 \src{S.json} 的表。
+\item 真实圆柱压力满足 \eqref{upper}。例如，若有
+引理 \ref{maximum} 的实际转移函数和 \eqref{readout}，此项由命题 \ref{defect} 给出。
+也可用定理 \ref{radialpressure} 的临界径向及圆柱条件，或换成命题 \ref{oneseries} 的序列判据。
+\end{enumerate}
+则去真空后的不变质量算子的纯点部分恰为第一节的八个质量，
+每个质量在快度分解中的内部重数均为一。
+\end{thm}
+\begin{proof}
+把定理 \ref{dense} 用于每一个有限 $B>1$，让 $B$ 逐次趋于无穷，
+得已知散射像的闭直和为全空间。所有多槽上的不变质量均无原子。
+八个单槽的质量互异，每个带一个快度方向，故所求重数为一。
+\end{proof}
+
+\paragraph{两种替代方案。}
+若能取得压力等式及斜环面换轴，定理 \ref{nophase} 将三十六项真实振幅
+从直接输入中去掉。命题 \ref{twoonly} 只需两个高阶荷。
+仍须核查第 \ref{localturn} 节的欧氏局部界、温和局域性、两手征荷交换、
+点场稠密性和第 \ref{twospins} 节表中的单壳数据。
+若改用定理 \ref{conditionalexist}，须验证接边 (J1)--(J3) 及各壳存在时的荷值。
+定理 \ref{eightmat} 另给严格矩判据，尚未计算八个实际负方向。原单侧路线的振幅审阅见
+\src{ising_spec3/AUDIT_20261215.md}。
+
+\paragraph{第二项的状态。}
+定理 \ref{concentrate} 从正手征自旋块证明了辅助符号的相关集中，
+命题 \ref{jet} 给出其一阶作用。定理 \ref{columnread} 由此读出磁化列，
+可去掉早先的增长窗假设 \eqref{onlywindow}。
+命题 \ref{metrics} 给出了八行的正定重数内积，
+定理 \ref{newzero} 用辅助双迹和一个宽长比排除临界零点。
+这些步骤合成定理 \ref{pressurefinite}。
+命题 \ref{rebuild} 至定理 \ref{radialpressure} 用临界自旋矩重建球面配对，命题 \ref{noone} 免去预设真实压力解析性和第一低温系数。仍须核查真实圆柱全空间识别、加场极限、谱隙和换轴输入，以及本稿拼接的支路与反射规范。定理 \ref{cutenergy} 控制截断误差，尚需对截断能量本身证明 \eqref{twoineq} 才能用这条替代路线。
+\par\flag{目前是有明确剩余输入的条件性证明。尚未无条件排除真实模型的第九个方向。}

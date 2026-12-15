@@ -1,0 +1,148 @@
+\section{从最轻的额外方向反推真实迹}\label{first}
+设 $x$ 是八个指定方向的正交补中最小的原子质量，重数为 $r\ge1$。
+若质量原子在各固定紧窗局部有限，这个最小值存在，且 $r$ 有限。
+取 $x<b<x+1$，下文只用严格内窗。令 $B_L$ 为只含八种的 $\B_L$，
+$Y_8$ 为式 \eqref{trees} 对应的测度。
+
+\begin{thm}[首个额外质量的检测]\label{firstthm}
+设物理圆柱谱隙下极限至少为一，各固定紧窗的态数至多按 $L$ 的固定幂增长。
+在所用序列上，另要求
+\begin{enumerate}[label=(\roman*)]
+\item 对紧支于 $[0,x)$ 的光滑测试，$Z_L-B_L=\err$；
+\item 对紧支于 $(0,b)$ 的固定非负光滑测试 $f$，有
+\begin{equation}\label{trial}
+                Z_L[f]\ge B_L[f]+Lr I_x[f]-o_f(L).
+\end{equation}
+\end{enumerate}
+则
+\[
+ \liminf_{\eps\downarrow0}\liminf_{L\to\infty}Y_L[f_{x,\eps}]
+                  \ \ge\ d_8(x)+r .
+\]
+不必判断新方向的自散射、与其它方向的散射或磁化留数。
+\end{thm}
+\begin{proof}
+取 $\delta>0$ 使 $b-1+2\delta<x$。卷积对数里至少含两个正能量因子的项，
+每个因子的能量都不超过 $b-1+\delta$。故可在每个坐标乘同一低窗平台。
+逐因子替换时，(i) 的误差对固定紧支测试的有界族仍是任意幂小。
+这是将每个 $L^N(Z_L-B_L)$ 限制在平台内，再对固定支撑的光滑函数空间
+使用一致有界原理。其它因子总质量至多为 $L$ 的固定幂，作用在平移测试上即可。
+于是对支撑在 $(0,b)$ 的测试，
+\begin{equation}\label{linear}
+ Y_L[f]-Y_8[f]=L^{-1}(Z_L-B_L)[f]+\err .
+\end{equation}
+在右边用 (ii)，最后令 $\eps\downarrow0$，应用定理 \ref{gridtheorem}。
+\end{proof}
+
+\paragraph{可以减弱的地方。}
+(i) 只需到 $b-1+\delta$，无需精确到 $x$。
+(ii) 只用一个额外方向和 $f_{x,\eps}$ 即可给 $+1$。
+若在 $b$ 以下每个额外方向均只有单槽，且其余态计数也精确，
+则在 $x$ 处由相同证明得到等号。若 $x=m_i$，(ii) 要用同壳正交的附加列。
+不能用八种方向中已有的那一列再数一次。
+
+\paragraph{逐段版本。}
+实际并不需要预设全轴局部有限。若知道某上端 $a$ 以下无额外方向，
+能在 $a+\Delta$ 以下证明原子有限重且只有有限个，并且有本定理所需的比较及
+$D^+(x)<d_8(x)+1$，则无额外方向的结论推进至严格 $a+\Delta$ 以下。
+为覆盖全轴，步长之和必须发散。
+\newpage
+\section{固定阶比较所需的平面输入}\label{transfer}
+以下把 (i)、(ii) 约化为列的估计。前卷低窗论证可作为检查起点，
+\flag{这里没有把这些输入在任意能窗上的成立列为已证事实。}
+令 $N=L/\ell\in\mathbb N$，$\ell$ 足够小以无动量折叠。
+同种槽取带相位置换投影 $E_n$，不同种固定物种顺序。
+在附加单槽上用单独的内部正交标号。$\rho$ 是光滑能量平台，
+支撑紧含于所用窗，覆盖内窗。给离切口 $c$ 有固定比例余量的一组位置，
+用切口区间内的提升 $\boldsymbol X$，令
+\[
+ R_{\boldsymbol X}=E_n\left[\rho(h)\frac{\ell^{n/2}}{\sqrt{D_{\boldsymbol p}}}
+                      e^{\ii\boldsymbol p\cdot\boldsymbol X}\right]_{\text{网格}},
+ \quad h=\sum e_i,\quad D_{\boldsymbol p}=\det\partial_{\boldsymbol p}(\text{\eqref{grid} 左边}).
+\]
+以下粗体指标简写为 $X$。这里使用未按循环收缩的网格。
+假定有实际圆柱列 $U_X$ 满足
+\begin{equation}\label{gram}
+ \langle U_X,g(H_L)U_Z\rangle
+  =\langle R_X,g(h)R_Z\rangle+\err .
+\end{equation}
+对 $g=1$ 及固定光滑能量测试成立，列的位置和合规切口可任取，误差一致。
+不同扇区的右边为零。此项只比较列的 Gram 矩阵，不作满性要求。
+
+\subsection{切口的比较}
+\src{ising_spec2/by3.tex} 第 2 至 4 节的局部条件是同切口时实际配对可换为平面
+相位置换投影列的配对，误差任意幂小；两组间有两个宏观空隙时，实际列可以按两组切开，
+次序互换给出跨组相移的乘积，误差任意幂小。
+此乘积在原槽上、投影前作用。由这些条件得到 \eqref{gram} 对任意固定槽数均成立。
+事实上同切口使用 Poisson 求和，$D_{\boldsymbol p}$ 抵消，非零频的相位导数
+有 $c_0 L\|\boldsymbol k\|_\infty$ 下界，因每个位置差小于 $(1-c_1)L$。
+换切口时，将移过圆周的槽集记为 $I$，网格上
+\[
+     e^{-\ii L\sum_{i\in I}p_i}
+       =\prod_{i\in I,j\notin I} S_{a_i a_j}(\theta_i-\theta_j).
+\]
+内配对相消。两端用同一平滑延拓的快速 Fourier 卷积，
+截去位移大于空隙小比例的项，再取共同切口。
+两个至多 $n_*$ 槽的构形总有宽至少 $L/(2n_*)$ 的共同空隙，
+所以余量可以只依赖固定上端。所有位置求和只损失固定次幂。
+
+\subsection{由列的内积得到变分下界}
+取有限个等距切口，使每组位置均有可用切口。用光滑非负单位分解
+$\chi_c(X/L)$ 从属于这些区域，位置在单位圆周上计算。
+置
+\[
+    K=\sum\chi_c |R_X\rangle\langle R_X|,\qquad
+    V=\sum\chi_c |U_X\rangle\langle R_X|.
+\]
+在所有允许扇区上求和，含真空时单独配真空。由 \eqref{gram}
+有 $V^*g(H_L)V=Kg(h)K+\err$，算子范数误差只损失列数的固定幂。
+\newpage
+在 $\rho=1$ 的稍宽内带用 $Q$ 表示网格投影，$Q_0$ 表示更窄的内带，
+覆盖测试支撑并与 $Q$ 外有固定距离。则
+\begin{equation}\label{kinv}
+ \|QKQ-Q\|=O(1/L),\qquad (1-Q)KQ(QKQ)^{-1}Q_0=\err .
+\end{equation}
+确实，在置换投影前去掉两个 $\rho$，用 $k,l$ 记格点标号，
+位置 Poisson 求和的主项为
+\[
+ \frac{L^n}{\sqrt{D_{\boldsymbol p_k}D_{\boldsymbol p_l}}}
+       \sum_c\widehat\chi_c\big(L(\boldsymbol p_k-\boldsymbol p_l)\big).
+\]
+$\chi_c$ 取切口内提升，变换用正指数。因无折叠，其余频率之和一致任意幂小。
+前因子为 $1+O(L^{-1})$，变换的参数与 $2\pi(k-l)$ 相差
+$O(|k-l|/L)$，在后一点变换之和为 $\mathbf1_{k=l}$。
+故与恒等的逐项差为 $O_M(L^{-1}(1+|k-l|)^{-M})$。
+Schur 估计及正交压缩给第一式。第二式展开 Neumann 级数至任意固定阶。
+从 $Q_0$ 到 $1-Q$ 有一步的能量改变量至少为该阶下的正常数。
+按同种槽置换对齐后该步的指标差至少为常数乘 $L$，故在任意阶均有足够衰减。
+
+于是 $W=VQ(QKQ)^{-1}Q_0$ 满足
+\[
+ W^*W=Q_0+\err,\qquad W^*g(H_L)W=Q_0g(h)Q_0+\err .
+\]
+用 $(W^*W)^{-1/2}$ 修正为等距，再取非负测试，得到网格迹的下界。
+附加单槽的 Poisson 主项为 $L I_x$，故有 \eqref{trial}。这一步不预设实际能级逐个满足
+\eqref{grid}，也不让槽数随 $L$ 增长。
+
+\subsection{补齐低窗等式}
+还需在严格低于 $x$ 的窗中排除与所有试探列正交的圆柱态。
+对此要求一个局部张成条件。取支撑紧含于低窗的能量测试 $g$。
+假设 $g(H_L)$ 模迹范数 $\err$ 可写成秩一和
+$\sum |u\rangle\langle v|$，其中 $\sum\|v\|$ 至多按 $L$ 固定幂增长，
+每个 $u$ 在一致 $\err$ 范数误差下为低窗实际列的线性组合，
+系数绝对和至多按 $L$ 固定幂增长。可在左边加一个覆盖 $g$ 的内平台。
+
+取 $Q_0$ 足够宽，令 $\Pi$ 为上面修正等距的像投影。
+对支撑在 $Q_0$ 内部的光滑平台 $a$，有
+$\|(1-\Pi)a(H_L)U_X\|=\err$。
+确实，令 $v'=a(h)R_X$，则 $Wv'$ 与 $a(H_L)U_X$ 的范数平方
+均为 $\|v'\|^2+\err$。用 \eqref{gram}、\eqref{kinv}，两者的交叉项为
+$\langle KQ(QKQ)^{-1}v',v'\rangle+\err=\|v'\|^2+\err$。
+取 $ag=g$，局部张成给 $\|(1-\Pi)g(H_L)\|_1=\err$。
+而 $\Tr \Pi g(H_L)$ 由等距的压缩式等于网格迹加 $\err$，即为 (i)。
+
+前卷 \src{ising_spec3/seam_all.tex} 以 $G_L$ 在低窗逼近恒等，止于 $4.84$。
+若要用到任意 $x$，还须逐窗证明迹范数逼近，并把 $G_L$ 中的局部列展开到上述实际列，
+保留快速下降的位移余项。\src{ising_spec3/induct.tex} 的扩大窗口附有非零荷条件。
+本节给出了充分条件，未将这些先前有限窗结果直接推广到全轴。
+\newpage

@@ -1,0 +1,143 @@
+\newpage
+\section{临界闭带可改用正轴上的判据}\label{criticalstrip}
+本节只看临界的一条轴。我们把命题 \ref{zeros} 中临界整条扇区无零点的要求
+改成可分别研究的正轴增长及模估计。特别是这里不使用非零场的压力。
+
+令 $p=16/15$，$z=\exp(v/p)$，$d_i(v)=a m_i e^v$，其中 $a>0$。
+设 $T_i(v)=U_i(z)$，$U_i$ 为实整函数，$U_i(0)=Q_i$ 为
+第 \ref{fusion} 节的八个正数。设满足精确八行乘积式和定理 \ref{type}
+的粗型、第一行型条件，取 $b_+=a,\ b_-=0$。
+\begin{thm}[临界轴判据]\label{criticaltest}
+若在八行上均有
+\begin{equation}\label{realcriterion}
+ U_i(x)\ge\exp(a m_i x^p)\quad(x>0),\qquad
+                |U_i(z)|\le U_i(|z|)\quad(z\in\C),
+\end{equation}
+则闭带 $|\operatorname{Im}v|\le\gamma$ 内均无零点，且对实 $v$ 有
+$0\le\log T_i(v)-d_i(v)\le13/d_i(v)$。
+\end{thm}
+
+\subsection{参照上界的显式常数}
+仍取 $s=d+W*l$ 的有界修正解，它也由第 \ref{strip} 节的压缩给出。
+此处 $l_i=\log(1+\exp(-(\mathsf A s)_i))$ 在负端趋于常数。
+从常数解 $\log Q$ 和零修正分别比较可得 $s_i\ge\max(\log Q_i,d_i)$。
+具体地，$s=q*\Phi(s)$ 与常数解相减，负差的正部有界，
+故由相同的加权压缩消去。令
+\[
+ L_j=-\log(1-Q_j^{-2}),\quad
+ B=\frac1\pi\bigg(\sum_{k=1}^{14}\frac{R_k}{\sin(k\gamma)}
+            +\sum_{k=15}^{29}\sin(k\gamma)R_k\bigg).
+\]
+有 $e^v W(v)\le B$，因为在 $z=e^{-v}\ge0$ 上最小化
+$1-2\cos(k\gamma)z+z^2$ 即可。再用
+$l_j\le\min(L_j,e^{-2\cos\gamma\,m_j a e^v})$ 得
+\begin{equation}\label{explicit}
+ d_i(s_i-d_i)\le
+ m_i\sum_j B_{ij}\frac{L_j(1-\log L_j)}{2m_j\cos\gamma}<13 .
+\end{equation}
+右边各行向上舍入至小数点后五位为
+\[
+ (1.32107,1.85098,3.06923,3.36565,5.45604,6.03522,8.70231,12.92063).
+\]
+\newpage
+这里先以 $w=ae^v$ 计算 $\int_0^\infty\min(L_j,e^{-2\cos\gamma\, m_j w})\dd w$。
+有理验证 \src{bounds.py} 使用 Machin 公式、交错正弦余弦级数和
+$\log x=2\operatorname{arctanh}((x-1)/(x+1))$ 的正项尾界。
+另有 $s\le d+\log Q$，因为将右边代入 $q*\Phi$ 时
+$\Phi(d+\log Q)\le\mathsf A d+\Phi(\log Q)$，再用压缩。
+由定理 \ref{type} 的实轴界及上述常数，
+\[
+      d_i\le\log T_i\le s_i\le d_i+\min(\log Q_i,13/d_i).
+\]
+
+\subsection{证明定理 \ref{criticaltest}}
+先证在内半带 $|\operatorname{Im}v|\le\gamma/2$ 有 $|T_i|>1$。
+给定一行，令 $z=x+\ii y=\exp(v/p)$，$x>0$，$|y|/x\le\tan(\pi/64)$。
+以下分界量为 $D=a m_i x^p$。省去下标 $i$。
+
+\paragraph{第一种情形 $D\le17$。}
+取 $r=0.14$，记 $f(x)=\log U(x)$。由 \eqref{realcriterion}，
+$f$ 是整函数最大模的对数，故递增且关于 $\log x$ 凸，$f(x)\ge\log Q$。
+在单位盘的边界 $\omega=e^{\ii\theta}$ 上，
+\[
+ \log|U(x(1+r\omega))|
+  \le f(x)+\frac{1.1D+3.5}{\log 2}\,[\log|1+r\omega|]_+ .
+\]
+因为 $2^p<2.1$，$f(2x)-f(x)\le(2^p-1)D+\log Q$。
+取右边第二项的调和延拓 $H$，则 $H\ge0$ 且
+\[
+ H(0)\le\frac{1.1D+3.5}{\log 2}
+             \bigg(\frac{r}{\pi}+\frac{r^2}{4}\bigg)=:J(D).
+\]
+为看清常数，$\log|1+r\omega|\le r\cos\theta+r^2/2$；
+对更精确的平均界，设 $A=\{\theta:|1+r\omega|>1\}$，
+其长度为 $\pi+2\arcsin(r/2)$。直接用
+$\log|1+r\omega|=\sum_{n\ge1}(-1)^{n+1}r^n\cos(n\theta)/n$，
+首项平均至多 $r/\pi$，其它项绝对积分的和至多
+$\sum_{n\ge2}r^n/(\pi n^2)\le r^2/(4\pi(1-r))<r^2/4$。
+\newpage
+取实对称的全纯 $h$ 使 $\operatorname{Re}h=H$，令
+$G(\omega)=U(x(1+r\omega))\exp(-f(x)-h(\omega))$，则 $|G|\le1$。
+偶部 $(G(\omega)+G(-\omega))/2$ 是 $\omega^2$ 的有界全纯函数。
+设 $t=y/(rx)$，则 $|t|<0.36$，$t^2<0.13$。由实对称及 Schwarz--Pick，
+\[
+ |G(\ii t)|\ge|\operatorname{Re} G(\ii t)|
+        \ge \frac{e^{-H(0)}-t^2}{1-t^2 e^{-H(0)}} .
+\]
+因此 $|U(z)|\ge e^{f(x)}(e^{-J(D)}-0.13)$。
+当 $D\le4$ 时 $J(D)<0.57$，$Q>2.4$，下界大于一；
+当 $4<D\le17$ 时 $J(D)<1.6$，$e^{f(x)}\ge e^4$，下界也大于一。
+
+\paragraph{第二种情形 $D>17$。}
+令 $v_0=\operatorname{Re}v$，故 $d(v_0)\ge D$。
+取 $s$ 在带中的全纯延拓，其实部是
+$\operatorname{Re}d$ 加上两边边值同为
+$(\Phi(s)-\mathsf A d)/2$ 的有界调和延拓。修正的实部非负；
+由沿中线的反射，可使全纯函数在实轴取实值。
+用乘积式及实轴 $\log|T_i|\le s_i$，在边界有
+$\log|T_i|\le\operatorname{Re}s_i$。
+由定理 \ref{type} 的带界和最大值原理，$G=T_i\exp(-s_i)$ 将开带映入闭单位盘。
+由 \eqref{explicit}，$G(v_0)\ge e^{-13/17}>e^{-0.78}$。
+带的保角坐标 $\tanh(\pi(v-v_0)/(4\gamma))$ 在所考察点的模至多
+$\tan(\pi/8)=\sqrt2-1$，故
+\[
+     |T_i(v)|\ge e^{16}\big(e^{-0.78}-(\sqrt2-1)\big)>1 .
+\]
+常数的有理检查也在 \src{bounds.py}。
+
+最后，对外半带上的任意一点，向实轴方向移动 $\ii\gamma$ 或 $-\ii\gamma$
+会落到内半带。此中心点上所有邻居的模大于一，故乘积式右边不为零，
+所考察点处的因子不能为零。这同时包括边界线。\hfill$\square$
+
+\newpage
+
+\subsection{一个只用正轴斜率和归一化极限的版本}
+\begin{prop}\label{concavity}
+在定理 \ref{criticaltest} 中，保留径向模界和正轴严格正性。
+若对每行，$f_i(t)=\log U_i(t^{1/p})$ 在 $t>0$ 上凸，并且
+$\limsup_{t\to\infty}(f_i(t)-a m_i t)\ge0$，则正轴下界自动成立。
+\end{prop}
+\begin{proof}
+实轴参照上界给 $f_i(t)-a m_i t\le13/(a m_i t)$。
+这个凸函数不可能有严格正的割线斜率，否则将以至少线性的速率增长。
+故它单调不增，结合上极限条件得到非负性。
+\end{proof}
+径向模界可以由各行 Taylor 系数非负得到。若有自伴边界 Hamiltonian
+的有限维近似，也可先对
+$\operatorname{Tr}\exp(A+z B)$ 用分片指数和 Schatten 范数的 Hölder 不等式，
+得到
+$|\operatorname{Tr}\exp(A+z B)|\le\operatorname{Tr}\exp(A+\operatorname{Re}z B)$。
+这里 $A,B$ 自伴，具体把指数切为 $n$ 段
+$\exp((A+\operatorname{Re}z B)/n)\exp(\ii\operatorname{Im}z B/n)$，
+每段取 Schatten $n$ 范数，再取极限。若实轴迹为偶函数，
+由其凸性即可用 $|z|$ 代替 $\operatorname{Re}z$。
+这个充分条件需要在所用的归一化极限中保持。
+
+\paragraph{特别要避免的推理。}
+只有主指数型正确时，尚不能得到 $f_i(t)-a m_i t$ 的下界。
+即使已知实轴归一化极限为若干正数，开带内的正规族收敛也不能自动推出
+边界线上按同一常数收敛。因而不能仅凭在实轴上取乘积式的极限，
+就写出极限对数向量满足 $2c=\mathsf A c$。
+此外，八行中有行由行列式相减得到，第一行正系数也不能直接传给其它各行。
+\flag{文中尚未为临界缺陷验证 \eqref{realcriterion}。}
+

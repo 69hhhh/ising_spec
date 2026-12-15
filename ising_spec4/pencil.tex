@@ -1,0 +1,165 @@
+\section{把真空能量的识别移到零场的一个向量上}\label{pencil}
+本节给出不同于 \eqref{readout} 的充分条件。它需要在一个小耦合开区间上
+把某个转移本征值与参照解相接，但不需要预先知道体自由能或质量与磁场的比例常数。
+先证明一个关于整函数的估计，再推导所需的唯一临界矩阵元。
+
+\subsection{实参数界带来的二阶余项}
+令 $X\to\infty$ 是无量纲谱参数，$B_X(g)$ 是 Hilbert 空间值或有界算子值的函数，
+在 $|g|\le R=X^{15/8}$ 的邻域全纯。假定有与 $X$ 无关的 $C$，使得
+\begin{equation}\label{growth}
+ \log\|B_X(g)\|\le CX\quad (|g|\le R),\qquad
+ \log\|B_X(u)\|\le \frac C X(1+|u|^{16/15})\quad (-R\le u\le R,\ u\in\R).
+\end{equation}
+实际用时只需 $B_X(g)\Omega$ 满足这个估计。
+\begin{lem}\label{affine}
+对固定紧耦合盒，范数下有
+\[
+ B_X(g)=B_X(0)+g B_X'(0)+O(X^{-7/4}),\qquad
+                    \|B_X'(0)\|=O(X^{-7/8}).
+\]
+\end{lem}
+\begin{proof}
+置 $r=R/X=X^{7/8}$。先与单位范数泛函配对，对标量函数的模取对数。
+在上半圆盘对 $z=x+\ii y$、$|z|\le r$，圆弧调和测度为 $O(y/R)$。
+例如在单位上半圆盘将边值一按奇数正弦级数展开，
+使用 $|\sin(n\theta)|\le n\sin\theta$，半径不超过 $1/2$ 即得。
+直径上的非负上界可用上半平面 Poisson 核控制，因圆弧上再加上非负的延拓。
+记 $p=16/15$。由 $|u|^p\le C_p(|x|^p+|u-x|^p)$，得
+\[
+ \log|\langle f,B_X(z)\rangle|
+ \le C'\left(\frac{X y}R+\frac{1+|x|^p+yR^{p-1}}X\right)=O(1).
+\]
+用到 $R^p=X^2$ 和 $p>1$。下半圆盘同理，
+对所有泛函取上确界得半径 $r$ 上的范数界。Cauchy 公式给结论。
+\end{proof}
+关键是 $7/4>1$，所以即使在 $X$ 倍的次项尺度上也只剩常数项和一次项。
+仅对每个固定耦合给点态有界性不足以得出这个余项。
+
+\newpage
+\subsection{一次项由临界的磁化向量确定}
+采用 \src{ising_spec_paper/foundations.tex} 中的圆周标架，工作在零动量上。
+写 $D=D_0$，$\Omega$ 为简单零能真空，$V$ 为临界自旋场的圆周平均，
+$H(g)=D-gV$，不含 Casimir 常数。
+取 $V\Omega$ 为 Hilbert 向量，这一步只用临界两点奇性
+$|2\sin(\theta/2)|^{-1/4}$ 可积。由自旋反转 $\langle\Omega,V\Omega\rangle=0$。
+记 $E(g)=\inf\operatorname{spec}H(g)$，$\psi_g$ 为归一化基态，
+在实小区间内 $\langle\psi_g,\Omega\rangle\ne0$。
+在 $\Omega^\perp$ 上取 $D^{-1}$。
+
+设 $B_X(g)$ 是实耦合下的自伴算子，与 $H(g)$ 对易，且在真空上满足
+\eqref{growth}。写 $B_X(0)\Omega=b_X\Omega$。
+假设 $B_X(g)V\Omega$ 在零点弱连续，
+对任一 $D$ 的有限能级向量 $w$ 可以在 $\Omega,w$ 间微分对易关系。
+若 $Vw$ 有限范数，且对易式在这些向量之间以型成立，则只需先微分含 $D$ 的项；
+乘 $g$ 的两项用弱连续性即可。另设 $B_X(-g)$ 与 $B_X(g)$ 由自旋反转共轭。
+于是
+\begin{equation}\label{row}
+       B_X'(0)\Omega=D^{-1}(b_X-B_X(0))V\Omega .
+\end{equation}
+事实上 $[D,B_X'(0)]=[V,B_X(0)]$ 在上述矩元上成立，真空分量由偶性为零。
+即使其它能级简并，也无需在简并空间内求逆。只在右边的临界磁化向量上要求
+\begin{equation}\label{critical}
+ X(b_X-1)\to c_0,\qquad
+       X D^{-1}(b_X-B_X(0))V\Omega\ \rightharpoonup\ c_1 V\Omega .
+\end{equation}
+这两项是零场条件，$c_0,c_1$ 均可暂时未知。
+例如若逐个能级 $D=d>0$ 的投影 $P_d$ 上有
+$X(b_X-B_X(0))P_d V\Omega\to c_1 d P_d V\Omega$，
+并有 $\sup_X\|X D^{-1}(b_X-B_X(0))V\Omega\|<\infty$，
+就满足第二式。不能只检查有限级而省略有界性。
+
+\begin{prop}\label{eigen}
+若 $B_X(g)\psi_g=\lambda_X(g)\psi_g$，则在上述条件下对每个充分小的实 $g$，
+\[
+                \lim_{X\to\infty}X(\lambda_X(g)-1)=c_0-c_1 E(g).
+\]
+\end{prop}
+\begin{proof}
+用引理 \ref{affine} 于真空向量，对 $\psi_g$ 作内积，用 \eqref{row}、\eqref{critical}。
+再用 $-g\langle\psi_g,V\Omega\rangle=E(g)\langle\psi_g,\Omega\rangle$
+并除以真空重叠。这里不对随 $X$ 改变的向量作弱收敛配对。
+\end{proof}
+\newpage
+\subsection{小耦合本征值怎样决定全轴尺度}
+固定格点外场的标度系数，仍以真实第一质量为一。
+用圆周 $t$ 作变量，$g=g_0t^{15/8}$，$g_0>0$。令 $b_{\rm vol}$ 是同一单位下的体项。
+物理圆柱标度关系为
+\begin{equation}\label{volume}
+      \frac1{24}-E(g)=\frac{t}{2\pi}(b_{\rm vol}t+F(t)).
+\end{equation}
+这里的 $t$ 同时是换轴前的逆温度。再引入待定的正比例 $a$。
+假设对所有充分小的正 $t$ 能把命题 \ref{eigen} 的本征值写为
+\begin{equation}\label{matched}
+ \lambda_X(g)=\exp\left(-\frac{X}{4\cos\gamma}\right)T_1(v;t),
+                       \qquad X=at e^v,
+\end{equation}
+其中八个函数在第 \ref{strip} 节以 $at$ 替代 $t$，实轴正，闭带无零点，
+满足精确乘积式 $T_i(v+\ii\gamma)T_i(v-\ii\gamma)=1+\prod_{j\sim i}T_j(v)$，
+且 $\log|T_i|-\operatorname{Re}d_i$ 在闭带上下有界。
+这些条件只用于小 $t$。也可只要求
+$\log T_1(v;t)=s_1(v;at)+o_t(e^{-v})$ 在正端成立。
+
+\begin{thm}[由零场及小圆周输入识别真空压力]\label{allpressure}
+假定 \eqref{volume}、命题 \ref{eigen} 的条件及 \eqref{matched} 所述的相接成立。
+设 $F$ 对 $t>0$ 实解析，且在无穷远满足
+\begin{equation}\label{leading}
+                  F(t)\sim e^{-t}/\sqrt{2\pi t}.
+\end{equation}
+则 $a=1$、$c_1=2\pi\kappa$、$c_0=c_1/24$，并且 $F(t)=F_8(t)$ 对所有 $t>0$ 成立。
+这里 $F_8$ 在小 $t$ 按下述实轴解定义。
+\end{thm}
+\begin{proof}
+在精确乘积式情形，用第 \ref{strip} 节的调和证明。因无零点且上下有界，
+实轴上的 $\log T$ 满足等号，故由压缩唯一性等于 $s$。
+定义 $F_8(t)$ 在全正轴为 $\sum_i\int E_i l_i\,\dd v/(2\pi)$，其中 $s=d+u$，
+$u$ 为第 \ref{strip} 节的有界不动点，$l_i=\log(1+\exp(-(\mathsf A s)_i))$。
+由 $\|q*\mathsf A\|=\cos\gamma<1$（质量加权范数），
+$u=q*(\mathsf A u+l)$ 给 $u=W*l$。
+故与低温定义相同，且 \eqref{coefficient} 仍成立。
+
+为了说明实解析性，把不动点写为
+$u=q*(\mathsf A u+\log(1+\exp(-t E-\mathsf A u)))$。
+任意 $t_*>0$ 及实解的复小邻域内，
+当 $|v|$ 大时指数一致按 $\exp(-t_* E/2)$ 下降，在紧段则对数避开分支。
+于是此映射在复有界函数空间上全纯，实解处对 $u$ 的导数范数
+至多 $\cos\gamma$。局部解析隐函数定理及积分支配给 $F_8$ 实解析。
+\newpage
+把正端渐近系数代入命题 \ref{eigen}，对小 $t$ 得
+\begin{equation}\label{matchformula}
+ c_0-\frac{c_1}{24}+\frac{c_1t}{2\pi}(b_{\rm vol}t+F(t))
+     =\frac{a^2t^2}{4\cos\gamma}+\kappa at F_8(at).
+\end{equation}
+此处 $d_1(v;at)=X/(4\cos\gamma)+a^2t^2/(4X\cos\gamma)$，
+且 $\exp(z)=1+z+O(z^2)$ 在 $z=O_t(1/X)$ 时不影响极限。
+由实解析性 \eqref{matchformula} 扩展到所有正 $t$。
+在 \eqref{trees} 中第一单槽以外的项从 $m_B>1$ 开始，
+按绝对收敛给出 $F_8(t)\sim e^{-t}/\sqrt{2\pi t}$。
+先比较二次项，得 $c_1 b_{\rm vol}/(2\pi)=a^2/(4\cos\gamma)$，
+所以 $c_1\ne0$。再比较常数项得 $c_0=c_1/24$。
+剩下 $c_1 F(t)/(2\pi)=\kappa a F_8(at)$。
+由 \eqref{leading} 先比指数，再比系数，得到所有结论。
+\end{proof}
+
+\paragraph{第一低温系数可单独检验。}
+假设 \eqref{axis}，并在某个 $1<b<m_B$ 内有
+$Z_L=\delta_0+LI_1+\err$ 的固定光滑测试等式。
+取 $1<a'<b$，截断函数在 $[0,a']$ 为一，支撑低于 $b$。
+取充分大的常数 $A$，令 $t=A\log L$。由 \eqref{axis} 的热迹界
+（此处另用前卷 $\log R_L(s)\le CL e^{-cs}$），
+对充分小的 $\nu>0$ 且 $(1-\nu)a'>1$ 有
+\[
+   0\le \Tr(1-\chi(H_L))e^{-tH_L}
+   \le e^{-t(1-\nu)a'}R_L(\nu t)=o(Le^{-t}/\sqrt t)
+\]
+只须 $c\nu A>1$。截断部分按定理 \ref{pressure} 的一致有界论证，
+取对数并换轴即得 \eqref{leading}。为得到所有实 $t$ 的渐近，
+对每个大 $t$ 选二倍序列中满足 $e^{t/A}\le L<2e^{t/A}$ 的圆周，
+以上估计对 $t=A\log L+O(1)$ 一致。
+
+\paragraph{未解决的模型问题。}
+在这条等式路线中，\eqref{growth}、\eqref{critical} 和 \eqref{matched}
+必须由实际的非局部守恒算子证明。特别是 \eqref{critical} 要求在临界圆周上控制
+$V\Omega$ 的全部高能尾，\eqref{matched} 要求小耦合区间而不只是临界点。
+前节的单侧比较允许零点，本节用等号时必须另证所需的无零点性或直接接合次项。
+这些假设尚未验证，不能因此宣称已经证明真实模型恰有八个粒子。
+

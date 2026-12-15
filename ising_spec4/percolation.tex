@@ -1,0 +1,144 @@
+\newpage
+\section{辅助符号的反平方渗流界}\label{percolation}
+\begin{thm}[相邻单位对的相关集中]\label{concentrate}
+对式 \eqref{arcweight} 的分布，令 $R=C_0(\log X)/X$，$X$ 充分大，
+则
+\begin{align}
+ \mathbb E_X S(P)&\le C R,\qquad \mathbb E_X S(P)^2\le C R^2,\label{totals}\\
+ \mathbb E_X\int\!\!\int \operatorname{dist}(x,y) C_P(x,y)\dd x\dd y
+                      &\le C R^2\log(1/R),\label{distance}\\
+ \mathbb E_X \int\limits_{[0,2\pi]^4}
+      \langle\eta(x_1)\eta(x_2)\eta(x_3)\eta(x_4)\rangle_P\dd^4x
+                      &\le C R^2.\label{four}
+\end{align}
+四点被积函数非负。特别是对于固定光滑复核 $K$，
+\begin{equation}\label{delta}
+ \mathbb E_X\int\!\!\int K(x,y) C_P(x,y)\dd x\dd y
+ =\frac{s_X}{2\pi}\int K(x,x)\dd x+O(\|\partial_2K\|_\infty R^2\log(1/R)).
+\end{equation}
+\end{thm}
+我们用到
+\href{https://collaborate.princeton.edu/en/publications/discontinuity-of-the-percolation-density-in-one-dimensional-1x-ys/}{Aizenman--Newman 的一维反平方独立渗流定理}
+及 \href{https://arxiv.org/abs/1502.03050}{Duminil-Copin--Tassion 的次临界可和性定理}。
+所需版本如下。在 $\Z$ 上各边独立，边概率只依赖距离 $k$，
+每个有限距离的概率小于一，且充分大的 $k$ 上概率至多 $\beta/k^2$，
+$\beta<1$。则原点簇的期望大小有限。确实，将各边强度
+$-\log(1-p_k)$ 同乘略大于一的常数，尾系数仍小于一，
+前一结果排除无穷簇，后一结果给原参数的可和性。
+这里的图底空间可取通常的最近邻 $\Z$，相互作用允许无限程。
+本节还使用独立渗流的 BK 不等式，即递增连接事件以不交边见证同时发生的
+概率至多为其概率之积。
+
+\subsection{固定弧族上的概率比较}
+对给定 $P$，将符号的 Ising 边权写为
+$e^{-J_{ij}}(1+(e^{2J_{ij}}-1){\bf1}_{\epsilon_i=\epsilon_j})$。
+展开并对符号求和，得到每簇另带因子二的随机簇分布。
+给定簇后各簇独立等概率取正负号。所以两点函数是同簇概率，
+四点函数是每簇含偶数个标记的概率。含空隙点时乘积为零。
+\newpage
+固定其它边，一条边打开的条件概率至多为 $1-e^{-2J_{ij}}$，
+因为连接不同簇只会把簇权减半。逐边使用公共均匀变量即可支配于独立边。
+独立边又可由圆上无序点对的 Poisson 过程实现，在不同弧的点之间取强度
+\begin{equation}\label{poisson}
+    \frac12\frac{\dd x\dd y}{4\sin^2((x-y)/2)} .
+\end{equation}
+点对落在两条弧中的任一对端点集合即开边。对点对只计一次，
+在局部有序坐标中即取 $x<y$。式 \eqref{arcedge} 使边的总强度恰为 $2J_{ij}$。
+每条弧自身看成连通。下面的关键是 \eqref{poisson} 的系数为 $1/2$，
+且不受弧数和磁场归一化影响。
+
+\subsection{在一个短区间内找切口}
+把圆均分为 $M$ 份，步长 $r=2\pi/M$，取 $R\le r\le 2R$。
+在格点 $jr$ 两侧各取 $\epsilon r$，$\epsilon=1/50$，得候选区间 $J_j$。
+由引理 \ref{void} 和并集界，取 $C_0$ 充分大，则除概率 $O(X^{-5})$ 外，
+对所有 $j$，可用集合
+$D_j=\{x\in J_j:\operatorname{dist}(x,\cup P)\ge h\}$ 长度至少 $c r$，
+其中 $h=\delta/X$。以下固定这样一族 $P$。
+
+先只看短点对，短弧距离小于 $r/4$。若穿过 $x\in D_j$ 的短点对两端都在弧上，
+长度必大于等于 $2h$。为得到充分条件，要求整个圆上长度在 $[h,r/4]$
+之间的点对都不穿过 $x$，即两端间的短弧不包含 $x$。
+记满足该条件的 $D_j$ 子集的长度为 $Z_j$。
+对固定 $x$，跨过它的点对强度为
+\[
+       \Lambda=\frac12\int_h^{r/4}
+                \frac{t}{4\sin^2(t/2)}\dd t
+               =\tfrac12\log(r/h)+O(1).
+\]
+于是 $\mathbb E Z_j=|D_j|e^{-\Lambda}$。同时跨过 $x,y\in D_j$ 的强度
+至多 $\frac12\log(r/\max(h,|x-y|))+C$。
+由 Poisson 空集概率，
+\[
+ \mathbb E Z_j^2
+    \le C e^{-2\Lambda}
+      \int_{J_j^2}\left(\frac{r}{\max(h,|x-y|)}\right)^{1/2}\dd x\dd y
+    \le C' e^{-2\Lambda}r^2 .
+\]
+\newpage
+因此 $\mathbb P(Z_j>0)\ge c_0>0$。这些事件依赖的短点对区域互不相交，
+故独立。成功时在可用切口中可测地选一个位置 $p_j$，
+失败时置 $p_j=jr$ 并无条件连通切口的左右两格。
+成功时没有实际短边跨过该切口，并且切口本身不在弧上。
+切口之间的每格内部一律视为连通。即使一条弧跨过多个失败切口，
+这种上界仍保留它的全部连通性。
+
+\subsection{长点对及周期图}
+条件于短点对，长点对在不同格对间给出相互独立的边。
+对格号的圆距离 $k$，每格长度至多 $(1+2\epsilon)r$，
+两格点的短弧距离至少 $(k-1-2\epsilon)r$。
+长边有下截断 $r/4$，所以所有固定距离的强度有统一有限上界。
+对所有 $k\ge2$ 强度至多 $C/k^2$，而当 $K_0\le k\le\delta_0 M$ 时至多
+\[
+   \frac{(1+2\epsilon)^2}{2(k-1-2\epsilon)^2}
+    \sup_{0<t\le 2\pi(\delta_0+2/M)}
+                      \frac{t^2}{4\sin^2(t/2)}
+       \le \frac{3}{4 k^2}.
+\]
+这里先取 $\delta_0$ 充分小，再取 $K_0$ 及 $M$ 充分大。
+用独立均匀变量把条件边放大到这些确定上界所给的概率，
+可令放大后的长边与所有切口选择独立。再把切口失败概率放大到
+$1-c_0$，作为独立的附加最近邻边。合并平行边，得到平移不变的独立周期图，
+边概率记为 $p_M(k)$。各有限距离上可取不依赖 $M$ 且严格小于一的概率，
+中段取 $3/(4k^2)$，远段取 $\min(C/k^2,1)$。于是对每个固定 $k$，
+$p_M(k)$ 最终等于某个 $p(k)$，后者满足前述一维定理的条件。
+
+\paragraph{由直线的可和性到有限圆周。}
+用 $\tau_M(y)$ 表示周期图中 $0$ 连到 $y$ 的概率。取整数 $K$ 并令
+$S=[-K,K]$。设 $\tau^S$ 为只用 $S$ 内边的连接概率，定义
+\[
+       b_M(y)={\bf1}_{y\notin S}\sum_{x\in S}\tau^S(0,x)
+                          p_M(\operatorname{dist}_M(x,y)).
+\]
+\newpage
+对直线先让 $K\to\infty$，则 $\sum_y b_\infty(y)\to0$，
+这是用 $\sum_x\tau_\infty(x)<\infty$ 和离开 $S$ 的边概率尾对固定 $x$
+趋零作支配收敛。固定一个使此和小于 $1/32$ 的 $K$，
+由 $p_M(k)\le C/k^2$ 得充分大 $M$ 上 $\sum b_M<1/16$。
+取一条简单开路的第一条离开 $S$ 的边，按前段、该边、后段用 BK 得
+\[
+            \tau_M\le{\bf1}_S+b_M*\tau_M .
+\]
+所以 $\sum\tau_M\le C_K$。另有
+$b_M(y)\le C_K(1+\operatorname{dist}_M(0,y))^{-2}$。
+把卷积按 $\operatorname{dist}_M(0,y)$ 小于等于目标距离的一半或更大分开。
+在前一部分加权上确界
+$D_M=\sup_z(1+\operatorname{dist}_M(0,z))^2\tau_M(z)$ 的系数至多为
+$4\sum b_M$，后一部分用 $b_M$ 的逐点界和 $\sum\tau_M$。
+故 $D_M\le C_K+D_M/4$。这给出所需的一致反平方衰减。
+
+\subsection{完成定理 \ref{concentrate} 的证明}
+任意一个给定角度只可能属于相邻两个格号之一，先对这两个确定候选作并集界，
+即可消去格号和切口失败间的相关性。因此在合规的 $P$ 上，原独立弧图中的
+两点连接概率至多
+\[
+               C(1+\operatorname{dist}(x,y)/r)^{-2}.
+\]
+积分给 $S(P)\le C r$，加一次距离权给 $C r^2\log(1/r)$。
+对于四点，每个随机簇含偶数个标记时，总有一种两两配对由不交的边路实现。
+可在各簇的生成树上由叶向根传递未配标记，每条边至多使用一次，重合点允许零步路。
+支配到原来的独立弧图后，先对三种配对使用 BK，
+再对两个连接概率分别用上面的逐点界。积分得 $C r^2$。
+这里 BK 用在独立弧图上，避免把不交边路投影到格号时丢失不交性。
+不合规弧族的贡献按总概率控制即可。最后，旋转不变性使
+$\int\mathbb E_X C_P(x,y)\dd y=s_X/(2\pi)$，与距离矩界合用得 \eqref{delta}。
+\hfill$\square$

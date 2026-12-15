@@ -1,0 +1,141 @@
+\newpage
+\section{用两个实耦合值控制磁化列的总强度}\label{chord}
+本节给出不需假设式 \eqref{onlywindow} 或临界磁化列逐级渐近的版本。
+关键是比较 $0,g,2g$ 三处的期望值。只对固定实 $g>0$ 作以下估计，
+常数可依赖 $g$。
+
+\begin{thm}[由临界配对和实耦合界识别真空次项]\label{columnread}
+沿用第 \ref{pencil} 节的物理标架、真空重叠及 \eqref{row}。
+设以下条件成立。
+\begin{enumerate}[label=(\roman*)]
+\item $B_X(u)$ 实参数下自伴，$B_X(0)$ 与 $D$ 对易，有
+第 \ref{wardcolumn} 节的手征结构和 (C1)、(C2)。
+对固定小实 $u\ge0$ 有
+$\|B_X(u)\|\le1+C_u/X$，
+$B_X(u)\psi_u=\lambda_X(u)\psi_u$，$\lambda_X(u)=1+O_u(1/X)$。
+$B_X(0)\Omega=b_X\Omega$，其中 $b_X=\lambda_X(0)$。
+\item $B_X(z)\Omega$ 满足引理 \ref{affine} 的结论。
+对于每个固定小实 $g>0$，另有
+\begin{equation}\label{midpoint}
+  \langle\psi_g,(B_X(0)-2B_X(g)+B_X(2g))\psi_g\rangle=o_g(1/X).
+\end{equation}
+\item 基态在 $g=0$ 处可微，$\langle\Omega,\psi_g\rangle$ 取正实，
+且临界圆周有上述简单真空和磁化列。
+\end{enumerate}
+则存在 $X_j\to\infty$ 和常数 $c_0,c_1$，同一子列对所有充分小的实 $g>0$
+满足
+\[
+       \lim_{j\to\infty}X_j(\lambda_{X_j}(g)-1)=c_0-c_1 E(g).
+\]
+若另有定理 \ref{allpressure} 的 \eqref{volume}、\eqref{matched}、
+实解析性和 \eqref{leading}，则 $F=F_8$，且尺度和系数如该定理。
+\end{thm}
+\begin{proof}
+按 (i) 取固定 $C_0$ 使 $A_X+C_0I\ge0$。由 \eqref{midpoint}，
+\[
+ \langle\psi_g,B_X(0)\psi_g\rangle
+   \ge 2\lambda_X(g)-\|B_X(2g)\|-o_g(1/X)
+   \ge 1-O_g(1/X).
+\]
+因此 $\langle\psi_g,(A_X+C_0 I)\psi_g\rangle\le C_g$。
+这里用 $2g$ 的上界得到零点的下界，只用互为相反数的耦合没有此结论。
+\newpage
+取一个固定的充分小 $g_*>0$。由基态方程微分，
+$P_{1/8}\psi'_0=8w_0\ne0$。该能级一维，因而可使
+$\|P_{1/8}\psi_{g_*}\|>0$。
+在 $A_X+C_0 I$ 的非负期望中只留此级，就得到
+$\langle w_0,A_X w_0\rangle\le C$。
+由式 \eqref{fixedcolumn} 在 $n=0$ 的情形，$d_0=1/8$，$b_X\to1$，
+推出 $X s_X\le C$。于是式 \eqref{formtail} 对全序列成立。
+
+沿子列使 $X(b_X-1)\to c_0,\ X b_X s_X/8\to c_1$。
+对每一个固定 $g$，用非负型的 Cauchy 不等式得
+\[
+ |\langle\psi_g,(A_X+C_0 I)P_{>N}\chi\rangle|
+                         \le C_g N^{-7/8}.
+\]
+去掉 $C_0$ 所加的尾也一致趋零。先固定 $N$ 用式 \eqref{fixedcolumn}，
+再令 $N\to\infty$，得到
+\[
+ \lim_{j\to\infty}\langle\psi_g,A_{X_j}\chi\rangle
+      =c_1\langle\psi_g,V\Omega\rangle .
+\]
+这个子列的选择只用了两个与 $g$ 无关的实数列。
+式 \eqref{row} 给 $X B_X'(0)\Omega=A_X\chi$。
+从而命题 \ref{eigen} 的最后一步原样适用。
+式 \eqref{matched} 中参照解的系数沿任意子列相同，
+故式 \eqref{matchformula} 和定理 \ref{allpressure} 的后续比较均成立。
+\end{proof}
+
+\paragraph{可用的实轴上界。}
+若定理 \ref{type} 的矩阵条件成立，$b_\pm=at/(4\cos\gamma)$，
+则由实轴的尖锐比较和式 \eqref{coefficient}，
+对每个固定 $u=g_0t^{15/8}>0$ 有
+$\|B_X(u)\|\le1+C_u/X$，常数无关能级。
+在 $u=0$ 的临界轴用式 \eqref{explicit} 可得同样的界，
+该式的参照上界证明不使用 \eqref{realcriterion}。
+若命题 \ref{zeros} 和临界轴的无零点条件已验证，
+则基态本征值满足 (i) 所需的双侧估计。
+临界轴上从无零点到双侧估计还可由定理 \ref{criticaltest} 直接得到。
+
+\newpage
+\subsection{三点二阶差只需临界真空上的有限长图}
+无需假定 $\psi_g$ 对任意复参数转移算子都在定义域中。取
+\[
+       z_{g,T}=\frac{e^{-T H(g)}\Omega}{\|e^{-T H(g)}\Omega\|},
+            \qquad T=A_g\log X.
+\]
+由基态简单、有隙及非零重叠，取 $A_g$ 充分大有
+$\|z_{g,T}-\psi_g\|=O_g(X^{-2})$。在 $0,g,2g$ 三个实点，
+用 (i) 的范数界可将 \eqref{midpoint} 中的 $\psi_g$ 换成 $z_{g,T}$。
+设标量
+\begin{equation}\label{sandwich}
+          f_X(z)=\langle z_{g,T},B_X(z)z_{g,T}\rangle
+\end{equation}
+能在 $|z|\le X^{15/8}$ 的邻域全纯延拓，且满足
+$\log|f_X(z)|\le C_g X$。若实轴另有
+$\log\|B_X(u)\|\le C(1+|u|^{16/15}/X)$，则引理 \ref{affine} 的证明给
+$f_X(0)-2f_X(g)+f_X(2g)=O_g(X^{-7/4})$，从而得 \eqref{midpoint}。
+这里体耦合 $g$ 固定，变的是线上参数，二者不相等时无需移动缺陷线。
+
+\begin{lem}[对数柱长上的粗型]\label{longslab}
+若式 \eqref{sandwich} 的分子由一条线及两侧长度 $T$ 的体插入展开给出，
+各图的块系数绝对值和至多为插入总数的固定指数，
+且该界独立于 $T$，则对上述 $T$ 有所需的全纯性和复圆盘界。
+线的两种参数取 $\lambda=cX^{15/16}$、
+$\widetilde\lambda=c' z/X^{15/16}$，允许再乘固定相位及
+$\exp(-\alpha X)$ 正规化因子。
+\end{lem}
+\begin{proof}
+需使第 \ref{circles} 节的常数不随柱长指数放大。
+在圆柱坐标 $w=s+\ii\theta$ 上，式 \eqref{boson} 与导数因子合并后
+每个差换为 $2\sinh((w_i-w_j)/2)$。这是因为各电荷为 $\pm1$
+且总和为零，指数映射的单点因子恰好抵消。
+对中性电荷，用核
+$-\log|2\sinh((w-w')/2)|$ 代替平面对数。
+\newpage
+此核在原点之差为光滑调和项，在两个无穷端线性主项由中性抵消。
+电势在两端趋于常数且法向导数指数衰减，因此与平面一样，
+平滑化后的中性能量为非负的 Dirichlet 积分。
+以圆柱最近距离和一之小者的三分之一作摊开半径，
+各自能为 $-\log r_j+O(1)$，常数与柱长无关。
+角度差的下界仍可用于引理 \ref{angle}。
+
+于是 $n,k,b$ 个左、右、体点的绝对积分至多
+\[
+ \frac{C^{1+n+k+b}|\lambda|^n|\widetilde\lambda|^k
+                  ((1+T)|g|)^b}{(n!k!)^{15/16}(b!)^{7/8}} .
+\]
+体点每个多出一个时间积分，线点无此因子。在所给复圆盘求和，
+对数至多 $C_g(1+X+(1+T)^{8/7})$。
+分母 $\|e^{-TH(g)}\Omega\|^2\ge
+|\langle\psi_g,\Omega\rangle|^2e^{-2TE(g)}$，
+除去它只增加 $O_g(1+T)$。取 $T=A_g\log X$ 即得。
+\end{proof}
+
+\paragraph{本节实际减去的假设。}
+定理 \ref{columnread} 配合引理 \ref{longslab}，可用实轴算子上界、
+临界单位配对块与有限柱图代替磁化列的高能估计及逐级识别。
+临界次项的系数由 $s_X$ 给出，其值无需另作单独的渐近展开。
+仍须在真实模型证明上述规范、拼接、尖锐实轴上界和基态的接合条件。
+缺少这些条件时，弧模型上的相关集中定理不能单独判断真实压力。

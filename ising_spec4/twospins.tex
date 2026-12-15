@@ -1,0 +1,98 @@
+\newpage
+\section{只保留七阶和十一阶两种高阶荷}\label{twospins}
+可以进一步收缩第 \ref{legproof} 节的模型输入。
+\begin{prop}\label{twoonly}
+引理 \ref{twoseparate} 对 $\mathcal I=\{1,7,11\}$ 仍成立。
+因此定理 \ref{nophase} 及 \ref{conditionalexist} 的荷条件均只需
+$Q_7,Q_{11}$ 和它们的空间反射。定理 \ref{nophase} 只需先给出
+一手征的非零联合方向，在单重性确定之后才使用反射。
+\end{prop}
+\begin{proof}
+仍用引理 \ref{twoseparate} 的赋值环及素位。
+两边都有无穷分量的情况已经只用了七阶。
+若只有一侧全部有界，先看这一侧。另一侧的无穷项至少有两项，
+所以本侧约化后剩余非零变量至多两个。零个不满足一次和，
+一个由七阶排除。两个时记为 $x,m_X-x$，两条正向高次式
+\[
+          c_{i,s}x^s+c_{j,s}(m_X-x)^s-r_{X,s},
+                         \quad s=7,11
+\]
+模上述素数的最大公因式为一，见 \src{shortspin.py}。
+删掉的变量不影响约化，剩余子表也满足同一质量和限制，
+它不可能是目标单槽，因为 $m_X+1\ge g_X$。
+
+剩下所有变量均为单位，需同时使用两手征。记 $M=m_X$。
+一至三槽先消去末变量，使 $\sum z_i=M$。
+除第七、十一次和外，再加入
+\[
+            \sum_i m_i^2\prod_{k\ne i}z_k-M\prod_k z_k=0 .
+\]
+这里下标按槽计。该多项式就是另一手征的一次和清分母。
+只剩至多两个自由变量。脚本对四槽以下各表以此检验，
+恒零的方程可略过。
+\newpage
+四槽只有 $AAAA$ 和 $AAAB$，目标为 $J$。
+用 $p_j[e_1,\ldots,e_d]$ 记根的 $j$ 次幂和，括号内为初等对称量。
+对 $AAAA$ 记第二、四对称量为 $x,y$，则第三个是 $M y$。
+逆根同时乘 $y$，两套对称量为
+\[
+           (M,x,My,y),\qquad (My,xy,My^2,y^3).
+\]
+相应幂和目标分别为 $r_{J,j}$ 和 $y^j r_{J,j}$。只知 $y\ne0$，
+未除以 $x$。对 $AAAB$，取 $B$ 分量 $x$，三条 $A$ 分量之积 $y$，
+均非零。将三条 $A$ 的直接根乘 $x$，逆根乘 $xy$，
+两套对称量为
+\[
+ \begin{split}
+       &(x(M-x),yx(Mx-m_B^2),yx^3),\\
+       &(y(Mx-m_B^2),(M-x)x^2y,x^3y^2).
+ \end{split}
+\]
+因此两套幂和右端是
+$x^j(r_{J,j}-c_{B,j}x^j)$ 和
+$y^j(x^j r_{J,j}-c_{B,j}m_B^{2j})$，$j=7,11$。
+
+按 Newton 递推展开。模 $p$ 取分次逆字典序，
+各式只除去必非零变量的公单项式。对全部 $66$ 张表，
+\src{shortspin.py} 的 Gröbner 基计算得到一个仅用必非零变量的单项式，
+允许其为常数。这在剩余域的任何扩张中均足以排除解。
+在 $AAAA$ 一行程序单独检查最后单项式也不含 $x$。
+以上推导覆盖了闭包问题及约化时的零分量。
+
+在各单槽步骤，先由计数得至多一重。
+若有一个非零方向满足正手征规定值，协变性使单壳标量系数按快度变换，
+故整个一重壳都有此值。空间反射保持该壳，将一手征荷变为另一手征荷，
+相位相消。其它步骤只需第七阶荷及其局部替换。命题得证。
+\end{proof}
+
+\newpage
+\subsection{对照已有研究稿的物理数据}
+下表把定理 \ref{nophase} 可用的数据与前卷主张对应起来。
+这里分开列出指定方向和局部可见性。$\nu(\{m_i\})>0$ 本身没有给出
+任意预定的荷值。反过来，下表的非零向量未必需要由磁化场单独产生。
+\[
+\begin{array}{c|l|l}
+ \toprule
+  &\text{所需的物理数据}&\text{待复核的稿件位置}\\ \midrule
+ A& q_{s,A}\ne0 &\src{foundations.tex}\text{ 及附录 B.12}\\
+ B& q_{s,B}/q_{s,A}=2\cos(6s\gamma)&\src{eight_joint.tex}\text{、附录 D.16}\\
+ C& ABC\text{ 非零配对及 Ward 替换}&\src{third_pole.tex}\text{、}\src{adc.tex}\\
+ D& AB\text{ 的第四个非零系数}&\src{visible4.tex}\text{ 末节}\\
+ F,G&\text{给定荷的非零两盘向量}&\src{physical5.tex}\text{、}\src{physical6.tex}\\
+ H,J&\text{给定荷的非零两盘向量}&\src{physical7.tex}\text{、}\src{physical8.tex}\\
+ \bottomrule
+\end{array}
+\]
+前两行以 \src{ising_spec_paper} 为目录，其余以 \src{ising_spec2} 为目录。
+后四行所指的是各稿开头定理中的联合谱投影，
+只取 $s=7,11$。这些稿件自身可能使用更多荷和低能重建。
+单壳上定自旋点场的非零系数可另由 \src{point.tex} 的壳上稠密性输入取得：
+若所有此类点场都无投影，则其带平移谱测试的真空列在该壳上一律为零，
+与稠密性矛盾。应用时已经由命题 \ref{onespace} 得到有限重数。
+荷的能窗与局部交换子输入可对照 \src{ising_spec3/bounded_charge.tex}。
+
+\flag{逻辑范围。} 表中各行是可供验证的先前研究命题，未在本文由格点起重证。
+直接采用它们时会继承相应低窗重建和解析延拓问题。
+定理 \ref{conditionalexist} 去掉非零投影的先验要求，
+仍须独立确定存在时的荷值，或给出其它足以作代数分离和波算子接合的荷数据。
+
