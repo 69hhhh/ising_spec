@@ -1,0 +1,74 @@
+\section{允许额外质量的角度检验}\label{extra}
+可以将 E2 缩小为一条只在准确阈值上使用的限制。仍要求 E1 的高阶荷模式，
+包括可能的额外单壳。记 $c_\lambda=\psi_\lambda(1)$，
+若 $\lambda$ 是目标编号则按候选值解释。
+\begin{equation}\tag{E2$'$}\label{weaker}
+       c_j\ne\sum_{i=1}^r c_{\lambda_i}\qquad
+       (j=2,\ldots,8,\ r\ge2).
+\end{equation}
+右端取实际单壳的静止值，准许重复。只在质量恰好相加时才需核查高阶分量。
+它不要求邻近的质量区间没有其它单壳或多槽表。
+由于局部有限性，若能在可用的行中分离，则只须加入有限行。
+\begin{thm}\label{weakThm}
+定理 \ref{fullmixed}、\ref{denseThm} 的 E2 均可换成 \eqref{weaker}。
+\end{thm}
+\begin{proof}
+先看一般位置的引理 \ref{moments}。
+取等时已知每组内所有参数都趋于同一个 $x_i$，且没有未分组的参数。
+各行的极限给出
+\[
+       \sum_i x_i^s
+             \left(c_{\lambda_i,s}-\sum_{b\in B_i}c_{b,s}\right)=0.
+\]
+只有有限个分组。对一般独立的 $x_i$，每一项系数都须为零，
+故 \eqref{weaker} 仍迫使每组只有一槽。
+使用共同伸缩可将一根固定在任意非零点。这覆盖了证明中一般位置及
+固定一个活动根的左表。单壳滤波也只需引理的单组情形。
+
+尚须在右侧融合点排除未指定的竞争表。
+在输出静止系，若一张静质量和不超过 $M=m_a+m_p$ 的多槽表的复像闭包
+含有 $\psi_j(1)$，则引理 \ref{moments} 给出的那一组已经用掉至少 $m_j$。
+对表 \ref{minimalpairs} 全部七行，$M-m_j<1$，
+故没有留在别组或逃往无穷的根。取极限得到整数 $h_i$，
+\begin{equation}\label{extraAngles}
+  \sum_i m_{\lambda_i} z^{h_i}=m_j,\qquad
+  \sum_i m_{\lambda_i}(1-\cos(h_i\gamma))\le M-m_j,\qquad
+  \sum_i\psi_{\lambda_i}(z^{h_i})=\psi_j(1).
+\end{equation}
+所有 $h_i=0\bmod60$ 由 \eqref{weaker} 排除。
+全为质量小于二的情形已经由八种表的有限检验处理。
+对 $j\le5$，$M<3$，没有其它可能。
+
+对 $j=6,7,8$，$M-m_j<0.066$，最后一行更小于 $0.027$。
+取代表 $-30<h_i\le30$，则质量小于二的项有 $|h_i|\le3$，
+质量至少二的项有 $|h_i|\le2$。若有两条质量至少二的腿，
+只可能是第八行且只有这两腿。此时各 $|h_i|\le1$，
+虚部相消迫使两角为 $\pm1$ 且两质量相同，
+必为 $m_8/(2\cos\gamma)=m_4$，正是指定表。
+
+若只有一条质量 $\mu\ge2$ 的腿，余下是一或两条 $A,B,C$。
+枚举余表 $T$ 及上述角度范围，重腿角为 $h$，要求
+\[
+ \mu=z^{-h}\left(m_j-\sum_{k\in T}m_k z^{h_k}\right)\in\R,\qquad
+                 2\le\mu\le M-\sum_{k\in T}m_k .
+\]
+非全零的全部可能性如下，允许整体反号和同种置换。
+\[
+\begin{array}{c|c|c|c|c}
+ j&T&(h_k)& h&\mu\\ \hline
+ 6&\multicolumn{4}{c}{\text{无}}\\
+ 7&A&(-3)&1&m_5\\
+ 8&AA&(-1,1)&0&m_8-m_3
+\end{array}
+\]
+\src{route_check_ff.py} 的 \src{extra_masses} 先用第 \ref{allphys} 节的有理界去掉
+超额角度，再在分圆域比较上式和其共轭。
+对实根以实部方程除以正的 $\cos(h\gamma)$ 得到有理包围，
+仅在整个包围不相容时排除。留下的一个是第七行指定表，
+另一个的两条轻腿的荷和恰为 $c_3$，因为
+$\phi(z^{-1})+\phi(z)=\psi_3(1)$。第三质量的方向在第八行之前已经确认，
+故此可能性由 $c_8=c_\mu+c_3$ 与 \eqref{weaker} 矛盾排除。
+
+这样，所有新增竞争表的闭包都不含目标点，在 $Z_+$ 中逐表取消去式即可。
+一般点和特殊点的秩证明不变，两个定理照常成立。
+\end{proof}

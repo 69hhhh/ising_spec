@@ -1,0 +1,183 @@
+\section{连通对角级数的收敛阈值}\label{diagseries}
+本节讨论第 \ref{diagonal} 节的函数解与八种粒子积分方程组成的数学问题。
+低温级数采用 LeClair--Mussardo 型权重 \cite{LM,PST}。
+不假定它给出真实磁性 Ising 圆柱的单点函数。
+特别要区分按粒子数的通常求和与解析延拓。
+
+\subsection{核与填充函数}
+记 $d\mu=d\theta/(2\pi)$，标号默认求和。置
+$E_a=m_a\cosh\theta,\ P_a=m_a\sinh\theta$，并在
+$\mathcal H=\bigoplus_{a=1}^8 L^2(\R,\mu)$ 上取卷积算子
+\[
+ (Kf)_a(\theta)=\sum_b\int k_{ab}(\theta-\beta)f_b(\beta)\dd\mu(\beta),
+ \qquad k_{ab}(v)=\ii S'_{ab}(v)/S_{ab}(v)=-\varphi_{ab}(v).
+\]
+用 $G$ 表示无向边 $13,26,35,48,57,68,78$ 的邻接矩阵。
+\begin{lem}\label{fourierK}
+$k_{ab}$ 均严格正，$\widehat K$ 表示对应的 Fourier 乘子，则
+\[
+ Gm=2\cos\gamma\,m,\qquad
+ \widehat K(t)=(2\cosh(\gamma t)I-G)^{-1}G,\qquad K\ge-\tfrac12 I .
+\]
+若 $N=\widehat K(0)$，其八个行和依次为 $57,91,113,135,167,181,219,269$。
+\end{lem}
+\begin{proof}
+由第 \ref{seed} 节的数阶法，$S_{ab}$ 是各个
+$(\sinh v+\ii\sin(h\gamma))/(\sinh v-\ii\sin(h\gamma))$
+的乘积，$1\le h\le15$，指数 $b_{ab,h}$ 是 $[h]$ 的极阶，
+$h=15$ 时取该阶的一半。确实两边作为 $e^v$ 的有理函数有相同除子，
+在正无穷同趋一。所有指数非负，每对至少有一个正指数。
+一个块对 $k$ 的贡献及其按 $\dd\mu$ 的 Fourier 变换为
+\[
+ \frac{2\sin(h\gamma)\cosh v}{\sinh^2v+\sin^2(h\gamma)}
+        \quad\longmapsto\quad
+ \frac{\cosh((15-h)\gamma t)}{\cosh(15\gamma t)} .
+\]
+沿高度 $\ii\pi$ 的矩形对 $e^{\ii tv}$ 作留数计算即可，
+被积核平移该高度变号，两个极点的留数均为 $-\ii$；
+$h=15$ 用连续性。
+若 $U(X)=\sum_h b_h(X^{15-h}+X^{h-15})$，直接逐系数相加得
+\[
+             ((X+X^{-1})I-G)U(X)=G(X^{15}+X^{-15}).
+\]
+\src{diagonal_check_ff.py} 从各串的整数角数阶，逐项核查这 $64$ 个恒等式、
+非负性、行和及质量向量等式。代 $X=e^{\gamma t}$ 即得所需乘子。
+由质量权最大范数，$G$ 的谱在 $[-2\cos\gamma,2\cos\gamma]$。
+因此每个乘子本征值 $\lambda/(2\cosh(\gamma t)-\lambda)>-1/2$。
+\end{proof}
+
+对 $R>0$ 定义 $\mathcal L(x)=\log(1+e^{-x})$ 并解
+\begin{equation}\label{tbaFF}
+       e_R=RE+K\mathcal L(e_R),\qquad
+       w_R=(1+\exp e_R)^{-1},\qquad
+       p_8(R)=\langle E,\mathcal L(e_R)\rangle .
+\end{equation}
+$p_8$ 中的括号只表示积分配对。
+\begin{lem}\label{fill}
+在 $e_R-RE$ 有界的类中有唯一实解。
+修正 $u_R=e_R-RE$ 非负、有界且随 $R>0$ 连续可微到有界函数空间，
+$e_R$ 随 $R$ 逐点严格递增。$R\downarrow0$ 时在每个固定快度有
+$u_R\to u_0$，其中 $u_0=N\mathcal L(u_0)$ 为常向量，且所有分量都至少为 $\log4$。
+\end{lem}
+\begin{proof}
+取 $B$ 为矩阵 $G$ 乘卷积核 $15/\cosh(15\theta)$，仍按 $\dd\mu$。
+该标量核的乘子为 $1/(2\cosh(\gamma t))$，由同样的矩形积分可知。
+故 $(I-B)K=B$，在有界函数上亦成立，因为是可积核的等式。
+在 $\|u\|_m=\max_a\sup_\theta|u_a(\theta)|/m_a$ 下，
+$B$ 的范数为 $\cos\gamma<1$。所以原方程等价于
+\[
+       u_R=B\left[u_R+\mathcal L(RE+u_R)\right] .
+\]
+方括号对 $u_R$ 逐点 Lipschitz 常数至多一，压缩映射即给存在唯一性。
+从零迭代可得非负性，且统一有界，因在零处函数值由 $B\log2$ 控制。
+同样迭代在 $R=0$ 产生常解。逐次用控制收敛，再用统一几何余项，
+得到所述逐点极限。
+
+在 $R>0$ 的紧段上，带一个或两个 $R$ 导数的非线性项受
+$C(1+E^2)e^{-cE}$ 控制，关于有界修正的导数亦连续。
+对不动点作差商，用线性化的范数小于一，即得有界修正的可微性。
+若 $h=\partial_R e_R$，则 $h=E+\partial_R u_R$。
+由标量核在虚频 $\ii$ 的积分和 $Gm=2\cos\gamma\,m$，有 $BE=E$。
+故 $h=B[(1-w_R)h]$。负部有界且 $h_-\le B h_-$，
+压缩性使之为零。在两端 $h$ 趋正无穷，
+每一行都有严格正的邻接卷积，故 $h$ 处处严格正。
+
+在 $R=0$ 的常向量迭代中，令
+\[
+ b=(4,8,16,20,51,63,152,445).
+\]
+各 $\prod_{j:G_{ij}=1}(1+b_j)-b_i^2$ 依次为
+$1,0,4,46,0,45,88,7607$。故 $\log b$ 不大于自身的一次迭代，
+由保序性和压缩性得 $u_0\ge\log b$。
+\end{proof}
+
+\subsection{普通求和与 Borel 求和}
+将连通值按腿对数加权，定义
+\[
+ c_n(R)=\frac1{d_* n!}
+    \sum_{a_1,\ldots,a_n=1}^8\int_{\R^n}F_{2n}^{\rm conn}
+       \prod_i w_{R,a_i}(\theta_i)\dd\mu(\theta_i)
+                  \qquad(n\ge1).
+\]
+没有真空项。以下的 Borel 求和按 $\sum_{k\ge0}c_{k+1}z^k$ 在 $z=1$ 解释。
+\begin{thm}\label{borel}
+记 $T_R=\sqrt{w_R}\,K\sqrt{w_R}$，权函数表示乘法算子。
+存在唯一 $R_c\in(0,\log269)$ 满足 $\|T_{R_c}\|=1$。
+当且仅当 $R>R_c$，级数 $\sum_{n\ge1}c_n(R)$ 绝对收敛。
+$0<R\le R_c$ 时通项不趋零。
+对任意 $R>0$，该级数均可沿正轴 Borel 求和，且
+\begin{equation}\label{borelsum}
+ \int_0^\infty e^{-t}
+       \left(\sum_{k\ge0}\frac{c_{k+1}(R)}{k!}t^k\right)\dd t
+                    =-p_8'(R)-p_8(R)/R.
+\end{equation}
+在绝对收敛区间它也是普通和。
+\end{thm}
+\begin{proof}
+为简记省去下标 $R$。因 $w\le e^{-RE}$，
+各个固定阶积分绝对收敛，$T$ 是具有处处严格正核的自伴 Hilbert--Schmidt 算子。
+置 $v_\pm=\sqrt w(E\pm P)$，均为严格正的平方可积向量。
+代入 \eqref{connDiag}，各置换在积分中相同，恰消 $n!$，
+反转路径可将 $\cosh(\theta_1-\theta_n)$ 换成 $e^{\theta_1-\theta_n}$。所以
+\begin{equation}\label{chainoperator}
+              c_n=(-1)^{n-1}\langle v_+,T^{n-1} v_-\rangle.
+\end{equation}
+
+记 $\rho=\|T\|$。它是单重的正本征值，其余谱的模严格小于 $\rho$。
+确实取实的最大模本征向量，取绝对值后 Rayleigh 商至少为 $\rho$。
+若有正负两块非零，则严格正核使对应的三角不等式严格，
+若不变号则本征值必正且该向量可选为严格正。
+两个同号非零本征向量不能相互正交，紧性给所需谱隙。
+记正单位向量为 $\psi$。故
+\[
+       \rho^{1-n}|c_n|\ \longrightarrow\
+               \langle v_+,\psi\rangle\langle\psi,v_-\rangle>0 .
+\]
+这也处理了临界点，不需在边界作交错级数估计。
+
+$\rho$ 关于 $R$ 连续，由核的平方可积控制收敛可知。
+它严格递减，因为引理 \ref{fill} 使权处处严格减小，
+在较大 $R$ 的正主向量上比较两个 Rayleigh 商即可。
+Schur 界给 $\rho\le269/(1+e^R)$，故 $R=\log269$ 已有 $\rho<1$。
+为证明另一端，置 $W=(1+\exp u_0)^{-1}$ 为常对角权。
+由 $u_{0,i}\ge\log4$ 和 $\log(1+y)\le y$，
+\[
+            Wu_0\ge\tfrac45\log4\ \mathcal L(u_0),
+ \qquad NWu_0\ge\tfrac45\log4\ u_0 .
+\]
+$\tfrac45\log4>1$，例如 $\log2>2/3$ 由对称对数级数直接得到。
+以 $z=\sqrt W u_0$ 作常向量，
+$\sqrt W N\sqrt W$ 在 $z$ 上的 Rayleigh 商严格大于一。
+在实轴取 $z\,\mathbf1_{[-D,D]}$ 测试常权卷积，
+当 $D\to\infty$，商趋于前一有限矩阵的商，
+因为每一核乘了 $(1-|v|/(2D))_+$ 后积分。
+先固定大的 $D$ 再令 $R\downarrow0$，由引理 \ref{fill} 和控制收敛，
+$T_R$ 在同一测试上的商也大于一。故存在唯一阈值。
+
+最后 $K\ge-I/2$ 且 $w\le1/2$，所以 $T\ge-I/4$。
+由 \eqref{chainoperator}，括号内的整函数为
+$\langle v_+,e^{-tT}v_-\rangle$，在正轴上其模至多
+$\|v_+\|\|v_-\|e^{t/4}$。故积分绝对收敛并给
+$\langle v_+,(I+T)^{-1}v_-\rangle$。
+由自伴性，这等于
+\[
+ \langle\sqrt w E,(I+T)^{-1}\sqrt w E\rangle
+    -\langle\sqrt w P,(I+T)^{-1}\sqrt w P\rangle .
+\]
+对 \eqref{tbaFF} 分别求 $R$ 和快度导数，有
+\[
+ (I+T)\sqrt w\,\partial_R e_R=\sqrt w E,\qquad
+ (I+T)\sqrt w\,\partial_\theta e_R=R\sqrt w P.
+\]
+第二式可先对核求导，再移到 $\mathcal L(e_R)$ 上；
+核导数可积，修正的快度导数有界，边项由指数衰减消失。
+故第一内积为 $-p_8'(R)$，第二为
+$-\langle P,\partial_\theta\mathcal L(e_R)\rangle/R=p_8(R)/R$。
+这就得到 \eqref{borelsum}。若 $\rho<1$，由 Neumann 级数也给出同一值。
+\end{proof}
+
+这里的临界值只描述按 $n$ 排列的 \eqref{chainoperator} 的收敛性。
+\eqref{tbaFF} 的实解及右侧在 $R_c$ 仍正则。
+本节不由辅助积分方程推断实际模型存在热力学奇点。
+
+

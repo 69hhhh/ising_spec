@@ -1,0 +1,8 @@
+p = 1000081 z = 24643 exponents [0, 1, 3, 6, 7, 10, 12, 13]
+Reverse comparison, spins (-13, -11, -7, -1, 1, 7) det = 369272
+m=1, minor=2, Wronskian maximum degree=20, gcd=1
+m=2, minor=989479, Wronskian maximum degree=16, gcd=1
+m=3, minor=18, A=18x90, rank>=17, det degree<=153, leaders=[141197, 742862], gcd=1
+m=4, minor=82068, A=16x48, rank>=14, det degree<=112, leaders=[829329, 384158], gcd=1
+m=5, minor=470952, A=14x21, rank>=11, det degree<=77, leaders=[269645, 581324], gcd=1
+Eight-spin certificate for two through six legs passed.

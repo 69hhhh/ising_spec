@@ -1,0 +1,336 @@
+\section{用前向散射和三个单壳去掉质量下界}\label{shellweight}
+本节继续采用第 \ref{disk} 至 \ref{screen} 节的方格极限、临界资料及
+推论 \ref{diskroute} 的入态、重数、反演、第一种两体散射与空间反射条件。
+\textbf{删去} $M^2\ge9\pi h\mu/4$。不预设 $f$ 或任一高阶荷在第一壳非零。
+取 $M=1$ 的长度单位，场强与局域场亦按第 \ref{disk} 节同步缩放。
+这里 $A,B,C$ 分别指质量 $1,m_2,m_3$，只有第一种须先存在。
+以下短距离谱权按第 \ref{lowcurrent} 节应力二点的比例定义。
+
+\begin{thm}\label{nomass}
+在这些条件下，前三个单壳的总谱权满足
+\[
+                         p_A+p_B+p_C>0.058 .
+\]
+缺失的壳按零计。对于任一所用的局域可加荷，若第一种上为零，
+则它在这三个壳中所有谱权非零者上均为零。因此 $7,11,13$ 三个荷在
+第一壳上都非零。推论 \ref{diskfifteen} 不需上述质量下界，
+推论 \ref{diskroute} 的全阶部分也可删去该界。
+\end{thm}
+沿用前卷 \src{../ising_spec2/aa_poles.tex} 的前向双壳思路。
+这里先在弹性带内算实分布，再沿复壳传递，
+使三个留数的绝对归一化可以在第一次使用第七阶荷以前确定。
+
+\subsection{第一壳可见性与两腿的一维自由度}
+\begin{lem}\label{firstvisible}
+磁化投影 $f$ 非零。选定正相位后，有实数 $d$ 使
+\begin{equation}\label{affinetwo}
+      F_2(v,0)=-\frac{1}{\kappa}\big[1+d(1+\cosh v)\big]\,
+                        \frac{M(v)}{M(\ii\pi)},\qquad \kappa=15h/8 .
+\end{equation}
+此处 $M(v)$ 是引理 \ref{M} 的二体因子。该式包括向实单粒子矩阵元的交叉。
+\end{lem}
+\begin{proof}
+若 $f=0$，则一切中心化磁化线性测试的真空列在 $H<m_2$ 无谱。
+在负时间半平面取实测试 $g_i$，令 $F$ 为有限个 $\sigma_h(g_i)$ 的
+有界实 Lipschitz 函数，坐标 Lipschitz 常数为 $l_i$。
+取非负紧支光滑 $g\ge\sum l_i|g_i|$，置 $G=\sigma_h(g)$。
+在格上 $G\pm F$ 递增，因此对任一相隔平移反射副本 $F',G'$，
+\[
+                 |\operatorname{Cov}(F,F')|\le \operatorname{Cov}(G,G').
+\]
+对同号及异号各用两次 FKG 再相加即可。测试实现采用格元平均；
+局部指数矩和矩收敛给出联合分布收敛与一致可积性，故该界传到极限。
+在反射内积中取两侧总额外距离 $a$，中心化的 $F$ 所给向量的
+$e^{-aH}$ 二次型至多为 $C_G e^{-a m_2}$。谱定理使它也在 $H<m_2$ 无谱。
+有界 Lipschitz 截断在平面二次矩下逼近所有多项式，因而在反射空间稠密。
+这与第一壳小动量段非零矛盾。此处只需普通线性测试的重构，
+由引理 \ref{radialfamily} 该线性测试正给所用点场。
+
+对两腿只需能动量两行。以静止外腿 $P=P_0=(1,0)$ 记
+\[
+ t=k^2,\quad s_\pm=(P\pm k)^2,\quad
+ L(s)=s\prod_{a\in\{1,m_2,m_3\}}(s-a^2).
+\]
+第 \ref{threshold} 节取 $B=L(s_+)$，消去质量严格小于二的全部表。
+在活动壳 $k=P_v$ 上，$s_+=2+2\cosh v$，除了 $e^v=-1$ 的二重零点，
+只给所列六个角的单根，同速点非零。固定外腿可先对共同快度作测试后用协变性去除。
+定理 \ref{timeA} 证明中的二腿步骤和第 \ref{physics} 节遂适用：
+分离的实室仅需两体相位，重合点用该节穿孔圆及平方可积性。
+对称三次齐次分子被 $x_1+x_2$ 整除，故除去 $M(v)$ 后为 $\cosh v$ 的仿射函数。
+交叉到 $v=\ii\pi$ 的值由命题 \ref{translationward} 及
+第 \ref{diagonal} 节末的第一壳计算给出 $-1/\kappa$。
+那里只用非对角的两腿交叉、R3 与单壳空间积分，不需已识别更高行。
+实结构给实系数。
+\end{proof}
+
+\subsection{前向核在弹性区间的确定}
+取 $X$ 中心化。在 $\langle b|\,\cdot\,|b'\rangle$ 的两种排序中，
+先减去 $\langle b|b'\rangle$ 乘真空二点，记以下标 $\mathrm c$。
+\begin{lem}\label{forwarddiag}
+对两个场的相对坐标作 Schwartz 测试后，这两种减项核是 $b,b'$ 的光滑函数，
+在外紧集上每个固定导数受有限阶测试半范数控制。可将两外腿同时取零。
+\end{lem}
+\begin{proof}
+先把相对坐标的测试限制在中心为 $r$ 的单位盒。给另外的共同平移
+取一个固定紧支测试，使 Fourier 乘子在外动量差紧集非零，最后除去。
+两个场的联合测试可在略大盒用 Fourier 级数展开并乘平台。
+固定阶的能量界只损失频率的固定幂，每项的支撑在半径 $C(1+|r|)$ 内。
+以下估计对测试的代价仅为固定阶半范数，故这种展开可逐项使用。
+
+将两个外波包乘固定紧支平台及独立的实频率相位，
+最大绝对频率记为 $R$。若 $R>C_0(1+|r|)$，至少一条外腿在零时刻
+位于距离两插入均大于 $cR$ 的空间盒。这里可直接用空间动量的线性相位，
+单腿波包由紧转移的几乎局域列作用于真空精确实现。
+零时刻空间测试是固定 Schwartz 函数的平移，按宽 $\epsilon R$ 截尾，
+在任意给定能量权下的误差为 $O_N((1+R)^{-N})$，
+正如第 \ref{real} 节的分离组估计。两条外腿中心若距离小于 $cR/3$，
+同时移至两插入的一侧并与中间组分离；否则将最远的一条单独分离。
+两组在长 $c'R$ 的时间平移内类空。由质量隙集群界，
+前一种情形只余外内积乘真空二点，后一种情形单腿真空期望为零，
+外内积也任意幂小。由此减项核的局部 Fourier 变换在上述区域任意幂下降。
+在 $R\le C_0(1+|r|)$ 用原能量界给固定多项式界。
+反演后各外导数只损失 $1+|r|$ 的某个幂，故可对所有单位盒求和。
+这也说明差在类空区为零的交换子可直接按该对角取值。
+\end{proof}
+
+置 $R(k)$ 为
+$\ii\langle0_A|[X(0),X(-r)]|0_A\rangle_{\mathrm c}$
+的推迟分解的 Fourier 变换，$0_A$ 表示快度零的单腿。
+如第 \ref{threshold} 节使用光滑时间切分，$A(k)$ 为超前分解。
+令 $W=L(s_+)L(s_-)$，$D_{\rm f}=(t-1)^2W$。
+两种排序的中间小质量原子被 $W$ 消去。被扣的真空项加上外腿后质量至少二。
+因此 $D_{\rm f}R,D_{\rm f}A$ 在实矩形 $-1<q_\pm<1$ 拼接。
+如需先在外波包中消去原子，把两动量分别写成 $P_{b'}+k,P_b-k$，
+再用引理 \ref{forwarddiag} 限制减项后的核即可。
+
+\begin{lem}\label{elasticgerm}
+在任意足够小的固定 $v>0$ 处，$D_{\rm f}R$ 自未来管全纯延拓到
+$k=P_v$ 的邻域。在壳上有
+\begin{equation}\label{forwardS}
+        (D_{\rm f}R)(P_v)=4\ii f^2\sinh v\,(1-S(v))W(P_v).
+\end{equation}
+\end{lem}
+\begin{proof}
+取 $4<s_+<(1+m_2)^2$ 并低于第四质量平方。
+在所取正能小盒，反序没有支撑，正序只有两条 $A$ 的连续谱。
+写中间快度为 $a>c$，$k=P_a+P_c-P$，在 $a=v,c=0$ 附近这是解析坐标，
+Jacobian 为 $\sinh(a-c)$。先取外腿 $b,0$，$b$ 小且非零。
+由第 \ref{real} 节的实轴证明，
+\begin{align}
+  \langle b|X|a,c;\mathrm{in}\rangle
+  &=\ii f\left(\frac{1}{c-b+\ii0}
+              -\frac{S(a-c)}{c-b-\ii0}\right)+H(b,a,c),\label{slowpole}
+\end{align}
+$H$ 在这里实解析。确实乘 $c-b$ 后的实解析性仅需两腿相遇，
+另一腿与这两条小腿分离。将慢腿按 \eqref{twoends} 远移时，正向给 $f$，
+负向给 $Sf$，因为慢腿在右边时可用入端，在左边时可用出端。
+具体地，取横向相位 $e^{\ii L(\sinh b-\sinh c)}$，
+对 $\dd b/(2\pi)$ 的主值 $1/(b-c)$ 在两端给 $\pm\ii/2$。
+故 $1/(b-c)$ 的系数为 $-\ii(1-S)f$，$\delta(b-c)$ 的系数为 $\pi(1+S)f$。
+这正是 \eqref{slowpole}，解析系数在 $c=b$ 外的延长差由 $H$ 吸收。
+
+推迟减超前的跳跃为 \eqref{slowpole} 乘 $b=0$ 时同式的共轭，
+再乘 $\ii/\sinh(a-c)$。两个快度测度中的 $2\pi$ 与时空变换相消。
+该式先将外波包测试后插入两粒子等距。两侧原核的奇异横坐标
+$c-b,c-b'$ 相互独立，故在全部变量上用此二坐标的张量积分布即可；
+实解析余项与单个边值的乘积亦良定。取 $b'=0$，
+在 $b\ne0$ 时两奇异支撑分离，真空减项在这里也为零。
+现在让 $b\to0$，引理 \ref{forwarddiag} 保证给出所需减项对角。
+记 $D_\pm(c)=(c\pm\ii0)^{-1}$。同侧乘积趋于 $(c\pm\ii0)^{-2}$，
+异侧两项的和为
+\[
+  D_+(c-b)D_-(c)+D_-(c-b)D_+(c)
+       =\frac{D_+(c-b)-D_+(c)+D_-(c-b)-D_-(c)}{b}.
+\]
+用部分分式或在两极点各自的邻域直接验证，极限为两个同侧二阶项之和。
+因此跳跃在二阶的部分恰为
+\[
+ \frac{\ii f^2}{\sinh(a-c)}
+       \left(\frac{1-S(a-c)}{(c-\ii0)^2}
+                +\frac{1-\overline{S(a-c)}}{(c+\ii0)^2}\right).
+\]
+余下各项只有一次边值与实解析系数，或实解析项。
+固定空间动量时 $\partial c/\partial k^0=-\cosh a/\sinh(a-c)<0$。
+故 $c-\ii0$ 项来自未来管一侧，$c+\ii0$ 项来自过去管一侧。
+具体地，先在窄的类时锥中按虚部符号取相应的全纯分式，
+把解析余项也分给一侧，使两边之差恰为上述跳跃。
+减去后由实开集拼接，所得余项跨越实面全纯；
+用引理 \ref{rectangle} 证明首段的方向区间即可，窄锥仍含开区间。
+最后 $t-1=-2\sinh(a)c+O(c^2)$。乘 $D_{\rm f}$ 后推迟一侧只留
+对应的二阶系数，正给 \eqref{forwardS}。
+\end{proof}
+
+\subsection{沿复壳传递及中间单壳的留数}
+\begin{lem}\label{forwardleaf}
+式 \eqref{forwardS} 两边作为壳上的恒等式可延至 $0<\im v<\pi$。
+左边在这些壳点的双变量邻域全纯，且由上述实矩形内的芽延拓而来。
+\end{lem}
+\begin{proof}
+直接使用第 \ref{tube} 节对数坐标的拼接证明，端点为 $-1,1$。
+令
+\[
+ w_\pm=\log\frac{1+q_\pm}{1-q_\pm},\qquad
+ u=w_-,\qquad d'=w_+-w_--\ii\pi .
+\]
+开域 \eqref{hex} 的边界包含整片 $d'=0,\ -\pi<\im u<0$，
+相应的 $q_+=\coth(u/2), q_-=\tanh(u/2)$ 恰给 $k=P_v$，
+因为 $q_+$ 双全纯地扫过上半平面。实 $v>0$ 对应正实 $u$。
+在其中一个正实点，引理 \ref{elasticgerm} 给跨过 $d'=0$ 的全纯邻域，
+与原来 \eqref{hex} 的函数相容。确实在邻域中取
+$0<\im u<-\im d'$ 即回到未来管，局部交集连通。因此在下开带内
+也有一个小 $u$ 圆盘具备跨过 $d'=0$ 的全纯邻域。
+
+为把该性质沿整片传递，取包含这个小盘及任一目标点的连通相对紧开集，
+闭包在下开带内。选 $\delta>0$ 足够小，关于 $d'$ 的盘
+$|d'+\ii\delta|<\delta$ 全落在 \eqref{hex} 中，
+对起始小盘可把半径增到 $\delta+\epsilon$，$\epsilon>0$。
+在 $d'=-\ii\delta$ 展开的第 $n$ 个 Taylor 系数 $a_n(u)$ 全纯。
+对整个开集它有界 $C_\rho\rho^{-n}$，可任取 $\rho<\delta$；
+在起始小盘有界 $C(\delta+\epsilon/2)^{-n}$。
+沿有限重叠圆盘以三圆不等式将后一个界传到目标小盘，
+得 $C'_\rho[\rho^{1-\alpha}(\delta+\epsilon/2)^\alpha]^{-n}$，
+$\alpha>0$ 只依赖盘链。因此可选 $\rho$ 使方括号大于 $\delta$，
+级数就在目标点跨过 $d'=0$。每个延伸都与同侧开域相接，彼此相容。
+这证明了延拓。右端是给定的亚纯式，在起始实段和左侧相等，
+故由唯一性成立于全壳，右侧表面的奇点按乘入的 $W$ 解释。
+\end{proof}
+
+对 $j=20,12,2$，记
+\[
+ \alpha=j\gamma,\quad m=2\cos(\alpha/2),\quad
+ r_j=\Res_{v=\ii\alpha} F_2(v,0),\quad f_m=\langle0|X|m,0\rangle .
+\]
+缺壳时 $f_m=0$。$\Gamma_j^2=-\ii\Res_{\ii\alpha}S$ 沿用第 \ref{intro} 节。
+\begin{prop}\label{atomweight}
+有 $|r_j|^2=\Gamma_j^2 |f_m|^2$。
+对任一所用荷 $Q_s$，若它在第一种上为零而 $r_j\ne0$，
+则它在 $m$ 壳上也为零。
+\end{prop}
+\begin{proof}
+先用左端为真空的单壳核。令 $R_0$ 为
+$\ii\langle0|[X(0),X(-r)]|0_A\rangle$ 的推迟变换。
+乘 $L(s_+)(t-1)$ 后正序质量至少二，反序质量至少 $m_2$，
+可用第 \ref{tube} 节的 $(-5/4,1)$ 矩形。由二腿证明，
+\begin{equation}\label{singleamput}
+   [L(s_+)(t-1)R_0](P_v)=-2f L(2+2\cosh v)F_2(v,0).
+\end{equation}
+切分的紧时间误差在壳上消失。若壳缺失或 $f_m=0$，
+左端的 $L$ 可以从一开始删去 $s_+-m^2$，故 $r_j=0$。
+
+若 $f_m\ne0$，在 $s_+=m^2$ 的实小段置
+\[
+ k=mP_\eta-P,\qquad t=1+m^2-2m\cosh\eta,\qquad
+ D_m(\eta)=(t-1)\langle m,\eta|X|0_A\rangle .
+\]
+先取实 $\eta$ 小且非零。按 \eqref{realres} 的单壳 Cauchy 项，
+\begin{equation}\label{singleisolated}
+     [L(s_+)(t-1)R_0](mP_\eta-P)=-2L'(m^2) f_m D_m(\eta).
+\end{equation}
+这里仅用实单壳投影和消去其余原子后的间隙；反序在 $t<1$ 无支撑。
+所用的单腿到单腿核在实轴由引理 \ref{forwarddiag} 的同一单插入证明光滑，
+质量不同时真空收缩为零。也可直接对 \eqref{singleisolated} 按波包取值。
+
+从 $\eta=0$ 到 $\eta_*=\ii\alpha/2$ 的虚轴段有
+$q_\pm=m e^{\pm\eta}-1$。末点前 $|q_\pm|^2=t<1$，
+在 $(-1,1)$ 矩形的对数延拓域内，因为两个坐标共轭且分式的实部为正。
+末点为 $k=P_{\ii\alpha}$，它还在 $(-5/4,1)$ 对应的开域内，
+由 \eqref{angle} 或直径圆盘判据可见。因此 \eqref{singleisolated}
+给 $D_m$ 沿路径的全纯延拓。与 \eqref{singleamput} 在末点比较，
+用 $\partial_v s_+=2\ii\sin\alpha$，得
+\begin{equation}\label{resbridge2}
+                  f_m D_m(\eta_*)=2\ii f\sin\alpha\,r_j .
+\end{equation}
+
+对前向核，在同一实小段有
+\[
+       [D_{\rm f}R](mP_\eta-P)=-2 L'(m^2)L(s_-)\, D_m(\eta)^2 .
+\]
+事实上反序的 $s_-<1$ 且在小段避开零，真空减项在 $t<1$ 亦无支撑。
+两个实矩阵元由反演实基及 Hermite 性相等，故右侧是平方。
+每个外动量先在小盒中测试，孤立原子的分母为
+$\sqrt{m^2+(k^1)^2}-1-k^0$，测度再除以该平方根，故系数为 $-2$。
+去掉该原子后余项在实间隙拼接。这样只需在实段求原子投影。
+沿刚才的路径，末点前均在对称矩形的延拓域内，
+末点用引理 \ref{forwardleaf}，故上式可一直延到末点。
+$s_-=4-m^2$ 时 $L(s_-)\ne0$，由三个指定角直接检验。
+与 \eqref{forwardS} 比较得
+\[
+                 D_m(\eta_*)^2=4 f^2\sin^2\alpha\,\Gamma_j^2 .
+\]
+再用 \eqref{resbridge2} 即得所述归一化。这里两个单腿值若为零，
+前述删因子的论证已经处理，不需要除以该值。
+
+最后若 $Q_s$ 在 $A$ 上为零，在真空端的第一个场用
+$-[Q_s,X]$ 替代 $X$。局域性和能窗界由定理 \ref{currthm} 给出。
+在正壳上相应两腿真空行恒零，故 \eqref{singleamput} 的左侧
+由一段实边唯一性在整个开壳恒零。相应 \eqref{singleisolated} 的右侧
+只多乘 $c_{m,s}e^{s\eta}$，因重数一。代入末点，
+若 $r_j\ne0$ 则 $c_{m,s}=0$。此步没有以荷值的融合定律为前提。
+\end{proof}
+
+\subsection{一个对两腿参数一致的下界}
+\begin{proof}[定理 \ref{nomass} 的证明]
+用 $c_j=\cos(j\gamma),\ u_j=\sin(j\gamma)$，指标取 $2,12,20$。
+由引理 \ref{boostweight} 及 \eqref{stressUV}，
+每个单壳的比例为 $192\lambda^2 |f_m|^2/(\pi m^4)$，
+其中 $T_h$ 的真空列按命题 \ref{stressprob} 的方程取值。
+用 $\lambda=\pi\kappa/2$、引理 \ref{firstvisible} 及命题 \ref{atomweight} 得
+\begin{align}
+ p_A+p_B+p_C&=\sum_j w_j[1+d(1+c_j)]^2,\label{sumweights}\\
+ w_j&=\frac{48\pi}{\Gamma_j^2(2+2c_j)^2}
+       \left|\frac{\Res_{v=\ii j\gamma}M(v)}{M(\ii\pi)}\right|^2 .
+       \nonumber
+\end{align}
+单壳有一个共同快度积分，此处没有两粒子相对快度的积分。
+以下所有界均来自单壳。
+
+由引理 \ref{M} 的积分表示，最后的比值平方等于
+\[
+    \frac{1-c_j}{2u_j^2}
+    \frac{\prod_i(1+c_i)^2}{\prod_{i\ne j}(c_j-c_i)^2}
+                    \exp\{2J(c_j)-2J(-1)\}.
+\]
+用 $U_i(\theta)=\sqrt{1+u_i^2\tan^2\theta}$。从 $J$ 的差中分部积分，
+两端项为零，因为左端相位为零而无穷远对数差趋零。
+将 $\theta=\arctan(\sinh t/u_i)$ 代入第 $i$ 项得
+\[
+     2J(c_j)-2J(-1)=\frac2\pi\sum_i\int_0^{\pi/2}
+            \log\frac{U_i(\theta)-c_j}{U_i(\theta)+1}\dd\theta .
+\]
+每项递增。取 $N=64$，$\theta_l=\pi l/(2N)$，$0\le l<N$，
+则指数因子的 $N$ 次幂至少为
+$\prod_{i,l}(U_i(\theta_l)-c_j)/(U_i(\theta_l)+1)$。
+另由第一节
+\[
+         \Gamma_j^2=\frac{2u_j}{c_j}\prod_{i\ne j}\frac{u_j+u_i}{u_j-u_i}.
+\]
+用 \src{shell_weight_ff.py} 的有理运算得到
+\[
+            w_2>0.002,\qquad w_{12}>0.0209,\qquad w_{20}>0.735 .
+\]
+为列明取整误差，脚本用 Machin 恒等式
+$\pi=16\arctan(1/5)-4\arctan(1/239)$，反正切取二十项及首个遗漏项夹逼；
+三角函数用三十一次 Taylor 多项式，加 $3^{32}/32!$ 和角度误差。
+在 $10^{-15}$ 网格向外舍入，平方根下界用整数平方根。
+对每个 $j$ 只比较正有理数的六十四次幂与上面的有限乘积，不计算浮点对数。
+
+记右边三个有理下界为 $b_j$。式 \eqref{sumweights} 右侧在任意实 $d$ 处
+均不小于换成 $b_j$ 后的最小值，即
+\[
+       \frac{\sum_{i<j}b_i b_j(c_i-c_j)^2}{\sum_i b_i(1+c_i)^2}
+       \ \ge\ \frac{58423191601511}{10^{15}}>0.058 .
+\]
+最后的有理数也由同一脚本验证。若任一 $s=7,11,13$ 的荷在第一种上为零，
+命题 \ref{atomweight} 使 $V_{s,h}$ 的真空列在所有有权重的前三壳上为零。
+在定理 \ref{overlapA} 中将 $\mathsf P_A$ 换成这些单壳的投影和，
+引理 \ref{boostweight} 对每个壳给相同的比例，故 $b_s<1-0.058=0.942$，
+与命题 \ref{threeGram} 的 $b_s>0.944$ 矛盾。
+这里 $b_s$ 指临界重叠，和本段的三个权重下界分开使用。
+
+至此第一投影和三个荷的非零性已得，空间反射给另三行。
+按推论 \ref{diskroute} 证明中取得八行以后的步骤，
+先用定理 \ref{shorteight}，再用推论 \ref{diskfifteen} 的新增四行论证。
+若另有无界正奇自旋的非零临界核，同一证明的全阶部分亦成立。
+\end{proof}
+本节没有证明实际模型的入态完备性、所用的谱列表和给定的两体散射。
+在推导权重界时没有预设无界守恒荷或完整形状因子解。

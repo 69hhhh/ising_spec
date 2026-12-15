@@ -1,0 +1,123 @@
+\subsection{应力张量的平移归一化}
+\begin{lem}\label{stressnext}
+上述条件给出 \eqref{stressUV} 和命题 \ref{stressprob} 的两个手征闭式。
+更精确地，在任意固定、与原点分离的其余插入下，
+当 $r=|z|\downarrow0$，一致于角度有
+\begin{equation}\label{stressresidue}
+ T_h(z)\sigma_h(0)
+   =\frac{b}{z^2}\sigma_h(0)+\frac{1}{z}\partial\sigma_h(0)
+                  +O(r^{-2x}),\qquad b=1/16 .
+\end{equation}
+此式是欧氏矩中的估计。
+\end{lem}
+\begin{proof}
+取 $J=T$，由 $B_1(T)=-(1-b)L_{-1}\sigma$ 知 $K=-(1-b)\sigma$，
+反射给另一式。$TT$ 的首项由定理 \ref{diskthm} 直接得到。
+由定理 \ref{radialclosed} 证明中对 $K$ 的移动圆盘计算，
+$(L_{-1}\sigma)_h=\partial\sigma_h$，共轭方向同理。
+
+先令 $T$ 在原点，$\sigma$ 在 $w$，$|w|=r$。把两点装在半径 $4r$ 的圆内。
+内态乘 $r^{2+x}$ 后与临界两点态之差为 $O(hr^y)$。
+确实，先在半径 $r/2$ 处用引理 \ref{radialfamily}，
+再在到 $4r$ 的同心区间中插入半径 $r$ 的一个固定自旋，
+其两侧的 beta 积分给关于 $hr^y$ 的范数收敛幂级数，角度不影响界。
+为核实与原物理配对一致，可先将自旋测在一个小盒内，
+用 D2 把普通多项式从最内圆传到外圆，再对最内圆的 $T$ 作范数逼近。
+固定自旋的半径与两端保持余量，由同一积分界可撤去平滑。
+在物理一侧，把两点投影到时间不同的轴，作同一小盒逼近。
+D3 下取两次极限即得该配对。对任意分离的外点，
+可在各方向的邻域内选一根共用轴，使外点与整对的时间距离有正下界，
+内两点的时间距离至少为 $c_0r$。有限覆盖即可一致取界。
+
+临界奇扇区到能量 $x+1$ 为止的投影只有自旋及其两个一阶后裔。
+由临界 $T(\zeta)\sigma(0)$ 在 $\zeta^{-2},\zeta^{-1}$ 处的系数
+$b\sigma,\partial\sigma$，把展开中心从 $w$ 移到零点，
+$T(0)\sigma(w)$ 的这三个分量为
+\[
+       \frac{b}{w^2}\sigma(0)
+       +\frac{b-1}{w}\partial\sigma(0)
+       +\frac{b\bar w}{w^2}\bar\partial\sigma(0).
+\]
+这里用径向态的恒等式
+$Y(\sigma,w)T=e^{wL_{-1}+\bar w\bar L_{-1}}Y(T,-w)\sigma$，
+取指定层即可，不用未截断的平移级数界。
+在半径 $4r$ 上用相应的磁场族替换右侧三个态，
+由引理 \ref{radialfamily}，加上原内态的扰动，余项为
+\[
+    r^{-2-x}w_0 + O(hr^{y-2-x}),\qquad
+    {\bf1}_{[x+2,\infty)}(D)w_0=w_0,\quad \|w_0\|\le C .
+\]
+界的均匀性也由临界伸缩与转动得到。
+
+将余项传至固定小圆 $R$。记传递为 $U_h(R,a)$，写 $U_0(R,a)=(a/R)^D$。
+前者在 $0<a<R$ 一致有界，取 \eqref{radialintegral} 的 $E=0$，
+用 $D\ge0$ 即可。两者的差在 $a<b'\le2a$ 的单步上为 $O(ha^y)$，
+由同一积分去掉零阶项得出。置 $a_j=\min(2^j4r,R)$ 至首次到达 $R$。
+准确的差分恒等式给
+\begin{align*}
+ (U_h-U_0)(R,4r)w_0
+  &=\sum_{a_j<R} U_h(R,a_{j+1})(U_h-U_0)(a_{j+1},a_j)
+                           U_0(a_j,4r)w_0 ,\\
+ \|(U_h-U_0)(R,4r)w_0\|
+  &\le C h (4r)^y\sum_{j\ge0} 2^{j(y-2-x)}=O(hr^y).
+\end{align*}
+无扰动传递给 $O_R(r^{2+x})$，故传到 $R$ 后总余项为 $O(r^{-2x})$，
+因为 $y=2-x$。D3 和外点传播给同阶的矩估计。
+
+最后将中心移至 $z$，取 $w=-z$。在外点配对中把 $\sigma_h(z)$ 展开至一阶，
+两个导数场展开至零阶。各余项所需的二阶界由分离点实解析性保证。
+$\bar\partial$ 项相消，$\partial$ 项系数为 $b-(b-1)=1$。
+这证明 \eqref{stressresidue}。真空配对取 $z=\ii r$，因自旋非零，应力真空值为零，
+故 $r^2 B_r(T_h,X)\to-b\mu$。
+\end{proof}
+
+\begin{prop}\label{translationward}
+取定理 \ref{currthm} 的条件及空间反射。记 $Q_+$ 为密度 $T_h+\lambda X$ 的荷，
+$Q_-$ 为其空间反射，$\lambda=15\pi h/16$。则在 $\mathcal D_\infty$ 上
+\[
+              Q_+=-\pi(H+P),\qquad Q_-=-\pi(H-P).
+\]
+从而可取
+\begin{equation}\label{actualenergy}
+     \mathsf E=-\frac{T_h+\bar T_h+2\lambda X}{2\pi},
+            \qquad \kappa=\frac{2\lambda}{\pi}=\frac{15h}{8}.
+\end{equation}
+若 $X$ 在孤立第一壳投影非零，该密度也满足第 \ref{diagonal} 节的单壳空间积分条件。
+\end{prop}
+\begin{proof}
+给引理 \ref{jumpcharge} 的等式右侧再放任意负时间的分离外点列。
+该证明保持成立，右端向量此时有相同的指数能量衰减，
+只需把 $d$ 取为两侧到零的最小时间距离。
+左端由闭性和 Stokes 公式是围绕原点的逆时针小圆积分的负值。
+这里可在小圆盘内取测试支撑，避开其余外点；
+分离点跨越等时刻的光滑性由定理 \ref{diskthm} 给出。
+$\lambda X(z)X(0)$ 的积分为 $O(r^{1-2x})$，由该定理的两点缩放
+及圆内态估计亦可直接看出：半径 $4r$ 处按引理 \ref{stressnext} 的
+单个固定自旋插入算法，以自旋替代 $T$，内态范数为 $O(r^{-2x})$，
+向外传递一致有界。$T_h$ 旁的常数扣除给光滑项。
+故 \eqref{stressresidue} 只留下 $-2\pi\ii\partial\sigma_h(0)$。
+两侧允许任意外点，按引理 \ref{closecontinue} 作延拓和分布边值，
+由磁化乘积的循环性与光滑域稠密性有
+\[
+         [Q_+,X]=-2\pi\ii\,(\partial_u-\partial_t)X/2
+                 =-\pi[H+P,X] .
+\]
+这里 $t=-\ii\tau$，平移表示为 $e^{\ii tH-\ii uP}$。
+两荷均杀真空，交换子按乘积法则替换，故第一式在磁化乘积真空域上成立。
+用能窗界延到光滑域，反射给第二式。
+命题 \ref{stressprob} 的无除法计算随即给 R3 及 \eqref{actualenergy} 的系数。
+
+还须核对空间平台极限。由第 \ref{locurrent} 节的证明，
+平台荷在紧支测试的 $X(g)|0\rangle$ 上收敛于相应的荷。
+这也适用于 Schwartz 测试。具体地，把 $g$ 按时空单位盒分割。
+盒中心为 $v$ 时，和平台荷的交换子可用相对该盒半径 $C(1+|v|)$
+的空间截断代替，时间测试固定，因果支撑外的部分为零。
+新截断与原平台相乘，其各固定阶导数一致有界，所需单位盒数为 $O(1+|v|)$。
+平移不变性及平滑能量界使每盒贡献的范数至多为 $C(1+|v|)$
+乘该盒测试的有限阶半范数，关于 $v$ 可和。
+移到最右的真空项由真空收敛和 $X(g)$ 的平滑界消失。
+故可逐盒取极限。第一壳孤立，$f\ne0$ 时每个紧动量光滑波包都可由
+此种 $g$ 生成，只需在壳上除以常数 $f$，再光滑延伸到与其余谱分离的紧邻域。
+因此 \eqref{actualenergy} 的平台积分在全部这些波包上收敛到 $H$，
+足以使用 \eqref{normalF}。
+\end{proof}

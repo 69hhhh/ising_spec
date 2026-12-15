@@ -1,0 +1,72 @@
+\section{真空关联函数的求和与截断误差}\label{spectral}
+第 \ref{diagseries} 节的权来自辅助热方程。真空谱和有另一种正性，
+不需要该节的方程。以下把 $X$ 中心化，仍记其欧氏二点函数为 $H(t,x)$。
+假设第 \ref{wardinput} 节的原点型界及第 \ref{physics} 节的二点界，
+并已得到八种粒子的散射等距和相应的物理行。
+记 $\Pi$ 为真空及这些粒子全部有限入态张成的闭子空间的正交投影。
+按定理 \ref{wardreduction} 的散射等距和时空平移交织，
+不同粒子数正交，$\Pi$ 与能动量强对易。这里不先取 $\Pi=1$。
+
+\begin{thm}\label{specth}
+对 $\tau=\re t-|\im x|>0$，令
+\begin{equation}\label{specff}
+ H_8(t,x)=\sum_{n=1}^{\infty}\frac{1}{n!}
+ \sum_{i_1,\ldots,i_n=1}^{8}\int_{\R^n}
+ |F_{i_1\ldots i_n}(\boldsymbol\theta)|^2
+ e^{-t\mathcal E+\ii x\mathcal P}\prod_j\frac{\dd\theta_j}{2\pi},
+\quad
+ (\mathcal E,\mathcal P)=\sum_j m_{i_j}P_{\theta_j}.
+\end{equation}
+则级数绝对局部一致收敛。任意总阶 $d$ 的 $t,x$ 导数，
+截到 $N$ 腿后余项的绝对值至多为
+\begin{equation}\label{tailff}
+          C_d\tau^{-d}e^{-\tau(N+1)/4} H(\tau/2,0).
+\end{equation}
+它有温和分布意义的实时间边值，按粒子数截断的边值亦收敛到它。
+在任一 $t>0$，有
+\[
+ H(t,0)-H_8(t,0)=
+ \big\|(1-\Pi)e^{-tH/2}X(0)|0\rangle\big\|^2 .
+\]
+故若在一个正时间右边为零，则在整个管域 $H=H_8$。
+\end{thm}
+\begin{proof}
+指数阻尼向量可先加有限能窗再取极限，原点型界保证各单位能量块只按多项式增长。
+把散射正交投影插入两个阻尼向量之间，对有序室作 Parseval 展开。
+实轴换序相位的模为一，故可用全空间除以 $n!$。这给出 \eqref{specff} 在正虚时的表达式
+及上述范数差。对余项用 $|\mathcal P|\le\mathcal E$ 和 $\mathcal E\ge n$，将阻尼
+按 $1/4,1/4,1/2$ 分给 $\mathcal E^d$、最低能量和正谱和，得到
+\eqref{tailff}。特别地，$\tau\downarrow0$ 时末因子为 $O(\tau^{-1/4})$。
+若范数差为零，在每个有限窗上可逆去掉指数，故补空间的正谱测度为零。
+
+设 $\nu_8$ 为右端无阻尼的能动量推前测度。对 $B\ge2$ 有
+$\nu_8(\mathcal E\le B)\le e H(B^{-1},0)\le C B^{1/4}$。
+边值指 $t\to0^++\ii t_{\rm real}$、$x$ 为实。
+在 Schwartz 测试的 Fourier 变换上用上述增长界支配即可交换极限。
+更具体地，未计各项支撑于 $\mathcal E\ge N+1$，二进分块求和，
+用 $\sup(1+|\mathcal E|+|\mathcal P|)^k|\widehat g|$ 控制测试时，
+余项为 $O_k((1+N)^{1/4-k})$，$k>1/4$。
+\end{proof}
+
+\begin{cor}[多点函数]\label{multispec}
+设 \eqref{distformula} 成立。在相邻插入间隔满足
+$\re t_j-|\im x_j|\ge\delta>0$ 的有序欧氏区域，
+在每个间隔插入 $\Pi$ 的 $X$ 真空关联函数完全由这些行确定。
+每个间隔同时截到至多 $N$ 条腿，误差为 $O_{\delta,k}(e^{-\delta N/2})$，
+其中 $k$ 为插入数。若散射渐近完备，此即实际的关联函数。
+\end{cor}
+\begin{proof}
+用 $P_b'=\mathbf1_{[b,b+1)}(H)$，$b=0,1,\ldots$，分割每个间隔。
+每块的传播子 $e^{-t_jH+\ii x_j P^1}$ 范数至多为 $e^{-\delta b}$。
+两块之间的场范数至多 $C(2+b+b')^d$，两端真空的指标取零。
+因此块级数按范数绝对收敛。块内最多 $b$ 条腿，
+可由定理 \ref{distthm} 对分离波包的值及其唯一有界延拓确定各算子，
+插入中间空间的正交基或有限秩逼近即可相乘。
+两种截断之差逐个间隔作望远镜展开，未计的块至少有一个 $b\ge N+1$，
+提出一半指数后剩下多项式乘可和的指数，得所述估计。
+这里的求和顺序避免了把交叉公式中的主值分布和 $\delta$ 当作普通函数直接相乘。
+\end{proof}
+
+本节依赖物理识别及场界。仅由定理 \ref{result} 的逐阶多项式构造，
+还没有得到关于 $n$ 的同类一致估计。
+

@@ -1,0 +1,200 @@
+\section{从真实局域场识别这些函数还需要什么}\label{physics}
+前两节的结论都是给定振幅的函数定理。以下从实时间量子场论出发，
+说明哪些条件足以把真实磁化场接到该解。区分两类输入是必要的。例如把场 $X$ 换成
+$X+\lambda(\Box+1)X$，其真空形状因子多乘
+$1+\lambda(1-P^2)$，$P$ 是总动量。这个局域微分替换保持第一单腿值和所有换序、循环、
+融合与湮灭方程，因为每次留数都保持总动量，却能改变两腿值。
+它通常违反本稿使用的低增长条件。仅知道散射乘子及第一单腿值不够。
+
+\subsection{实时间输入与一条快度的条带}
+取真空到入态矩阵元 $V_n$，入态的实快度按降序写，单腿测度 $\dd\theta/(2\pi)$。
+记 $M_{1,n-1}(b;\boldsymbol\beta)=\langle b|X(0)|\boldsymbol\beta;\mathrm{in}\rangle$，
+$\beta_1>\cdots>\beta_{n-1}$。下述充分条件均按每个固定粒子数解释。
+\begin{enumerate}[label=\textbf{R\arabic*.},leftmargin=3em,itemsep=.3em]
+\item 有正能量、有隙、局域、具时空反演的标量场理论。第一孤立单壳为 $A$。
+$X$ 为反演下实的 Hermite 标量，$f>0$。入、出等距在有序盒上满足
+$I_n^-=I_n^+\prod_{i<j} S(\beta_i-\beta_j)$。反酉时空反演在实单腿基上交换入、出。
+对中心化 $X$，二点函数有 $H(t,0)\le C t^{-1/4}$（$0<t<1$）。
+\item 可取正转移的几乎局域产生列 $C_\tau(g)$，对真空给归一化单腿，不依赖 $\tau$。
+其波函数相位为 $px-E(p)\tau$，$p=\sinh\theta, E=\cosh\theta$。
+在各固定能窗，列、时间导数对固定紧支波包有一致界，分离速度的同步乘积给相应散射极限。
+时空 Schwartz 平滑的局域场作用在紧能窗上具有任意能量权的有限半范数界，
+包括下面的能量密度。转移滤波可局部选在任意小的单壳邻域。
+\item 能量密度 $\mathsf E$ 与磁化场在紧能窗上的分布核满足
+$P^+P^- M_{\mathsf E}=\kappa(P^1)^2M_X$，其中 $\kappa\ne0$，
+$P$ 是右减左的动量，$P^\pm=P^0\pm P^1$。
+\end{enumerate}
+这些是第 \ref{physics} 节的条件；本稿没有重建磁性 Ising 理论以验证它们。
+特别地，多腿的入、出等距关系比两腿散射公式强。
+
+\paragraph{条带条件 A。}
+固定一般实 $\boldsymbol\beta$，在 $0<\im v<\pi$ 有亚纯函数 $J_n(v;\boldsymbol\beta)$，
+内部至多在 $\beta_j+[h]$，$h=2,12,20$ 有简单极点。两边避开重合点的连续值为
+\begin{align}
+ J_n(t;\boldsymbol\beta)
+ &=\prod_{\beta_j>t}S(t-\beta_j)\,V_n\big(\operatorname{sort}(t,\boldsymbol\beta)\big),\label{edge1}\\
+ J_n(t+\ii\pi;\boldsymbol\beta)&=M_{1,n-1}(t;\boldsymbol\beta),\quad t\ne\beta_j.\label{edge2}
+\end{align}
+这里 $\operatorname{sort}$ 是降序。实边和中线重合点附近至多为到该点距离的有限次逆幂，
+两端至多为 $C e^{N|\re v|}$，均含边界。阶数在外参数小紧盒内统一。
+边值与实核在非对角处按局部可积函数相等。只要求单变量条带，
+不输入联合亚纯性、湮灭留数、Ward 零点或多项式表示。
+
+\begin{thm}[条件识别]\label{recognize}
+在 R1--R3 及 A 下，所有 $V_n$ 在有序室上具有 \eqref{solution} 的表示，
+其中 $Q_n$ 为对称齐次普通多项式，满足 \eqref{W}，并有定理 \ref{result} 的湮灭公式。
+此处暂不要求 \eqref{F}，$p\ne0$ 可任取实数。
+若进一步有以下两个束缚态输入，则它们就是定理 \ref{result} 的唯一解：
+\begin{enumerate}[label=\textbf{B\arabic*.},leftmargin=3em]
+\item $AA\to A$ 在前两腿有定理 \ref{result} 的留数，$\Gamma_{20}$ 一致。
+\item $X$ 串和 $Y$ 串代表同一单腿的留数，系数比固定且非零。
+这里只需空旁观列表及一条 $A$ 旁观腿在一个非空实开段上的等式。
+\end{enumerate}
+\end{thm}
+
+\subsection{由条带到联合有理式}
+\begin{proof}[定理 \ref{recognize} 的证明，第一步]
+将 $J_n$ 除以 \eqref{solution} 中全部 $W$ 因子，活动腿放在首位。
+下边界该商为实。事实上在降序室，R1 给 $V_n=\prod S\,\overline{V_n}$，
+分母有相同的实结构；换序时 \eqref{edge1} 精确补偿。上边界上反演给
+$M_{1,n-1}=\prod_{i<j}S(\beta_i-\beta_j)\overline{M_{1,n-1}}$，
+活动腿的 $W(-e^t,e^{\beta_j})$ 为实，所以商也为实。内部极点已被除去。
+两边反射拼成周期 $2\pi\ii$，孤立点的有限幂界使奇点至多为极点。
+故该商在变量 $x=e^v$ 中为有理函数，仅有 $0,\infty,\pm e^{\beta_j}$ 处可能有极点。
+两端阶数来自引理 \ref{M} 与 A。
+
+注意实轴上的商只依赖于无序集合。取坐标两两分离的一个开盒，
+对每个变量均可作上述推理。乘以充分大次的
+$\prod x_i\prod_{i<j}(x_i^2-x_j^2)$ 后，所得函数在盒上分别是有统一次数界的多项式。
+逐变量 Vandermonde 插值即为联合多项式。若边界只按几乎处处理解，
+用 Fubini 选插值节点。由一元有理恒等定理可把一个坐标的开段换成任意其它不相交开段，
+再换下一个。任意两盒可先经一组避开所有旧、新区间的远处小盒串联。
+故同一对称有理式适用于所有实室，且它的单腿延拓确为原商。
+
+紧窗内 $V_n$ 局部平方可积。确实，把 $X$ 作总转移平台平滑，取入态等距的伴随即可。
+商在 $x_i=x_j$ 至多有一阶极点，因为 $W$ 在一般重合点有一阶零点；
+商对称，在两腿差中为偶，故无极点。$x_i=-x_j$ 处尚待下步处理。
+\end{proof}
+
+\subsection{远移一个输入所给的湮灭留数}
+取最快输入 $a=\beta_1$，其余为 $T$，在 $b=a$ 附近同时测试所有实快度。
+给测试乘 $e^{\ii L(\sinh b-\sinh a)}$。在 $\dd b/(2\pi)$ 约定下，
+两端的弱极限为沿 $b=a$ 代入测试再乘
+\begin{equation}\label{twoends}
+ L\to-\infty:\quad V_{n-2}(T),\qquad
+ L\to+\infty:\quad \prod_{t\in T}S(a-t)\, V_{n-2}(T).
+\end{equation}
+$n=2$ 时两个值相同。
+
+说明这个波包推论。可先取张量积测试，在各小盒中作 Fourier 展开可恢复一般测试，
+因为固定阶半范数只损失频率的固定幂，光滑测试的系数任意幂下降。
+输入 $a$ 的轨迹为 $L+\tau\tanh a$，其它输入为 $\tau\tanh t$。
+$L<0$ 用入端，$\tau\le0$；$L>0$ 用出端，$\tau\ge0$。
+后一种先用 R1 换端。两种情况下该腿与其余腿的空间距离至少为
+$\delta(|L|+|\tau|)$。因此可在零时刻用远腿产生列作用在其它腿的同端等距上代替全等距，
+误差在范数中任意幂下降。
+
+具体地，对远腿列乘其余等距求 $\tau$ 导数。令 $D=|L|+|\tau|$，
+将其余等距换为 $\tau+\operatorname{sgn}(L)\epsilon D$ 的同步乘积。
+该时刻同端，绝对值至少 $\epsilon D$；其余固定波包的 Cook 尾是 $O_N(D^{-N})$。
+这个尾界由同步求导，把导数列换至真空得到。所需交换子估计如下：
+离轨迹速度区间至少 $\delta D$ 时，相位对动量的导数是
+$x-L-\tau p/E$（其它腿去掉 $L$），在远尾按 $D+|x|$ 分部积分任意次。
+在轨迹邻域把 Schwartz 转移核截在宽度 $cD$ 内，截去部分由 R2 的半范数界任意幂小。
+取 $\epsilon,c$ 足够小，远腿与其余腿的截断支撑严格类空。故导数列可换至真空，
+其真空值为零。多余的位置积分和有限次能量权只损失固定幂，可提高分部积分次数吸收。
+沿半线积分即得所述替换，端点由 R2 及其统一界保证。
+这一论证只需固定光滑测试，不需指数小误差。
+
+零时刻再将远腿换过中心场。中心场可先取总转移平台平滑。
+由正能量和质量隙，在 $b=a$ 的小盒，远腿列的伴随作用于左侧单腿只可能给真空，
+因为两单腿动量差在零附近，转移平台可取得足够小。所得收缩正是
+$2\pi\delta(b-a)$。出端再把剩余腿换回入端，抵消它们的内部相位，得到 \eqref{twoends}。
+
+第一步已证明非对角核在此亚纯。以 $u=\sinh b-\sinh a$ 为局部横坐标，
+任一分布延展为有限部 $\operatorname{fp}(u^{-j})$、有限多个 $\delta^{(j)}(u)$ 和正则项之和，
+系数可为切向分布。理由是减去有限部后支撑于光滑超平面，局部有限阶分布对测试
+只读取横向有限 Taylor 展开。若最高极次 $j>1$，其 Fourier 首项为
+非零常数乘 $\operatorname{sgn}(L)L^{j-1}$，由对 $\operatorname{pv}(1/u)$ 微分即得；
+点支撑项只给多项式。两个方向都有有限极限，逐阶相减说明高阶有限部及正阶点导数均消失。
+剩下 $\operatorname{pv}(1/(b-a))$ 的系数 $R$ 对两个方向分别贡献
+$\mp\ii R/2$（依次为负端、正端），零阶点项抵消，故
+\[
+ R=\ii\left(1-\prod_{t\in T} S(a-t)\right)V_{n-2}(T).
+\]
+这里 $\sinh$ 的正导数在主值换元中与 Jacobian 抵消。
+由 \eqref{edge2} 这就是快度差的湮灭留数。$W$ 已含一阶极点，故商在 $x_i=-x_j$ 正则。
+对称性和有理恒等性使这一消去适用于每一对。现在商是 Laurent 多项式，
+共同平移给出总次数 $3N_n$。反代后也得到循环和解析 Watson 方程。
+
+\subsection{正性和应力守恒}
+取入态等距的正交投影，作用在欧氏时间 $t/2$ 的阻尼场向量上，
+或先截总能量窗再单调放宽，得
+\[
+ \frac1{n!}\int_{\R^n} |V_n|^2 e^{-t\sum\cosh\theta_i}
+                  \prod_i\frac{\dd\theta_i}{2\pi}\le H(t,0).
+\]
+不需渐近完备。若某变量最高次大于 $3(n-1)$ 或最低次小于零，固定其余变量在首项
+一致非零的紧小盒，令该快度沿相应方向趋无穷。因每个有关 $W$ 在正端与
+$e^{-3\theta_i}$ 同阶、负端与一同阶，$|V_n|\gtrsim e^{|\theta_i|}$。
+在 $|\theta_i|\in[\log(1/t),\log(1/t)+1]$ 积分与 R1 矛盾。
+因此分子为普通多项式。
+
+$n\ge3$ 时考虑 $l=\sum e^{\beta_i}-e^b=0$。此处 $b$ 大于全部输入，
+另一光锥分量严格正，$P^1\ne0$。由 R3，在邻域中 $M_{\mathsf E}$ 为解析项、
+$\operatorname{pv}(1/l)$ 与 $\delta(l)$ 之和。给测试乘 $e^{\ii L l}$，
+各输入初始位置为 $-L(1+\tanh\beta_i)$，离原点和彼此的距离都与 $|L|$ 同阶。
+$L>0$ 用负时间入端，$L<0$ 用正时间出端。各自的半线只会继续分离。
+上面的同步 Cook 估计允许把整个输入换为零时乘积。
+移过中心场后任一输入和单腿左端都无收缩，因为两者动量差严格类空。
+两端极限均为零，主值系数为零。R3 使 $M_X$ 在 $l=0$ 消失。
+由 \eqref{edge2}，此时全部 $W$ 正则非零，故分子在 $\sig=0$ 的实开片上消失。
+代入 $x_1=-\sum_{i>1}x_i$ 的多项式恒为零，即 \eqref{W}。
+
+最后加入 B1 给 \eqref{F} 和归一化 \eqref{solution}，
+B2 给 \eqref{pathidentity} 的零、单旁观版本。单旁观式由有理恒等性延至全部特化点。
+定理 \ref{path} 的必要性证明只用这两级，遂固定 $\alpha=\alpha_*$，
+其余各级由定理 \ref{poly} 唯一。定理 \ref{recognize} 证毕。
+
+\subsection{尚未完成的识别}
+对于旧稿 \src{ising_spec/ising_e8.tex} 所用的五腿有限问题，
+上述证明只需到 $n=5$ 的实时间、条带与自融合输入。B2 最多用四条 $A$ 腿。
+若还要把混合函数识别为物理矩阵元，需将表 \ref{chains} 的建串留数接到相应物理单壳，
+并保留所需的旁观快度。
+前卷 \src{ising_spec3} 中的三份稿件
+\src{real_three.tex}、\src{tri_strip.tex} 和 \src{tri_cross.tex}
+研究三腿的实轴与条带问题。它们没有提供任意多腿的 A、B1、B2。
+尤其，单腿条带的内部极点清单和物理边值、束缚态留数与物理投影的关系，
+都不能从指定 $S$ 的有限移位恒等式反推。
+本文也未给出全粒子数求和的收敛性、场的 Wightman 重构或实际 Hilbert 空间的渐近完备性。
+
+\input{real_ff}
+\input{filter_ff}
+\input{tube_ff}
+\input{threshold_ff}
+\input{cross_ff}
+\input{path_physics_ff}
+\input{heavy_ff}
+\begin{thebibliography}{99}\small
+\bibitem{DM} G. Delfino, G. Mussardo,
+\href{https://arxiv.org/abs/hep-th/9507010}{The spin-spin correlation function in the two-dimensional Ising model in a magnetic field at $T=T_c$},
+Nucl. Phys. B 455 (1995), 724--758. 参见第 4 节与附录 A。
+\bibitem{Wang} X. Wang, H. Zou, K. Hódsági, M. Kormos, G. Takács, J. Wu,
+\href{https://arxiv.org/abs/2103.09128}{Cascade of singularities in the spin dynamics of a perturbed quantum critical Ising chain},
+附录 C，最轻粒子的多项式递推。
+\bibitem{BC} H. Bostelmann, D. Cadamuro,
+\href{https://arxiv.org/abs/1402.6127}{Characterization of local observables in integrable quantum field theories}.
+该文处理无束缚态的情形，不能直接用于此处的 $S$。
+\bibitem{PST} B. Pozsgay, I. M. Szécsényi, G. Takács,
+\href{https://arxiv.org/abs/1412.8436}{Exact finite volume expectation values of local operators in excited states}.
+\bibitem{LM} A. LeClair, G. Mussardo,
+\href{https://arxiv.org/abs/hep-th/9902075}{Finite temperature correlation functions in integrable QFT}.
+\bibitem{SML} J. P. Bell, J. C. Lagarias,
+\href{https://arxiv.org/abs/1312.5305}{A Skolem--Mahler--Lech theorem for iterated automorphisms of $K$-algebras}.
+\bibitem{CHIff} D. Chelkak, C. Hongler, K. Izyurov,
+\href{https://arxiv.org/abs/1202.2838}{Conformal invariance of spin correlations in the planar Ising model}.
+\bibitem{DMTff} H. Duminil-Copin, I. Manolescu, V. Tassion,
+\href{https://arxiv.org/abs/2007.14707}{Planar random-cluster model: fractal properties of the critical phase}.
+\bibitem{DSSff} J. Ding, J. Song, R. Sun,
+\href{https://arxiv.org/abs/2107.09243}{A new correlation inequality for Ising models with external fields}.
+\end{thebibliography}

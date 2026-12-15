@@ -1,0 +1,13 @@
+OK  polynomial identities and S shifts at 31 exact nodes over Q(zeta_60)
+OK  three spectator quotients, 60 orders each
+OK  initial cluster identity at (0,2,3)
+OK  U^2, two possible signs, exactly one parameter alpha=1/(1+m3*m7)
+OK  nonzero special value 1 (0,)
+OK  nonzero special value 2 (6, -6)
+OK  nonzero special value 3 (1, -1)
+OK  nonzero special value 4 (5, 3, -9)
+OK  nonzero special value 5 (2, 0, -2)
+OK  nonzero special value 6 (5, 3, 1, -11)
+OK  nonzero special value 7 (3, 1, -1, -3)
+OK  nonzero special value 8 (4, 2, 0, -2, -4)
+Interpolation cache CacheInfo(hits=268, misses=165, maxsize=None, currsize=165)

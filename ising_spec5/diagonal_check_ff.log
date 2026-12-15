@@ -1,0 +1,9 @@
+All 64 Fourier Laurent identities and positive mass eigenvector passed
+Row sums [57, 91, 113, 135, 167, 181, 219, 269]
+Plateau subsolution margins [1, 0, 4, 46, 0, 45, 88, 7607]
+n, trees, oriented paths 2 1 2
+n, trees, oriented paths 3 3 6
+n, trees, oriented paths 4 16 24
+n, trees, oriented paths 5 125 120
+n, trees, oriented paths 6 1296 720
+Diagonal finite checks passed

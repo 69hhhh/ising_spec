@@ -1,0 +1,267 @@
+\section{穿过连续谱的第四、第五质量}\label{heavy}
+称表 \ref{chains} 的数据为
+$\psi_j(y)=\sum_{h\in I_j}\phi(z^hy)$。以 $F^{\rm alg}$ 表示第 \ref{mixed} 节的
+归一化混合解，$f^{\rm alg}_j$ 是其单腿值。
+实际场的一粒子投影记作 $f^{\rm phys}_j$，在有重数时看成向量。
+下文不把正质量原子预先等同于孤立谱点。
+
+\begin{thm}\label{heavy45}
+采用推论 \ref{thirdAA} 的条件，要求 P 的共同列表包含第 \ref{filter} 节的十六行。
+进一步在严格低于三的质量窗内，
+实际多槽联合谱由实际单壳的可加荷表覆盖，P 亦适用于 $B,C$ 外腿。
+单壳按质量和静止荷分成有限个方向空间，包括嵌在连续谱中的空间。
+则 $j=4,5$ 各有荷为 $\psi_j$ 的单壳，且
+$\|f^{\rm phys}_j\|>0$，这里投影只取该组数据。
+若该方向重数一，采用实反演基，P 的型等式亦适用于该单壳，
+则 $0\le l\le n-3$ 时
+\begin{equation}\label{heavyratio}
+ \frac{\langle b;\mathrm{in}|X|j,\eta\rangle}{f^{\rm phys}_j}
+   =\frac{F^{\rm alg}_{A^l j}(\overleftarrow b_\pi,\eta)}{f^{\rm alg}_j}.
+\end{equation}
+左端 $l$ 条 $A$ 内部严格降序。
+\end{thm}
+\begin{proof}
+用下表的两行分别进行同一计算。
+\[
+\begin{array}{c|cccc}
+ j &\text{右端粒子 }p & d & a & \text{需排除的较轻多槽表}\\ \hline
+ 4 & B &8&3& AA\\
+ 5 & C &3&1& AA,AB
+\end{array}
+\qquad
+ \psi_p(1)+\phi(z^d)=\psi_j(z^a).
+\]
+这里 $d$ 是 $A$ 相对右端的角，$a$ 是输出相对右端的角。
+取静止右端 $p$，记 $s_+=(m_p P_0+k)^2$。
+
+\paragraph{第七阶荷的分离。}
+在目标总动量的静止系，$AA$ 在 $m_j>2$ 处的两光锥参数为两个正实互逆数，
+因此第七次和大于二。目标的第七阶静止值分别是
+\[
+       \cos(35\gamma)+\cos(21\gamma)+\cos(63\gamma)<1,
+                    \qquad 1+2\cos(14\gamma)<2 .
+\]
+对 $AB$，$m_5>1+m_2$，两个参数实正，快度异号。
+因 $2\cos(42\gamma)<0$，正负第七阶和之差
+$2\sinh(7u)+4\cos(42\gamma)\sinh(7v)$ 在两支上都不为零；
+目标的两值相同。上述比较同时排除了复代数闭包：
+固定非零两光锥分量时，二槽参数由二次方程给出，此处首末系数非零，
+没有参数逃到零或无穷。对 $AA$ 可直接用第七次和减其给定的对称式，
+对 $AB$ 把两支的差值方程相乘，清去非零分母。
+共同伸缩后在指定复点仍然分离。
+
+\paragraph{从物理极点检测实际投影。}
+在正排序中乘转移多项式 $Z_+(q)$，作用在 $\psi_p(1)+q$。
+取上段给出的消去式，并消去静质量 $<1+m_p+\epsilon$ 的所有单壳及真空，
+暂留与目标质量和荷完全相同的方向。异质量用 $s_+$ 的因子，
+同质量异荷用第 \ref{pathphysical} 节的荷分量之差。
+$\epsilon>0$ 可取得足够小使额外的多槽表只有 $Ap$。
+有 $Z_+(\phi(z^d))\ne0$。
+
+左端先取真空。若目标方向缺失或 $X$ 在其上投影为零，则
+\[
+                t(t-1)\,{\cal R}[Z_+]/(-2f)
+\]
+的正能隙到一，反序至少到 $-5/4$。故在壳上由上边可到达 $[d]$ 的全纯邻域。
+这里 $t=k^2$，第二位置是第 \ref{twoside} 节的荷插入，真空相邻的第一单壳
+仍由 $t-1$ 消去。上边给出
+\[
+           Z_+(\phi(e^v))\,F^{\rm alg}_{Ap}(v,0)
+\]
+的边值，因为推论 \ref{thirdAA} 已识别一条 $A$ 与 $p$ 的行。
+负转移作用于右 $p$ 的另一项因 $m_p<2$ 消失。
+由定理 \ref{simple} 和非零建串值，右式在 $[d]$ 有非零留数，矛盾。
+这一步不需假定实际单壳重数一，也不需在整个连续谱上使用孤立单壳的留数公式。
+
+现在要求所选方向重数一。在 $Z_+$ 上再乘 $s_+-m_j^2$。
+沿 $k=m_j P_\eta-m_pP_0$，从 $\eta=0$ 至 $[a]$ 的路
+在同一矩形延拓域内：圆盘判据的左端为
+\[
+ m_j(2m_p+a'+b')\cos(\im\eta)
+        -m_j^2-(m_p+a')(m_p+b')
+\]
+且最小值在末点，末点由 \eqref{angle} 判定。实起点满足 $0<m_j-m_p<1$。
+在这条曲线上，实小段的单壳读取和 \eqref{realres} 一样，
+因为 $Z_+$ 已消掉同能量的连续谱。除去 $Z_+$、$t$ 和非零单腿值，得到
+\[
+             D_{jp}(\eta)=(t-1)\langle j,\eta|X|p,0\rangle
+\]
+的亚纯延拓，末点正则且非零。比较两路得到
+\begin{equation}\label{djp}
+ \Res_{v=[d]}F^{\rm alg}_{Ap}(v,0)
+               =\frac{D_{jp}([a])}{2\ii m_p f\sin(d\gamma)} f^{\rm phys}_j .
+\end{equation}
+此处 $t=m_j^2+m_p^2-2m_jm_p\cosh\eta$，
+仅在实小段有非零乘子时作除法，再作亚纯延拓。
+
+
+\paragraph{加上左端旁观腿。}
+取 $1\le l\le n-3$，先在一般小盒做。
+在 \eqref{oneshell} 中用右 $Ap$ 和左 $\mathcal V_{l+1}$ 的平移表。
+右表在目标处有两支，均以总光锥坐标为局部坐标。
+静止系中两支互为角度反号，给同一静止荷。
+其切空间之和由共同伸缩方向及两条活动导数张成。
+在静止系取 $u=d-a$，这三列可写成
+\[
+     \mathcal D\psi_j(1),\quad
+     \mathcal D\phi(z^u),\quad\mathcal D\phi(z^{-u}) .
+\]
+它们独立。若第一列是后二者的线性组合，比较正反一次行，
+系数必须相同，迫使第七静止值为 $m_j\cos(7u\gamma)/\cos(u\gamma)$。
+$j=4$ 时后者小于 $-2$，而实际值大于 $-1$；
+$j=5$ 时后者小于 $1/2$，实际值大于一。
+这些界由表中角度直接得到。
+如 \eqref{Btangent} 的证明，两支图之差除以 $s_+-m_j^2$
+在目标非零，取 $y-g_1$ 与这一列的二阶子式即可得到并集理想的切空间上界。
+具体地，除以两根之差使子式在对换两支时不变，再清分母。
+故切空间正是上述三维和。左表只添 $l$ 个一般导数方向，
+它们可在模这三维空间后独立，因为全曲线导数张成环境，
+且 $l+3\le n\le|\mathcal S|$。故两切空间交恰为活动方向。
+
+按 \eqref{twoU} 取
+$Z(q)=Z_+(q)\,(s_+-m_j^2)\,Z_-(q)$，其中 $Z_-$ 和第 \ref{oneatom} 小节相同。
+两项的矩形间隙及上边取值与第 \ref{twoside} 节相同，
+正壳的实端值无须使用。上边由推论 \ref{thirdAA} 给
+$F^{\rm alg}_{A^{l+1}p}(\overleftarrow b_\pi,v,0)$ 乘壳乘子，
+负转移的另一项仍为零。沿 $s_+=m_j^2$ 的路用同一圆盘判据，
+第二个矩形亦有 $2m_p+a'+b'>0$，末点余量可取严格正。
+如 \eqref{mixedreal} 所用的绕零与共同平移论证，得到
+\[
+ \Res_{v=[d]}F^{\rm alg}_{A^{l+1}p}(\overleftarrow b_\pi,v,0)
+       =\frac{D_{jp}([a])}{2\ii m_p f\sin(d\gamma)}
+                   \langle b;\mathrm{in}|X|j,[a]\rangle
+\]
+的芽等式。与 \eqref{djp} 相除，用定理 \ref{simple} 及共同平移，
+在小实盒得到 \eqref{heavyratio}。这里若原实行只按分布给定，
+先由单壳公式除去非零的 $D_{jp}$ 得 $\eta$ 的全纯分布族，
+再用共同平移传回，仍可逐紧路径先乘已知亚纯式的消极因子。
+
+\paragraph{在实室上推广。}
+还须处理质量超过二后，单纯负转移未必消失的问题。
+静止 $j$ 去掉一条实 $A$ 的剩余质量至多 $m_j-1<2$，
+故只有真空及单壳可能。真空不可能。
+对 $j=4$，按质量预算只可能余 $A$；对 $j=5$，只可能余 $A$ 或 $B$。
+任一相等将要求 $j$ 壳等于 $AA$ 或 $AB$ 的实荷和，
+已由第七阶荷比较排除。在每一给定小盒，以转移多项式消去
+$\psi_j(e^\eta)-q$ 的这些剩余单壳，且在目标真空产生的
+$q=\phi(e^b)$ 上非零。取其对应的局域列，真空值在小盒除以此非零解析符号。
+于是伴随列作用在右单壳上严格为零，所需的是小转移平台和 P 的谱端公式。
+多项式系数依赖 $\eta$ 时先按有限和展开，能量转移平台固定，
+再将归一化解析因子放入联合振幅。正列的真空值相同，按第 \ref{real} 节
+可替换任一给定的远腿列，散射极限不变。
+现在真空行的 Fourier 判别和第 \ref{pathphysical} 节的单壳行证明适用，
+得到实开室解析性。由唯一性完成 \eqref{heavyratio}。
+\end{proof}
+这里先保留单腿归一化的商。下节利用反向的中间壳来确定这一常数。
+\input{reverse_ff}
+\input{all_species_ff}
+\input{dense_ff}
+\input{extra_ff}
+\input{triple_ff}
+\input{higher_ff}
+\input{ward_ff}
+\input{distribution_ff}
+\input{diagonal_ff}
+\input{sum_ff}
+\input{spectral_sum_ff}
+\input{sparse_ff}
+\input{thin_physics_ff}
+\input{nine_ff}
+\input{finite_table_ff}
+\input{eight_norm_ff}
+\input{local_current_ff}
+\input{critical_current_ff}
+\input{short_filter_ff}
+\input{low_current_ff}
+\input{disk_ff}
+\input{radial_current_ff}
+\input{screen_ff}
+\input{shell_weight_ff}
+\input{elastic_ff}
+\input{universal_ff}
+\input{residue_ff}
+\input{first_variation_ff}
+\input{level_two_ff}
+
+
+\clearpage
+\section{结论的依赖与复核范围}\label{audit}
+\small
+各行保留前置定理的假设。定理 \ref{wardreduction} 可从单场的能窗资料导出乘积替换和波包界。
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.20\linewidth}p{.37\linewidth}p{.34\linewidth}@{}}
+\toprule
+目标&所需资料&得到的结论\\ \midrule
+第 1 至 9 节的函数问题&
+指定 $S_{11}$、留数方程和解类，真空项另定&
+全阶相容与唯一性、八条非零串、混合留数及高阶首项\\[4pt]
+定理 \ref{timeA} 的物理条带&
+实散射与能量域、T1--T3，二腿无需 T3&
+外参数小盒上的 A，含边值、三种候选极点及两端增长\\[4pt]
+定理 \ref{multi} 的两端交叉&
+另用 R3、P 及实际单壳谱&
+实非对角矩阵元、湮灭、自融合及其符号约束\\[4pt]
+定理 \ref{physicalB} 的参数&
+至四腿的物理比较、第二质量重数上界和低谱表&
+两条路径、$\alpha_*$ 和到第 $n$ 阶纯 $A$ 解的识别\\[4pt]
+推论 \ref{thirdAA} 及第 \ref{heavy}、\ref{reverse} 节&
+相应静止荷、重数、低于三的谱覆盖及转移等式&
+第二至第五单腿绝对归一化，含一条该种腿的比较\\[4pt]
+定理 \ref{fullmixed}&
+纯 $A$ 全阶条件与 E1--E3&
+八个目标单壳、绝对归一化、两体相位及任意混合非对角矩阵元\\[4pt]
+定理 \ref{denseThm}、\ref{weakThm}&
+反演封闭的稠密局域族、阈值荷不重合，保留其余条件&
+可去掉混合两体像等式，并允许质量窗中出现额外粒子\\[4pt]
+定理 \ref{triNoThm}、\ref{not3}&
+共同荷表，局域族对所用乘积和反演封闭，T1、T2、P 及实时间条件&
+从低阶局域乘积控制同速极限，各阶均无需另设 T3\\[4pt]
+定理 \ref{distthm} 与第 \ref{spectral} 节&
+相应的物理识别及能量界，全谱展开另需完备性或相应投影饱和&
+全部交叉重合项，真空谱和及截断误差\\[4pt]
+定理 \ref{diagTree}、\ref{borel}&
+函数解和指定积分方程，不用实谱假设&
+对角首项，普通求和阈值及正轴 Borel 和\\[4pt]
+引理 \ref{escape}、定理 \ref{thin}&
+仅八种槽覆盖，十六低行及第一粒子上非零的无界正奇自旋集，保留实时间条件&
+恢复其余种类的高阶荷值，无需指定等差自旋列\\[4pt]
+定理 \ref{ninethm}、\ref{finiteeight}、\ref{eightweights}&
+十六行与相应谱、实时间输入，八单腿结论采用八种槽覆盖&
+纯 $A$ 至十五腿，九腿输入已能确定全部八个单腿相对值\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{从局域流出发时。}
+在入态完备性的条件下，定理 \ref{currthm} 用局域守恒流得到强交换荷与能窗替换。
+引理 \ref{contactinject} 和定理 \ref{UVnonzero} 把非平凡性归到分离点的短距离测试。
+定理 \ref{shorteight} 把八投影和稀疏自旋路线的低行要求降为 $\pm1,\pm7,\pm11,\pm13$。
+推论 \ref{currentroute} 进一步用三个低阶重叠、应力方程及质量界检验这些行和 R3。
+推论 \ref{diskroute} 用单圆盘估计及临界资料构造每个已知核对应的流及缩放极限。
+定理 \ref{screenThm} 与命题 \ref{planeOS} 从临界方格给出 D1--D3，
+命题 \ref{translationward} 检验平移归一化。推论 \ref{diskfifteen} 在同一物理条件下给至十五腿的识别。定理 \ref{nomass} 用三个单壳的总权重去掉质量下界。定理 \ref{oneinterval} 将两体输入减到弹性区的一个开段。
+
+\paragraph{从临界核到全阶。}
+定理 \ref{universalthm} 在普适模构造候选。命题 \ref{primecriterion} 的两费米子泛函
+与定理 \ref{allres} 的末系数公式给定理 \ref{infinitekernel} 的无界多个非零投影。
+推论 \ref{alllevelphysical} 只需定理 \ref{oneinterval} 的原有物理输入。
+推论 \ref{inheritedFF} 按前卷的假设使用其临界资料、单壳重数、散射完备性与真实两体相位。
+单个点的相等或有限精度的一致均不足以替代 \eqref{elasticinput}。
+
+\paragraph{对原先五腿问题的意义。}
+若只研究 $n=5$，第 \ref{filter} 节的第一张自旋表足够完成所用的秩论证。
+实际需要核实的包括质量严格低于五的联合谱覆盖，
+直至五腿的波包与能量域估计，及谱端可读取的反复局域荷替换。
+按定理 \ref{not3}，无需另证同速 Taylor 展开。
+
+\paragraph{适用范围。}
+定理 \ref{highthm} 的高阶极点结论应用于物理行时依赖识别定理。
+若放弃八种槽覆盖，第 \ref{extra} 节的替代路线仍依赖额外粒子在
+$1+60k$ 行有规定的荷值。确定八个非零投影本身不能排除其它单壳。
+推论 \ref{inheritedFF} 中的 $\Pi=1$ 来自前卷的散射稠密性。
+第 \ref{diagseries} 节未证明热平均公式适用于实际圆柱。
+
+\paragraph{有限计算。}
+复算脚本见 \src{README_FF.md}。它们验证有限代数与不等式，不验证实谱和局域算子假设。

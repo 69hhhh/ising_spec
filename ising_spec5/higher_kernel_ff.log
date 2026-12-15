@@ -1,0 +1,5 @@
+s=17, terms=7, NS remainder support=7, R primitive support=32, R remainder=0
+s=19, terms=9, NS remainder support=9, R primitive support=46, R remainder=0
+s=23, terms=15, NS remainder support=15, R primitive support=89, R remainder=0
+s=29, terms=31, NS remainder support=31, R primitive support=222, R remainder=0
+Higher Ising kernels at 17, 19, 23 and 29 verified over Q.

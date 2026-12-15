@@ -1,0 +1,149 @@
+\section{任意混合对角方向的首项与归一化}\label{diagonal}
+第 \ref{distcross} 节处理真实波包的分布。现在研究亚纯函数本身的对角极限。
+这两种取值不能混用。以下直到本节最后一段都只用第 1 至 9 节的函数定理。
+置
+\[
+    d_i=F_{ii}(\ii\pi,0),\qquad
+    d_* = f p(1-\alpha_*)M(\ii\pi)\ne0 .
+\]
+$F$ 均指第 \ref{unique} 节的解。由 \eqref{base}、\eqref{solution} 直接得 $d_1=d_*$。
+
+\subsection{三条极线确定八个对角值}
+\begin{lem}\label{massdiag}
+有 $d_i=d_* m_i^2$，$1\le i\le8$。
+\end{lem}
+\begin{proof}
+对于总腿数至少三的任意混合公式，\eqref{legformula} 中的 $Q$ 含有
+\[
+            P^+P^-,\qquad P^\pm=\sum_j m_{a_j}e^{\pm\theta_j}
+\]
+两个因子的乘积。事实上展开为原始 $A$ 腿后，式 \eqref{W} 与引理 \ref{bounds}
+给两个互素的 Laurent 因子；限制到各串时因
+$\sum_{h\in I_a}z^{\pm h}=m_a$ 恰得上式。
+每个单串分母只是非零常数乘单项式。
+局部清除全部实际两腿极面之后，这两个因子仍可提出。
+为说明最后一点，原可能分母和消极因子均沿固定两腿差。
+两个总和均不沿这种超平面恒零，因还有一条自由腿。
+故沿该超平面的整除可在提出总和之后做，交点由局部不等价的素因子逐一处理。
+
+用第 \ref{mixed} 节的任意一条简单融合 $a_u b_{-v}\to c$，
+在 $F_{cab}$ 中仍取该节的 $x,y,z'=x+y$。
+固定 $\theta_b=-[v]$，则 $\theta_a=[u]+x,\ \theta_c=\ii\pi+x+y$。
+在原点 $P^\pm=0$，且 $N=xyz'F_{cab}$ 全纯并含因子 $P^+P^-$。
+在三条直线上，按第 \ref{mixed} 节的三种留数次序，有
+\[
+ N(0,y)=\ii g d_c y^2+O(y^3),\quad
+ N(x,0)=\ii g d_b x^2+O(x^3),\quad
+ N(x,-x)=\ii g d_a x^2+O(x^3).
+\]
+第三式中换到 $bc$ 次序后取留数的横坐标是 $-z'$，负号与 $xy=-x^2$ 相消。
+而 $P^+P^-$ 沿三线的二次项依次为
+$-m_c^2y^2,-m_b^2x^2,-m_a^2x^2$，因每条线上有两腿合并为第三种的反向腿。
+比较同一全纯商在原点的值即得 $d_c/m_c^2=d_b/m_b^2=d_a/m_a^2$。
+七条建串边连到第一种，结论成立。
+\end{proof}
+
+\subsection{一般偏移、对称值和连通值}
+取任意 $n$ 个标号 $a_i$ 和互异实快度 $\theta_i$。记
+\[
+ A_i=m_{a_i}e^{\theta_i},\quad B_i=m_{a_i}e^{-\theta_i},\quad
+ \varphi_{ij}=-\ii\frac{S'_{a_i a_j}}{S_{a_i a_j}}(\theta_i-\theta_j).
+\]
+幺正性和标号对称性给 $\varphi_{ij}=\varphi_{ji}$。
+设 $\theta'_i=\theta_i+\ii\pi+\epsilon_i$，
+\[
+ \mathcal F_n(\epsilon)=
+ F_{a_n\cdots a_1 a_1\cdots a_n}
+      (\theta'_n,\ldots,\theta'_1,\theta_1,\ldots,\theta_n),\qquad
+ G_n(\epsilon)=\left(\prod_i\epsilon_i\right)\mathcal F_n(\epsilon).
+\]
+由定理 \ref{highthm}，$G_n$ 在原点全纯。
+定义对称值为各偏移相等时 $\mathcal F_n$ 的极限，连通值为
+$\mathcal F_n$ 的多元 Laurent 常数项，即 $G_n$ 的 $\prod_i\epsilon_i$ 系数。
+可对照文献 \cite[式 (A.15) 及式 (3.34) 后的证明]{PST} 的两种取值及能动张量迹的链式公式。
+下文从本稿的解直接推导一般方向的首项，保留本稿的场归一化。
+
+\begin{thm}\label{diagTree}
+$G_n$ 在原点的低于 $n$ 次项为零，$n$ 次齐次项为
+\begin{equation}\label{diagPoly}
+ \mathcal P_n(\epsilon)=d_* \left(\sum_i A_i\epsilon_i\right)
+        \left(\sum_i B_i\epsilon_i\right)
+ \sum_{T}\left(\prod_{\{i,j\}\in T}\varphi_{ij}\right)
+           \prod_i \epsilon_i^{\deg_T(i)-1}.
+\end{equation}
+$T$ 遍历全部带标号无向生成树，单点树按 $\epsilon_1^{-1}$ 解释。
+因而固定非零 $h_i$ 后，
+$\lim_{\lambda\to0}\mathcal F_n(\lambda h)=\mathcal P_n(h)/\prod_i h_i$，
+在 $(\C^\times)^n$ 的紧集上一致。特别地
+\begin{align}
+ F^{\rm sym}_{2n}
+ &=d_*\left(\sum_i A_i\right)\left(\sum_i B_i\right)
+                 \sum_T\prod_{\{i,j\}\in T}\varphi_{ij},\label{symdiag}\\
+ F^{\rm conn}_{2n}
+ &=d_*\sum_{\pi\in\mathfrak S_n}
+ m_{a_{\pi(1)}}m_{a_{\pi(n)}}\cosh(\theta_{\pi(1)}-\theta_{\pi(n)})
+          \prod_{k=1}^{n-1}\varphi_{\pi(k),\pi(k+1)}.\label{connDiag}
+\end{align}
+\end{thm}
+\begin{proof}
+$n=1$ 由引理 \ref{massdiag}。固定 $n\ge2$，
+用 $G_{\widehat i}$ 表示去掉第 $i$ 对腿后的同类函数。
+在 $\epsilon_i=0$，将这一对移到中间相邻再循环至首位。
+经过的每一条未交叉腿与对应的交叉腿贡献互逆的相位至常数阶。
+故由 $K_{a_i}$ 得
+\[
+ \left.G_n\right|_{\epsilon_i=0}=
+ U_i(\epsilon)\,\ii\left(1-
+ \prod_{j\ne i}\frac{S_{a_i a_j}(\theta_i-\theta_j)}
+                       {S_{a_i a_j}(\theta_i-\theta_j-\epsilon_j)}
+                              \right)G_{\widehat i},\qquad U_i(0)=1.
+\]
+这里 $U_i$ 是解析单位。具体可把中间的整对从其余各对之间逐次换出，
+亦可将交叉的 $i$ 腿向右移过中间两排，然后将前缀减去 $2\pi\ii$ 移到末端。
+后一做法换序前因子为
+$\prod_{j<i}S_{a_i a_j}(\theta_i-\theta_j-\epsilon_j)/
+ S_{a_i a_j}(\theta_i-\theta_j)$。
+括号连同 $\ii$ 的一次项为 $\sum_{j\ne i}\varphi_{ij}\epsilon_j$。
+
+由归纳，各坐标平面的限制都从至少 $n$ 次开始。
+低于 $n$ 次且被每个 $\epsilon_i$ 整除的多项式为零。
+$n$ 次项在该面必须等于
+$(\sum_{j\ne i}\varphi_{ij}\epsilon_j)\mathcal P_{\widehat i}$。
+\eqref{diagPoly} 满足这条递推，因为限制在该面只留下 $i$ 为叶的树，
+删去它及相邻边 $\{i,j\}$ 后，恢复时恰多出 $\varphi_{ij}\epsilon_j$。
+两点树也符合单点约定。
+
+还可能有一项 $c\prod_i\epsilon_i$。按引理 \ref{massdiag} 开头的整除，
+$G_n$ 含有 $P^+P^-$；在此配置两个一次项为
+$-\sum_i A_i\epsilon_i$ 和 $\sum_i B_i\epsilon_i$。
+所以真实的 $n$ 次项和 \eqref{diagPoly} 都被 $\sum_i A_i\epsilon_i$ 整除。
+该线性式不是任一坐标的倍数，故 $c=0$。
+最后按共同尺度取极限得 \eqref{symdiag}。
+提取 $\prod_i\epsilon_i$ 时，树的度数均须至多二，故只能是路径，
+且两线性因子必须分别选中两端。对两种方向求和即得 \eqref{connDiag}。
+\end{proof}
+
+
+\paragraph{能量密度若按平移生成元归一。}
+在推论 \ref{package} 下再要求中心化能量密度 $\mathsf E$ 的空间积分
+在第一单壳上给 $H$，按空间平台趋一及总积分为一的紧支时间测试取极限。
+则
+\begin{equation}\label{normalF}
+       d_*=-1/\kappa,\qquad
+       f=-\big[\kappa p(1-\alpha_*)M(\ii\pi)\big]^{-1}.
+\end{equation}
+事实上，R3 在同种单粒子非对角处给
+\[
+    M_{\mathsf E}(b;a)=-\kappa\cosh^2((a+b)/2)\,
+                       F_{ii}(b+\ii\pi,a).
+\]
+两侧在 $b=a$ 的右端正则；左侧作为分布也没有额外对角项。
+对此用引理 \ref{onefar} 的单对证明，把中心换成 $\mathsf E$，
+两个极限均为零，因为已减真空平均。右侧的光滑核也有零极限，
+支撑在对角的差由同一多项式论证为零。
+因此空间积分确实给 $2\pi\delta(p_i(b)-p_i(a))$ 乘光滑核的对角值。
+用 $\dd b/(2\pi)$ 和 $p_i'(a)=m_i\cosh a$，
+要求积分为单腿能量等价于 $M_{\mathsf E}(a;a)=m_i^2\cosh^2 a$。
+代入第一种即得 \eqref{normalF}，再由引理 \ref{massdiag} 知其它七种均一致。
+若不加这一归一条件，函数问题仍保留尺度 $f$。
+

@@ -1,0 +1,5 @@
+p=11: leading=9, degree=8, Ising=0, 10 values checked
+p=17: leading=12, degree=14, Ising=12, 16 values checked
+p=23: leading=5, degree=20, Ising=0, 22 values checked
+p=29: leading=8, degree=26, Ising=23, 28 values checked
+Residue polynomial identities checked at four primes.

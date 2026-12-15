@@ -1,0 +1,5 @@
+h=2: weight > 1/500, checked after raising to power 64
+h=12: weight > 209/10000, checked after raising to power 64
+h=20: weight > 147/200, checked after raising to power 64
+Lower bound rounded down to 15 decimal places: 58423191601511/1000000000000000
+Three-shell stress weight exceeds 0.058 uniformly in the two-leg slope.

@@ -1,0 +1,182 @@
+\section{临界留数与实时间荷的非平凡性}\label{criticalcurrent}
+本节把两个不同的问题分开。给定临界密度时，留数是否为零有一个统一的回答。
+至于哪些密度能在磁场中产生守恒流，仍须解商空间中的核问题并控制扰动。
+
+\subsection{临界商空间上一个单射}
+采用临界 Ising 球面理论的下列资料。$V_0,V_b$ 是 $c=1/2$、最高权 $0,b=1/16$
+的酉不可约 Virasoro 模，$V_a(l)$ 表示第 $l$ 层。
+$\sigma$ 的权为 $(b,b)$，$\sigma\sigma$ 的融合通道为恒等与 $(1/2,1/2)$。
+用径向收敛的 OPE、共形 Ward 恒等式、分离点实解析性及态场对应。
+这些是下述临界命题的前提，和非临界模型的算子估计无关。
+写 $Y(J,w)=\sum_k J_{(k)}w^{-k-1}$，反手征最高权向量略去不写。
+
+\begin{lem}\label{contactinject}
+每个整数 $s\ge1$ 都有单射
+\[
+ \mathcal C_s:\ V_0(s+1)/L_{-1}V_0(s)\longrightarrow V_b(s),
+             \qquad [J]\longmapsto J_{(0)}\sigma .
+\]
+对每个非零像 $C$，存在有限个时间互异且全为正的欧氏点 $z_a$，使
+$\langle\prod_a\sigma(z_a)C(0)\rangle_0\ne0$。
+\end{lem}
+\begin{proof}
+导数的留数为零。取正交于导数的代表，故 $L_1J=0$。
+置 $\Delta=s+1$。若 $J_{(0)}\sigma=0$，则由
+\[
+   [L_1,J_{(k)}]=(2\Delta-2-k)J_{(k+1)},\qquad L_1\sigma=0
+\]
+逐次得 $J_{(k)}\sigma=0$ 对 $0\le k\le\Delta-1$ 成立。
+更高项因会落到负层也为零。于是对任意多个互异的 $\sigma$ 插入，
+$\langle Y(J,w)\prod_a\sigma(z_a)\rangle_0$ 对 $w$ 无有限奇点。
+它是单值的手征函数，在无穷远按准初级变换为 $O(w^{-2\Delta})$，故恒零。
+
+说明为何只测试磁化场已足够。将两条 $\sigma$ 合并，先除去 $|u|^{-4b}$，
+取角频率 $2$ 的 $|u|^2$ 系数，得到 $(2b/c)T$。
+系数可在远处插入一个 $T$ 用 Ward 恒等式与 $TT$ 二点函数直接比较。
+能量通道的相同频率至少是三次，故不干扰。逐对取系数即知
+$J$ 与任意有限多个 $T$ 的关联均为零。各 $T$ 的 Laurent 系数
+在真空上生成整个 $V_0$，包括与 $J$ 配对的态，正定性给 $J=0$。
+同理若 $C$ 与任意多个 $\sigma$ 的关联均为零，留一条外部 $\sigma$，
+其余成对取 $T$，便能测试 $V_b$ 上全部 Virasoro 后裔，故 $C=0$。
+这里可先把外部 $\sigma$ 送到无穷远，再在以零为中心的不同半径上取模。
+最后用配置空间连通性和实解析唯一性，将非零测试选在指定的开集内。
+\end{proof}
+
+因此应解的是
+\begin{equation}\label{criticalK}
+          [J]\ne0,\qquad
+          \mathcal C_s[J]\in L_{-1}V_b(s-1).
+\end{equation}
+第二式要求像模去导数后为零，引理说明取商前的像必非零。
+按前卷 \src{ising_currents.tex} 的反序展开
+$\sigma(w)J(0)=\sum_{l\ge0}w^{l-s-1} B_l(J)$（省略反手征平移），
+则平移展开给
+\[
+  \mathcal C_s[J]=\sum_{l=0}^s
+        \frac{(-1)^{l-s-1}}{(s-l)!}\,L_{-1}^{s-l}B_l(J).
+\]
+故 \eqref{criticalK} 与该稿的核条件等价。单射本身不给出无穷多个核。
+
+\subsection{把分离点的闭性转到实时间}
+用 $z=x+\ii\tau$，$t=-\ii\tau$。假设第 \ref{locurrent} 节的局域场与原点型条件，
+先不设流守恒。设有 Hermite 流的候选分量，真空已扣除，
+在有序欧氏关联中其形式为
+\[
+ \omega_E=j^0(-\ii\tau,x)\dd x+\ii j^1(-\ii\tau,x)\dd\tau
+           =J_h\dd z-\pi h K_h\dd\bar z.
+\]
+因此 $j^0=J_h-\pi h K_h,\ j^1=J_h+\pi h K_h$。
+若实时间 $J_h,K_h$ 在共轭下的因子为 $e^{-(s+1)\lambda},e^{-(s-1)\lambda}$
+且坐标变为 $\Lambda_\lambda(t,x)$，分别比较两系数正得 \eqref{fluxspin}。
+
+\begin{lem}\label{closecontinue}
+若插入任意其余循环场乘积时，$\omega_E$ 在各时间互异处闭，
+并且这些欧氏函数由上述实时间场的能量半群给出，则流在实时间守恒。
+\end{lem}
+\begin{proof}
+有序欧氏函数按相邻正时间差 $u_l$ 插入 $e^{-u_l H}$。
+由 \eqref{fluxspin} 之前的原点型条件，在各中间腿插入能量单位块，
+逐项范数至多为各块标号的多项式乘 $\prod_l e^{-j_l\re u_l}$。
+有空间导数时用 $|P|\le H$，时间导数也只添固定幂。
+故在 $\re u_l>0$ 正规收敛并全纯。闭性的系数正是实时间散度的 $\ii$ 倍的延拓。
+各差独立用一元唯一性，得整个乘积半平面上的等式。
+在 $u_l=\epsilon_l+\ii(t_l-t_{l+1})$ 取 $\epsilon_l\downarrow0$。
+对紧支实时间测试，逐差提取块频 $j_l$，在对应时间差分部积分，
+块内余频范数不超过一。故每块多项式可乘上任意指定的
+$\prod_l(1+j_l)^{-M}$，一致于 $\epsilon_l\in[0,1]$。
+所得边值就是原 Wightman 乘积的分布导数。
+循环性及第 \ref{locurrent} 节末的光滑域稠密性给算子恒等式。
+此处对固定次序的乘积取边值，因而没有时间排序阶跃函数的导数项。
+\end{proof}
+
+\subsection{通量的跳跃}
+以下在定理 \ref{currthm} 的完备性条件下工作。取正欧氏时间的外部插入，
+最小时间为 $d>0$，记对应的左向量为 $\langle\Psi|$。
+分块估计给 $\|e^{aH}\Psi\|<\infty$ 对 $0<a<d$ 成立。
+取 $0<d_0<d$，$\chi,f_0$ 是紧支光滑实函数，零附近为一，
+$\chi=1$ 于 $[-2d_0,2d_0]$，$f_0$ 支撑于 $(-d_0,d_0)$。
+写 $\eta(x,\tau)=\chi(x)f_0(\tau)$，采用 $\dd x\wedge\dd\tau$ 的定向。
+
+\begin{lem}\label{jumpcharge}
+按欧氏时间排列内插入。下式是分离点的测试恒等式，
+\begin{equation}\label{annulus}
+ \int\dd\eta\wedge
+    \langle\Psi|\omega_E(x,\tau) X(0)|0\rangle_{\rm ord}
+      =\langle\Psi|[Q_s,X(0)]|0\rangle .
+\end{equation}
+右边用能窗型定义。左边在 $\tau=0$ 附近只需对 $\chi'$ 作空间测试。
+\end{lem}
+\begin{proof}
+设 $F_>(t)$ 是 $\langle\Psi|j^0(t,x)X(0)|0\rangle$ 对 $\chi$ 的空间积分，
+$F_<$ 是交换两因子后的积分。前者在 $-d<\im t<0$、后者在
+$0<\im t<d$ 全纯，靠近实轴有逆幂界。确实前者中间腿由 $-\im t$ 衰减，
+左端能量的增长由 $\Psi$ 吸收，后者中间腿由 $\im t$ 衰减。
+边值用引理 \ref{closecontinue} 的分块论证得到。
+固定 $X(0)$ 在此无须分别取两场的尖点极限。对另一场作时空测试后，
+中间能量和外部能量的差有任意幂衰减，外部能量有指数衰减，
+故 $X$ 的坐标可再作任意次微分。
+
+在 $|t|<d_0$，两边值之差的导数是 $j^1$ 与 $X$ 的交换子对 $\chi'$ 的积分，
+由类空性为零。因此差是常数 $D$。用支撑在该时间段、积分为一的测试读取，
+按第 \ref{locurrent} 节的截断实现得 $D=\langle\Psi|[Q_s,X(0)]|0\rangle$。
+可先把 $X$ 测在充分小的盒内，再用前述光滑性收缩盒。
+于是 $F_>-D$ 与 $F_<$ 在开段上全纯粘合。
+这里一元粘合也可先取超过逆幂阶两次的原函数，使两边连续到边界。
+其边值差的相应阶导数为零，减去一个多项式使边值相同，用 Morera 定理再微分。
+原函数的连续性来自沿竖线逐次积分，最后一阶导数至多对数增长时积分一致收敛。
+
+令 $F_E(\tau)=F_>(-\ii\tau)$ 或 $F_<(-\ii\tau)$，依 $\tau$ 正负选取，
+由此 $F_E(0+)-F_E(0-)=D$。同样对 $j^1$ 用 $\chi'$ 积分，
+两次序直接粘合，该积分记为 $G_E$。在两半段闭性给
+$F'_E=-\ii G_E$。展开左边，得到
+\[
+ \int_{\tau\ne0}(\ii f_0G_E-f_0'F_E)\dd\tau
+   =-\int_{\tau\ne0}(f_0 F_E)'\dd\tau
+   =F_E(0+)-F_E(0-).
+\]
+特别地，按此定向左边是逆时针通量的负值。
+测试中 $f_0'$ 避开零时刻，$\chi'$ 避开原点，故没有使用重合点处的欧氏延拓。
+\end{proof}
+
+\begin{thm}\label{UVnonzero}
+令 $x_\sigma=1/8$，$D_\rho(w)=\rho w$，取一个非零临界类 $[J]$。
+假定每个固定的 $k$ 和时间互异的正时间外点 $z_a$ 有下列短距离极限，
+只要求以如上 $\dd\eta\wedge$ 测试，测试支撑避开所有插入，
+$\eta$ 的时间范围低于全部外点。记 $\kappa_k\ne0$，则所需极限为
+\begin{align*}
+ &\rho^{s+(k+1)x_\sigma}
+ \left\langle\prod_{a=1}^k X_E(\rho z_a)\,
+       D_\rho^*\omega_E(w)\,X_E(0)\right\rangle_{\rm ord}\\
+ &\hspace{32mm}\longrightarrow
+     \kappa_k\left\langle\prod_{a=1}^k\sigma(z_a)\,
+                   Y(J,w)\dd w\,\sigma(0)\right\rangle_0 .
+\end{align*}
+拉回中已含一个 $\rho$。则 $Q_s\ne0$。只需对引理 \ref{contactinject} 给出的
+一组外点验证上述测试极限。
+\end{thm}
+\begin{proof}
+取该组外点，选取 $\eta$ 使其整个支撑与外点分离。
+由 Stokes 及临界 OPE，右端测试值为
+$-2\pi\ii\kappa_k\langle\prod_a\sigma(z_a)\mathcal C_s[J](0)\rangle_0\ne0$。
+左端撤去缩放，由引理 \ref{jumpcharge} 正是缩小测试及外点后的交换子矩元乘相应幂。
+若 $Q_s=0$ 则对每个 $\rho$ 均为零，矛盾。
+\end{proof}
+
+\begin{cor}\label{fromcurr}
+给定推论 \ref{package} 第一项和所需局域场族的单场能窗界、循环性、反演与能量密度条件。
+假定第 \ref{locurrent} 节意义的入态完备性，单壳只从八个目标中取，重数一且有反演实基。
+给定十六个低行在第一种上非零的守恒流（$\pm1$ 直接取能动量），
+再给无界多个正奇自旋的流，对这些新流只要求引理 \ref{closecontinue}、
+定理 \ref{UVnonzero} 及第 \ref{locurrent} 节的局域性和协变等条件。
+则定理 \ref{thin}、\ref{distthm} 和第 \ref{spectral} 节的完备展开成立。
+\end{cor}
+\begin{proof}
+定理 \ref{currthm} 给出全部局域替换、强交换性与可加性。
+等距满射把每个有限荷表的联合谱测度送到同一套多粒子实变量上，给出所需覆盖。
+低行先用定理 \ref{finiteeight}。每条新流的荷由定理 \ref{UVnonzero} 非零，
+故按定理 \ref{finiteeight} 的末句，在第一种上的系数也非零。
+逐行实归一化后即满足定理 \ref{thin}。其余结论依次跟随。
+\end{proof}
+这一推论保留十六个低行在第一种上非零的输入。
+只知非零临界类，尚不足以从头证明流的存在、短距离极限或八种散射完备性。
+

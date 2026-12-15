@@ -1,0 +1,5 @@
+Checked roots and endpoints for 85 primes through 983.
+p=11: both Fock projections for all 10 nonzero parameters checked.
+p=17: both Fock projections for all 16 nonzero parameters checked.
+p=23: both Fock projections for all 22 nonzero parameters checked.
+Level-two projection checks passed.

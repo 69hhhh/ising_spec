@@ -1,0 +1,489 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{006B61}\definecolor{rust}{HTML}{913F1F}
+\usepackage[unicode,colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={磁性 Ising 模型的形状因子自举}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.95em,afterskip=.5em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.7em,afterskip=.35em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}磁性 Ising 模型\quad / \quad 形状因子自举}
+\fancyhead[R]{\small\color{jade}\nouppercase{\leftmark}}\fancyfoot[C]{\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}[section]\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\Res}{\operatorname*{Res}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sig}{\sigma}\newcommand{\la}{\lambda}
+\newcommand{\Nn}[1]{\tbinom{#1}{2}}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.12em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+\noindent{\small\color{jade}\bfseries 数学研究稿 \quad / \quad Form Factor Bootstrap \hfill 2026 年 12 月 15 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}磁性 Ising 模型的形状因子自举}\par
+\vspace{5pt}{\large 给定 $E_8$ 散射振幅的全阶解、融合极点与物理识别条件}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+
+\section{结论和边界}\label{intro}
+令 $A,B$ 为第一、第二种粒子，第一质量为一。取
+\[
+ \gamma=\pi/30,\quad z=e^{\ii\gamma},\quad \omega=z^{10},\quad r=\omega^2,\quad s=z^6,\qquad
+ S(v)=\prod_{h=2,12,20}\frac{\sinh v+\ii\sin(h\gamma)}{\sinh v-\ii\sin(h\gamma)} .
+\]
+全文取相邻两快度之差 $v=\theta_i-\theta_{i+1}$，
+沿 $v$ 取留数。$\Gamma_h^2=-\ii\Res_{v=\ii h\gamma}S(v)>0$，
+符号可固定。正号从每块的 $2\tan(h\gamma)$ 及其余两块的值直接计算。
+空积为一。用 $x_i=e^{\theta_i}$，记 $m_j$ 为表 \ref{chains} 的质量。
+
+\begin{thm}[给定振幅的函数问题]\label{result}
+给定 $f\ne0$ 和 $\Gamma_{20}$，在第 \ref{analytic} 节指定的二体因子及普通齐次多项式类中，
+存在唯一的 $A^n$ 标量函数列 $F_n$（$n\ge1$）同时满足下列方程。
+\begin{enumerate}
+\item $F_1=f$，共同快度平移不变。相邻换序乘 $S(v)$，首腿加 $2\pi\ii$ 等于把首腿移到末尾。
+\item 对任意旁观列表 $T$，在最前两腿有
+\begin{align*}
+ \Res_{v=\ii\pi} F_{n}(\theta+v,\theta,T)
+     &=\ii\left(1-\prod_{\beta\in T}S(\theta-\beta)\right) F_{n-2}(T),\\
+ \Res_{v=20\ii\gamma} F_n(\theta+v,\theta,T)
+     &=\ii\Gamma_{20} F_{n-1}(\theta+10\ii\gamma,T).
+\end{align*}
+$n=2$ 的第一式取零。$n\ge3$ 时分子有因子 $\sum x_i$。
+\item 以 $AA\to B$ 的 $12$ 号留数除以 $\ii\Gamma_{12}$ 定义一条 $B$ 腿。
+$AB\to B$ 的 $18$ 号留数等于 $\ii g$ 乘同一条 $B$ 腿，$g\ne0$ 与旁观者无关。
+此外 $g^2=-\ii\Res_{v=18\ii\gamma} S(v+6\ii\gamma)S(v-6\ii\gamma)$。
+\end{enumerate}
+第 \ref{rec} 节的归一化下，二次输入中的唯一参数是
+$\boxed{\alpha=(1+m_3m_7)^{-1}}$。所有粒子数均有分群极限，八条指定串的逐次留数均非零。
+\end{thm}
+
+定理 \ref{simple}、\ref{highthm} 证明八种粒子的湮灭方程、$66$ 个简单融合和 $62$ 个高阶直接道的最高阶系数公式。
+定理 \ref{uniqueall} 从极点与增长条件推出多项式形式。$F_0$ 未由这些方程固定。
+第 \ref{distcross} 至 \ref{spectral} 节分别处理分布交叉、对角极限、加权级数与真空谱和。
+
+{\color{jade}\bfseries 无界临界核与全阶物理识别。}
+定理 \ref{infinitekernel} 在不可约 Ising 模中构造无界多个非零临界核。
+每个素数 $p\equiv17,29\bmod30$ 都给出自旋 $s=p+2$ 的一个解。
+证明见第 \ref{universal}、\ref{respoly}、\ref{leveltwo} 节，关键是二层投影得到的末系数公式 \eqref{allfactors}。
+推论 \ref{alllevelphysical} 由定理 \ref{oneinterval} 推出任意粒子数的物理识别。
+推论 \ref{inheritedFF} 直接引用前卷的临界资料、八种单壳的入态完备性与两体散射，
+保留前卷的分析前提。全阶代数结论独立于这些非临界模型输入。
+\newpage
+\section{多项式递推的存在和唯一性}\label{rec}
+对列表 $T$，记 $\sig(T)=\sum_{t\in T}t$，$N_n=\binom n2$。置
+\begin{align*}
+ H(x,y)&=(x+y)(x^2+xy+y^2),& H(T)&=\prod_{i<j}H(t_i,t_j),\\
+ B(x,y)&=(x+y)(x^2-(z^{22}+z^{-22})xy+y^2),&
+ b(x,T)&=\prod_{t\in T}B(x,t),\\
+ D_\pm(x,y)&=\prod_{h=2,12,20}\big(x^2-y^2\pm(z^h-z^{-h})xy\big),&
+ d_\pm(x,T)&=\prod_{t\in T}D_\pm(x,t).
+\end{align*}
+这里 $B(x,y)$ 是多项式。用 $d_+-d_-=\Delta$，$c=B(\omega,-1)/D_-(1,r)$，
+$c_n=(-1)^{n-3}c$。$S(\log(x/y))=D_+(x,y)/D_-(x,y)$。
+\begin{thm}\label{poly}
+任给 $\alpha\in\C$，有唯一对称齐次普通多项式列 $\deg Q_n=3N_n$，满足
+\begin{align}
+ Q_1&=1,\qquad Q_2(x,y)=(x+y)\{xy+\alpha(x^2+xy+y^2)\},\label{base}\\
+ Q_n(\omega x,\omega^{-1}x,T)&=x^3 b(x,T) Q_{n-1}(x,T),\tag{F}\label{F}\\
+ Q_n(-x,x,T)&=c_n x^3\Delta(x,T)Q_{n-2}(T) \quad(n\ge3),\tag{K}\label{K}\\
+ \sig&\mid Q_n \quad(n\ge3).\tag{W}\label{W}
+\end{align}
+每个 $Q_n$ 关于 $\alpha$ 仿射。式 \eqref{F} 从 $n=2$ 起成立，$Q_2(-x,x)=0$。
+\end{thm}
+\begin{proof}
+在 $\C^n$ 上给 $P_n=Q_n/\sig$ 规定 $3N_n$ 个超平面上的限制，
+每对坐标之比为 $-1,r,r^{-1}$。把 \eqref{F} 右侧除以 $x+\sig(T)$，
+把 \eqref{K} 右侧除以 $\sig(T)$。归纳假设及 \eqref{base} 保证整除。
+唯一的例外写法是 $n=3$ 的 \eqref{K}，此时 $T=(y)$，但 $\Delta(x,y)$ 在 $y=0$ 为零，
+仍是多项式。$x\mapsto-x$ 同时交换 $d_\pm$ 并改变 $x^3$ 的符号，所以两种标记一致。
+
+\paragraph{拼接准则。}
+依次加入超平面 $L_j=0$。已有多项式延拓 $P$ 时，在新平面上须使指定值与 $P$ 之差
+被 $\prod_{i<j}L_i|_{L_j=0}$ 整除。因为限制环是多项式环，逐个不可约因子检查其重数即可。
+对每个余维二交集，在其一般点的二维法切片上若有 $m$ 条直线，需要前 $m-1$ 个齐次项
+（次数 $0,\ldots,m-2$）来自共同多项式。确实，低阶项的差若已在其余 $m-1$ 条线上消失，
+就恒为零。整除后任取商的齐次延拓，乘回前面各 $L_i$ 修正 $P$。
+本题 $m\le3$，下文列尽这些情形。总次数 $3N_n-1$ 保持不变。
+
+\paragraph{两个不相交的坐标对。}
+先检查 $Q_n$，在交集上 $\sig$ 不恒零时即可约去。
+两次 \eqref{F} 及一次 \eqref{F} 一次 \eqref{K} 的相容性分别用
+\begin{align}
+ B(x,\omega y)B(x,\omega^{-1}y)&=B(\omega x,y)B(\omega^{-1}x,y),\label{ff}\\
+ D_\pm(t,\omega x)D_\pm(t,\omega^{-1}x)&=-B(x,t)B(x,-t)D_\pm(t,x).\label{fk}
+\end{align}
+这里用到 $B$ 对称且 $c_n=-c_{n-1}$，从而第二式的负号也被抵消。
+两次 \eqref{K} 用
+$D_\pm(x,t)D_\pm(x,-t)=D_+(x,t)D_-(x,t)$ 的对称性。
+$n=4$ 两次 \eqref{K} 时 $\sig$ 在交集上恒零，此时两边 $P_4$ 都因
+$\Delta(x,(t,-t))=0$ 而为零。
+
+\paragraph{共用一个坐标。}
+若两条边指向相同值，交换相等的两个变量即可。
+一条 \eqref{K} 与一条 \eqref{F} 的其余情形可由置换、缩放及反演根号方向写成
+$(-1,1,r,T')$ 或把 $r$ 换为 $r^{-1}$。在第一种情形依次合并 $(1,r)$、$(-1,\omega)$，
+得到 $B(\omega,-1)\prod_{y\in T'}[-D_-(1,y)]Q_{n-2}(r,T')$，因
+\[
+ D_+(1,r)=0,\qquad B(\omega,y)B(r,y)=-D_-(1,y).
+\]
+这等于 \eqref{K} 的值。共轭各根时 $D_\pm$ 的系数也要交换。
+具体地，用
+$D_+(1,r^{-1})=-r^{-6}D_-(1,r)$、
+$D_-(1,r^{-1})=0$ 及
+$B(\omega^{-1},-1)=B(\omega,-1)$
+计算第二种情形。两边均给相同的 $c_n$。这里 $\sig$ 在交集上不恒为零。
+
+\paragraph{三线的一阶检查。}
+同一对坐标的三张平面共交于这两个坐标为零处。三限制均含合并参数的三次幂，
+在一般点处除以 $\sig$ 不改变此事实。余下唯一的三线是三个坐标依次为
+$u,ru,r^2u$。这是因为三个允许比值中，只有三个 $r$ 或三个 $r^{-1}$ 的乘积为一。
+固定其余变量 $T'$。设剩下的坐标为 $v$，另外两个合成 $-v$。
+限制值中有 $B(-v,v)=0$。在该平面上只移动剩余坐标，导数为
+\[
+ L_v=(-v)^3(2+z^{22}+z^{-22})v^2 b(-v,T')P_{n-1}(-v,v,T').
+\]
+三个坐标方向模公共交线的唯一关系是系数依次为 $u,ru,r^2u$，故须证
+$\sum_{v=u,ru,r^2u} vL_v=0$。当 $n=3$ 时 $P_2(-v,v)=(\alpha-1)v^2$，
+用 $\sum v^8=0$。当 $n\ge4$ 时用 \eqref{K}，在 $\sig(T')\ne0$ 处只须证
+\[
+ \sum_{v=u,ru,r^2u} b(-v,T')\Delta(v,T')=0 ,
+\]
+因为 $v^9$ 是共同因子。由
+$D_-(v,y)=-B(-r^2v,y)B(rv,y)$，
+$D_+(v,y)=-B(r^2v,y)B(-rv,y)$，两组乘积只差循环置换。
+这就给出所需的一阶相容性。两个不同坐标对若无公共指标就只有两线，
+有一个公共指标时第三线只能闭合上述三角，分类完备。
+
+拼接准则给出 $P_n$。唯一性因差要被次数更高的 $H$ 整除。由数据的置换协变性及唯一性得对称性。
+每步延拓对数据线性，故参数依赖仿射。由 \eqref{F} 归纳知 $Q_n\not\equiv0$。
+\end{proof}
+
+\section{次数、反演和分群}\label{cluster}
+\begin{lem}\label{bounds}
+每个单项式在任意 $l$ 个变量中的次数至少为 $3N_l$。特别地每个变量的次数至多 $3(n-1)$，且
+\begin{equation}\label{inv}
+ Q_n(T)=\prod_{t\in T}t^{3(n-1)} Q_n((1/t)_{t\in T}).
+\end{equation}
+$n\ge3$ 时 $\bar\sig(T)=(\prod t)\sum t^{-1}$ 也整除 $Q_n$。
+\end{lem}
+\begin{proof}
+对 $n$ 归纳。考察在这 $l$ 个变量中次数 $d<3N_l$ 的部分。
+在内部任取一对，\eqref{F} 右边最低次数至少为
+$3+3(l-2)+3N_{l-1}=3N_l$，\eqref{K} 右边至少为
+$3+6(l-2)+3N_{l-2}=3N_l$。所以此部分被内部的 $H$ 整除，只能为零。
+取 $l=n-1$ 得单变量界。式 \eqref{inv} 右边因而是同次多项式。
+它满足相同的两条递推，利用 $B(1/x,1/y)=B(x,y)/(xy)^3$ 及
+$D_\pm(1/x,1/y)=-D_\mp(x,y)/(xy)^2$ 即知。与原式之差为常数乘 $H(T)$，
+在全一处为零。最后在 Laurent 环反演 \eqref{W}，再用 $\bar\sig$ 与各坐标互素。
+\end{proof}
+
+按表 \ref{chains} 定义 $m_j=\sum_{h\in I_j}z^h$，从现在起特别记
+\[
+ \alpha_*=\frac1{1+m_3m_7}.
+\]
+\begin{prop}[选定参数的分群]\label{cl}
+当 $\alpha=\alpha_*$，两个非空列表 $V,T$，$|T|=l$，有
+\begin{equation}\label{clusterformula}
+ [\epsilon^{3N_l}]Q_{|V|+l}(V,\epsilon T)
+   =\alpha_* Q_{|V|}(V)Q_l(T)\prod_{v\in V}v^{3l}.
+\end{equation}
+\end{prop}
+\begin{proof}
+先证单个变量趋零。由引理 \ref{bounds}，$Q_n(0,V)/\prod v^3$ 为多项式，
+次数为 $3N_{n-1}$。对 $V$ 中一对用 \eqref{F}、\eqref{K}，
+由 $B(x,0)=x^3$、$D_\pm(x,0)=x^6$、$(-x)^3x^3=-x^6$，
+商继承低一阶的递推。$n=2$ 直接成立。$n=3$ 时与 $\alpha_*Q_2$ 之差为常数乘 $H$，
+在 $(2,3)$ 代入 \eqref{base}、\eqref{F}、\eqref{K}、\eqref{W} 给
+$Q_3(0,2,3)=6^3\alpha_* Q_2(2,3)$。这是第 \ref{exact} 节的一个有限等式。
+$n\ge4$ 时若差为常数乘 $H(V)$，则 $\sig(V)$ 的整除性迫使常数为零。
+反演即得单个变量趋于无穷的首项。
+
+一般情形按总腿数归纳，设两组均至少有两腿。左边再除以 $\prod v^{3l}$ 得多项式，
+因为把任意一个 $v$ 加入低组后最低次数为 $3N_{l+1}$。
+所得式关于两组的次数分别是 $3N_{|V|},3N_l$。
+在低组内用 \eqref{F} 时每个高变量提供 $v^3$，用 \eqref{K} 时提供 $-v^6$。
+在高组内用 \eqref{F} 时每个低变量提供 $x^3$，用 \eqref{K} 时提供 $x^6$，
+后一式还有除掉 $(-x)^{3l}x^{3l}$ 的符号。故两组内的限制均与右边相同。
+组内只有两腿时的 \eqref{K} 限制因两个乘积首项相消而为零。
+于是差为常数乘 $H(V)H(T)$。取高组一个变量的最高次系数，
+先用单腿趋无穷再分组，两个取系数操作交换。归纳假设使差的此系数为零，故常数为零。
+\end{proof}
+
+\section{束缚态路径的一致性}\label{ab}
+写
+\begin{gather*}
+ X=(z^{12},1,z^{-12}),\qquad Y=(s,s^{-1}),\qquad a=z^{-12},\quad t_0=z^{18}=-a,\\
+ N(t)=\prod_{j=20,28,30,32,40}(t-z^j),\qquad
+ L(t)=(t-z^{26})(t-z^{34}),\qquad R(t)=N(t)/L(t).
+\end{gather*}
+有 $\sig(X)=\sig(Y)=s+s^{-1}$，取倒数后的和也相等。
+以下将多项式的下标依自变量个数省去。
+
+\begin{thm}\label{path}
+存在非零常数 $U$ 使每个有限列表 $T$ 满足
+\begin{equation}\label{pathidentity}
+ Q(X,T)=U\prod_{t\in T} R(t)\,Q(Y,T)
+\end{equation}
+的充要条件是 $\alpha=\alpha_*$，此时 $U=Q(X)/Q(Y)$。
+式子按有理恒等式理解。
+\end{thm}
+\begin{proof}
+记 $A_0=c\,a^3D_-(a,z^{12})D_-(a,1)$。由 \eqref{K} 及 $D_+(a,1)=0$，
+\begin{equation}\label{anchor}
+ Q(X,t_0,T')=A_0\prod_{t\in T'}[-D_-(a,t)] Q(sY,T').
+\end{equation}
+另一方面 $(Y,t_0)$ 正是 $sX$ 的置换。必要性可用三个特化验证。
+先用空列表得 $Q(X)=UQ(Y)$。两个仿射式行列式非零，故 $Q(Y)\ne0$。
+用 $(t_0)$ 及 \eqref{anchor} 得
+\begin{equation}\label{usquare}
+ U^2s^6R(t_0)=A_0 .
+\end{equation}
+最后用 $(1)$ 得 $Q(X,1)=UR(1)Q(Y,1)$。第 \ref{exact} 节作分圆域运算，
+两根中恰有一根通过，所给 $\alpha$ 即为 $\alpha_*$。
+
+\paragraph{去掉两组必然零点。}
+对 $t\in T$ 有 $N(t)\mid Q(X,T)$ 且 $L(t)\mid Q(Y,T)$。
+事实上 $t=z^{20}$ 时与 $1$ 合并为 $\omega$，而 $B(\omega,z^{-12})=0$。
+$t=z^{28}$ 时与 $z^{-12}$ 合并为 $z^{38}$，而 $B(z^{38},1)=0$。
+$t=-1$ 时与 $1$ 湮灭，两个乘积各有一项为零。
+$t=z^{26}$ 时与 $s$ 合成 $z^{16}$，$B(z^{16},s^{-1})=0$。
+其余根由反演给出。不同变量的因子互素。故
+\[
+ E(T)=\frac{Q(X,T)}{\prod N(t)}-U\frac{Q(Y,T)}{\prod L(t)}
+\]
+为多项式。设 $|T|=k\ge1$。每变量次数至多 $3k+1$。
+
+\paragraph{归纳。}
+空列表成立。设所有较短列表已证。下列恒等式可按第 \ref{exact} 节直接清分母验证：
+\begin{align}
+ b(x,X) R(x)&=R(\omega x)R(\omega^{-1}x)b(x,Y),\label{abf}\\
+ -d_\pm(x,X)&=R(x)R(-x)d_\pm(x,Y),\label{abk}\\
+ -D_-(a,t)&=s^3 R(t)R(t/s).\label{abt}
+\end{align}
+由前两式及 \eqref{F}、\eqref{K}，$E$ 被 $H(T)$ 整除。
+在每个 $t=0$ 处，命题 \ref{cl} 给 $E=0$，因 $\prod X=\prod Y=1$，$N(0)=L(0)=1$。
+同一命题对单腿趋无穷的首项及两分母首一性使每变量次数降到至多 $3k$。
+令 $m=s+s^{-1}$。由 \eqref{W} 与反演，$E$ 还被下列两式整除：
+\[
+ m+\sum_{t\in T}t,\qquad \left(\prod_{t\in T}t\right)\left(m+\sum_{t\in T}1/t\right).
+\]
+两式在 Laurent 环不可约、互不相伴，且与前述因子互素。
+$k=1$ 时也成立，因为 $m>1$，这两个负实根不在 $N,L$ 的根中。
+逐变量数次数得
+\[
+ E(T)=C_k H(T)\prod_{t\in T}t^2\left(m+\sum t\right)\left(m+\sum 1/t\right).
+\]
+最后取 $T=(t_0,T')$。由归纳及齐次性，
+$Q(Y,t_0,T')=s^{6+3|T'|}U\prod_{t\in T'}R(t/s)Q(sY,T')$。
+配合 \eqref{anchor}、\eqref{usquare}、\eqref{abt} 得 $E(t_0,T')=0$。
+右边除 $C_k$ 外在此不恒为零，故 $C_k=0$，归纳完成。
+\end{proof}
+
+
+\section{从多项式到亚纯函数}\label{analytic}
+\subsection{规范化的二体因子}
+\begin{lem}\label{M}
+存在亚纯函数 $M$，满足
+\[
+ M(v)=S(v)M(-v),\quad M(2\pi\ii-v)=M(v),\quad M(-\bar v)=\overline{M(v)} .
+\]
+在 $0\le\im v\le 2\pi$ 内，只有 $0,2\pi\ii$ 两个简单零点，
+以及 $v=\ii\gamma h$，$h\in\{2,12,20,40,48,58\}$ 六个简单极点。
+在任意有界虚部带内，$\re v\to\pm\infty$ 时分别有 $M(v)\sim e^{\mp v}$，一致成立。
+这些条件唯一确定 $M$。
+\end{lem}
+\begin{proof}
+令 $\delta(t)=-2\sum_{h=2,12,20}\arctan(\sinh t/\sin(h\gamma))$，则
+$e^{\ii\delta(t)}=-S(t)$。在 $q\notin[1,\infty)$ 上定义
+\[
+ J(q)=\frac1{2\pi}\int_1^\infty \delta(\operatorname{arcosh}u)
+       \left(\frac1{u-q}-\frac1u\right)\dd u,\qquad
+ M_0(v)=\frac{-\ii\sinh(v/2)\exp J(\cosh v)}
+ {\prod_{h=2,12,20}(\cosh v-\cos(h\gamma))}.
+\]
+常数减除使积分局部一致收敛。在开带上直接读出反射、实结构及极点。
+实快度 $t>0$ 和 $-t$ 的边值对应割线上下两岸。用中心值减除积分，
+跳跃为 $\ii\delta(t)$，故 $M_0(t)/M_0(-t)=S(t)$。
+各非端点的密度实解析，减去中心的解析函数后余项解析，常数项给对数，
+所以边值均可局部解析延拓。端点 $u=1$ 附近密度是 $\sqrt{u-1}$ 乘解析函数。
+令 $u=1+w^2$，分子在 $w^2=q-1$ 作一次解析除法，
+余积分只涉及 $\int_0^b(w^2+1-q)^{-1}\dd w$ 乘 $1-q$，
+因而是 $\sqrt{1-q}$ 的解析函数。代回 $v$ 在该侧也解析，给所述简单零点。
+由 $M_0(v+2\pi\ii)=M_0(v)/S(v)$ 拼接全平面，
+幺正性及 $2\pi\ii$ 周期性保证两个函数方程在延拓后仍成立。
+
+密度在无穷端为 $-3\pi+O(u^{-1})$，余项的导数为 $O(u^{-2})$。
+常数项给 $\frac32\log(1-q)$。余项给实常数加 $O(\log |q|/|q|)$，
+这个界均匀到割线两岸。确实在 $\re q\asymp |q|$ 时，对
+$[\re q/2,3\re q/2]$ 减去中心值，导数界控制差，常数的 Cauchy 积分一致有界；
+其余部分绝对估计即可。由 $1-\cosh v=-2\sinh^2(v/2)$，
+所用平方根在开带为 $-\ii\sqrt2\sinh(v/2)$，所以两个实端的首项是同一个非零实常数乘
+$e^{\mp v}$。除以该常数得 $M$。再用 $S(v)\to1$ 处理其它有限带。
+两解的商为无零极点的周期函数，在 $e^v$ 的零与无穷均趋一，故恒为一。
+\end{proof}
+
+为保留快度的支，写 $W(x,y)=M(\theta_x-\theta_y)/(xy(x+y))$，
+$x=e^{\theta_x},y=e^{\theta_y}$。$z^h x$ 总表示移位 $\ii h\gamma$，
+特别在 $W(-x,y)$ 中取正移位 $\ii\pi$。以下三个商才降到单值的有理函数：
+\begin{align}
+ \frac{W(x,y)}{W(\omega x,y)W(\omega^{-1}x,y)}&= B(x,y),\label{rs}\\
+ \frac{1}{W(-x,y)W(x,y)}&=-D_-(x,y),\label{rk}\\
+ \frac{\prod_{v\in Y}W(v,y)}{\prod_{u\in X}W(u,y)}&=R(y).\label{rb}
+\end{align}
+这里 $X,Y$ 取其定义给出的有号移位。为证周期性，依次用
+$S(v+10\ii\gamma)S(v-10\ii\gamma)=S(v)$、$S(v+\ii\pi)S(v)=1$ 及
+\[
+ S(v+12\ii\gamma)S(v)S(v-12\ii\gamma)
+       =S(v+6\ii\gamma)S(v-6\ii\gamma).
+\]
+这些恒等式可在 $e^v$ 中清分母。由引理 \ref{M}，三商在零和无穷只有有限阶，
+故为有理函数。取前两式 $x=1$，在 $y=z^{-j}$ 处求阶。
+设 $o(j)=\ord_{\ii j\gamma}M$，$h(j)=o(j)-\mathbf1_{j=30\bmod60}$。
+对 $0\le j<60$，非零阶数如下，未标负号的均为简单零点：
+\[
+\begin{array}{ll}
+ h(j)-h(j+10)-h(j-10) &22,30,38\\
+ -h(j)-h(j+30)&2,10,12,18,20,28\\
+ h(j+6)+h(j-6)-h(j+12)-h(j)-h(j-12)&20,28,30,32,40\quad(-1\text{ 阶于 }26,34).
+\end{array}
+\]
+超出闭带用 $o(-j)=o(j)+\mathbf1_{j\in\{2,10,12,18,20,28\}}$（$0<j\le30$）
+及 $o(60+j)=o(-j)$。没有非网格零极点。三商在 $y=0$ 都有非零极限，
+在正实 $y\to\infty$ 首项分别为 $y^3,y^6,y^3$，故得 \eqref{rs}--\eqref{rb}。
+前两式的齐次性恢复一般 $x$。
+
+\subsection{留数和符号}\label{normal}
+以 $\ell$ 表示 $W(\omega x,\omega^{-1}x)$ 沿快度差的留数乘 $x^3$，
+故 $\ell=\Res_{v=20\ii\gamma}M(v)\ne0$。置
+\begin{equation}\label{solution}
+ p=\ii\Gamma_{20}/\ell,\qquad
+ F_n(\theta_1,\ldots,\theta_n)
+  =f p^{n-1} Q_n(x_1,\ldots,x_n)\prod_{i<j} W(x_i,x_j).
+\end{equation}
+这里先允许任意 $\alpha$。共同平移不变来自齐次性，交换和循环来自引理 \ref{M}。
+由 \eqref{rs} 与 \eqref{F} 直接得到自融合留数。
+由 \eqref{rk}、$\Res W(-x,x)=M(\ii\pi)x^{-3}$ 和 \eqref{K}，
+湮灭留数为 $C(1-\prod S)F_{n-2}$，其中 $C=p^2 M(\ii\pi)c$。
+这一步的符号来自 $(-1)^{n-2}c_n=-c$ 及
+$\Delta/d_-=\prod S-1$。
+
+求 $C$ 可以完全避开特殊函数常数。在 $F_3$ 的快度
+$(30,20,0)\ii\gamma$ 附近取坐标
+$u=\theta_1-\theta_3-\ii\pi,\ v=\theta_2-\theta_3-20\ii\gamma$。
+余下的差为 $10\ii\gamma$ 附近，$W$ 正则。故只有 $u=0,v=0$ 两个至多简单极面，
+取留数可交换。先取 $v$ 再取 $u$ 得 $(\ii\Gamma_{20})^2 f$。
+先交换第二、三腿再取 $u$，所得为
+$C(S(\theta_2-\theta_3)-1)f$，再取 $v$ 得 $C\ii\Gamma_{20}^2 f$，
+所以 $C=\ii$。
+
+反之，若要求 \eqref{solution} 中是对称普通齐次多项式，规定 $Q_1=1$，
+则由相同的消因子计算得到 \eqref{F}、\eqref{K}。二次输入 $Q_2$ 的总次数为三，
+湮灭留数为零、自融合值为 $x^3$ 给出 \eqref{base}。
+故在 \eqref{W} 下定理 \ref{poly} 适用。命题 \ref{cl} 还给出
+\[
+ \lim_{\Lambda\to+\infty}F_{j+k}(\boldsymbol\theta+\Lambda,\boldsymbol\beta)
+   =\frac{p\alpha_*}{f}\,F_j(\boldsymbol\theta) F_k(\boldsymbol\beta)
+ \quad(j,k>0),
+\]
+因为每个跨组的 $W$ 首项是快腿指数变量的负三次幂。收敛在组内避开极点的紧集上一致。
+
+\subsection{一条第二粒子腿}
+定义 $\mathcal B(\theta,T)=(\ii\Gamma_{12})^{-1}\Res_{12}F(\theta+6\ii\gamma,\theta-6\ii\gamma,T)$，
+下标为快度差所用角单位。快速变量按整体平移取融合中心为零。
+$\mathcal B$ 的真空到单腿值非零见第 \ref{exact} 节。
+三腿串 $X$ 先合并后两腿成 $B$，再在 $AB$ 快度差 $18\ii\gamma$ 处取留数。
+串内非相邻差 $24\ii\gamma$ 正则，两个留数坐标的变换行列式绝对值一，
+按指定次序第二个差的导数为一。比较所得值和 $Y$ 的留数，
+内部 $W$ 因子给与旁观列表无关的非零常数，归一化系数比恒为 $p$，
+每个旁观因子之商为 \eqref{rb} 的倒数。
+故存在非零、与旁观者无关的 $AB\to B$ 留数系数，当且仅当 \eqref{pathidentity} 成立。
+这个比较是交叉相乘的恒等式，不在分子零点作除法。定理 \ref{path} 给唯一参数。
+
+再看 $F_4$ 在 $(18,6,-6,-12)\ii\gamma$ 处的留数，先合并中间两腿为 $B$。
+原四腿只有差 $12,12,30$ 的三个简单极面，三个差独立，故余下两个留数可交换。
+以 $\beta$ 记合成的 $B$ 快度。先合并第一腿与 $B$，再合并新 $B$ 和末腿，
+除去首个 $\ii\Gamma_{12}$ 后得到 $(\ii g)^2 \mathcal B(0,\varnothing)$。
+这里 $BA$ 与 $AB$ 的系数相同，由 \eqref{inv} 和同时倒序、快度取负得出。
+另一顺序先将末腿移过中间两腿，交换乘子为 $S_{BA}(\beta-\theta_4)$，
+$S_{BA}(v)=S(v+6\ii\gamma)S(v-6\ii\gamma)$。两外腿湮灭留下
+$\ii(S_{BA}(\beta-\theta_4)-1)\mathcal B(\beta,\varnothing)$。
+此处 $\beta-\theta_4$ 在 $12\ii\gamma$ 附近。为核对取向，取
+$u=\theta_1-\beta-18\ii\gamma,\ v=\theta_1-\theta_4-30\ii\gamma$，
+则在 $v=0$ 上 $\beta-\theta_4=12\ii\gamma-u$，由交叉对称性
+$S_{BA}(\beta-\theta_4)=S_{BA}(18\ii\gamma+u)$。
+故结果确为 $\ii\Res_{18} S_{BA}$，给定理 \ref{result} 所述的平方。
+
+
+\section{八条质量串与有限核验}\label{exact}
+\begin{table}[ht]
+\centering
+\caption{角度单位为 $\ii\gamma$。末列表示 $A$ 加到原串左端时的快度差。}\label{chains}
+\begin{tabular}{cccc}
+\toprule
+$j$& $I_j$ & 原串编号 & 差的角度\\
+\midrule
+1 & $(0)$ & --- & ---\\
+2 & $(6,-6)$ & 1 & 12\\
+3 & $(1,-1)$ & 1 & 2\\
+4 & $(5,3,-9)$ & 2 & 8\\
+5 & $(2,0,-2)$ & 3 & 3\\
+6 & $(5,3,1,-11)$ & 4 & 7\\
+7 & $(3,1,-1,-3)$ & 5 & 4\\
+8 & $(4,2,0,-2,-4)$ & 7 & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+各串 $\sum z^h=\sum z^{-h}=m_j$。把第 $j$ 串各腿置于 $\theta+\ii h\gamma$，
+对相邻差的极面取逐次留数。串内相邻差为 $2$ 或 $12$，所有非相邻差均在
+$\{4,6,8,14,16\}$。故内边各为独立的至多简单极面，非相邻因子正则非零。
+串内先后取留数可交换。$Q((z^h)_{h\in I_j})\ne0$ 的精确核验见下。
+所以每条串都给非零的单腿数值。它们的物理谱解释另见第 \ref{physics} 节。
+
+\paragraph{混合函数的定义。}
+为每条串固定非零归一化。对多个串，先令中心快度差一般，
+再在各串内部取上述留数并除以归一化。所得混合函数亚纯。
+换序整个串及循环整个串分别给
+\[
+ S_{jk}(v)=\prod_{h\in I_j,l\in I_k} S\big(v+\ii(h-l)\gamma\big)
+ \qquad\text{及首串移到末尾}.
+\]
+这是把第 \ref{normal} 节的相邻换序与循环逐腿施行后再取内留数。
+按表中七条建串路径，外加一条 $A$ 与原串的交叉因子中，只有最左内腿给简单极点，
+其余差均是表下所列的正则值。故沿这些边的融合留数公式对任意混合旁观者成立。
+每条新串可以递归地选定归一化使系数为
+$\ii\sqrt{-\ii\Res S_{1k}}$，这里 $k$ 为原串编号。
+正号由 $2,12$ 的直接留数及非相邻差处 $S$ 的正值给出。
+第 \ref{normal} 节的自融合、$AB\to B$ 和 $AA$ 湮灭也可在任意混合旁观者上取内留数。
+这些步骤只对定义中所列的极面换序，没有假定所有其它融合树都会给相同的函数。
+
+\paragraph{精确计算的复现。}
+程序 \src{verify_ff.py} 只用 $\mathbb Q[z]/(\Phi_{60})$，其中
+$\Phi_{60}=z^{16}+z^{14}-z^{10}-z^8-z^6+z^2+1$。
+下述算法也可不依赖程序实现。
+\begin{enumerate}
+\item 二元齐次恒等式将一元设为一。\eqref{ff}、\eqref{fk}、\eqref{abf}--\eqref{abt}、
+$D_-$ 分解与散射移位式清分母后次数至多 $30$（最大的来自五个 $D_\pm$ 因子）。
+在整数 $2,\ldots,32$ 上代入，分母均非零，两边作差模 $\Phi_{60}$ 的余式均为零。
+\item 为算 $Q(t,V)$，对 $n=1,2$ 直接用 \eqref{base}。
+其余用节点 $-\sig(V)$ 和 $-y,ry,r^{-1}y$（$y\in V$），
+值依次为零、\eqref{K} 和 \eqref{F} 在 $x=\omega^{\pm1} y$ 的值。
+以 $\sum_j q_j\prod_{k\ne j}(t-t_k)/(t_j-t_k)$ 求值。
+引理 \ref{bounds} 给次数界 $3(n-1)$，每个实际调用均检查节点互异。
+在 $Q(0,2,3)$ 中把 $0$ 放在首位。
+\item 令 $(p_0,p_1),(v_0,v_1)$ 为 $Q(X),Q(Y)$ 的仿射系数，计算
+$U_*=(p_0+p_1\alpha_*)/(v_0+v_1\alpha_*)$。
+有 $p_0v_1-p_1v_0\ne0$，$p_1\mp U_*v_1\ne0$，$U_*\ne0$，
+$U_*^2 s^6 R(t_0)-A_0=0$。
+对 $U=\pm U_*$，令 $t=(Uv_0-p_0)/(p_1-Uv_1)$，计算
+$[Q(1,X)-UR(1)Q(1,Y)]_{\alpha=t}$。正支为零，负支非零。
+逐串用 $\alpha_*$ 求值得八个非零元素。
+\end{enumerate}
+这些计算只核验有限的多项式等式和非消失性。定理 \ref{poly} 和 \ref{path} 的全阶结论依赖上述归纳。
+
+\input{mixed_ff}
+\input{uniqueness_ff}
+\clearpage
+\input{physical_ff}
+\end{document}

@@ -1,0 +1,273 @@
+\section{混合粒子的湮灭极点与全部简单融合}\label{mixed}
+本节和下一节只研究第 \ref{exact} 节构造的函数。快度差中用 $[d]=\ii\gamma d$。
+记 $F_{a b T}$ 表示前两种粒子为 $a,b$，后面为任意种类、任意长度的旁观列表，
+并记 $P_a(\theta)=\prod_{(j,\beta)\in T}S_{aj}(\theta-\beta)$。
+$K_a$ 指第 \ref{intro} 节湮灭式改成 $a,a$，其中散射乘积改成 $P_a$。
+写 $a_u b_{-v}\to c$ 表示两腿快度 $\theta+[u],\theta-[v]$ 合成 $\theta$。
+$g_{ab}^c$ 表示简单极点留数中除去 $\ii$ 的系数。
+
+\begin{thm}\label{simple}
+按第 \ref{exact} 节的七次归一化，八个 $K_a$ 都成立。对 $S_{ab}$ 在 $0<\im w<\pi$
+内的每一个满足 $-\ii\Res S_{ab}>0$ 的简单极点，都有唯一的表内输出 $c$，并且
+\[
+ \Res_{\theta_a-\theta_b=[u+v]}F_{abT}
+       =\ii g_{ab}^c F_{cT}(\theta,T),\qquad
+ (g_{ab}^c)^2=-\ii\Res_{[u+v]} S_{ab}.
+\]
+三指标的置换不改变实系数 $g_{ab}^c$。按 $a\le b$ 数，共 $66$ 个直接道。
+\end{thm}
+
+\subsection{一条复合腿的不同表示}
+记 $C$ 为有号整数多重集，$C_\theta=(e^\theta z^h)_{h\in C}$。
+记 $W(U,V)=\prod_{u\in U,v\in V}W(u,v)$，保留快度支。
+设 $f_i$ 为所归一的单腿值。取 $C_i=I_{a_i}$，$V_i=(C_i)_{\theta_i}$。
+定义展开可直接写作
+\begin{equation}\label{legformula}
+ F_{a_1\ldots a_n}
+  = f p^{n-1}\left(\prod_i f_{a_i}/f\right)
+       \frac{Q(V_1,\ldots,V_n)}{\prod_i Q(V_i)}
+       \prod_{i<j}W(V_i,V_j).
+\end{equation}
+事实上各串内部留数、内边正则因子、归一化都是只依赖于该腿的乘子，
+单腿求值即可消去；$p$ 的幂次为 $\sum|C_i|-1-\sum(|C_i|-1)=n-1$。
+式 \eqref{legformula} 也给出分群公式，系数仍为 $p\alpha_*/f$。
+
+对一个串可反复实行以下两种双向替换，$k$ 为任意整体移位整数。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+原子串减 $k$ & 替换后减 $k$ & 余串减 $k$ 禁止出现的模 $60$ 余数\\
+\midrule
+$(0)$ & $(10,-10)$ & $22,30,38$\\
+$(6,-6)$ & $(12,0,-12)$ & $20,26,28,30,32,34,40$\\
+\bottomrule
+\end{tabular}
+\end{center}
+第一行用 \eqref{F}，第二行用 \eqref{pathidentity}。
+只在分子 $Q$ 上代入，禁值保证单腿 $Q$ 乘一个有限非零数。
+内余串的因子由分母约掉，外部旁观者的因子由 \eqref{rs} 或 \eqref{rb} 消去。
+整体移位由齐次性处理。若旁观腿在左边，先作交换，因相应 $S$ 的移位恒等式，
+交换乘子在替换前后相同。于是 \eqref{legformula} 不变。
+这里允许新串有相同的两个分量，因为公式中已无串内 $W$。
+
+每个 $-I_i$ 都可由 $I_i$ 取得，见下文有限检查。由 \eqref{inv} 及
+$W(1/y,1/x)=(xy)^3W(x,y)$，同时倒转腿序、将所有快度取负，函数不变。
+故一个简单融合式也给出反向次序的同系数融合式。若有旁观者，
+将它们换到另一侧的乘子相消，用的是
+\begin{equation}\label{fusionS}
+ S_{cj}(w)=S_{aj}(w+[u]) S_{bj}(w-[v]).
+\end{equation}
+此式用于下面的起始三元组时直接来自合成串的替换。
+更一般地，$\sum_{h\in C} z^h=\sum_{h\in D}z^h$ 时两串的 $S$ 乘积也相同。
+证明如下。$S$ 在正实无穷的对数取趋零支，$e^{-nw}$ 的系数仅在奇 $n$ 时可能非零，
+此时正比于 $\sum_{h=2,12,20}\sin(nh\gamma)$。
+当 $3\mid n$ 或 $5\mid n$ 时和为零
+（可将 $n$ 模 $60$ 代入，或用正弦加法）。
+其余 $n$ 与 $60$ 互素，故 $z\mapsto z^{-n}$ 是分圆域自同构，
+移位后的级数系数相等。幂级数收敛及恒等定理给所需等式。
+这也证明 $S_{ij}=S_{ji}$、交叉对称及幺正，因 $I_i$ 关于取负可互换。
+
+\subsection{有限的起始数据}\label{seed}
+定义 $w(d)=\ord_{[d]}\{M(v)/(1+e^v)\}$，用第 \ref{analytic} 节的递推计算。
+在两串表示 $A,B$ 下，$F$ 沿相应差 $[d]$ 的极阶不超过
+\[
+                 D(A,B,d)=-\sum_{x\in A,y\in B}w(d+x-y).
+\]
+极阶为负表示至少有该重数的零点。在旁观参数一般时，这从 \eqref{legformula} 直接得到。
+若 $D=1$ 且合串 $(A+u)\cup(B-v)$ 可由 $I_c$ 替换得到，则确有上述简单融合式，
+系数非零且与旁观者无关。因为跨串乘积在该点首项非零，合串 $Q$ 除以单腿值后
+正是输出腿的表示。中心快度依赖由共同平移消去。
+
+令 $a\le b\le c$。只要 $m_a z^u+m_b z^{-v}=m_c$，$u,v>0$，$u+v<30$，
+且 $S_{ab}$ 极阶为一，就作上述检查。所有所需的 $abc$ 为
+\[
+\begin{array}{lllllllll}
+111&112&113&122&123&124&134&135&144\\
+145&146&156&157&167&178&222&224&225\\
+226&233&236&247&268&335&337&358&448 .
+\end{array}
+\]
+除 $222$ 用 $I_2$ 与 $(12,0,-12)$ 外，均直接取 $I_a,I_b$，得到 $D=1$。
+还要验证 $F_{ab}$ 在 $[30\pm(u+v)]$ 正则，此处允许重新选串。
+例如 $448$ 的 $[32]$ 用 $(9,-3,-5)$ 与 $(5,3,-9)$ 得 $D=0$。
+
+以下给出可穷举的证书算法，原始代码为 \src{mixed_check.py}。
+从各 $I_i$ 出发，按上表加入可替换的新串，排序后去重，只保留长度至多七、
+条目在 $[-24,24]$、极差至多 $42$ 的串。直到没有变化，八个集合的大小依次为
+$12,135,114,164,145,142,100,47$。逐个检查 $-I_i$、所需合串的成员关系及
+两个集合的笛卡尔积中 $\min D\le0$ 的正则性检查。此处只需找到证人，无需断言集合包含所有表示。
+另枚举全部 $1\le a\le b\le8,\,u,v\ge1,\,u+v<30$，在分圆域匹配输出。
+简单极点的三种指定输出是 $(a,b;c;u,v)$、$(c,a;b;v,30-u-v)$、
+$(c,b;a;u,30-u-v)$，把前两指标按大小排列时一并交换移位大小。
+去重后恰为 $66$ 个，且与 $S$ 的正直接简单极点逐一相等。
+逐块数阶时 $[d]$ 上一个 $S$ 的极阶为
+$\mathbf1_{d\in P}-\mathbf1_{-d\in P}$，$P=\{2,10,12,18,20,28\}$，按模 $60$ 取值。
+沿虚轴角度右侧，单块 $h=2,10,12$ 的符号为负恰在
+$d\bmod30<h$ 或 $d\bmod30\ge30-h$。同样算得 $S_{ij}(0)=(-1)^{\mathbf1_{i=j}}$。
+
+\subsection{交叉与湮灭的传递}
+设已知 $K_a,K_b$，以及起始数据给出的 $a_u b_{-v}\to c$，
+写 $d=u+v$，$g=g_{ab}^c$，$G^2=-\ii\Res_{[d]} S_{ab}$。
+在 $F_{a b b T}$ 取局部变量
+$x=\theta_1-\theta_2-[d],\ y=\theta_2-\theta_3-[30]$。
+非相邻差在 $[30+d]$ 正则。故 $xyF$ 全纯，两留数可交换。
+先取 $y$ 时可把第一腿移到两条 $b$ 之后，两交换因子在 $y=0$ 乘积为一。
+于是再取 $x$ 得 $G^2 P_b(\theta_3)F_{aT}(\theta_1,T)$，
+因为 $S_{ba}(\theta_3-\theta_1)=S_{ab}([d]+x)$。
+先取 $x$ 给 $\ii g F_{c b T}$。把第三腿换到最末再循环至首，
+给 $P_b(\theta_3)F_{b c T}(\theta_3+[60],\theta_2+[v],T)$。
+此时新差减去 $[30-v]$ 为 $-y$。故 $bc\to a$ 至多一阶，系数为
+$g_{bc}^a=G^2/g$。交换 $a,b$ 同理，借倒序取负也给反序。
+记两个新系数为 $h=G^2/g$。用 \eqref{fusionS}、交叉对称及 $S_{aa}(0)=-1$
+也知两条新散射留数的 $-\ii$ 倍均为 $G^2$。
+
+为求 $K_c$，在 $F_{c a b T}$ 改用
+\[
+ x=\theta_a-\theta_b-[d],\qquad
+ y=\theta_c-\theta_a-[30-u],\qquad
+ z'=x+y=\theta_c-\theta_b-[30+v].
+\]
+沿 $z'=0$ 把 $b$ 腿移过 $T$ 再循环至首即可使用 $bc\to a$。故
+$N=xyz' F_{c a b T}$ 全纯。只需在一般旁观快度检查，因其余因子在此正则。
+以下 $P_a,P_b$ 分别在 $\theta+[u],\theta-[v]$ 取值，$\theta=\theta_b+[v]$。
+沿 $y=0$ 先用 $ca\to b$，输出与末腿差为 $[30]+x$，再用 $K_b$ 得
+\[
+ N(x,0)=-h(1-P_b)F_T\,x+O(x^2).
+\]
+沿 $z'=0$ 先移 $b$ 付出 $P_b$，新差的横坐标为 $-z'$。用 $bc\to a$，
+输出与 $a$ 差为 $[30]-x$，再用 $K_a$。因 $xy=-x^2$，
+\[
+ N(x,-x)=hP_b(1-P_a)F_T\,x+O(x^2).
+\]
+由两个一阶展开，
+$N(0,y)=-h(1-P_aP_b)F_T\,y+O(y^2)$。先在 $x=0$ 取融合留数
+则给出 $\ii g\,y^2 F_{ccT}$。所以 $cc$ 湮灭点至多一阶，留数为
+\[
+             \ii (h/g)(1-P_c)F_T .
+\]
+当 $T$ 为空时上述出现的湮灭留数为零，结论不依赖 $F_0$。
+
+对建串的七条边按编号归纳，$g^2=G^2$ 已由归一化给定。
+从 $K_1$ 得全部 $K_c$。再对其余起始数据同样计算，现 $K_c$ 已知，
+取 $T$ 为一条独立的 $A$，$S_{c1}$ 非常数，$f\ne0$，故 $h=g$。
+于是 $g^2=G^2$ 且所有交叉系数相等。定理 \ref{simple} 得证。
+
+
+\section{高阶极点的上界与最高阶系数}\label{higher}
+以下给出与文献 \cite[式 (4.30)--(4.33)]{DM} 的极点规则对应的函数定理。
+若 $0<d<30$，记 $n_{ij}(d)$ 为 $S_{ij}$ 在 $[d]$ 的极阶（正则处为零）。
+若 $n$ 为奇数，称满足 $m_i z^u+m_j z^{-v}=m_k,\ u+v=d$ 的通道为直接道，
+其中 $u,v$ 为正整数。另一侧 $30-d$ 称为交叉道。
+各奇阶极点恰有一侧是直接道，由第 \ref{seed} 节的枚举核验。
+
+\begin{thm}\label{highthm}
+对所构造的混合函数列，前两腿在 $[d]$ 的极阶有如下统一上界 $H_{ij}(d)$：
+\[
+\begin{array}{c|ccc}
+ n_{ij}(d)&2l&2l-1\ \text{直接}&2l-1\ \text{交叉}\\ \hline
+ H_{ij}(d)&l&l&l-1 .
+\end{array}
+\]
+在整个函数列上这些界是锐的。$d=30$ 时仅有同种湮灭；$d=0$ 时同种有零点，异种正则。
+在 $0\le\im w\le2\pi$ 内其余位置由反射给出，网格之外无极面。
+对每个直接道 $i_u j_{-v}\to k$，设 $h=H_{ij}(d)$，$\xi=\theta_i-\theta_j-[d]$，则
+\begin{align}
+ \lim_{\xi\to0}\xi^h F_{ijT}&=\ii^h g_{ij}^k F_{kT}(\theta_j+[v],T),\label{highF}\\
+ \lim_{\xi\to0}\xi^{2h-1} S_{ij}([d]+\xi)&=\ii(g_{ij}^k)^2,\qquad 0\ne g_{ij}^k\in\R .\label{highS}
+\end{align}
+共 $128$ 个直接道，包含 $62$ 个高阶直接道。偶数阶散射极点的形状因子最高阶系数由
+\eqref{step} 递归给出。所有结论按一般旁观参数的亚纯恒等式理解。
+\end{thm}
+
+\subsection{极阶的有限传播}
+$U_{ij}(d)$ 表示函数列共同的极阶上界，允许负值。
+倒序取负及将一腿绕行旁观列表给
+$U_{ij}(d)=U_{ji}(d)=U_{ij}(60-d)$ 的对称取法。
+例如将首腿减去 $[60]$ 移到末端，再移过旁观者，所付因子在一般旁观参数处可逆。
+由 Watson 式可取
+\[
+ U_{ij}(-d)=U_{ij}(60+d)=U_{ij}(d)-n_{ij}(d)\qquad(0<d<30).
+\]
+初值用 $D(I_i,I_j,d)$ 及其对称像的最小值，再输入定理 \ref{simple} 的直接道、
+对应正则点与 $K_i$ 的界。
+
+若 $a_u b_{-v}\to c$ 已知为简单融合，对 $F_{abjT}$ 沿 $ab$ 取留数，得
+\begin{equation}\label{relax}
+ U_{cj}(d)\ \longleftarrow\
+ \min\{ U_{cj}(d),\, U_{aj}(d+u)+U_{bj}(d-v) \}.
+\end{equation}
+理由是取 $ab$ 横坐标乘掉该简单极面，再把另外两对的有号阶数同时提出。
+在交点没有额外孤立极性，局部全纯函数环中的不同线性素因子互素。
+限制到 $ab$ 平面后两因子的横坐标就成为同一快度差。
+允许用 $60-d$ 及交换次序做同样的改善。对所有 $36\cdot31=1116$ 个点同步计算，
+前三轮后已达定理中的表，第四轮无变化。过程逐次保留上界，故无需假设递推有唯一不动点。
+见 \src{pole_check_ff.py} 的 \src{bounds}。此外所有 $W$ 的极点都在网格上，
+\eqref{legformula} 的单腿分母是常数乘指数，排除了其它极面。
+
+\paragraph{为何是锐界。}
+假设在某一对 $i,j$，某一 $0<d<30$ 还能把全列统一上界降低一。
+在 $F_{i i j}$ 先取 $K_i$，得到 $\ii(1-S_{ij}) f_j$，在 $[d]$ 极阶为
+$n_{ij}(d)>0$。如 \eqref{relax}，其阶数至多为 $ij$ 两个极面的界之和，
+即 $H_{ij}(d)+H_{ij}(30-d)=n_{ij}(d)$，故其中任何一个都不能下降。
+这里还可使用更长的旁观列表。此论证不主张每个固定插入、每个固定粒子数都达到上界。
+
+\subsection{两条取值次序的降阶公式}
+记 $L_{ij}(d;T)=\lim_{\xi\to0}\xi^{H_{ij}(d)}F_{ijT}$，中心快度从上下文确定。
+用下列两条直接融合，第二条允许高阶：
+\[
+  a_u b_{-v}\to c\quad\text{简单},\qquad
+  a_r j_{-s}\to e\quad\text{形状因子极阶 }p,\qquad r+s=d+u .
+\]
+此处 $p$ 是整数，独立于式 \eqref{solution} 中的归一化。
+令 $\eta=d-v-s$，要求
+\[
+ 0\le\eta<30,\quad H_{bj}(d-v)=H_{be}(\eta)=q\ge0,\quad H_{cj}(d)=p+q.
+\]
+暂设 $aj$ 的 \eqref{highF} 已证。取 $F_{a b j T}$，令
+\[
+ x=\theta_a-\theta_b-[u+v],\qquad t=\theta_b-\theta_j-[d-v],\qquad
+ y=x+t=\theta_a-\theta_j-[r+s].
+\]
+则 $x y^p t^q F_{a b j T}$ 全纯。在 $x=0$ 取值再令 $t\to0$ 得
+$\ii g_{ab}^c L_{cj}(d;T)$。在 $y=0$ 先把 $b$ 移过 $j$，合并 $aj$，再将 $e,b$ 交换，
+所得为
+\[
+  -t^{q+1}\ii^p g_{aj}^e
+   \frac{S_{bj}([d-v]+t)}{S_{be}([\eta]+t)} F_{b e T},
+  \qquad \theta_e=\theta_j+[s],\quad\theta_b=\theta_e+[\eta]+t .
+\]
+由 \eqref{fusionS}，上式中的商正是 $S_{ab}([u+v]-t)$，其首项为 $-\ii(g_{ab}^c)^2/t$。
+两种取值比较即得
+\begin{equation}\label{step}
+ \boxed{\quad L_{cj}(d;T)=\ii^p g_{ab}^c g_{aj}^e\, L_{be}(\eta;T).\quad}
+\end{equation}
+当 $q=0$，右端最后一项指正则值。若先用倒序取负换了目标两腿，
+相同的变换也作用于旁观者，恢复原次序时用 Watson 式；
+对于单腿输出，\eqref{fusionS} 恰消去这些乘子。
+
+\paragraph{全部直接道。}
+对每个 $h>1$ 的直接道选上述数据，使 $p,q\ge1$，$be$ 是同一输出 $k$ 的直接道，
+并且其第二移位与 $s$ 之和等于原输出的第二移位。于是 $p,q<h$。
+按 $h$ 归纳，\eqref{step} 给出 \eqref{highF}，其中
+$g_{cj}^k=g_{ab}^c g_{aj}^e g_{be}^k$。与此同时
+\[
+ S_{cj}([d]+t)= S_{aj}([d+u]+t) S_{ab}([u+v]-t)S_{be}([\eta]+t).
+\]
+取首项即有 \eqref{highS}。若有多个选择，由 $f_k\ne0$，\eqref{highF} 的系数唯一。
+例如 $88\to8$ 的 $d=20$，用 $2_2 6_{-1}\to8$ 与 $2_{19}8_{-3}\to7$，
+$\eta=16$，$67\to8$。极阶为 $2+4=6$，散射极阶为 $11$。
+
+\paragraph{全部偶数阶。}
+对 $n_{cj}=2h>0$ 取相同数据，要求 $n_{be}(\eta)=2q$，允许 $q=0$。
+现在所有直接道已证，$q=h-p<h$，所以 \eqref{step} 终止于正则函数值。
+例如 $13$ 在 $d=11$ 用 $1_{18}2_{-6}\to1$ 和 $1_{28}3_{-1}\to1$，
+最终为 $21$ 在 $d=4$ 的正则值。
+
+\paragraph{有限选择的验证。}
+在第 \ref{seed} 节的质量表中补入所有高阶行和交换次序，按有序对和角度索引。
+对于目标 $c,j,d$ 的两个次序，遍历输出 $c$ 的简单行 $(a,b,c,u,v)$，
+再遍历输入 $a,j$ 且 $r+s=d+u$ 的行 $(a,j,e,r,s)$，逐一测试上文要求。
+\src{pole_check_ff.py} 的 \src{choices} 检查了 $62$ 个高阶直接目标及 $207$ 个偶数阶目标，
+每个选择见 \src{pole_check_ff.log}。交叉侧的 $62$ 个奇高阶位置只用上界与锐性论证。
+这就证明了定理 \ref{highthm}。
+

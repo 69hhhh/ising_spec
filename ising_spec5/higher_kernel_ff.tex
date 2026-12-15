@@ -1,0 +1,71 @@
+\subsection{在同一组物理条件下取得十六行}
+\begin{prop}\label{morekernels}
+式 \eqref{criticalK} 在 $s=17,19,23,29$ 各有一个非零实解。
+\end{prop}
+\begin{proof}
+给出有限证书的检验方法。四个 $J_s$ 的整数词表在
+\src{higher_kernel_ff.json}，每项 $[a,[k_1,\ldots,k_l]]$ 表示
+$aL_{-k_1}\cdots L_{-k_l}\mathbf1$。仅取前卷
+\src{ising_currents_certificate.json} 中的 $J$，不用该卷给出的原函数或秩表。
+以下计算在有理数上进行。
+
+用 Clifford 算子 $\{\psi_i,\psi_j\}=\delta_{i+j,0}$，$\psi_i^*=\psi_{-i}$。
+真空取半整数指标的偶扇区 NS，磁化取整数指标 R。
+正指标杀基态，负指标依次作外乘，R 的零模是 $(-1)^{\#}/\sqrt2$。
+基态权 $a$ 分别是 $0,b$。置
+\[
+   L_{-k}=\sum_{j>-k/2}(j+k/2)\psi_{-k-j}\psi_j,\quad
+   L_k=L_{-k}^*,\quad L_0=a+\sum_{j>0}j\psi_{-j}\psi_j,\qquad k>0 .
+\]
+确实由反对易得 $[L_n,\psi_j]=(-n/2-j)\psi_{n+j}$，
+故 Virasoro 交换子减去 $(n-m)L_{n+m}$ 与所有模对易，
+在完整 Fock 空间为标量，因为它须把基态送到正模的公共核。
+只有 $m=-n$ 需要计算。对基态，
+$\|L_{-k}\Omega_a\|^2=\sum_{0<j<k/2}(k/2-j)^2$，
+R 另加 $k^2/8$。求和给 $(k^3-k)/24+2ka$，正是 $c=1/2$。
+所以基态生成的 Virasoro 子空间与所用酉模等距，因所有词的内积由交换子确定。
+
+负指标按模长递增排列，以两倍模长为二进制位号。R 的奇数个占据的基向量
+另乘 $1/\sqrt2$。由上式，$4L_{-k}$ 将一个位号 $a'$ 增至 $a'+2k$
+的系数为 $2(a'+k)$，添一对 $2k-a',a'$（$0<a'<k$）的系数为 $2(k-a')$，
+各自再乘外乘换序的符号。R 中另在最左添 $2k$，原占据数偶时系数 $2k$，
+奇时为 $-k$。由命题 \ref{threeGram} 的递推计算 $B_s(J_s)$，
+中间词长为 $l$、层为 $r$ 时将 $B_r$ 乘 $16^l4^r r!$ 即可用整数递推。
+
+在两空间中对 $4L_{-1}$ 作除法。非空位集的最高项总是将最大位加二，
+系数非零且不同列的最高项互异；R 基态的像为位号 $2$ 的两倍。
+按二进制数从大到小作消元，没有相应列时将该项移入余项。
+在 NS 中余项非零证明 $J_s$ 不是导数。R 中余项为零给某个原函数；
+将它正交投影到基态生成的子空间并乘四即给所需的 $K$，
+因为该子空间以及正交补都在 $L_{\pm1}$ 下不变。
+因此无须断言完整占据基都能由 Virasoro 模生成。
+\src{higher_kernel_ff.py} 同时代回除法恒等式，结果如下。表中计数均为非零项数。
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$s$ & 输入词 & NS 余项 & R 商 & R 余项\\\midrule
+17&7&7&32&0\\
+19&9&9&46&0\\
+23&15&15&89&0\\
+29&31&31&222&0\\\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+\begin{cor}\label{diskfifteen}
+只取推论 \ref{diskroute} 的有限部分条件。纯 $A$ 形状因子的识别成立至十五腿，
+且八个单粒子值按实相位选定后为定理 \ref{eightweights} 中的值，
+共同尺度按 \eqref{actualenergy} 和 \eqref{normalF} 确定。
+\end{cor}
+\begin{proof}
+先按推论 \ref{diskroute} 得到八个非零投影。
+对命题 \ref{morekernels} 的每一行，用定理 \ref{radialclosed}、
+\ref{currthm} 和 \ref{UVnonzero} 在同一物理空间构造非零荷。
+新增场可同时加入，因定理 \ref{diskthm} 适用于每个有限族。
+定理 \ref{shorteight} 和散射完备性使其在第一种上非零，
+再用式 \eqref{forcerow} 所给的逐壳检验及空间反射，
+得到定理 \ref{finiteeight} 的全部十六行。此步不要求再检验四个新应力重叠。
+于是定理 \ref{ninethm} 给十五腿，定理 \ref{eightweights} 给八个相对值。
+第一壳的整体尺度只用两腿的对角式及命题 \ref{translationward}。
+\end{proof}
+命题 \ref{morekernels} 只证明四个指定自旋的存在性，没有推断更高层的秩。

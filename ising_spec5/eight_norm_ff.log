@@ -1,0 +1,12 @@
+A4 at equal parameter, spins 1,7,11,13 modulo 1000081 [257559, 235044, 778036, 270556]
+Resultant degrees 9,11; leading coefficients 642545,902559; GCD = 1
+(4,) larger tables 1 maximum expanded length 2 target length 3
+(1, 4) larger tables 1 maximum expanded length 3 target length 4
+(1, 1, 4) larger tables 1 maximum expanded length 4 target length 5
+(1, 1, 1, 4) larger tables 1 maximum expanded length 5 target length 6
+(1, 1, 1, 1, 4) larger tables 1 maximum expanded length 6 target length 7
+(1, 1, 1, 1, 1, 4) larger tables 1 maximum expanded length 7 target length 8
+(4, 4) larger tables 8 maximum expanded length 5 target length 6
+(1, 4, 4) larger tables 8 maximum expanded length 6 target length 7
+(1, 1, 4, 4) larger tables 8 maximum expanded length 7 target length 8
+AA44 versus seven A, and all budgets passed

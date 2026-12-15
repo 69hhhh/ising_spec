@@ -1,0 +1,581 @@
+﻿% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{183552}\definecolor{jade}{HTML}{006B61}\definecolor{rust}{HTML}{913F1F}
+\usepackage[unicode,colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,pdftitle={不可约 Ising 模中的无界临界核}]{hyperref}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=.95em,afterskip=.5em},subsection={format=\normalsize\bfseries\color{jade},beforeskip=.7em,afterskip=.35em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}临界 Ising 模型\quad / \quad 手征守恒量}
+\fancyhead[R]{\small\color{jade}\nouppercase{\leftmark}}\fancyfoot[C]{\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\newtheoremstyle{zh}{5pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}\theoremstyle{zh}
+\newtheorem{thm}{定理}[section]\newtheorem{lem}[thm]{引理}\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\Res}{\operatorname*{Res}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sig}{\sigma}\newcommand{\la}{\lambda}
+\newcommand{\Nn}[1]{\tbinom{#1}{2}}
+\setlength{\emergencystretch}{2em}\setlength{\parskip}{.12em}
+\setlist{nosep,leftmargin=1.8em}\allowdisplaybreaks[2]\raggedbottom\numberwithin{equation}{section}
+\begin{document}
+\noindent{\small\color{jade}\bfseries 形状因子自举 \quad / \quad 代数部分独立稿 \hfill 2026 年 12 月 15 日}\par
+\vspace{6pt}{\LARGE\bfseries\color{ink}不可约 Ising 模中的无界临界核}\par
+\vspace{5pt}{\large 从一般参数的量子守恒量到有理中心荷的非零投影}\par
+\noindent{\color{jade}\rule{\linewidth}{.8pt}}
+\section{问题和结论}
+取 $V_0,V_b$ 为中心荷 $1/2$、最高权 $0,b=1/16$ 的不可约酉 Virasoro 模，
+$V_h(l)$ 表示第 $l$ 层，$\sigma$ 是 $V_b$ 的最高权态。写 $D=L_{-1}$，
+$Y(J,z)=\sum_j J_{(j)}z^{-j-1}$。所求为 $J\in V_0(s+1)$ 满足
+\begin{equation}\label{criticalK}
+     [J]\ne0\ \text{于 }V_0(s+1)/DV_0(s),\qquad
+     J_{(0)}\sigma\in D V_b(s-1).
+\end{equation}
+第二式只依赖 $[J]$，因为全导数的留数为零。
+
+\begin{thm}\label{maincritical}
+每个素数 $p\equiv17,29\pmod{30}$ 都在 $s=p+2$ 给出式 \eqref{criticalK}
+的非零有理解。因此这样的正奇自旋无界。
+\end{thm}
+自旋从 $19,31,49,61,\ldots$ 开始。这里给出一个充分的无界子集，未分类所有解。
+形状因子自举主稿的定理 42.1 在其物理条件下只需无界多个这样的核。
+
+\paragraph{为何要检查投影。}
+一般参数下的共同筛选核在特殊中心荷下可能落入真空模的极大真子模。
+即使规范化后的普适向量非零，也必须检验它在不可约导数商中仍非零。
+本文选 $2k=s+1=p+3$，用最大指标重复的有序词展开普适密度。
+证明除 $L_{-k}^2\mathbf1$ 外，系数都在 $p$ 处整。这使两费米子检验归到一个系数。
+在两种背景荷下，把同一密度作用在任意动量的基态上，只取第二层。
+两个坐标的一种线性组合给两个反射方程。比较它们与一个显式乘积的常数项，
+即可读出所求系数的剩余。全文无需磁场扰动估计、散射前提或有限例子的外推。
+
+\section{一般参数下的构造及特化}\label{universal}
+取只除去真空平移关系的普适 Virasoro 真空模 $U_c$。
+记 $[a_1,\ldots,a_l]=L_{-a_1}\cdots L_{-a_l}\mathbf1$，
+其中 $a_1\ge\cdots\ge a_l\ge2$，称 $l$ 为长度。这里用方括号表示词。
+记 $\overline U_c=U_c/DU_c$，其自然投影到不可约导数商记为 $\pi_c$。
+以下先在普适模给出所有候选，再在不可约模检验非消失性。
+
+\begin{prop}\label{universalthm}
+令 $t$ 为不定元，$c(t)=13-6t-6/t$，$b(t)=3t/4-1/2$，记
+\[
+       P(t)=64[2,2,2]+(12t-40+192/t)[3,3].
+\]
+若 $(s,6)=1$，$s>0$，$k=(s+1)/2$，在 $\overline U_{c(t)}$ 的重量 $2k$
+部分，与 $P(t)$ 留数对易且 $[2,\ldots,2]$ 系数为一的类 $I_s(t)$ 唯一存在。
+用下述三角基表示时，系数为 $t$ 的有理系数 Laurent 多项式。
+$\pi_{1/2} I_s(3/4)$ 满足式 \eqref{criticalK} 的第二式。
+\end{prop}
+\paragraph{所引结果。}
+采用 Feigin--Frenkel \href{https://arxiv.org/abs/hep-th/9310022}{\emph{Integrals of Motion and Quantum Groups}}
+（第三版定理 4.7.3，另见 4.6.11、4.8.4）的一般参数结论。
+对 $A_2^{(2)}$，取 $u^2=2t$，长、短筛选动量 $u,-u/2$。
+一般参数下，模全导数的共同核有互相对易的生成向量，正次数为 $6j+1,6j+5$。
+只取长筛选时是 Virasoro 真空模的导数商。短筛选作用是
+$\Phi_{1,2}$ 的留数。该文 4.8.4 明确区分了一般参数和不可约特化；
+本节没有引用有理参数下的指数猜想。
+
+\begin{proof}
+先处理一般参数，再用三角基控制特化。
+\paragraph{一般参数的映射。}
+取 $c(t)=13-6t-6/t$，$b(t)=3t/4-1/2$。
+说明所用的短筛选条件可在只去掉二层奇向量的最高权模中写成有限矩阵。
+以 $[a_m,a_n]=m\delta_{m+n,0}$ 的 Heisenberg 模为例，
+$T=\tfrac12{:}a^2{:}+\lambda\partial a$，$\lambda=u/2-1/u$。
+动量 $\alpha=-u/2$ 的基态权为 $b(t)$，而 $u$ 的权为一。
+短筛选的初级场作用于真空给 $e^{zD}|\alpha\rangle$。
+在重量 $s+1$ 的真空后裔上，记它的留数为 $B_s$。
+在短筛选的目标中，
+\[
+ L_{-2}|\alpha\rangle=(a_{-1}^2/2+(\alpha+\lambda)a_{-2})|\alpha\rangle
+                  =t^{-1}D^2|\alpha\rangle .
+\]
+这个关系在 Verma 模中是奇向量，因为 $4b(t)+2=3t$，
+$4b(t)+c(t)/2=6b(t)/t$ 分别给出 $L_1,L_2$ 的消失。
+用 $W_t$ 表示 Verma 模仅除去该关系及后裔所得的商。
+每层空间可取固定基。事实上按负模从大到小排，关系左乘任一有序负模词，
+取尾部 $L_{-1}$ 数最多的项，是该词再添两个 $L_{-1}$，其它项此数较少。
+这些项互异，故保留末尾至多一个 $L_{-1}$ 的词即可。
+
+在一般参数，$W_t$ 实现为动量 $\alpha$ 的循环子模。
+也可直接验单射。对每个固定层，在 $u\to0$ 时，$L_{-j}$（$j\ge2$）
+作用在该动量 Fock 空间的首项为 $-(j-1)a_{-j}/u$，其余有界。
+末尾的 $L_{-1}$ 作用于基态给 $-u a_{-1}/2$。
+各基词按相应幂缩放后首项互异，故一般参数下独立。
+若其像在整个 Fock 模内为导数，在循环子模内亦为导数：
+在商模中 $D$ 单射。若 $Dw=0$，$L_0w=hw$ 且 $w\ne0$，
+取最大的 $N$ 使 $L_1^N w\ne0$。由 $[L_1,D]=2L_0$，
+$0=DL_1^{N+1}w=-(N+1)(2h-N)L_1^N w$。
+故 $h=N/2$，而 $L_1^N w$ 的权为 $-N/2$。
+一般参数下 $h\in b(t)+\mathbb Z$ 已不可能为半整数。因此一般参数的普适守恒量满足
+\[
+                      B_s(I_s(t))=0 \pmod{D W_t}.
+\]
+$D$ 在 $t=3/4$ 的 $W_t$ 上仍单射，因全部权为正。
+这保证导数像的维数在特化点不降。对任一在此点正则的普适代表，
+上式由矩阵增广子式的消失传至 $t=3/4$，再投影到不可约自旋模。
+
+\paragraph{普适真空模的三角基。}
+按长度、再按字典序从大到小排。$D$ 在一个非空词上的首项把最大指标 $a$
+换成 $a+1$，系数是 $(a-1)$ 乘 $a$ 的重数。
+各首项互异。故重量至少二时，除 $[2]$ 外，只保留最大指标出现至少两次的词。
+把长度恰为 $l$ 的分次部分表示成交换微分单项式，令
+\[
+ u_i=D^iT\ \longleftrightarrow\ i! L_{-i-2},\qquad D u_i=u_{i+1}.
+\]
+本段的 $u_i$ 是形式变量。交换负模产生的误差长度严格下降，
+$D$ 在每一长度上有上面的不同首项，故可先在最高长度模导数，再降长处理。
+
+\paragraph{首项公式。}
+对任一重量六、最高长度项为 $64[2,2,2]$ 的向量 $P$，
+$P_{(0)}/5$ 是与 $D$ 对易的导子。作用于 $T$ 时最高长度为三，给
+$64D(u_0^3)$。由斜对称性，$-DP+DL_0P=5DP$，
+其余项含正模 $L_jP$，长度至多二。
+因而该导子从长 $l$ 到长 $l+2$ 的部分是把 $u_i$ 替成
+$D^i(fu_1)$ 再用乘积法则，其中 $f=192u_0^2$。
+这里也可用 $L_{-a}w=(D^{a-2}T)_{(-1)}w/(a-2)!$。
+正规乘积的最高长度是普通乘积，因为把模重排时每次用交换子都少一个因子。
+
+取保留词 $v$，对应单项式为 $M=\prod_{j=1}^l u_{i_j}$，$i_j=a_j-2$，
+设 $i_1=i_2>0$。从导子作用中减去 $D(fM)$。
+对 $i=1$，$D^i(fu_1)-fu_{i+1}=f'u_1^2$；
+对 $i\ge2$，首项为 $(i+1)f'u_1u_i$，其它项的最大指标严格小于 $i$。
+$i=0$ 时余项为零。故以原来的有序词计，模导数后的首项为
+\begin{equation}\label{triP}
+     384\,d(v)\,(v\cup\{3,2\}),\qquad
+     d(v)=\sum_j(i_j+{\bf1}_{i_j\ge2})-1>0 .
+\end{equation}
+这里并入后重排，原词各阶乘不变。首项仍有并列最大指标，
+更小项除导数只会变得更小。各首项不同，顺序保持。
+因此与 $P$ 对易的非零类只能从纯 $T^k$ 项开始，每个重量至多一维。
+若存在，将该项归一化为一后，依次以 \eqref{triP} 消去余项，
+每次的除数都是非零常数，与中心荷无关。
+
+
+\paragraph{确定重量六的系数。}
+对重量 $h$ 的真空后裔 $v$，以 $B_l(v)$ 表示初级场按反序作用时 $z^{l-h}$ 的系数。
+初级场交换子给
+\[
+ B_l(\mathbf1)=D^l|\alpha\rangle/l!,\qquad
+ B_l(L_{-j}v)=L_{-j}B_{l-j}(v)+(h-l+(j-1)b(t))B_l(v),
+\]
+其中负下标项为零。由斜对称性，$B_s(v)$ 与 $-v_{(0)}|\alpha\rangle$ 模导数相同
+（$h=s+1$）。在 $W_t(5)$ 模左端 $D$，一般参数下只余
+$L_{-5},L_{-3}L_{-2}$，后者等于 $6t^{-1}L_{-5}$。
+确实在 Verma 模把 $D$ 全移向左，二层关系的三层后裔只须左乘 $L_{-3}$。
+又 $D$ 在一般参数下单射，故该层商为一维。以下省略基态并写 $b=b(t)$。
+$[2,2,2]$ 对 $B_5$ 在
+$W_t$ 模导数的贡献为
+\[
+ 3(b-1)\left((b-3)L_{-2}D^3/6+L_{-2}^2D\right)
+   \equiv -3(b-1)(b-2+12/t)L_{-5},
+\]
+而 $[3,3]$ 贡献 $12(b-1)L_{-5}$，代入得到 $P(t)$ 满足筛选方程。
+该层的普适导数商只有 $[2,2,2]$ 和 $[3,3]$，故这就确定共同核的生成元。
+从 Fock 真空导数商回到普适真空导数商无额外关系。
+事实上一般参数下真空词按 $u\to0$ 的首项线性独立，和 $W_t$ 的证明相同。
+Fock 模除去真空循环子模后的权都为正，由 $L_1$ 论证，$D$ 在商上单射。
+于是一般参数的全部共同核向量在普适导数商中都与 $P(t)$ 对易。
+式 \eqref{triP} 确定唯一规范化代表，每一步只有常数除数，
+而 Virasoro 交换和 $P(t)$ 只引入 Laurent 多项式。
+其余行在一般参数为零，故作为恒等式成立。
+现在应用前面的特化论证及 $b(3/4)=1/16$，得到结论。
+\end{proof}
+
+\section{唯一可能的素数分母与两费米子检验}\label{respoly}
+取素数 $p=6a-1\ge11$，$s=p+2$，$m=(p-1)/2$，$k=m+2$，$n=m-1$。
+在有序代表中写 $I_s(t)=\sum_v c_v(t)v$。以下模 $p$ 均先检验整性。
+\begin{prop}\label{respolydegree}
+除末词 $[k,k]$ 外，所有 $c_v(t)$ 都在 $\mathbb Z_{(p)}[t,t^{-1}]$ 中。
+末词则有 $p c_{kk}(t)$ 在同一环中，其剩余满足
+\[
+     R_p(t):=p c_{kk}(t)\bmod p=R_p(4/t).
+\]
+\end{prop}
+\begin{proof}
+在 $P(t)_{(0)}/5$ 作用于各源词的矩阵中，除导数之前所有系数均在此环中。
+这是因为密度由 $T$ 和 $\partial T$ 的迭代正规乘积组成，
+模展开只用整数系数，中心项及 $1/5$ 在这里也整。
+记 $\delta=P(t)_{(0)}/5$。
+递推目标的重量为 $p+8$。源长 $l\ge3$ 时只用目标长度至少五。
+在这些长度，导数除法的主元 $(a-1)\operatorname{mult}(a)$ 是 $p$ 单位，
+其中 $a$ 为原词最大指标。确实，原词重量 $p+7$，长至少五时 $a\le p-1$，
+且 $p\ge11$ 时长度小于 $p$。
+源长 $l\ge3$ 时 $0<d(v)\le p+2-l<p$（不计初始项），
+故 \eqref{triP} 也只除以单位。这证明除末项外的断言。
+
+长度四唯一可能出问题的是目标词 $R=(p+2,2,2,2)$，
+原词 $(p+1,2,2,2)$ 的导数主元等于 $p$。
+在长度四的交换分次中，置 $m=k-2=(p-1)/2$。
+模导数有
+\[
+ \delta[k,k]\equiv
+ \frac{128}{(m!)^2} u_m D^{m+1}(u_0^3)
+ \equiv C_p R,\qquad C_p=\frac{128(-1)^{m+1}p!}{(m!)^2}.
+\]
+另一方面按 \eqref{triP}，左边约化后首项是 $384p\,(k,k,3,2)$。
+故在有理数上约化 $R$ 时没有比该词更高的项，其在该词的系数为 $384p/C_p$，
+是 $p$ 单位。算到这个主元即可确定 $c_{(k,k)}$。
+其余导数除法无异常，故末项至多有一阶分母。
+\paragraph{对偶比较。}
+长短筛选动量 $u,-u/2$ 换成 $-2/u,4/u$ 后，导数商上的共同核不变。
+这里用的是一般参数下的两个秩一结论。对任意一个筛选动量 $v$，
+其单独的核是背景荷 $v/2-1/v$ 的 Virasoro 导数商，换成 $-2/v$ 后背景荷相同。
+交换新对的次序即对应 $u'=4/u$，$t'=4/t$。
+作为 Heisenberg 导数商中的向量，两个 $I_s$ 连比例都相同，
+因为最高 Heisenberg 长度的系数总是 $2^{-k}a_{-1}^{2k}$，
+而一般参数共同核在该重量只有一维。此为特征零的有理函数恒等式。
+
+为在模 $p$ 时读取该式，先乘 $p$，再投影到恰好四个 Heisenberg 因子的部分。
+$D$ 保持这个长度。在该部分把 $a_{-i-1}$ 对应于 $x^i/i!$，
+按四个变量对称化，最后限制到 $\sum x_j=0$。该操作杀掉导数，
+且 $i$ 至多为 $p-1$，故没有 $p$ 分母。
+各负模的 Fock 公式只含 $2$ 的幂及 $u$ 的幂作分母。由长度整性，
+模 $p$ 后只有 $[k,k]$ 可能留下来。它的四因子项来自两个 $\tfrac12{:}a^2{:}$，
+与背景荷无关，在超平面上给非零常数倍的
+\[
+      \sum_{i=2}^4(x_1+x_i)^{p-1}.
+\]
+具体地常数为 $(-1)^m/(12(m!)^2)$，$m=k-2$，因无序二二分组有三种。
+取 $(1,1,-1,-1)$ 见其非零。故 $R_p(t)=R_p(4/t)$。
+\end{proof}
+
+\begin{prop}\label{primecriterion}
+若 $R_p(3/4)\ne0$，则 $\pi_{1/2} I_s(3/4)$ 非零。
+\end{prop}
+\begin{proof}
+采用 Neveu--Schwarz 自由实费米子的真空表示，
+$\{\psi_j,\psi_l\}=\delta_{j+l,0}$，$j,l\in\mathbb Z+1/2$。
+其 Virasoro 真空循环子模即 $V_0$，因为中心荷为 $1/2$ 且酉最高权循环模不可约。
+这里用标准的 $T=\tfrac12{:}(\partial\psi)\psi{:}$，直接收缩得
+\begin{align*}
+ [L_{-k},\psi_{-j-1/2}]&=(j+(k+1)/2)\psi_{-j-k-1/2},\\
+ L_{-k}\mathbf1&=\sum_{0\le j<(k-1)/2}
+ (j-(k-1)/2)\psi_{-j-1/2}\psi_{-k+j+1/2}\mathbf1 .
+\end{align*}
+在 NS 占据基中取两费米子部分，以递增的 $j<l$ 记
+$\psi_{-j-1/2}\psi_{-l-1/2}\mathbf1$ 的系数为 $a_{jl}$。
+对重量 $s+1$ 定义
+\[
+          \mathcal L_s=\sum_{j+l=s,\ j<l}(-1)^j\binom{s}{j}a_{jl}.
+\]
+它杀掉所有导数，因为 $D$ 保持占据数，在第 $j$ 个指标上将其加一并乘 $j+1$，
+两项抵消。$s$ 为奇数，上一层没有相邻且相差一的两个指标，
+故未漏掉重合时的零项。任何有序词的 $\mathcal L_s$ 值都在 $\mathbb Z[1/2]$。
+
+故为证明
+\begin{equation}\label{rhoidentity}
+ p\,\mathcal L_s(I_s(3/4))\equiv-2R_p(3/4)\pmod p
+\end{equation}
+只需检验末词的泛函值为 $-2\bmod p$。
+最后由 Clifford 公式
+\[
+ \mathcal L_{2k-1}([k,k])=
+   -\sum_{j=0}^{k-1}(-1)^j\binom{2k-1}{j}
+       \left(\frac{k-1}{2}-j\right)\left(\frac{3k-1}{2}-j\right).
+\]
+第一个 $L_{-k}$ 添一对，第二个必须移动其中之一。把不动者记为 $j$，
+换序的符号与添对系数的反号抵消，就得到此式。
+模 $p$ 时 $(1+X)^{p+2}=(1+X^p)(1+X^2+2X)$，
+故只剩 $j=0,1,2$，其和为首一二次式的二阶差分取负，即 $-2$。
+这证明 \eqref{rhoidentity}。
+\end{proof}
+
+\section{二层投影与参数多项式}\label{leveltwo}
+记
+\[
+     A_p(Y)=(Y^2-1)^n R_p\left(2\,\frac{Y+1}{Y-1}\right).
+\]
+先将它视为有理函数，下面的计算同时证明多项式性。
+\begin{thm}[末系数公式]\label{allres}
+设 $p=6a-1\ge11$ 为素数，$s=p+2$，$m=(p-1)/2$，$k=m+2$，$n=m-1$。
+则在 $\mathbb F_p[Y]$ 中
+\begin{equation}\label{allfactors}
+ \boxed{\displaystyle
+ A_p(Y)=-\frac{3}{2^k}Y^2
+ \prod_{j=0}^{a-2}
+ (Y-6j-4)(Y-6j-5)^2(Y-6j-6)^2(Y-6j-7).}
+\end{equation}
+特别地，$R_p(2)=-3/2^k$。
+\end{thm}
+
+\subsection{把二层的两个坐标合成一个多项式}
+取 $\mathcal O=\mathbb Z_{(p)}[t]_{(p)}$，即将模 $p$ 非零的多项式全部可逆化，
+分式域为 $\mathbb Q(t)$，剩余域为 $K=\mathbb F_p(t)$。以下称 $\mathcal O$ 中的元素为整的。
+用同一 Heisenberg 场 $b$，模记为 $\beta_j$，满足
+\[
+ b(z)=\sum_{j\in\mathbb Z}\beta_j z^{-j-1},\qquad
+ [\beta_i,\beta_j]=\tfrac t2 i\,\delta_{i+j,0}.
+\]
+用 $b_i$ 表示真空态变量 $\beta_{-i-1}$，其场为 $D^i b/i!$。
+对 $\alpha=A,B$ 两种情形分别取
+\[
+ A=t-1,\quad B=2-t/2,\qquad t_A=t,\quad t_B=4/t,\qquad
+ U_\alpha=t T_\alpha={:}b^2{:}+\alpha Db .
+\]
+这里 $T_\alpha$ 的中心荷是 $1-6\alpha^2/t=c(t_\alpha)$。
+记 $J_\alpha=t^k I_s(t_\alpha)$ 的有序词在此 Fock 空间中的像。
+命题 \ref{respolydegree} 的对偶比较给出 $J_A-J_B\in D\mathbb Q(t)[b_0,b_1,\ldots]$。
+这是特征零的结论，下文将单独处理原函数的整性。
+
+以 $U_\alpha$ 的模代替 $T_\alpha$ 的模，长 $l$ 的词的系数为
+$t^{k-l}c_v(t_\alpha)$。末词的像记为
+$Z_\alpha=(tL^{(\alpha)}_{-k})^2\mathbf1$。由命题 \ref{respolydegree}，
+两边末系数乘 $p$ 都有相同的剩余
+\[
+             L=t^m R_p(t)\in K.
+\]
+取同一个整提升 $\widetilde L$，令
+\[
+                 W_\alpha=J_\alpha-\frac{\widetilde L}{p} Z_\alpha .
+\]
+于是 $W_\alpha$ 是整系数的 Virasoro 词组合，其 Heisenberg 系数也整。
+事实上 $tL^{(\alpha)}_{-i-2}$ 的作用为
+\[
+ \sum_{j=0}^i b_j b_{i-j}+\alpha(i+1)b_{i+1}
+            + t\sum_{j\ge0}(j+1)b_{i+j+2}\partial_{b_j}.
+\]
+
+对任意重量 $p+3$ 的整态 $W$ 定义两个坐标
+\begin{equation}\label{secondmode}
+ \Res_z z^p\,Y(W,z)|r\rangle\,\dd z
+       =(f_W(r)\beta_{-2}+g_W(r)\beta_{-1}^2)|r\rangle ,
+\end{equation}
+其中 $\beta_0|r\rangle=r|r\rangle$，正模杀掉 $|r\rangle$，$Y(W,z)$ 为态场对应。
+取留数后层数为 $p+3-p-1=2$。在 Heisenberg 占据基中有直接算法：
+在 $W$ 中将 $b_i$ 代为
+\[
+         (-1)^i r z^{-1-i}+{\bf1}_{i=0}(u+vz)+{\bf1}_{i=1}v .
+\]
+乘 $z^p$ 取留数后读 $v,u^2$ 的系数。这是因为占据单项式的场是诸除幂导数的
+完全正规乘积，作用于最高权态只须保留零模和两个创生模。
+长 $l$ 的单项式对 $f,g$ 分别只给 $r^{l-1},r^{l-2}$ 次，不能取到的项为零。
+以下 $f_\alpha,g_\alpha$ 表示 $W_\alpha$ 的这两个多项式模 $p$ 的像。
+
+\begin{lem}\label{scalarprojection}
+置 $H_\alpha=r(r-\alpha)$，$q_\alpha=4r^2+2\alpha r-t$。则在 $K[r]$ 中
+\begin{equation}\label{Pproject}
+ P_\alpha(r):=2r f_\alpha(r)-t g_\alpha(r)=q_\alpha(r)\,a_\alpha(H_\alpha),
+ \qquad a_\alpha(0)=0 .
+\end{equation}
+$P_\alpha$ 的次数是 $p+3$，首系数为六。
+\end{lem}
+\begin{proof}
+在特征零中先用 Virasoro 模计算 \eqref{secondmode}。
+$tL_0^{(\alpha)}$ 在基态的值为 $H_\alpha$，第二层只需
+$tL_{-2}^{(\alpha)}$ 和 $t^2(L_{-1}^{(\alpha)})^2$。
+两个系数都是 $H_\alpha$ 的整系数多项式。确实，对每个负模词可从内到外
+用 $Y(L_{-j}V,z)={:}(D^{j-2}T_\alpha/(j-2)!)Y(V,z){:}$，$j\ge2$。
+除幂导数只给整数二项式，固定模式作用于给定层只有有限项。
+把正模移到最右只用 Virasoro 交换子，中心项分母十二与 $t$ 都是单位。
+无需逆 Gram 矩阵。降模后由两个负模在 $|r\rangle$ 上的作用得
+\[
+ \binom{f_\alpha}{g_\alpha}
+ =\begin{pmatrix}2r+\alpha&2tr\\1&4r^2\end{pmatrix}
+   \binom{a_\alpha(H_\alpha)}{d_\alpha(H_\alpha)} .
+\]
+其中第二列的首项来自 $[tL_{-1}^{(\alpha)},\beta_{-1}]=t\beta_{-2}$。
+左乘 $(2r,-t)$ 得到 \eqref{Pproject}。$g_\alpha(0)=0$，因为
+两个 $u$ 只可能取自两个 $b_0$，单独的 $b_0^2$ 重量不够。
+最高长度恰为 $b_0^{p+3}$，系数一。故 $f_\alpha$ 的首项是
+$(p+3)r^{p+2}$，而 $\deg g_\alpha\le p+1$。这证明次数和首系数。
+\end{proof}
+
+\subsection{比较两个投影时的低次项}
+\begin{lem}\label{lowanomaly}
+在 $K[r]$ 中有
+\begin{align}
+ f_A-f_B&=L(A^2-B^2)r+u_2 r^2,\qquad g_A-g_B=v_1 r, \label{lowfg}\\
+ u_2-v_1&=2L(A-B).\label{lowdiff}
+\end{align}
+\end{lem}
+\begin{proof}
+仍以 Heisenberg 因子数分次，$D b_i=(i+1)b_{i+1}$ 保持此数。
+在有理导数商中有
+\begin{equation}\label{differentJ}
+ W_A-W_B\equiv -\frac{\widetilde L}{p}(Z_A-Z_B).
+\end{equation}
+记 $Z^{[l]}$ 为长度 $l$ 部分。展开上面的负模算子可见长度四部分相等，
+再高者为零。长度二、三之差为
+\begin{align*}
+ Z_A^{[2]}-Z_B^{[2]}&=(A^2-B^2)(m+1)^2 b_{m+1}^2,\\
+ Z_A^{[3]}-Z_B^{[3]}&=2(A-B)(m+1)b_{m+1}\sum_{i=0}^m b_i b_{m-i}.
+\end{align*}
+微分项作用于二次项只给与背景荷无关的长度二项，作用于一次项只给长度一。
+长度一的 $b_{p+2}$ 在 \eqref{secondmode} 中没有贡献。
+
+\paragraph{长度至少四。}
+此时 $W_A^{[l]}-W_B^{[l]}=DQ$，$Q$ 有重量 $p+2$，先允许有理系数。
+将单项式的指标降序排列。若最大指标为 $i$，重数为 $e$，
+$D$ 的字典序首项将一个 $i$ 换成 $i+1$，系数 $(i+1)e$，这些首项互异。
+由 $i\le p+2-l\le p-2$，且 $i>0$ 时 $2e\le p+2$，
+$i=0$ 时 $e=p+2$，可知首项系数全为单位。
+按首项消元可得 $Q$ 整。由平移律，
+\[
+       \Res_z z^p Y(DQ,z)\dd z=-p\Res_z z^{p-1}Y(Q,z)\dd z,
+\]
+故两个坐标之差在上述长度中均为零。
+
+\paragraph{长度二。}
+对 $i+j=p+1$，用特征零的线性泛函
+\[
+        b_i b_j\longmapsto (-1)^i\binom{p+1}{i}.
+\]
+它对称且严格杀掉导数，由二项式递推即知。
+降模后只有 $i$ 或 $j$ 为零或一时非零，恰等于取 $[r]f$。
+所以可在 \eqref{differentJ} 中先配对再降模。
+由 $(m!)^2\equiv(-1)^{m+1}$ 和 Wilson 公式，
+\[
+ \frac{(m+1)^2}{p}(-1)^{m+1}\binom{p+1}{m+1}
+ =(-1)^{m+1}\frac{(p+1)!}{p(m!)^2}\equiv-1 .
+\]
+得 $[r](f_A-f_B)=L(A^2-B^2)$。两边 $g$ 的常数项已知为零。
+
+\paragraph{长度三。}
+记 $\Lambda(W)=[r^2]f_W-[r]g_W$。先证明若 $W=DQ$ 为整的长度三态，
+即使 $Q$ 只在分式域内给出，仍有 $\Lambda(W)\equiv0$。
+此时 $Q$ 的总指标为 $p-1$，只有 $b_{p-1}b_0^2$ 的首项主元不是单位，等于 $p$。
+其系数至多有一阶分母。取
+\[
+             Q_*=\frac{D^{p-1}(b_0^3)}{3(p-1)!}.
+\]
+其首项为 $b_{p-1}b_0^2$，而 $DQ_*$ 全部系数被 $p$ 整除，
+因为 $D^p(b_0^3)=p!\sum_{i+j+h=p} b_i b_j b_h$（有序求和）。
+故可写 $Q=Q_0+\lambda Q_*/p$，$\lambda$ 整。消去这一首项后
+$DQ_0$ 整，其余主元均为单位，从而 $Q_0$ 整。
+对 $DQ_*/p$，在 \eqref{secondmode} 中分部积分 $p$ 次，
+得到 $(-1)^p/3$ 倍的 $\Res_z Y(b_0^3,z)\dd z$。
+后者在两个坐标给 $3r^2,3r$，故差为零。对 $DQ_0$ 则直接用平移律。
+这就证明了 $\Lambda$ 所需的消失性。
+
+在 \eqref{differentJ} 的长度三部分，把 $D^m$ 从 $b_0^2$ 移到另一个因子，
+得到
+\[
+ \frac{m+1}{p}\,b_{m+1}\sum_{i=0}^m b_i b_{m-i}
+ \equiv \frac{(-1)^m p!}{p(m!)^2} b_0^2 b_p\pmod{D}.
+\]
+右边系数整，降模为一。故 \eqref{differentJ} 的长度三左边与
+$-2\widetilde L(A-B)(-1)^m(p-1)!\,b_0^2 b_p/(m!)^2$ 的差
+是整态，且在分式域上是导数。可应用刚证明的结论。
+由 $b_0^2 b_p$ 的两个坐标为 $-2r^2,-r$ 得 $\Lambda(b_0^2 b_p)=-1$，
+给出 \eqref{lowdiff}。
+\end{proof}
+
+\subsection{同时满足两条反射关系的乘积}
+暂在 $K$ 上计算，不将 $t$ 特化。置
+\[
+ Y=\frac{t+2}{t-2},\qquad x=(Y-1)r,\qquad
+ A'=Y+3,\quad B'=Y-3 .
+\]
+则 $(Y-1)A=A'$，$(Y-1)B=B'$。两反射 $r\mapsto\alpha-r$
+在 $x$ 中为 $x\mapsto A'-x,B'-x$。$q_A,q_B$ 的根在 $x$ 坐标如下：
+\[
+\begin{array}{c|ccc}
+ i & q_A:\ \xi_i & q_B:\ \eta_i & N_i\\\hline
+ 1&-Y-1&-Y+1&2a\\
+ 2&(Y-1)/2&(Y+1)/2&a
+\end{array}
+\]
+因 $6a=p+1$，恰有 $\xi_i+6N_i=\eta_i$ 在 $K$ 中成立。定义
+\begin{equation}\label{twochains}
+ \Phi(r)=\frac{6}{(Y-1)^{p+3}}
+ \prod_{i=1}^2\left(
+   \prod_{j=0}^{N_i}(x-\xi_i-6j)
+   \prod_{j=1}^{N_i}(x-B'+\eta_i-6j)\right).
+\end{equation}
+它的次数为 $2(N_1+N_2)+2=p+3$，首系数为六。
+
+\begin{lem}\label{phiconstant}
+$\Phi/q_\alpha$ 对 $\alpha=A,B$ 都是 $H_\alpha$ 的多项式。并且
+\begin{equation}\label{Phizero}
+                     \Phi(0)=t^2 L .
+\end{equation}
+\end{lem}
+\begin{proof}
+除去每组的 $\xi_i$ 后，第一列剩余的根是 $\xi_i+6j$，$1\le j\le N_i$。
+按 $A'-x$ 反射即得到第二列根 $B'-\eta_i+6j$ 的倒序。
+除去 $\eta_i$ 后则保留 $0\le j<N_i$，按 $B'-x$ 反射得到同一列的倒序。
+每对因子之积是 $H_\alpha$ 的一次式，故反射结论成立。
+
+写 $P_\alpha-\Phi=q_\alpha h_\alpha(H_\alpha)$。两个 $h_\alpha$ 的次数至多 $m$，
+因为最高项消去。由 \eqref{lowfg}，
+\begin{equation}\label{deltaP}
+ q_Ah_A(H_A)-q_Bh_B(H_B)
+      =2u_2 r^3+2L(A^2-B^2)r^2-t v_1 r .
+\end{equation}
+对 $j=m,m-1,\ldots,2$，有
+\[
+ q_\alpha H_\alpha^j
+     =4r^{2j+2}+(2-4j)\alpha r^{2j+1}+O(r^{2j})
+                   \qquad(r\to\infty).
+\]
+在 \eqref{deltaP} 中比较这两个最高次，先给两边对应系数相同，
+再因 $(2-4j)(A-B)\ne0$ 而都为零。故只余一次和常数，
+由四次项和常数项可写 $h_A(X)=h_B(X)=bX+c$。
+直接代回有
+\[
+ (A-B)\{-2br^3-2b(A+B)r^2+(tb+2c)r\}
+     =2u_2 r^3+2L(A^2-B^2)r^2-t v_1 r .
+\]
+先比二次项。因 $A^2-B^2$ 在函数域非零，故 $b=-L$。
+再比三次项并用 \eqref{lowdiff}，得 $u_2=L(A-B),\ v_1=-L(A-B)$。
+一次项遂给 $c=tL$。最后 $P_\alpha(0)=0$，$q_\alpha(0)=-t$，
+故 $\Phi(0)=tc=t^2L$。整个比较先在函数域完成，允许最后代入 $A+B=0$ 等特殊值。
+\end{proof}
+
+\begin{proof}[定理 \ref{allres} 的证明]
+在 \eqref{twochains} 取 $x=0$。第一组的两列给
+$\prod_{j=0}^{2a}(Y+1-6j)$ 与 $(-2)^{2a}\prod_{j=1}^{2a}(Y-2+3j)$。
+第二组的两列合成 $(-1/2)^{2a+1}\prod_{j=0}^{2a}(Y-1+6j)$。
+由 \eqref{Phizero} 和 $L=t^m R_p(t)$，得到有理函数恒等式
+\begin{equation}\label{productbefore}
+ A_p(Y)=-\frac{3}{2^k}\frac{D_1D_2D_3}{(Y^2-1)^3},\quad
+ \begin{aligned}
+ D_1&=\prod_{j=0}^{2a}(Y+1-6j),\\
+ D_2&=\prod_{j=1}^{2a}(Y-2+3j),\\
+ D_3&=\prod_{j=0}^{2a}(Y-1+6j).
+ \end{aligned}
+\end{equation}
+这里用了 $(Y-1)^{p+3}t^k=2^k(Y^2-1)^k$ 及 $k-n=3$。
+
+现在直接整理根的重数。$D_1$ 的根是 $6j-1$，$0\le j\le 2a$。
+把 $j=0,a,2a$ 分开，分别得 $-1,0,1$。$1\le j<a$ 给
+$6h+5$，$a<j<2a$ 给 $6h+6$，两处均为 $0\le h\le a-2$。
+$D_3$ 的根恰为相反数，而 $p=6a-1$ 使这两列取负后互换，故 $D_3=D_1$。
+$D_2$ 的根为 $2-3j$，两端给 $-1,1$，中间按倒序从 $4$ 起公差三到 $p-4$，
+恰为 $6h+4,6h+7$ 这两列。因此可约去 $(Y^2-1)^3$，剩余因子和常数
+正是式 \eqref{allfactors}。以 $Y\to\infty$ 比较最高项即得 $R_p(2)$。
+\end{proof}
+
+\subsection{不可约投影的非消失性}
+\begin{proof}[定理 \ref{maincritical} 的证明]
+$p\equiv17,29\pmod{30}$ 这两个同余类均为 $5\bmod 6$，因此 $(s,6)=1$。
+在 $t=3/4$，$Y=-11/5$ 的最小非负代表分别为 $(3p-11)/5,(4p-11)/5$。
+它们模六分别为二、三，且严格介于一与 $p-1$ 之间。
+式 \eqref{allfactors} 中非零根的整数代表模六只取四、五、零、一。
+故 $A_p(-11/5)\ne0$，且 $Y^2-1$ 可逆。
+由命题 \ref{primecriterion}，$\pi_{1/2}I_s(3/4)\ne0$。
+命题 \ref{universalthm} 给出临界留数的导数条件，系数有理。
+最后由 Dirichlet 算术级数素数定理，任一所列同余类都有无穷多个素数。
+\end{proof}
+
+\paragraph{两个例子与判据的范围。}
+在 $t=3/4$ 有 $Y=-11/5$。以式 \eqref{allfactors} 先算 $A_p(Y)$，
+再除以 $(Y^2-1)^n$，得到下表。最后一列由 \eqref{rhoidentity} 得出。
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$p$&$s$&$Y\bmod p$&$R_p(3/4)$&$p\mathcal L_s(I_s(3/4))\bmod p$\\
+\midrule
+17&19&8&12&10\\
+29&31&21&23&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+末列非零说明对应的有理数 $\mathcal L_s(I_s(3/4))$ 的 $p$ 进赋值恰为 $-1$。
+反过来，$p=11$ 时 $Y=0$，因此 $R_p(3/4)=0$。这只表明本方法在该处
+没有检出分母，不能由此断言 $s=13$ 的投影为零。
+\end{document}

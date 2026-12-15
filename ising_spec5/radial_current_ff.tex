@@ -1,0 +1,159 @@
+\section{任意既定临界核向量的磁场变形}\label{radialcur}
+本节仍采用第 \ref{disk} 节的临界资料、D1--D3。
+对纯手征向量 $v$ 写 $S_0v=kv$，$p$ 为其奇偶，$Dv=Ev$，$E=k+px$。
+只用 $k\ge0$，负手征经空间反射取得。
+下述论证把前卷的同心圆方法用于任意固定层数，并补出到实时间所用的推论。
+
+\subsection{同心演化及其端点}
+\begin{lem}\label{radialfamily}
+每个这样的 $v$ 给出定理 \ref{diskthm} 所需的相容族，$d=E$。
+在有界的 $h R^y$ 范围内，$R^E v_h(R)=v+O(hR^y)$ 于径向范数。
+其余量对复参数 $hR^y$ 为整函数。此构造给原始 $\sigma$ 的正场插入，
+也适用于 $\mathbf1$，后者给恒等算子。
+\end{lem}
+\begin{proof}
+从内半径 $\epsilon$ 的临界初值 $\epsilon^{-E}v$ 向外作 D2 的演化。
+置 $T_0=\log(R/\epsilon)$，$V$ 为 $V_\theta$ 的角平均，
+$g=2\pi hR^y$。提出 $R^{-E}$ 后，第 $l$ 项为
+\begin{equation}\label{radialintegral}
+ g^l\!\!\int_{0<t_1<\cdots<t_l<T_0}
+ e^{-y\sum t_i}\,e^{-d_0(D-E)}V e^{-d_1(D-E)}\cdots V e^{-d_l(D-E)}v
+       \prod_{j=1}^l\dd t_j ,
+\end{equation}
+$d_i=t_{i+1}-t_i$，$t_0=0,t_{l+1}=T_0$。对角测度为零，
+一个面积元乘自旋缩放正给 $R^ye^{-yt}\dd t\dd\theta$。
+取 $E=0$ 且不限制角动量时，同式给一般环带的有界传递，
+因 $D\ge0$，有限区间的界见下文。
+
+还允许最内端是同一角动量、奇偶的边界数据 $w$，
+$\|e^{-tD}w\|\le A(1+t^{-x})$ 对 $0<t\le1$ 成立。
+每段把不超过 $\min(d_i/3,1/3)$ 的时间分别给两端，
+用 \eqref{criticalV}。一个插入需要的逆幂由两侧较短时间给出，
+可上界为两侧因子的积。余下演化的增长至多 $e^{xd_i}$，
+最内段因奇偶与自旋符合，剩余增长至多一。故对 $l\ge1$ 的积分范数可用
+\[
+  A C_E^{l+1} |g|^l
+  \int e^{-(y-x)\sum t_i}\prod_{i=0}^l (1+d_i^{-2x})\prod_j\dd t_j
+\]
+控制。令 $\zeta=y-x>0$，最后一个积分对 $d_{l-1},d_l$ 的固定和一致有界，
+因为 $\sup_{a>0}\int_0^a e^{-\zeta u}(1+u^{-2x})(1+(a-u)^{-2x})\dd u<\infty$
+（$4x<1$）。其余间距依次给
+$\int_0^\infty e^{-j\zeta u}(1+u^{-2x})\dd u\le C j^{2x-1}$，$j=l,\ldots,2$。
+于是各项界为 $A C_E^{l+1}|g|^l(l!)^{2x-1}$。
+对 $t_l>T_0-1$ 用一半衰减可使这部分趋零。
+其余用最内段谱极限及支配收敛，得相同奇偶、自旋下 $w$ 可换成其 $D=E$ 投影。
+第零项直接由谱定理。取 $w=v$ 得所求族与估计，相容性由积分的有序复合得到。
+
+对恒等场及 $\sigma$，全盘原有各阶系数可按半径排序，
+这正是上式取 $\epsilon\downarrow0$。与圆外测试配对后可先将中心在小盒中平滑，
+临界矩的非负性与 D2 的指数可积性允许逐项积分。再以原始内态与外部传递配对，
+故所得点场在测试后给 D1 的磁化插入和恒等插入。严格有序时对应的欧氏向量
+可由这些点的乘积积分生成。
+\end{proof}
+
+\subsection{磁场中的闭性}
+\begin{thm}\label{radialclosed}
+设 $[J]$ 是满足 \eqref{criticalK} 的实类，$s$ 是正奇数。
+取 $K\in V_b(s-1)$ 使 $B_s(J)=L_{-1}K$。
+按引理 \ref{radialfamily} 得到 $J_h,K_h$，则
+\[
+           \bar\partial J_h=-\pi h\,\partial K_h
+\]
+在所有严格时间排序的欧氏关联中成立。实时间给出第 \ref{locurrent} 节所需
+的 Hermite 局域守恒流，必要时先减去真空常数。
+定理 \ref{UVnonzero} 的缩放条件自动成立。
+对 $s=7,11,13$ 和命题 \ref{threeGram} 的三个代表，
+\eqref{lowgram} 成立。此处关于交换子和非零荷的说法取定理 \ref{currthm} 的完备性条件。
+\end{thm}
+\begin{proof}
+先证小盘中的弱微分式。取固定外圆，活动中心 $z$ 限在其内部小紧盘，
+在 $B(z,\epsilon)$ 内关掉场，原始临界点场保留。用临界圆外的分离磁化点列
+测试外圆态。以下先对固定 $\epsilon>0$ 操作。对 $J$ 的配对 $F_{J,\epsilon}$，
+临界全纯性只留下移动积分域的边界项
+\begin{equation}\label{edgecircle}
+ \bar\partial_z F_{J,\epsilon}
+    =-\frac{h\epsilon}{2}\int_0^{2\pi} e^{\ii\theta}
+             F_{J,\epsilon}\big[\sigma(z+\epsilon e^{\ii\theta})\big]\dd\theta .
+\end{equation}
+方括号表示增加一个原始临界自旋。确实，外场每一点的截断导数为
+$-e^{\ii\theta}\delta(|w-z|-\epsilon)/2$，各项数消去阶乘中的一个因子。
+对 $K$ 取 $\partial_z$ 则内点另有 $L_{-1}K$，边界角权反号。
+
+说明在固定圆内此计算的收敛依据。可把外部测试先取在足够远的圆外，
+这些测试仍稠密，因为额外的正径向时间有稠密像。
+用以 $z$ 为心的同心层包含整个积分域，
+圆盘指示只限制各层的角积分。在有限的对数半径区间上，
+即使不取角平均，用 $D\ge0$ 和 \eqref{criticalV} 仍可逐段给
+$C(1+d_i^{-2x})$ 界，首尾可留固定余量。
+固定一个薄层点时，在它两侧分别作单纯形积分。
+长度 $L$ 上 $l$ 个变点的上界为
+$C_L^{l+1}/\Gamma((l+1)(1-2x))$（将 $1+d^{-2x}$ 换为 $C_L d^{-2x}$ 后用 beta 积分）。
+在薄层贴近内边时把最内端延至 $\epsilon/2$。
+这允许光滑化截断、分部积分并逐项撤去薄层，
+小间距部分可用稍大的可积指数一致控制。因而 \eqref{edgecircle} 在分布意义成立。
+
+在 $z$ 周围先取一个与外圆保持距离的固定小半径 $R$。
+$J$ 的角权选出自旋 $s$，因转动相位为
+$e^{\ii\theta(S_0-s-1)}$。内端是 $V_0 J$ 的该自旋分量，
+按 \eqref{criticalV} 满足引理 \ref{radialfamily} 的边界数据条件。
+奇分量最低能量为 $s+x$，相应投影就是 $B_s(J)$，由临界径向展开取角频率即得。
+于是边界项的 $\epsilon$ 次数为 $1-(s+1)-x+(s+x)=0$，
+极限给 $-\pi h(B_s(J))_h$。对 $K$，角投影为偶的自旋 $s$，
+幂次为 $1-(s-1+x)-x+s=2-2x>0$，边界项消失。
+故 $\partial K_h=(L_{-1}K)_h$。小圆到固定外圆的传递一致有界，
+因为可在小圆中心的同心层中积分至覆盖外圆，未扰动的换圆为压缩；
+更精确地也可直接用下面的偏心层估计。于是可在中心的小紧盘中作弱极限。
+等式对稠密的圆外测试成立，因而是外圆内态的弱分布等式。
+由 D3 可传到截面间，插入任意其余严格有序的点场，得到所述闭性。
+
+偏心层的具体估计是，在内外半径间让圆心沿线段作半径的仿射函数。
+内圆严格内含给中心速度 $v<1$，在紧盘上有统一余量。
+相邻半径差为 $d$ 时，将内圆同心增大 $(1-v)d/3$、外圆同心减小同样量后仍内含。
+两头因此各有至少 $c d$ 的径向热时间，中间用临界换圆压缩。
+换圆压缩由两圆的 Möbius 同心化及径向半群给出。
+每层面积 Jacobian 一致有界，半径有正下界，故仍是上面的 beta 积分界。
+对普通多项式先分层，D2 及有界性给对径向态的延伸。
+移动中心各弱配对可测，亦可由此有限层近似及小间距估计得到。
+
+关于实轴反射并共轭保持实系数代表，奇自旋 $s$ 的两分量权为偶整数
+$s+1,s-1$。用定理 \ref{diskthm} 及引理 \ref{closecontinue} 即得实时间断言。
+在缩放中
+\[
+   r^s D_r^*\omega_E=J_{hr^y}\dd z-\pi hr^y K_{hr^y}\dd\bar z
+\]
+按相应关联函数理解。各中心分离，故由定理 \ref{diskthm} 的紧集收敛，
+第二项消失，第一项给原临界场。真空扣除的标量项同样消失。
+这给定理 \ref{UVnonzero} 的测试极限以及第 \ref{lowcurrent} 节单环、双环与空间导数的条件。
+等时的分离点也在一致收敛范围内，故两环的迭代测试值就是普通积分。
+\end{proof}
+
+\input{stress_ward_ff}
+
+\begin{cor}\label{diskroute}
+在 D1--D3 及本节临界资料下，假定以下物理资料。
+\begin{enumerate}
+\item 具备第 \ref{locurrent} 节意义的入态完备性，只用八个目标的重数一单壳，
+有第一壳，具反演实基，散射和实结构如推论 \ref{package} 第一项的两腿及反演要求。
+\item 有第 \ref{lowcurrent} 节的空间反射和 $M^2\ge9\pi h\mu/4$。
+\end{enumerate}
+则纯 $A$ 至六腿的识别及定理 \ref{shorteight} 的八个非零投影成立。
+密度按 \eqref{actualenergy} 取，在第 \ref{diagonal} 节所需的两腿表示下，
+式 \eqref{normalF} 固定了 $f$。若 \eqref{criticalK} 在无界多个正奇自旋有解，则定理 \ref{thin} 的全阶识别、
+分布交叉及完备谱和成立。
+\end{cor}
+\begin{proof}
+磁化两点界由定理 \ref{diskthm} 的缩放得到。
+引理 \ref{stressnext} 与命题 \ref{stressprob} 给 $p_A>0.07$，
+由正质量上 $T_h$ 与 $X$ 的真空列关系，第一种磁化投影非零，可选相位使 $f>0$。
+由命题 \ref{threeGram} 与定理 \ref{radialclosed} 得到三个流及所需的重叠极限。
+磁化场、所建流、应力及反射伴随取作局域族，循环性、能窗界和局域性
+由定理 \ref{diskthm} 给出。定理 \ref{currthm} 使荷替换在同一空间成立。
+命题 \ref{translationward} 给归一化能量密度，故可按推论 \ref{currentroute} 的有限部分先作六腿比较。
+任意进一步的正奇核可取实的非零代表，
+因临界方程关于实结构不变。定理 \ref{radialclosed} 及
+定理 \ref{UVnonzero} 给非零荷，定理 \ref{shorteight} 使它在第一壳上也非零。
+若有无界多个这样的自旋，推论 \ref{currentroute} 的全阶部分适用。
+\end{proof}
+此处第一壳散射的等距关系、完备性与质量界都未从临界理论中导出。
+无界多个非零临界核的存在性见定理 \ref{infinitekernel}。
+\input{higher_kernel_ff}

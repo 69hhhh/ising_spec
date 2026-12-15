@@ -1,0 +1,208 @@
+\section{用应力张量检验第一壳上的三个荷}\label{lowcurrent}
+现在处理第 \ref{shortfilter} 节仍需逐一输入的三个低阶系数。
+前卷 \src{../ising_spec1/golden.tex} 用临界重叠检验了 $7,11$。
+这里独立计算到 $13$，并给出一条只要求分离圆环缩放以及较弱质量界的准则。
+所有临界运算均在本目录复算。非临界的缩放仍须另证。
+
+\subsection{三个临界密度和一个角度}
+记真空为 $\mathbf1$，$T=L_{-2}\mathbf1$。用
+$[a_1,\ldots,a_l]$ 表示 $L_{-a_1}\cdots L_{-a_l}\mathbf1$，
+词内 $1^k$ 表示连续 $k$ 个 $1$。沿用前卷的代表
+\begin{align*}
+ J_7={}&-2049[2,1^4,2]+1720[2,1^2,2,2],\\
+ J_{11}={}&-28893[2,1^8,2]-315920[2,1^6,2,2]+700000[2,1^4,2,1^2,2],\\
+ J_{13}={}&10056237[2,1^{10},2]+3905224[2,1^8,2,2]\\
+          &-65132928[2,1^6,2,1^2,2]+45964800[2,1^4,2,1^2,2,2].
+\end{align*}
+下标是荷自旋。置 $n=s+2$，$U_s=L_{-1}^s T$，$V_s=-(J_s)_{(0)}T$，
+以及同级实向量的配对
+\[
+ G(W,Z)=\sum_{k=0}^n\frac{\langle L_1^kW,L_1^kZ\rangle}{(k!)^2},
+ \qquad b_s=\frac{G(U_s,V_s)^2}{G(U_s,U_s)G(V_s,V_s)} .
+\]
+此处 $G$ 正是沿虚轴单位距离的平面二点系数。
+在径向配对中把 $Y(W,z)$ 移到真空一侧，得到
+$e^{L_{-1}/z}e^{zL_1}(-z^{-2})^{L_0}W$ 与 $Z$ 的双线性配对。
+层数相同只留下两指数中相同次数，取 $z=\ii$ 即为上式。
+
+\begin{prop}\label{threeGram}
+三个 $[J_s]$ 均满足 \eqref{criticalK}，且 $0.944<b_s<0.946$。
+\end{prop}
+\begin{proof}
+给出有理运算的全部递推。对第 $D$ 层的真空词 $v$，
+由初级场交换子得第 \ref{criticalcurrent} 节的反序系数
+\[
+ B_l(L_{-a}v)=L_{-a}B_{l-a}(v)+(D-l+(a-1)/16)B_l(v),
+ \quad B_l(\mathbf1)=L_{-1}^l\sigma/l!.
+\]
+负层为零。对 $s-1$ 的所有分拆取相应后裔词，左乘 $L_{-1}$ 得一组向量，
+计算其 Gram 秩及附加 $B_s(J_s)$ 后的秩。正定商中两秩相等恰给导数条件。
+再由斜对称性
+\[
+ V_s=\sum_{k=-1}^{s+1}\frac{(-1)^{k+1}}{(k+1)!}
+              L_{-1}^{k+1}L_k J_s .
+\]
+所有配对都用 $L_a^*=L_{-a}$，及
+$[L_a,L_{-p}]=(a+p)L_{a-p}+(a^3-a)\mathbf1_{a=p}/24$
+把正模移到最高权向量。\src{low_current_ff.py} 的精确结果为
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$s$&词数&前后秩&$b_s$\\\midrule
+7&11&$4,4$&$71153233294/75323823117$\\
+11&42&$10,10$&$103502931423759930203/109443961222635562978$\\
+13&77&$15,15$&$2450571734759391240403/2593930106590565320772$\\
+\bottomrule
+\end{tabular}
+\end{center}
+同时 $G(U_s,U_s)=(2s+3)!/24$。由 $V_s\ne0$ 知 $J_s$ 不是导数，
+因为导数对任意态的留数均为零。这也检验了在不可约商内的非平凡性。
+\end{proof}
+
+\subsection{一个与质量无关的投影判据}
+取定理 \ref{currthm} 的条件。设有真空已扣除的 Hermite 手征应力分量 $T_h$，
+满足单场能窗界，自旋二。写
+\[
+       U_{s,h}=\partial_x^s T_h,\qquad V_{s,h}=\ii[Q_s,T_h].
+\]
+两场均为 Hermite。沿虚时间隔 $r>0$ 的二点型记作
+$B_r(Y,Z)=\langle0|Y(0)e^{-rH}Z(0)|0\rangle$。
+令 $\mathsf P_A$ 为第一质量壳投影，定义
+\[
+ p_A=\lim_{r\downarrow0}
+   \frac{\|\mathsf P_A e^{-rH/2}T_h(0)|0\rangle\|^2}{B_r(T_h,T_h)} .
+\]
+
+\begin{lem}\label{boostweight}
+假设 $r^4 B_r(T_h,T_h)$ 有有限正极限。则 $p_A$ 存在，
+在其定义中将 $T_h$ 换为 $U_{s,h}$ 不改变极限。
+\end{lem}
+\begin{proof}
+由完备入态表示，$T_h(0)|0\rangle$ 在有限窗有平方可积坐标，
+共同快度平移 $\lambda$ 使其乘 $e^{2\lambda}$。
+把共同坐标取为总动量快度 $\theta$，其余取相对快度，Jacobian 与 $\theta$ 无关。
+可先对有限窗的可测函数用 Fubini，去掉共同指数后得常数截面。
+将相对坐标的平方密度推到静质量 $m$，得到正测度 $\xi$，使
+\[
+ B_r(U_{s,h},U_{s,h})=
+  \int \xi(\dd m)\int_\R \frac{\dd\theta}{2\pi}
+       (m\sinh\theta)^{2s}e^{4\theta-rm\cosh\theta}.
+\]
+$s=0$ 时约定 $U_{0,h}=T_h$。第一壳对应 $\xi$ 的最低原子。
+内积分乘 $r^{4+2s}$，作 $u=rm e^\theta/2,\ v=(rm)^2/(4u)$，成为
+\[
+       \frac{8}{\pi m^4}\int_0^\infty
+                    u^3(u-v)^{2s}e^{-u-v}\dd u .
+\]
+内部被 $C_s u^3(1+u^{2s})e^{-u}$ 支配。对 $s=0$ 用 Fatou 得
+$\int m^{-4}\xi(\dd m)<\infty$。各 $s$ 再用支配收敛得极限
+$8(2s+3)!\int m^{-4}\xi(\dd m)/\pi$。投影后只限制同一测度，故比例不变。
+\end{proof}
+
+\begin{thm}\label{overlapA}
+对给定 $s=7,11,13$，假定
+\begin{equation}\label{lowgram}
+ \lim_{r\downarrow0} r^{2s+4}
+       (B_r(Y_i,Y_j))_{0\le i,j\le1}
+   = (G(Z_i,Z_j))_{0\le i,j\le1},
+\end{equation}
+其中 $(Y_0,Y_1)=(U_{s,h},V_{s,h})$，
+$(Z_0,Z_1)=(U_s,d_s V_s)$，$d_s$ 是任意非零实数。
+设引理 \ref{boostweight} 的条件成立。若 $p_A>0.056$，则 $c_{1,s}\ne0$。
+\end{thm}
+\begin{proof}
+若 $c_{1,s}=0$，由 $Q_s|0\rangle=0$，每个窗内
+$\mathsf P_A V_{s,h}(0)|0\rangle=0$。故对每个 $r>0$，
+在补空间作 Cauchy 不等式得
+\[
+ \frac{|B_r(U_{s,h},V_{s,h})|^2}{B_r(U_{s,h},U_{s,h})B_r(V_{s,h},V_{s,h})}
+ \ \le\
+ 1-\frac{\|\mathsf P_A e^{-rH/2}U_{s,h}(0)|0\rangle\|^2}
+              {B_r(U_{s,h},U_{s,h})}.
+\]
+小 $r$ 时分母严格为正。左端趋于 $b_s>0.944$，右端趋于 $1-p_A<0.944$，矛盾。
+\end{proof}
+
+\paragraph{如何用分离点资料验证 \eqref{lowgram}。}
+给出一个只涉及原始场的充分条件。在 $0,\ii$ 两个中心分别插入 $T_h$。
+每处任选以下操作之一。第一种对中心取 $s$ 次空间导数。
+第二种在该点周围插入一条 $\omega_E$，按引理 \ref{jumpcharge} 的小圆环测试，
+再乘 $\ii$。各测试的整个时间带互不相交，宽度小于 $1/4$。
+在坐标缩小 $r$ 后，对每个 $T_h$ 乘 $r^2$，导数取在缩放变量中，
+每个流用 $r^s D_r^*\omega_E$（相对于各自中心）。
+假设这些测试下的极限等于将 $T_h$ 换成 $T$、流换成
+$a_sY(J_s,w)\dd w$ 后的临界关联，$a_s$ 为非零实数。
+这只需要两条应力插入和至多两条流，不含多次作用在同一中心的流。
+
+事实上，引理 \ref{jumpcharge} 允许正负时间两侧均有外插入。
+右向量此时亦有正指数能量衰减，右端新出现的时间增长在小带内被该衰减吸收，
+其余分块及跳跃证明相同。两个圆环时先对一个作跳跃，此时另一个可先把
+$|\tau-\tau_{\rm center}|<\epsilon$ 略去。余下外插入有严格时间间隔，
+所以可把内环的恒等式对它们积分。再令 $\epsilon\downarrow0$，
+已取跳跃的场是有能窗界的局域场，另一环按同一引理给所需极限。
+双环缩放假设可以用这一迭代测试次序表述。
+因此操作分别给 $r^{s+2}U_{s,h}$ 与 $r^{s+2}V_{s,h}$。
+在临界端第二种操作由留数给 $-2\pi a_s V_s$，
+即 \eqref{lowgram} 的 $d_s=-2\pi a_s$。由此不必预设
+$[Q_s,T_h]$ 在非零磁场中恰为某个指定的重整化后裔。
+
+\subsection{从两个低阶系数得到谱权下界和 R3}
+恢复质量单位，第一质量写为 $M$，第二个允许的质量为
+$m_2M$。设 $h>0,\ \mu=\langle\sigma_h\rangle$，$X=\sigma_h-\mu$，
+$\lambda=15\pi h/16$。取 $z=x+\ii\tau$ 的手征约定，假设
+$T_h\dd z+\lambda X\dd\bar z$ 闭，及
+\begin{equation}\label{stressUV}
+     r^4 B_r(T_h,T_h)\longrightarrow 1/4,\qquad
+     r^2 B_r(T_h,X)\longrightarrow-\mu/16 .
+\end{equation}
+第二式的负号来自 $z=\ii r$。这些是非临界理论的短距离输入。
+
+\begin{prop}\label{stressprob}
+若除第一壳之外的正谱质量至少为 $m_2 M$，则
+\[
+ p_A\ \ge\ \frac{m_2^2-45\pi h\mu/(8M^2)}{m_2^2-1}.
+\]
+特别地，$M^2\ge 9\pi h\mu/4$ 即足以保证 $p_A>0.07$。
+若另有反射的手征方程，且能量密度是
+$T_h+\bar T_h+2\lambda X$ 的非零实倍数（允许加常数），则 R3 成立。
+\end{prop}
+\begin{proof}
+用引理 \ref{closecontinue} 后，第一条方程在动量转移上是
+$P^- T_h=-\lambda P^+ X$，反射式为 $P^+\bar T_h=-\lambda P^-X$。
+乘积含义均为分布核上的乘法。把第一式乘 $P^+$，第二式乘 $P^-$，
+相加后补 $2\lambda P^+P^- X$，即得 $-4\lambda(P^1)^2X$。
+这里没有在光锥上除法。常数项被转移乘子消掉。
+
+只取第一式作用于真空，正质量上 $P^-\ne0$，所以
+$T_h(0)|0\rangle=-\lambda e^{2\theta}X(0)|0\rangle$，
+在有限窗上成立。记 $X$ 的真空谱测度为 $m\rho(\dd m)\dd\theta/(2\pi)$，
+引理 \ref{boostweight} 中 $\xi(\dd m)=\lambda^2 m\rho(\dd m)$。由 \eqref{stressUV} 得
+\[
+  \frac14=\frac{48\lambda^2}{\pi}\int m^{-3}\rho(\dd m),\qquad
+  \frac{\mu}{16}=\frac{2\lambda}{\pi}\int m^{-1}\rho(\dd m).
+\]
+第二式用同样的 $u,v$ 代换，积分核为 $u e^{-u-v}$，
+当 $r\downarrow0$ 单调递增，可直接用单调收敛。
+故将 $m^{-3}\rho(\dd m)$ 归一成概率后，第一原子权为 $p_A$，
+质量平方均值为 $45\pi h\mu/8$。以 $M^2$ 和 $m_2^2M^2$ 分别从下控制两部分即得所述界。
+最后 $m_2^2=(3+\sqrt5)/2$，用 $\sqrt5>2.236$ 即得严格数值界。
+\end{proof}
+
+\begin{cor}\label{currentroute}
+在推论 \ref{fromcurr} 的八种入态完备路线中，
+可用以下资料同时替代 R3 和十六个低行非零的要求。
+\begin{enumerate}
+\item 有空间反射，命题 \ref{stressprob} 的应力方程、反射式、能量密度和
+\eqref{stressUV} 成立，且 $M^2\ge 9\pi h\mu/4$。
+\item $7,11,13$ 的局域流满足定理 \ref{currthm} 的场条件，
+并有 \eqref{lowgram} 或其分离圆环充分条件。
+\end{enumerate}
+其余条件保留。若暂不要求无界自旋集，仍有纯 $A$ 至六腿识别和八个单粒子投影非零。
+\end{cor}
+\begin{proof}
+命题 \ref{stressprob} 给 R3 与第一壳权，定理 \ref{overlapA} 给三个非零系数。
+反射补上三个负自旋，能动量给剩下两行。用定理 \ref{shorteight} 即得。
+\end{proof}
+该推论不把临界核的存在当成非临界守恒流的存在。
+任意腿数所用的无界多个荷由后文推论 \ref{alllevelphysical} 的路线取得。
+

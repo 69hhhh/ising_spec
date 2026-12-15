@@ -1,0 +1,8 @@
+s=31: terms=269, NS remainder=40, R remainder=0, L=75777759982263042202689481779906319130229/231328012304384000
+s=37: terms=718, NS remainder=79, R remainder=0, L=35934879878000349305160262930309056927706001984277/3896050733547520000
+p=5: rho=2, confirmed by rational coefficient and NS projection
+p=11: rho=0, confirmed by rational coefficient and NS projection
+p=17: rho=12, confirmed by rational coefficient and NS projection
+p=23: rho=0, confirmed by rational coefficient and NS projection
+p=29: rho=23, confirmed by rational coefficient and NS projection
+Projections at 31 and 37, five residue tests, and 20-row exponent sets verified.

@@ -1,0 +1,294 @@
+\section{参数多项式在端点的非消失性}\label{firstvariation}
+沿用定理 \ref{respolydegree}，置
+\[
+ p=6a-1\ge11,\qquad s=p+2,\quad m=(p-1)/2,\quad n=m-1,\quad k=m+2.
+\]
+把归一化密度 $t^k I_s(t)$ 写成 $U=tT$ 的有序词，
+以从零开始的指标 $i$ 表示 $D^i U/i!$，即相应负模指标为 $i+2$。
+记经典密度（$t^0$ 项）中 $(m,m)$ 的系数为 $C$，
+$(m-1,m-1,0)$ 的系数为 $E$。下文所有降模均在证明相应整性后进行。
+
+\begin{thm}\label{endpoint}
+对每个上述素数，
+\[
+          [t^{-n}]R_p(t)=C/2,\qquad
+          A_p(1)=A_p(-1)=2^{n-1}C\ne0\quad\text{在 }\mathbb F_p.
+\]
+特别是由命题 \ref{stepcriterion}，只要式 \eqref{stepres} 成立，
+就自动有 $R_p(2)\ne0$。
+\end{thm}
+证明分为三个步骤。先计算经典密度的两个系数，再由同一守恒量的两种
+Heisenberg 表示取得两条反射式，最后在特征 $p$ 解出所需的线性项。
+
+\subsection{经典二次和三次系数}
+\begin{lem}\label{twoCE}
+设 $h=s/3$，$b_*=(-1)^k\binom hk$。在 $\mathbb F_p$ 中有
+\[
+ C=\frac{h}{b_*}\,\frac{(-1)^{a-1}}{3^{n+2}}\ne0,\qquad E=-8C .
+\]
+\end{lem}
+\begin{proof}
+用定理 \ref{respolydegree} 的经典表示 $b_*^{-1}\operatorname{res} L^h$，
+这里 $\operatorname{res}$ 取 $D^{-1}$。在常数 $U=w$ 处，以 $e^{xz}$、$e^{-xz}$
+作两个变分，最后取零频率。全导数在此配对中为零。所得量到 $w$ 一次为
+\[
+      \frac{2(-1)^m C}{(m!)^2}x^{2m}
+      + w\frac{2(-1)^{m-1} E}{((m-1)!)^2}x^{2m-2}+O(w^2).
+\]
+事实上在留有两个非常数因子的词中，最大指标并列的条件只允许上面两个词。
+
+记 $\lambda(q)=q^3-wq$。上述变分也等于
+\[
+ \frac h{b_*}\operatorname{res}_{q}
+ q(q+x)\frac{\lambda(q+x)^{h-1}-\lambda(q)^{h-1}}{\lambda(q+x)-\lambda(q)} .
+\]
+为说明公式，取零频后的留数有循环性，由上节交换子的计算即知。
+写 $L=C_0^3$，对 $C_0^s$ 和 $C_0^3$ 求导并在迹下循环，
+得到第一次变分为 $h$ 乘 $L^{h-1}\delta L$ 的迹。
+在常系数处，频移 $x$ 的变分为 $-e^{xz}D$。由
+$[L,L^{h-1}]=0$ 求导，$L^{h-1}$ 变分的频移符号等于
+$-q$ 乘上式的差商。此处先在 $\mathbb Q(w,x)((q^{-1}))$ 运算。
+乘反向变分即得所写公式。
+
+第一项作 $q\mapsto q-x$，留数不变，合并得到
+\[
+  -\frac{2h}{b_*}\operatorname{res}_q
+  \frac{(x^2-w)\lambda(q)^{h-1}q}
+       {9q^4-(3x^2+6w)q^2+(x^2-w)^2}.
+\]
+设 $f_j=[Z^j](9-3Z+Z^2)^{-1}$，$g_j=[Z^j](9-3Z+Z^2)^{-2}$。
+括去 $-2h/b_*$ 后，两项系数分别为
+\[
+   f_n,\qquad -f_n+(1-h)f_{n-1}+6g_{n-1}+2g_{n-2}.
+\]
+由 $(1-X+X^2)^{-1}=(1+X)/(1+X^3)$，$n=3(a-1)+1$，
+得 $f_n=(-1)^{a-1}3^{-n-2}$，
+$f_{n-1}/f_n=3,\ g_{n-1}/f_n=a/3,\ g_{n-2}/f_n=1-a$。
+模 $p$ 时第二个系数为 $2f_n$。用 $m!^2=(-1)^{m+1}\bmod p$
+（Wilson 公式）及 $m^2=1/4\bmod p$，即得结论。
+\end{proof}
+
+\subsection{同一密度的两种自由场表示}
+取 $b=\sqrt{t/2}\,a_{\rm bos}$，其中 $a_{\rm bos}$ 是上节的 Heisenberg 场。
+记 $b_i=D^i b/i!$，把占据基视作 $b_i$ 的普通多项式。
+沿筛选对偶，在同一组变量中，两个缩放后的 Virasoro 场分别为
+\[
+             U=b^2+\alpha b',\qquad
+             \alpha=-1+t\quad\text{或}\quad 2-t/2 .
+\]
+确实第二个取 $u'=4/u$，仍将对应的 $T$ 乘 $t$。
+其规范化密度仍乘 $t^k$。长 $l$ 的系数为 $t^{k-l}c_v(4/t)$，
+故两种表示在零附近都正则。两者在 Heisenberg 导数商中相同。
+有序词中一个负模的实际作用为
+\begin{equation}\label{bosoperator}
+  \widehat U_i=
+       \sum_{j=0}^{i}b_j b_{i-j}+\alpha(i+1)b_{i+1}
+       +t\sum_{j\ge0}(j+1)b_{i+j+2}\partial_{b_j}.
+\end{equation}
+这是把正模向右移的 Heisenberg 公式。记所得密度为 $\mathcal J_t$。
+在形式变量 $z$ 上以 $r/z$ 为基点，定义
+\[
+ F_t(r)=[\epsilon]\Res_{z=0}\mathcal J_t(r/z+\epsilon z^{s-1})\dd z
+        =F(r)+tG(r)+O(t^2).
+\]
+任何全导数都没有贡献。定义经典二阶变分 $H(r,l)$ 为
+\[
+ [\epsilon\eta]\Res_{z=0}\mathcal J_0
+       (r/z+\epsilon z^{l-1}+\eta z^{s-l-1})\dd z .
+\]
+它按下降阶乘理解为 $l$ 的多项式。置
+$B(r)=\sum_{l=1}^{s-1}l(s-l)H(r,l)$。
+记 $\alpha=A+tA_1$，故 $(A,A_1)=(-1,1),(2,-1/2)$。
+用 $v=A-r$，$D_r=2r+A(s-1)$，$D_v=2v+A(s-1)$。
+下列公式中的撇号表示对自变量求导后再代入。
+
+\begin{lem}\label{reflectionpair}
+对两组参数，在特征零中有
+\begin{align}
+ D_v F(r)&=D_r F(v),\label{ref0}\\
+ D_v G(r)-D_r G(v)
+  &=\frac{B(r)-B(v)}{2s}
+       + A_1\{D_r F'(v)+(s-1)F(v)-(s+1)F(r)\} .\label{ref1}
+\end{align}
+此外，置 $M_l(r)=(2r+A(l-1))(2r+A(s-l-1))$，则
+\begin{equation}\label{refH}
+ M_l(v)H(r,l)-M_l(r)H(v,l)=
+             2(M_l(v)-M_l(r)) F(r)/D_r .
+\end{equation}
+\end{lem}
+\begin{proof}
+在 $t=0$，代入 $b=r/z$ 和 $v/z$ 都得到 $U=r(r-A)z^{-2}$。
+扰动 $z^{l-1}$ 在 $U$ 上给 $(2r+A(l-1))z^{l-2}$。
+所以 $F(r)/D_r=F(v)/D_v$ 是同一经典密度对 $U$ 沿 $z^{s-2}$ 的变分。
+若将其沿 $z^{l-2},z^{s-l-2}$ 的二阶变分记为 $K_l$，则
+\[
+       H(r,l)=M_l(r)K_l+2F(r)/D_r,\qquad
+       H(v,l)=M_l(v)K_l+2F(v)/D_v.
+\]
+这证明 \eqref{ref0}、\eqref{refH}。并有 $M_l(r)-M_l(v)=2As(r-v)$。
+
+现在比较 $r$ 和 $v_t=\alpha-r$，在后者将一次扰动乘
+$\chi_t=(2r+\alpha(s-1))/(2v_t+\alpha(s-1))$。
+两边 $U$ 的常数项和扰动项完全相同。因此在
+$F_t(r)-\chi_t F_t(v_t)$ 中，\eqref{bosoperator} 只作乘法的全部贡献抵消，
+即使词系数也依赖 $t$。到一次只需在一个有序对上用一次微分项，
+其它因子照常相乘。为精确计算这项，记 $\chi=D_r/D_v$。
+指标 $i,j$ 的两个因子，前者的微分项作用于后者，在除去 $t$ 后给
+\[
+   2\sum_{q=0}^j(q+1)b_{i+q+2}b_{j-q}+A(j+1)(j+2)b_{i+j+3}.
+\]
+这个表达式也可从下面的二元函数取得。先对第二变量在固定 $Z$ 时求第 $j$ 个除幂导数，
+再取 $Z-W$ 的第 $i$ 次系数：
+\[
+      \frac{2b(Z)b(W)}{(Z-W)^2}
+       +\frac{2A(b(Z)-b(W))}{(Z-W)^3}.
+\]
+上述精确次序直接由二项展开验证。
+两基点的零阶值相同，因它只含 $2r(r-A)/(ZW(Z-W)^2)$。
+故其它因子的一次变分也抵消。两基点的一次变分之差是
+\[
+ -A(1-\chi)\sum_{l=1}^{s-1}l(s-l) Z^{l-2}W^{s-l-2}.
+\]
+确实 $2(r-\chi v)=-A(s-1)(1-\chi)$，乘回 $(Z-W)^3$ 即可验证有限和。
+这个差在对角正规，故两指标直接给对两变量分别取除幂导数再令 $Z=W$。
+对所有有序词中的位置对求和，每个无序位置对取一次，
+而 $K_l$ 的二阶变分取了两个次序。因 $l$ 与 $s-l$ 权相同，得到
+\[
+ [t]\{F_t(r)-\chi_t F_t(v_t)\}
+  =-\frac{A(1-\chi)}{2}\sum_l l(s-l)K_l
+  =\frac{B(r)-B(v)}{2sD_v}.
+\]
+展开左边并用 \eqref{ref0} 即得 \eqref{ref1}。所有含分母的计算先在函数域进行。
+\end{proof}
+
+\subsection{在素域中求线性系数}
+\begin{lem}\label{lowvariation}
+$F,H,B,G$ 的系数均为 $p$ 整数。以下在 $\mathbb F_p$ 中计算。
+记 $H_*(r)=H(r,1)$，$R=[t^{-n}]R_p(t)$，则
+\begin{align}
+ F(r)&=2C r^2+O(r^3),\qquad H_*(r)=4C r^2+O(r^3),\label{flowbottom}\\
+ G'(0)&=-2R,\label{readR}\\
+ B(r)&=H_*(r)+2C(-12r-r^2+6r^3-r^4).\label{sumB}
+\end{align}
+\end{lem}
+\begin{proof}
+在第一表示 $A=-1$ 中，经典密度各系数均为 $p$ 整数。
+确实由定理 \ref{respolydegree} 证明中的长度递推及经典末项计算可知。
+有序词最大指标重复，所有 $U_i$ 的 $i$ 至多 $m$。
+故 $F,H$ 中用的二项式亦无 $p$ 分母。
+到 $t$ 一次只有末词系数可能有 $p$ 分母，乘 $p$ 后的剩余正是 $R$。
+而 $U_m^2$ 对梯度的贡献为
+\[
+ \frac{2(-1)^m}{(m!)^2} p!\, r(r-A)D_r
+\]
+（把全部导数移到基点因子上）。因此 $G$ 仍可降模。
+
+\paragraph{经典梯度的两项。}
+由 \eqref{ref0} 在有理数上有
+\begin{equation}\label{Froots}
+ F(r)=(s+1)\prod_{j=-2a}^{a}(r-3j)
+               \prod_{j=-a}^{2a-1}(r-2-3j).
+\end{equation}
+右端由两次重排满足 \eqref{ref0}，两组根对应的反射为 $r\mapsto-1-r,2-r$，
+每次仅余 $D_r,D_v$ 对应的端点。
+首项来自 $b^{s+1}$。与右端取比后有周期三，特征零下有理函数只能为常数。
+根中有 $0,p$，故模 $p$ 的二次系数为 $-F'(0)/p$ 降模。
+而特征零下 $F'(0)=2(-1)^{m+1}C(p+1)!/(m!)^2$，所以此系数是 $2C$。
+
+$H_*$ 的两个扰动为 $1,z^p$，在所用导数范围内均可当作微分常数。
+取 $b=r/z+c_0$ 的二次常数变分，再乘 $z^p$。
+每个 $U_i$ 在此替换下增加 $2c_0 b_i+c_0^2{\bf1}_{i=0}$，右端 $b_i$
+在 $r/z$ 上取值。没有零次或一次的 $r$ 项。
+对 $r^2$ 只有两种贡献：两因子均取一次变分，给 $8C$；
+三因子中零指标者取两次，其余取 $A(i+1)b_{i+1}$，给 $2m^2 E$。
+因而 $[r^2]H_*=8C+E/2=4C$。
+
+\paragraph{读取 $G'(0)$。}
+只须保留 $b$ 的二次项。纯乘法的贡献只来自末词。
+利用刚才的 $F'(0)$ 公式，末系数的一次项给 $-2R$，背景荷变化的部分因
+$(p+1)!$ 为零而无贡献。对一次微分项，$b_i b_j$（$i+j=p+1$）
+在梯度中给 $2(-1)^i\binom{p+1}{i}$ 乘 $r$，
+故只须 $i$ 或 $j$ 为零或一。
+两因子词的收缩给
+$2C\sum_{q=0}^m(q+1)b_{m+q+2}b_{m-q}$，留下 $q=m,m-1$ 共 $4C$。
+三因子词须用位置对公式的单个 $b$ 项，另一个因子必须有零指标，
+因其一次项是 $A(i+1)b_{i+1}$。
+故只余 $(m-1,m-1,0)$ 的前两个位置收缩，给 $-2m(m+1) E=E/2$。
+更多因子至少留下三个 $b$。由 $4C+E/2=0$ 得 \eqref{readR}。
+
+\paragraph{二阶变分的求和。}
+在素域中记 $H(r,1+w)=\sum h_i(r) w^i$。
+交换两个扰动对应 $w\mapsto-w$，故只有偶数幂。
+总导数数目给 $\deg h_i\le p+1-i$。常数背景 $r=0$ 只有 $b$ 的二次项，
+把导数移到一个因子上得
+\[
+ H(0,1+w)=2C\prod_{j=0}^{p}(w-j)=2C(w^{p+1}-w^2).
+\]
+在 \eqref{refH} 中 $M_l(r)=4r^2-A^2w^2$。逐次比较正次，得到
+\[
+ A^2(h_{i-2}(r)-h_{i-2}(v))=4(v^2h_i(r)-r^2h_i(v)).
+\]
+从 $h_{p+1}=2C$ 出发，两步给
+\[
+ h_{p-1}=2C(2r-2r^2),\qquad
+ h_{p-3}=2C(-10r-3r^2+6r^3-r^4).
+\]
+代回两条式子即可检验。唯一性因差以三为周期、次数小于 $p$、在零点消失。
+$B$ 是 $(1-w^2)H(r,1+w)$ 在 $w=0,\ldots,p$ 的和。
+整套素域求和只留下 $-(h_{p-1}-h_{p-3})$，额外的零点给 $H_*$，
+证明 \eqref{sumB}。
+\end{proof}
+
+\begin{proof}[定理 \ref{endpoint} 的证明]
+以下均在 $\mathbb F_p$ 中。写
+\[
+  \mathcal D_A g=(3A-2r)g(r)-(2r+A)g(v),\quad
+  P_0=-12r-r^2+6r^3-r^4,\quad X_0=-r/2-3r^2/2+r^3 .
+\]
+式 \eqref{ref1} 的一个特解为
+\begin{equation}\label{explicitg}
+  G_0(r)=
+    \left(\frac r2-\frac14\right)F'(r)
+      +\frac{H_*(r)}{4r}
+      +\left(-\frac{1}{4r}+\frac{3}{4(r+1)}\right)F(r)+C X_0(r).
+\end{equation}
+这是多项式，因为 $0,-1$ 是 $F$ 的根，且 $H_*(0)=0$。
+给出同时验证两条反射式的细节。记 $a_0=r/2-1/4$，
+$b_0=-1/(4r)+3/(4(r+1))$，$Q=F(r)/D_r=F(v)/D_v$。
+由 $a_0(r)+a_0(v)=-A_1$，对 \eqref{ref0} 求导得
+\[
+ \mathcal D_A(a_0F')=
+       2a_0(r)(F(r)+F(v))+A_1D_rF'(v).
+\]
+又 $\mathcal D_A X_0=(P_0(r)-P_0(v))/2$，故扣去这两项后，
+\eqref{ref1} 的右端为
+$(H_*(r)-H_*(v))/4+2(v-r)Q$。
+由 \eqref{refH}，$v^2H_*(r)-r^2H_*(v)=2A(v-r)Q$，所以
+\[
+ \mathcal D_A(H_*/(4r))
+   =\frac{H_*(r)-H_*(v)}4+\frac{3A(v-r)}{2rv}Q .
+\]
+余项恰为 $\mathcal D_A(b_0 F)$，因为分别代入 $A=-1,2$ 有
+\[
+ D_rD_v(b_0(r)-b_0(v))=2(v-r)\left(1-\frac{3A}{4rv}\right).
+\]
+
+最后 $(G-G_0)/F$ 在两个反射下不变，故以三为周期。
+由 \eqref{Froots}，根 $0,-1,2$ 在模 $p$ 后各至少出现两次，
+所以 $F$ 最多有 $p-1$ 个不同的根。任何有限极点都会有 $p$ 个不同平移，
+因此比值为多项式。分子次数至多 $p+2=\deg F$，故比值为常数。
+$F'(0)=0$ 在素域成立。由 \eqref{flowbottom} 和 \eqref{explicitg}，
+\[
+       G'(0)=G_0'(0)=-C+C-C/2-C/2=-C .
+\]
+用 \eqref{readR} 得 $R=C/2$。在 \eqref{Ychange} 中令 $Y\to-1$，
+$(Y^2-1)/t\to2$，再用偶性即得所述端点公式。
+\end{proof}
+
+\begin{cor}\label{onlystep}
+若在 $p\equiv17,29\bmod30$ 两类的无穷多个素数上成立 \eqref{stepres}，
+则有无界多个非零临界核。在定理 \ref{oneinterval} 有限部分的物理条件下，
+有定理 \ref{thin} 的全阶结论。
+\end{cor}
+定理 \ref{endpoint} 给出独立的端点检验。下节直接求出整个多项式，
+从而也能判定在 Ising 参数这个特定点的非消失性。

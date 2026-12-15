@@ -1,0 +1,140 @@
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex)
+ restricted \write18 enabled.
+entering extended mode
+(./form_factor.tex
+LaTeX2e <2022-11-01> patch level 1
+L3 programming layer <2023-02-22>
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/ctexart.cls
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/config/ctexbackend.cfg)
+(c:/texlive/2023/texmf-dist/tex/latex/l3kernel/expl3.sty
+(c:/texlive/2023/texmf-dist/tex/latex/l3backend/l3backend-xetex.def))
+Document Class: ctexart 2022/07/14 v2.5.10 Chinese adapter for class article (C
+TEX)
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/ctexhook.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/ctexpatch.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/base/fix-cm.sty
+(c:/texlive/2023/texmf-dist/tex/latex/base/ts1enc.def))
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/config/ctexopts.cfg)
+(c:/texlive/2023/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2022/07/02 v1.4n Standard LaTeX document class
+(c:/texlive/2023/texmf-dist/tex/latex/base/size11.clo))
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/engine/ctex-engine-xetex.def
+(c:/texlive/2023/texmf-dist/tex/xelatex/xecjk/xeCJK.sty
+(c:/texlive/2023/texmf-dist/tex/latex/l3packages/xtemplate/xtemplate.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/fontspec/fontspec.sty
+(c:/texlive/2023/texmf-dist/tex/latex/l3packages/xparse/xparse.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/fontspec/fontspec-xetex.sty
+(c:/texlive/2023/texmf-dist/tex/latex/base/fontenc.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+(c:/texlive/2023/texmf-dist/tex/xelatex/xecjk/xeCJK.cfg)))
+(c:/texlive/2023/texmf-dist/tex/latex/zhnumber/zhnumber.sty
+(c:/texlive/2023/texmf-dist/tex/latex/zhnumber/zhnumber-utf8.cfg))
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/scheme/ctex-scheme-chinese-article.d
+ef (c:/texlive/2023/texmf-dist/tex/latex/ctex/config/ctex-name-utf8.cfg))
+(c:/texlive/2023/texmf-dist/tex/latex/ctex/fontset/ctex-fontset-fandol.def
+
+Package fontspec Warning: Font "FandolSong-Regular" does not contain requested
+(fontspec)                Script "CJK".
+
+)) (c:/texlive/2023/texmf-dist/tex/latex/ctex/config/ctex.cfg)
+(c:/texlive/2023/texmf-dist/tex/latex/geometry/geometry.sty
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/keyval.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/iftex/ifvtex.sty
+(c:/texlive/2023/texmf-dist/tex/generic/iftex/iftex.sty)))
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amstext.sty
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/amscls/amsthm.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/mathtools/mathtools.sty
+(c:/texlive/2023/texmf-dist/tex/latex/tools/calc.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/xcolor/xcolor.sty
+(c:/texlive/2023/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(c:/texlive/2023/texmf-dist/tex/latex/graphics-def/xetex.def)
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(c:/texlive/2023/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/hyperref.sty
+(c:/texlive/2023/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(c:/texlive/2023/texmf-dist/tex/generic/infwarerr/infwarerr.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/nameref.sty
+(c:/texlive/2023/texmf-dist/tex/latex/refcount/refcount.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(c:/texlive/2023/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(c:/texlive/2023/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/etexcmds/etexcmds.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/puenc.def)
+(c:/texlive/2023/texmf-dist/tex/latex/url/url.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/bitset/bitset.sty
+(c:/texlive/2023/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(c:/texlive/2023/texmf-dist/tex/latex/hyperref/hxetex.def
+(c:/texlive/2023/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(c:/texlive/2023/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(c:/texlive/2023/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(tmp/pdfs/form_factor.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/graphicx.sty
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/graphics.sty
+(c:/texlive/2023/texmf-dist/tex/latex/graphics/trig.sty)
+(c:/texlive/2023/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(tmp/pdfs/form_factor.out) (tmp/pdfs/form_factor.out)
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2] [3] [4]
+[5] [6] [7]
+
+Package fontspec Warning: Font "FandolFang-Regular" does not contain requested
+(fontspec)                Script "CJK".
+
+(./mixed_ff.tex [8] [9] [10] [11]) (./uniqueness_ff.tex [12]) [13]
+(./physical_ff.tex [14] [15] (./real_ff.tex [16]
+(c:/texlive/2023/texmf-dist/tex/latex/amsfonts/ueuf.fd) [17] [18])
+(./filter_ff.tex [19] [20]) (./tube_ff.tex [21] [22]) (./threshold_ff.tex
+[23] [24] [25] [26] [27]) (./cross_ff.tex [28] [29] [30])
+(./path_physics_ff.tex [31] [32] [33] [34]) (./heavy_ff.tex [35] [36]
+(./reverse_ff.tex [37] [38]) (./all_species_ff.tex [39] [40] [41] [42]
+(./all_routes_ff.tex [43])) (./dense_ff.tex [44] [45] [46]) (./extra_ff.tex
+[47]) (./triple_ff.tex [48] [49] [50]) (./higher_ff.tex [51] [52] [53] [54]
+[55]) (./ward_ff.tex [56] [57]) (./distribution_ff.tex [58] [59] [60])
+(./diagonal_ff.tex [61]) (./sum_ff.tex [62] [63] [64]) (./spectral_sum_ff.tex
+[65]) (./sparse_ff.tex [66]
+Underfull \hbox (badness 1496) in paragraph at lines 48--56
+[]\TU/FandolSong-Regular(0)/m/n/10.95 取 子 列 使 所 有 根 的 比 在 射 影 直 线 上 收 敛。|  按 比 
+有 非 零 有 限 极 限 分 组，|  组 内 写 $\OML/cmm/m/it/10.95 y[] \OT1/cmr/m/n/10.95 =
+[67]) (./thin_physics_ff.tex [68] [69]) (./nine_ff.tex [70] [71] [72] [73])
+(./finite_table_ff.tex [74] [75] [76]) (./eight_norm_ff.tex [77] [78])
+(./local_current_ff.tex [79] [80]) (./critical_current_ff.tex [81] [82]
+[83]) (./short_filter_ff.tex [84] [85]) (./low_current_ff.tex [86] [87]
+[88]) (./disk_ff.tex [89] [90] [91]) (./radial_current_ff.tex [92]
+(./stress_ward_ff.tex [93] [94]) [95] (./higher_kernel_ff.tex
+Underfull \hbox (badness 3396) in paragraph at lines 6--11
+[]\TU/FandolSong-Regular(0)/m/n/10.95 给 出 有 限 证 书 的 检 验 方 法。|  四 个 $\OML/cmm/m/
+it/10.95 J[]$ \TU/FandolSong-Regular(0)/m/n/10.95 的 整 数 词 表 在 \TU/lmtt/m/n/10.9
+5 higher_kernel_ff.json\TU/FandolSong-Regular(0)/m/n/10.95 ，|  每 项
+[96])) (./screen_ff.tex [97] [98] [99] [100] [101] (./plane_ff.tex [102]
+[103])) (./shell_weight_ff.tex [104] [105] [106] [107] [108]) (./elastic_ff.tex
+[109] [110] [111]) (./universal_ff.tex [112] [113] [114] [115] [116])
+(./residue_ff.tex [117] [118]) (./first_variation_ff.tex [119] [120] [121]
+[122] [123]) (./level_two_ff.tex [124] [125] [126] [127] [128]) [129]
+Underfull \hbox (badness 10000) in paragraph at lines 226--226
+[]\TU/FandolSong-Regular(0)/m/n/10 对 角 首 项，|  普 通 求 和 阈 值 及 正 轴
+[130])) [131] (tmp/pdfs/form_factor.aux) )
+(see the transcript file for additional information)
+Output written on tmp/pdfs/form_factor.pdf (131 pages).
+Transcript written on tmp/pdfs/form_factor.log.

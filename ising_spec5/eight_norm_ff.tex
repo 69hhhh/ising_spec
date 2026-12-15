@@ -1,0 +1,130 @@
+\section{第八种的绝对归一化}\label{eightnorm}
+本节沿用定理 \ref{finiteeight} 的十六行及八种槽覆盖条件，
+实时间、谱端和纯 $A$ 输入用至九腿。用 $D$ 表示第四种。核心是一个比
+引理 \ref{tablecert} 更高槽数的分离。两端取不同尺度的思路可参照
+\src{../ising_spec3/fg.tex}、\src{../ising_spec3/dj.tex}，
+这里给出对本问题所需表的独立证明。
+
+\begin{lem}\label{sevenpure}
+十六行上，$AADD$ 表的像不包含于七条 $A$ 的复代数像闭包。
+\end{lem}
+\begin{proof}
+先只看正自旋 $1,7,11,13$，记四行目标为 $P,a,b,c$。
+三条 $A$ 的根若存在，取其初等对称函数为 $P,x,w$，
+用引理 \ref{tablecert} 的幂和，置
+\[
+  f_7=p_7(P,x,w)-a,\quad f_{11}=p_{11}(P,x,w)-b,\quad
+  f_{13}=p_{13}(P,x,w)-c.
+\]
+两多项式 $R_i(x)=\operatorname{Res}_w(f_7,f_i)$，$i=11,13$，
+关于 $x$ 的次数上界是 $9,11$，相应系数为
+\[
+                    5929(a-P^7),\qquad 57967P(a-P^7).
+\]
+这些是多项式恒等式，可用 Newton 递推后取 Sylvester 行列式直接验证。
+用固定的两个次数上界再对 $x$ 作结式。
+所得多项式在三个根的矩像上恒零，在闭包上亦然。
+若只用一或两根，正次行允许用零根补足，故也在其零集内。
+
+检验 $A,D$ 的根都为一的目标 $\phi(1)+\psi_4(1)$。
+用引理 \ref{tablecert} 的素数和本原根，四个分量为
+$(257559,235044,778036,270556)$，两个首项系数为
+$642545,902559$，最大公因式为一。故最后的结式非零。
+\src{eight_norm_ff.py} 先在整数多项式环算次数与系数，再作此次约化。
+因 $m_4$ 为实数，$\sigma_{-s}(m_4)=\sigma_s(m_4)$，同样的非零性也适用于反手征。
+
+若引理不成立，取两组 $A,D$，组内根相同，组间分别为 $R$ 与 $R^{-1}$，
+令实数 $R\to\infty$。这些特殊点也在闭包内。
+每次以七个非零复根 $y_{b,R}$ 的荷和逼近相应目标，绝对误差至多 $1/R$。
+将七根按 $|y_{b,R}|\ge1$ 和 $|y_{b,R}|<1$ 分为两组。
+沿一子列，至少有固定一侧的根数至多三。
+若第一组至多三，对 $s=1,7,11,13$ 取正行并除以 $R^s$，则
+\[
+          \sum_{|y_{b,R}|\ge1}(y_{b,R}/R)^s
+                 \longrightarrow 1+\sigma_s(m_4).
+\]
+第二组每项都趋零。若第二组至多三，则取负行并除以 $R^s$，
+用 $(R y_{b,R})^{-1}$ 得同一极限。两者均与前段的闭包排除矛盾。
+论证允许大根之间任意抵消，不要求归一化后的每个根有界。
+\end{proof}
+
+\begin{cor}\label{allDbudgets}
+对 $A^kD$，$0\le k\le5$，以及 $A^kDD$，$0\le k\le2$，
+一般根的荷和可由十六行与所有静质量和不超过本表的其它无序表分离。
+允许固定一个根于任意指定非零值。
+\end{cor}
+\begin{proof}
+相同或更少槽照第 \ref{finitemix} 节处理，至多六个一般根，
+两阶所用列数不超过十二。每个候选槽可按表 \ref{chains} 写为
+$1,2,2,3,3,4,4,5$ 条 $A$ 之和。此处是复荷向量的恒等式。
+对于 $d=1,2$，目标 $A^kD^d$ 展开长度为 $k+3d$；
+预算内更多槽的竞争表分别有一张、八张，最大展开长度为 $k+3d-1$。
+具体地，一种 $D$ 时竞争表只有 $A^{k+2}$。
+两种 $D$ 时，扣去 $k$ 条 $A$ 后的表为
+\[
+          AAA,\quad AAB,\quad AAC,\quad AAD,\quad ABB,\quad ABC,
+                      \quad AAAA,\quad AAAB.
+\]
+上述有限枚举按第 \ref{allphys} 节的有理质量界核验，见 \src{eight_norm_ff.py}。
+由 $\phi(x)=\phi(z^{10}x)+\phi(z^{-10}x)$，可将展开长度补到该上界。
+若有一般包含，闭性给出整个目标表包含于相应的纯表闭包。
+对 $A^kDD$ 加 $2-k$ 条自由 $A$，得到引理 \ref{sevenpure} 所排除的包含。
+对 $A^kD$ 加 $5-k$ 条自由 $A$，再将五条 $A$ 中的三条特化为一条 $D$ 的串，
+同样矛盾。加根操作合法，因平移一个像闭包等于平移该像后再取闭包。
+最后用共同伸缩固定一根。
+\end{proof}
+
+\begin{thm}\label{eightweights}
+在本节输入下，选定实单壳符号后，八种粒子全部有
+$\langle0|X|i,\theta\rangle=f_i^{\rm alg}$。
+\end{thm}
+\begin{proof}
+只需证明 $r_8^2=1$。先补足 $DD$ 的实际相位。
+对任意中心 $O$ 按第 \ref{dense} 节的规则得到 $(D\mid AAA)$。
+具体地，先从纯行得到左端至多四条 $A$、右端一条 $B$，
+再经 $AB\to D$ 得 $(AAA\mid D)$。
+从这里连续把左末 $A$ 移至右末，得到真空至 $DAAA$。
+若要得到 $(D\mid AAA)$，直接把右首 $D$ 移至左首即可。
+这些交叉只用 $AD,AA$ 的已有相位及推论 \ref{allDbudgets}。
+再按第 \ref{thinphysics} 节的两次交叉、两次非空左端比较得 $(D\mid D)$。
+每一步对一般中心只取已知树的留数，不除以 $O$ 的值。
+现在用推论 \ref{allDbudgets} 的 $DD$ 一行及第 \ref{dense} 节的两半带比较，
+由稠密性得 $DD$ 两体相位。因此下面各端的实室传递可以使用。
+
+以下中心取 $X$。用定理 \ref{ninethm}，再用第 \ref{heavy}、\ref{reverse} 节，
+从 $(D\mid A^6)$ 起步。连续五次将右首 $A$ 移至左首，依次作
+\[
+ (A^5D\mid A)\ \xrightarrow{AA\to B}\ (A^4D\mid B)\
+       \xrightarrow{AB\to D}\ (A^3D\mid D).
+\]
+用伴随得到 $(D\mid A^3D)$。再从右向左移动首、末、首三条腿，得
+\[
+ (D\mid A^3D)\ \longrightarrow\ (AD\mid AAD)\
+       \longrightarrow\ (ADD\mid AA)\ \longrightarrow\ (AADD\mid A).
+\]
+最后取
+\[
+ (AADD\mid A)\ \xrightarrow{AA\to B}\ (ADD\mid B)\
+       \xrightarrow{AB\to D}\ (DD\mid D)\
+       \xrightarrow{DD\to8}\ (D\mid8).
+\]
+所有中间的右单壳比较之前，尤其在右端只有 $B$ 时，
+直接取左端最前的 $A$ 为活动腿，无须把 $B$ 再移到另一端。
+在一般交叉中，保留表均为纯 $A$ 或推论 \ref{allDbudgets} 的一张表。
+两端导数列去掉重复活动方向后至多七列，参数一般时有第 \ref{nine} 节的一阶独立性。
+在各特殊点，左表就是箭头前的左端，活动根取指定负根；
+右表分别为 $AA,AB,DD$，具有第 \ref{allphys} 节所证的二、三、二维切空间。
+其与左表仅交于活动方向，因最多再添五条一般外导数列，
+每一条曲线均张成十六维空间。特殊点的右端低表消去分别已由质量、
+第 \ref{heavy} 节和引理 \ref{tablecert} 给出。
+因此各个箭头均符合第 \ref{allphys} 节的比较条件。
+
+最后一步给
+$\langle D,b|X|8,\theta\rangle=r_8 F^{\rm alg}_{4,8}(b+\ii\pi,\theta)$。
+用伴随及 $8,D\to D$ 的简单留数代入首次取得的 \eqref{allvacres}，
+即得 $r_8^2=r_4^2=1$。结合推论 \ref{firstseven} 得证。
+\end{proof}
+
+本节只固定单腿绝对值（相对于 $f$），不把九腿截断延长为任意粒子数。
+确定物理单位下的 $f$ 仍可用第 \ref{diagonal} 节的能量密度归一化。
+
