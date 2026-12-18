@@ -108,54 +108,55 @@ Package fontspec Warning: Font "FandolFang-Regular" does not contain requested
 (./heavy_legs.tex [13]) [14] (./entropy.tex [15] [16] [17]) [18]
 (./counting.tex [19] (./stable.tex [20])) [21] (./matrix.tex [22] [23]
 (./data/rows.tex)) [24] (./extension.tex [25] [26] [27] [28] [29]) [30]
-(./large_cut.tex [31] [32]) [33] (./uv.tex [34] [35] [36]) [37] (./uv_tests.tex
- [38]) [39] (./cone.tex [40]) [41] (./seam_extra.tex [42] [43]) [44]
-(./higher_cut.tex [45] [46] [47]) [48] (./pole_reduction.tex [49] [50] [51])
-[52] (./mixed.tex [53] [54] [55] [56]) [57] (./parity.tex [58]) [59]
-(./ordered.tex [60] [61]) [62] (./bh.tex [63]) [64] (./matrix_kernel.tex
-[65]) [66] (./four_species.tex [67] [68]) [69] (./dichotomy.tex [70]) [71]
-(./stable_bb.tex [72]) [73] (./real_three.tex [74] [75]) [76] (./tri_strip.tex
-[77]) [78] [79] (./tri_cross.tex [80] [81]) [82] (./tri_moment.tex [83]
-[84]) [85] (./one_side.tex [86]) [87] (./pair_count.tex [88]) [89] (./ff.tex
-[90] [91] [92]) [93] (./ch.tex [94] [95]) [96] (./aj.tex [97]) [98]
-(./remaining.tex (./data/remaining.tex) [99]) [100] (./split.tex [101] [102])
-[103] (./cross_charges.tex [104] [105]) [106] (./criterion.tex [107]) [108]
-(./seam_all.tex [109] [110] [111]) [112] (./induct.tex [113] [114] [115])
-[116] (./static.tex [117]) [118] (./fg.tex [119] [120]) [121]
-(./frame_pencil.tex [122]) [123] (./neutral_low.tex [124] [125] [126]) [127]
-(./neutral_high.tex [128] [129] [130] [131]) [132] (./dh.tex [133]) [134]
-(./joint_j.tex [135]) [136] (./light_j.tex [137] [138] [139]) [140] (./bj.tex
-[141]) [142] (./outer.tex [143]) [144] (./regulator.tex [145] [146]) [147]
-(./endpoint.tex [148]) [149] (./middle.tex [150]) [151] (./rest.tex [152])
-[153] (./far_shell.tex [154]) [155] (./corridor.tex [156]) [157]
-(./mixed_strip.tex [158] [159]) [160] (./far_products.tex) [161]
-(./embed_pair.tex [162]) [163] (./embed_rank.tex [164]) [165] (./six_far.tex
-[166]) [167] (./j_pairs.tex [168]) [169] (./h_far.tex [170]) [171] (./dj.tex
-[172] [173]) [174] (./jj.tex [175]) [176] (./two_charge.tex [177]) [178]
-(./q_split.tex [179]) [180] [181] (./q_regular.tex [182]) [183] (./q_wave.tex
-[184]) [185] (./q_lift.tex [186] [187]) [188] (./q_four.tex [189] [190])
-[191] (./phase_real.tex [192] [193]) [194] (./slow_unique.tex [195] [196])
-[197] (./positive_j.tex [198]) [199] (./triple_gap.tex) [200] [201]
-(./pinch.tex [202]) [203] (./triple_row.tex [204] [205]) [206]
-(./analytic_frame.tex [207]) [208] (./ay_regular.tex [209] [210]) [211]
-(./j_all.tex [212]) [213] (./thin_strip.tex) [214] [215] (./h_cross.tex
-[216]) [217] (./onefast.tex [218]) [219] (./ay_self.tex [220]) [221]
-(./ay_rational.tex [222]) [223] (./h_local.tex) [224] (./j_unique.tex [225])
-[226] (./aaz_rows.tex [227]) [228] (./j_analytic.tex) [229] (./lenses.tex
-[230]) [231] (./two_tips.tex [232] [233] [234]) [235] (./opposite_axis.tex
-[236]) [237] (./cross_parameter.tex [238] [239]) [240] (./fast_corner.tex
-[241]) [242] (./center_fourier.tex [243]) [244] (./stretch_two.tex [245])
-[246] (./just_three.tex [247]) [248] (./positive_only.tex [249]) [250]
-(./radial_rate.tex [251]) [252] (./mixed_rank.tex [253]) [254]
-(./negative_z.tex [255]) [256] (./negative_a.tex [257] [258]) [259]
-(./external_cuts.tex [260] [261]) [262] (./external_pole.tex [263]) [264]
-[265] (./external_edge.tex [266] [267]) [268] (./two_approx.tex [269]) [270]
-(./real_j.tex) [271] (./pair_packet.tex [272]) [273] (./pair_local.tex [274])
-[275] (./positive_jump.tex [276]) [277] (./last_threshold.tex) [278]
-(./one_mass.tex) [279] (./mode_bound.tex) [280] (./ring_bound.tex [281])
-[282] (./bounded_charge.tex [283]) [284] (./tie_filter.tex) [285]
-(./degree_tubes.tex [286]) [287] (./normal_read.tex [288]) [289]
-(./normal_top.tex [290]) [291] (./last_edge.tex) [292] (tmp/pdfs/scattering.aux
+(./large_cut.tex [31] [32]) [33] (./uv.tex [34] [35] [36] [37]) [38]
+(./uv_tests.tex [39]) [40] (./cone.tex [41]) [42] (./seam_extra.tex [43]
+[44]) [45] (./higher_cut.tex [46] [47] [48]) [49] (./pole_reduction.tex
+[50] [51] [52]) [53] (./mixed.tex [54] [55] [56] [57]) [58] (./parity.tex
+[59]) [60] (./ordered.tex [61] [62]) [63] (./bh.tex [64]) [65]
+(./matrix_kernel.tex [66]) [67] (./four_species.tex [68] [69]) [70]
+(./dichotomy.tex [71]) [72] (./stable_bb.tex [73]) [74] (./real_three.tex
+[75] [76]) [77] (./tri_strip.tex [78]) [79] [80] (./tri_cross.tex [81] [82])
+[83] (./tri_moment.tex [84] [85]) [86] (./one_side.tex [87]) [88]
+(./pair_count.tex [89]) [90] (./ff.tex [91] [92] [93]) [94] (./ch.tex [95]
+[96]) [97] (./aj.tex [98]) [99] (./remaining.tex (./data/remaining.tex)
+[100]) [101] (./split.tex [102] [103]) [104] (./cross_charges.tex [105]
+[106]) [107] (./criterion.tex [108]) [109] (./seam_all.tex [110] [111] [112])
+[113] (./induct.tex [114] [115] [116]) [117] (./static.tex [118]) [119]
+(./fg.tex [120] [121]) [122] (./frame_pencil.tex [123]) [124]
+(./neutral_low.tex [125] [126] [127]) [128] (./neutral_high.tex [129] [130]
+[131] [132]) [133] (./dh.tex [134]) [135] (./joint_j.tex [136]) [137]
+(./light_j.tex [138] [139] [140]) [141] (./bj.tex [142]) [143] (./outer.tex
+[144]) [145] (./regulator.tex [146] [147]) [148] (./endpoint.tex [149])
+[150] (./middle.tex [151]) [152] (./rest.tex [153]) [154] (./far_shell.tex
+[155]) [156] (./corridor.tex [157]) [158] (./mixed_strip.tex [159] [160])
+[161] (./far_products.tex) [162] (./embed_pair.tex [163]) [164]
+(./embed_rank.tex [165]) [166] (./six_far.tex [167]) [168] (./j_pairs.tex
+[169]) [170] (./h_far.tex [171]) [172] (./dj.tex [173] [174]) [175] (./jj.tex
+[176]) [177] (./two_charge.tex [178]) [179] (./q_split.tex [180]) [181]
+[182] (./q_regular.tex [183]) [184] (./q_wave.tex [185]) [186] (./q_lift.tex
+[187] [188]) [189] (./q_four.tex [190] [191]) [192] (./phase_real.tex [193]
+[194]) [195] (./slow_unique.tex [196] [197]) [198] (./positive_j.tex [199])
+[200] (./triple_gap.tex) [201] [202] (./pinch.tex [203]) [204]
+(./triple_row.tex [205] [206]) [207] (./analytic_frame.tex [208]) [209]
+(./ay_regular.tex [210] [211]) [212] (./j_all.tex [213]) [214]
+(./thin_strip.tex) [215] [216] (./h_cross.tex [217]) [218] (./onefast.tex
+[219]) [220] (./ay_self.tex [221]) [222] (./ay_rational.tex [223]) [224]
+(./h_local.tex) [225] (./j_unique.tex [226]) [227] (./aaz_rows.tex [228])
+[229] (./j_analytic.tex) [230] (./lenses.tex [231]) [232] (./two_tips.tex
+[233] [234] [235]) [236] (./opposite_axis.tex [237]) [238]
+(./cross_parameter.tex [239] [240]) [241] (./fast_corner.tex [242]) [243]
+(./center_fourier.tex [244]) [245] (./stretch_two.tex [246]) [247]
+(./just_three.tex [248]) [249] (./positive_only.tex [250]) [251]
+(./radial_rate.tex [252]) [253] (./mixed_rank.tex [254]) [255]
+(./negative_z.tex [256]) [257] (./negative_a.tex [258] [259]) [260]
+(./external_cuts.tex [261] [262]) [263] (./external_pole.tex [264]) [265]
+[266] (./external_edge.tex [267] [268]) [269] (./two_approx.tex [270]) [271]
+(./real_j.tex) [272] (./pair_packet.tex [273]) [274] (./pair_local.tex [275])
+[276] (./positive_jump.tex [277]) [278] (./last_threshold.tex) [279]
+(./one_mass.tex) [280] (./mode_bound.tex) [281] (./ring_bound.tex [282])
+[283] (./bounded_charge.tex [284]) [285] (./tie_filter.tex) [286]
+(./degree_tubes.tex [287]) [288] (./normal_read.tex [289]) [290]
+(./normal_top.tex [291]) [292] (./last_edge.tex) [293] (tmp/pdfs/scattering.aux
 ) )
-Output written on tmp/pdfs/scattering.pdf (292 pages).
+Output written on tmp/pdfs/scattering.pdf (293 pages).
 Transcript written on tmp/pdfs/scattering.log.
